@@ -23,6 +23,16 @@ A guide to the options beyond the basics. Every one is on the Train tab and in t
   runs, and has no race, data parallel or weight average. Fizgig found an extracted LoRA beats one trained at the same
   rank; not yet measured here.
 
+## Training-only losses inside the model
+
+- **Trigger attention on the subject** (`attn_localize`, weight 0.05): in a few attention layers, the share of each
+  picture region's attention to the caption that goes to the trigger word; the loss is the part of it off the person.
+  Needs a trigger word; on FIBO 2.0 it is read in the injection blocks' cross-attention.
+- **Identity alignment** (`id_align`, weight 0.05): the face tokens after one block, averaged and mapped by a small
+  throwaway network onto the photo's ArcFace embedding (REPA-style representation alignment, aimed at identity).
+- Both reuse the region maps and face analysis, change nothing in the saved file and cost about nothing in step time
+  on Krea 2. They are race keys; the parallel race and a fine-tune run without them.
+
 ## Noise levels (timestep sampling)
 
 - **logit_normal** (the default), **sigmoid**, **uniform**, and the model families' own **reference** recipe.

@@ -77,6 +77,12 @@ and a **Drop** button takes one out by hand. The gallery puts the same generatio
 - **Automatic face and bust crops** add close-ups of every image with a face.
 - **Weight average (`lora_ema`)** makes checkpoints and probes use a smoothed copy of the LoRA.
 - **OFT** and **DoRA** are adapters to race against LoKr 8; see [Training options](Training-options).
+- **Trigger attention on the subject** (`attn_localize`) reads where the trigger word's attention lands inside the
+  model and pulls it onto the person's silhouette and face box, binding the identity to the trigger rather than to
+  the background or other people.
+- **Identity alignment** (`id_align`) teaches the face's tokens after one block to carry that photo's identity (its
+  ArcFace embedding), through a small helper network that is thrown away. Feedback at every noise level.
+- Both are training-only (the LoRA file is the same) and not yet measured for likeness: race them.
 - **LoKr** instead of a LoRA is Fizgig's best measured likeness setting (factor 8); the Wizard recommends it for a
   character (except on FIBO 2.0, whose LoKr loads only back into RulzTrainer).
 - **Look warm-up** eases the dataset's look outliers in at a lower loss weight: see [Dataset tools](Dataset-tools).
