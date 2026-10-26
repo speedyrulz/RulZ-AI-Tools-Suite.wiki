@@ -1,6 +1,6 @@
 # RulzTrainer
 
-A LoRA / LoKr trainer with a WebUI for **Krea 2**, **MOSS-Image** and **Bria FIBO 2.0**. The trained files load in ComfyUI.
+A LoRA / LoKr trainer with a WebUI for **Krea 2**, **MOSS-Image**, **Bria FIBO 2.0** and **Qwen-Image 2.1**. The trained files load in ComfyUI.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/speedyrulz/RulzTrainer/main/docs/screenshots/01-train-dark.png" width="46%">
@@ -23,7 +23,7 @@ A LoRA / LoKr trainer with a WebUI for **Krea 2**, **MOSS-Image** and **Bria FIB
 
 ## What it can do
 
-- **Three models**, from ComfyUI's single safetensors files (int8 by default, downloaded on the first run), with each
+- **Four models**, from ComfyUI's single safetensors files (int8 by default, downloaded on the first run), with each
   model's turbo LoRA for fast sample previews.
 - **LoRA, LoKr, OFT and DoRA** adapters, or a **full fine-tune** that is then extracted into a LoRA.
 - **Likeness probes**: every few steps it renders a headshot and a full-body image and scores them against your

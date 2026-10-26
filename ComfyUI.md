@@ -3,11 +3,12 @@
 ## Using your LoRA
 
 Copy the trained `.safetensors` into `ComfyUI/models/loras/` and add a standard **Load LoRA** node after *Load Diffusion
-Model*. MOSS-Image, Krea 2 and FIBO 2.0 are supported by current ComfyUI builds, so no plugin is needed. LoKr files
+Model*. MOSS-Image, Krea 2, FIBO 2.0 and Qwen-Image 2.1 are supported by current ComfyUI builds, so no plugin is needed. LoKr files
 (`lokr_w1` / `lokr_w2`) load too; diffusers has no LoKr loader, so a FIBO 2.0 LoKr loads only back into RulzTrainer.
 
 - **Krea 2**: train on Raw, use on Turbo (8 steps, no guidance) or on Raw.
 - **FIBO 2.0**: train on dev, use on Edit Turbo (about 4 steps).
+- **Qwen-Image 2.1**: use on the base model (25 steps, CFG 1) or Turbo / the Turbo LoRA (8 steps, CFG 1). The file uses diffusers names; ComfyUI maps the feed-forward's gate and up halves onto its fused layer. The training adapter is not in your file and is not needed to use the LoRA.
 - **LoRA Isolation**: prompt with the joined trigger (`gweltman`, not `gwelt, a man`).
 - **A fine-tune's extracted LoRA** is a normal LoRA at the rank you chose.
 

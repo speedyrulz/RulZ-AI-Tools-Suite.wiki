@@ -12,6 +12,7 @@ trains as fast, under 1% error).
 | MOSS-Image Base / SFT | Comfy-Org/MOSS-Image | int8 5.4 GB, bf16 10.2 GB | Qwen3.5-9B int8 9.8 GB, bf16 19.3 GB |
 | Krea 2 Raw / Turbo | Comfy-Org/Krea-2 | int8 13.5 GB, fp8 13.1 GB, bf16 26.3 GB | Qwen3-VL-4B int8 4.9 GB, bf16 8.9 GB |
 | FIBO 2.0 dev / Edit Turbo | Comfy-Org/Fibo-2.0 | int8 8.4 GB, bf16 16.5 GB | Qwen3-VL-4B (Krea 2's file) |
+| Qwen-Image 2.1 / Turbo | Comfy-Org/Qwen-Image-2.1 | int8 7.3 GB, bf16 14.2 GB | Qwen3-VL-8B int8 9.4 GB, bf16 17.5 GB |
 
 Already have the files? Point the optional file fields (`transformer_file`, `text_encoder_file`, `vae_file`) at them;
 only the empty ones are downloaded. The original diffusers repos work too (`model_source: hf`).

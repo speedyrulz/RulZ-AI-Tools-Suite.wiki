@@ -28,4 +28,5 @@ or use the in-page file browser and the dataset upload.
 ## A job keeps running without the page
 
 Training is its own process. Closing the tab, opening the WebUI from another device or restarting the WebUI does not stop
-it; the page reconnects to the running job and opens on the Monitor.
+it; the page reconnects to the running job and opens on the Monitor. Its *Log and saved files* section has a download
+button for every LoRA the run has saved, so the files come straight to the computer you are browsing from.

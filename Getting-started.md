@@ -33,7 +33,8 @@ Or by hand: `pip install -r requirements.txt`, then `python webui.py --port 7870
 4. **Start training.** The **Monitor** tab shows progress, the loss curve, sample images and, for a character, the
    likeness scores. Training runs as its own process, so closing or reloading the page does not stop it.
 5. **Collect the result.** `output/<job>/<job>.safetensors` is the final LoRA, and `output/<job>/<job>_<step>.safetensors`
-   are the checkpoints saved along the way.
+   are the checkpoints saved along the way. The Monitor's *Log and saved files* section has a download button for each
+   of them.
 
 The **Train** tab holds every option, grouped by topic, with rarely changed ones folded under *Advanced*. *Save* and
 *Load* keep the whole form as a YAML file in `configs/`. The same settings run from the command line:
@@ -47,11 +48,12 @@ python -m rulztrainer.train --config configs/example.yaml --set steps=1000 --set
 | Model | Size | Notes |
 |---|---|---|
 | **Krea 2** | 12B | Train on **Raw**, use the LoRA on **Turbo** (or Raw). |
-| **MOSS-Image** | 5B | Base or SFT checkpoints. The lightest of the three. |
+| **MOSS-Image** | 5B | Base or SFT checkpoints. The lightest of them. |
 | **FIBO 2.0** (Bria) | 8B | Train on **dev**, use the LoRA on **Edit Turbo**. |
+| **Qwen-Image 2.1** | 7B | Text-to-image LoRAs on one 16 GB card, with Fizgig's training adapter (on by default). Use the LoRA on the base model or Turbo. |
 
 Each model has its own sample defaults and turbo LoRA (`turbo_lora: auto` downloads it), so previews take 4 to 12
-steps. Sample size is an aspect ratio plus a resolution in megapixels.
+steps (Qwen-Image 2.1: 8). Sample size is an aspect ratio plus a resolution in megapixels.
 
 ## Look and feel
 

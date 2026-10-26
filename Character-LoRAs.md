@@ -166,8 +166,9 @@ fade: the "model soup" idea (Wortsman et al., 2022), untested here so far.
   onto the photo's DINOv2 body-window embedding (what the body probe scores). Only photos showing the neck to
   mid-thigh count.
 - Both are training-only (the LoRA file is the same) and not yet measured for likeness: race them.
-- **LoKr** instead of a LoRA is Fizgig's best measured likeness setting (factor 8); the Wizard recommends it for a
-  character (except on FIBO 2.0, whose LoKr loads only back into RulzTrainer).
+- **LoKr** instead of a LoRA is Fizgig's best measured likeness setting (factor 8). The Wizard recommends a LoRA for
+  every model: in RulzTrainer's tests so far a LoRA reached likeness much sooner, though LoKr showed some positives.
+  A FIBO 2.0 LoKr loads only back into RulzTrainer.
 - **Look warm-up** eases the dataset's look outliers in at a lower loss weight: see [Dataset tools](Dataset-tools).
 - **LoRA Isolation** stops the look leaking onto other people: see [Dataset tools](Dataset-tools).
 
