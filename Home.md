@@ -25,7 +25,7 @@ A LoRA / LoKr trainer with a WebUI for **Krea 2**, **MOSS-Image** and **Bria FIB
 
 - **Three models**, from ComfyUI's single safetensors files (int8 by default, downloaded on the first run), with each
   model's turbo LoRA for fast sample previews.
-- **LoRA and LoKr** adapters, or a **full fine-tune** that is then extracted into a LoRA.
+- **LoRA, LoKr, OFT and DoRA** adapters, or a **full fine-tune** that is then extracted into a LoRA.
 - **Likeness probes**: every few steps it renders a headshot and a full-body image and scores them against your
   reference photos, keeps the best checkpoint, can stop early and can steer the learning rate.
 - **Run history**: every run's likeness scores are kept, and any number of runs can be overlaid on the Previous Runs

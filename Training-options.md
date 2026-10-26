@@ -8,6 +8,16 @@ A guide to the options beyond the basics. Every one is on the Train tab and in t
 - **LoRA** (rank and alpha; rank 16 by default).
 - **LoKr** (`network_type: lokr`): a Kronecker adapter with one dial, `lokr_factor` (8 is Fizgig's measured default: its
   best likeness and more natural skin, about 20% slower steps). Files load in ComfyUI.
+- **OFT** (`network_type: oft`): rotates each layer's output channels in blocks (`oft_block_size`, 32) instead of
+  adding to the weights, which keeps the base model's structure. The OFT paper found it held a subject's identity
+  better than LoRA and stayed stable in long runs (on Stable Diffusion; not yet measured here). `oft_constraint` > 0
+  caps how far a layer rotates.
+- **DoRA** (`dora: true`, on a LoRA or a LoKr): splits each layer's weight into a direction, which the adapter
+  changes, and a magnitude per input channel that trains on its own.
+- Measured on Krea 2 (0.25 MP, 16 GB card): a step took 3.5 s with LoKr 8, 2.6 s with OFT block 32 (a third of the
+  weights) and 4.9 s with LoKr 8 + DoRA.
+- OFT and DoRA files load in ComfyUI exactly as trained (checked against ComfyUI's own adapter code); diffusers cannot
+  read them. Race them against LoKr 8 to see which gives your subject the best likeness.
 - **Full fine-tune, then extract a LoRA** (`finetune`): trains the model's own weights one window of layers at a time
   and saves LoRAs extracted from the result (rank 64 by default). It needs a much lower learning rate (1e-5) and long
   runs, and has no race, data parallel or weight average. Fizgig found an extracted LoRA beats one trained at the same
