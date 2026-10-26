@@ -29,6 +29,13 @@ A guide to the options beyond the basics. Every one is on the Train tab and in t
 - **Training states** (`save_state`) let you resume exactly where a run stopped.
 - **Weight average** (`lora_ema`) makes checkpoints and samples use a smoothed copy of the weights.
 
+## The Wizard's recommendations
+
+Besides memory and speed settings, the Wizard recommends: a learning rate of 1e-5 with adafactor for a full fine-tune
+(and no rate for automagic3, which sets its own); LoKr for a character and LoRA otherwise; no rank or alpha for LoKr or a
+fine-tune; the `logsnr` noise mode for a style; and a step count of about 100 epochs, counting repeats and crop images.
+A fine-tune or block swap is recommended one GPU, since neither runs data parallel.
+
 ## Samples
 
 Samples and probes use each model's own **turbo LoRA** by default so they render in 4 to 12 steps, at an aspect ratio and

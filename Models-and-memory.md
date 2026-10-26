@@ -27,7 +27,8 @@ From the cheapest change to the most involved:
 3. **Batch size 1** with gradient accumulation for a bigger effective batch.
 4. **Block swap** keeps the frozen weights of some blocks in system RAM and streams them to the GPU as they run. On
    Krea 2 int8, swapping 14 of 28 blocks cut the training step's peak from 10.8 to 7.7 GB at about the same speed.
-   It needs gradient checkpointing and a single GPU.
+   It needs gradient checkpointing and a single GPU, and not a fine-tune. The Wizard's Hardware step recommends a
+   block count when the model plus about 4.5 GB for a step does not fit your card.
 5. **Lower the training resolution** (0.25 to 1 megapixel).
 
 ## Two GPUs

@@ -3,6 +3,24 @@
 Training a person (or a character) is where RulzTrainer does the most. It can **measure** how much the samples look
 like your references, and use that number to keep the best checkpoint, steer the learning rate and compare setups.
 
+## 0. How much of the person? (Wizard)
+
+On the Wizard's first page, *Character / person* asks what the likeness should cover. Each choice sets the loss weights
+(the face region and the whole-person region), the share of the face and body scores in the overall score, the crops,
+the probes and the references:
+
+| Focus | Loss face / person | Score face / body | Crops | Probes |
+|---|---|---|---|---|
+| **Face only** | 3 / 1 | 100% / 0 | face | face only, no body prompt or references |
+| **Face focus** (the recipe) | 3 / 1.5 | 70% / 30% | face + bust | both |
+| **Face and body** | 1.5 / 1.5 | 50% / 50% | face + bust | both |
+| **Body focus** | 1.5 / 3 | 30% / 70% | face + bust | both |
+| **Body only** | 1 / 3 | 0 / 100% | none | body only, no face prompt or references |
+
+The face/body curriculum is on for the three in the middle. Switching to Face only or Body only empties the references
+and prompt it does not use, and switching back restores yours. A loaded config opens on the focus its weights describe.
+Face only is also the quickest: each probe renders one picture instead of two.
+
 ## 1. Pick references
 
 On the **Dataset** tab tick **Face ref** on pictures with a clear face, and **Body ref** on pictures that show the body
@@ -48,7 +66,9 @@ and a **Drop** button takes one out by hand. The gallery puts the same generatio
 - **Region-weighted loss** puts more weight on the face, then the person, than the background.
 - **Automatic face and bust crops** add close-ups of every image with a face.
 - **Weight average (`lora_ema`)** makes checkpoints and probes use a smoothed copy of the LoRA.
-- **LoKr** instead of a LoRA is Fizgig's best measured likeness setting (factor 8).
+- **LoKr** instead of a LoRA is Fizgig's best measured likeness setting (factor 8); the Wizard recommends it for a
+  character (except on FIBO 2.0, whose LoKr loads only back into RulzTrainer).
+- **Look warm-up** eases the dataset's look outliers in at a lower loss weight: see [Dataset tools](Dataset-tools).
 - **LoRA Isolation** stops the look leaking onto other people: see [Dataset tools](Dataset-tools).
 
 The README sections *Identity similarity*, *Likeness probes and controller* and *Configuration race* hold every option

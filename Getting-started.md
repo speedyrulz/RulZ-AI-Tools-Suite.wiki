@@ -22,7 +22,10 @@ Or by hand: `pip install -r requirements.txt`, then `python webui.py --port 7870
    is a `.txt` file with the same name as the image; you can also type captions in the grid. 20 to 60 varied images is
    a normal range for a person.
 2. **Open the Wizard.** It walks through goal, model, GPUs, dataset, training, samples and review, explains each
-   setting and recommends a value from your GPU memory and your dataset. *Apply recommended* takes them all.
+   setting and recommends a value from your GPU memory and your dataset. *Apply recommended* takes them all. For a person it also
+   asks whether the face, the body or both should count (see [Character LoRAs](Character-LoRAs)). The wizard covers the
+   adapter (LoRA or LoKr), block swap for a card the model does not fit, the noise levels (`logsnr` for styles), LoRA
+   Isolation, the look warm-up and how many checkpoints to keep.
 3. **Pick the model.** The default is single safetensors files from Comfy-Org, downloaded on the first run (about
    10 to 20 GB depending on the model and the quantization). *Download now* fetches them ahead of time.
 4. **Start training.** The **Monitor** tab shows progress, the loss curve, sample images and, for a character, the
