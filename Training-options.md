@@ -96,3 +96,5 @@ images that stop teaching the model and can throttle or exclude them.
 
 Train at several resolutions at once (the images are bucketed by shape), or step up from low to high resolution as the
 likeness plateaus. Each dataset can have its own resolutions and repeats.
+
+Buckets keep the pixel count of the selected resolution (like ai-toolkit): 0.25 MP is ~512x512 of area, 4 MP ~2048x2048, whatever the aspect ratio. `min_bucket_side` / `max_bucket_side` only bite on extreme aspect ratios; the minimum is capped at half the resolution and the maximum raised to twice it.
