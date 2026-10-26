@@ -1,0 +1,62 @@
+# Preferences and Themes
+
+Open **Settings > Preferences...** (**Ctrl+,**). Click **OK** to save and apply everything straight away.
+
+## The tabs
+
+### Export
+What the Export dialog (Ctrl+E) opens with: codec, CQ, preset, audio handling and frame rate. Also whether it **pre-selects Lossless** when your marks allow it.
+
+### Quick export
+By default Quick export uses the same settings as Export. Untick **Use the same settings as Export** to give it its own codec, CQ, preset, audio and frame rate.
+
+**Cut losslessly instead of re-encoding when the clip allows it** makes Quick export stream-copy when the selection is on keyframes and no crop, flip or colour match is active. Otherwise it still re-encodes.
+
+### Crop & clip
+- The **aspect ratio** the crop box starts locked to.
+- The default **fixed clip length**, in seconds or frames, and which unit is the one exported exactly. See [Fixed-Length Clips](Fixed-Length-Clips).
+
+### Output
+Save files **next to the source video**, or into a **folder you choose**. This applies to exports and to frame PNGs.
+
+### Appearance
+Dark or Light.
+
+## Built-in defaults
+
+**Restore built-in defaults** resets the Export, Quick export and Crop & clip tabs to:
+
+| Setting | Value |
+| --- | --- |
+| Codec | H.264 (NVENC) |
+| Quality (CQ) | 18 |
+| Preset | p5 |
+| Audio | Copy when possible |
+| Frame rate | 24 |
+| Quick export | Same as Export |
+| Crop aspect | Free |
+| Fixed length | 2.00 s |
+
+It leaves your output folder and theme alone.
+
+## Themes
+
+<img src="https://raw.githubusercontent.com/speedyrulz/rulz-simple-video-clip-extractor/main/docs/screenshots/main-light.png" alt="Light theme" width="520">
+
+The app has a **Dark** look (black and red, the default) and a **Light** look (white and red).
+
+- **Settings > Light mode** switches instantly and is remembered.
+- The same switch is in Preferences > Appearance.
+- On the very first launch the app asks once ("Choose your look"). Closing that window without choosing keeps Dark.
+
+## Where settings are stored
+
+Preferences are stored per user in the Windows registry under:
+
+```
+HKEY_CURRENT_USER\Software\SimpleCut
+```
+
+(The app was originally called SimpleCut, so the key keeps that name.) Delete that key to reset everything, including the first-launch prompt.
+
+To try the app with a fresh profile **without touching your real settings**, set the environment variable `SIMPLECUT_SETTINGS_INI` to the path of an `.ini` file. That file is used instead of the registry.

@@ -1,0 +1,54 @@
+# Crop, Rotate and Flip
+
+## Crop
+
+Press **C** (or the **Crop** button) to show a crop box over the video.
+
+- **Drag inside** the box to move it.
+- **Drag an edge or corner** to resize it.
+- **Drag outside** the box to draw a new one.
+
+The size and position, in source pixels, are shown above the box and in the crop row.
+
+### Aspect ratio
+
+The **Aspect** menu locks the shape of the box: Free, 16:9, 9:16, 4:3, 3:4, 1:1, 21:9, 2.39:1, 3:2, 2:3, or **Custom** (type `W:H`, such as `5:4`, or a decimal). Changing the aspect refits the current box around its centre.
+
+### Output size
+
+- **Crop size** exports the box at its native pixel size.
+- **Scale to** lets you type an output width and height. The box locks to that shape. With an aspect preset chosen, editing one dimension fills in the other.
+
+Use **Reset box** to return to the full frame.
+
+### Things to know
+
+- Crop and scale change the pixels, so the Export dialog offers **NVENC only** while a crop is active.
+- Frame PNGs are cropped and scaled too.
+- Rotating the video rotates the box with it, and the aspect flips (16:9 becomes 9:16).
+- Crop works together with fixed-length clips.
+- The order applied on export is: rotate, flip, colour match, crop, scale, then frame rate.
+
+## Rotate
+
+**R** (or the Rotate button) turns the picture **90° clockwise**. Four presses return it to upright.
+
+Phone videos that carry their own rotation flag are shown upright automatically. The label beside the buttons shows your added rotation and the file's own flag.
+
+## Flip
+
+**F** (or the Flip button) mirrors the picture left to right.
+
+Rotate and flip always act on **what you see on screen**, in any order: Rotate always turns the current view clockwise, and Flip always mirrors the current view.
+
+## How exports treat them
+
+| Export | Rotation | Flip |
+| --- | --- | --- |
+| Frame PNG | Pixels rotated | Pixels mirrored |
+| NVENC re-encode | Baked into the pixels | Baked into the pixels |
+| Lossless | Stored as a rotation flag in the file | Not possible; use NVENC |
+
+Rotation and flip reset when you open another video.
+
+See [Exporting](Exporting) for the full picture.
