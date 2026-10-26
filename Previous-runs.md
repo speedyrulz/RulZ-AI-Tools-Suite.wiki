@@ -21,7 +21,9 @@ or any time with **Import old runs**.
 1. Tick any number of runs in the table. It lists each run's start, state, steps, adapter, learning rate, last face, body
    and combined score, and its best combined score.
 2. The two charts overlay them: one colour per run, solid lines for the face, dashed for the body and thick for the
-   combined score. The checkboxes above each chart hide the lines you do not want.
+   combined score. The checkboxes above each chart hide the lines you do not want. A race run draws each
+   configuration's probe lines in its own colour, named after it; **Import old runs** adds that to races saved before
+   this existed, while their job folder is still there.
 3. **Rename** gives a run a name of your own, which the table and the legends use. **Remove from history** deletes its
    history file only; the job folder, its LoRA files and samples are never touched.
 
