@@ -103,7 +103,8 @@ Not sure about rank, learning rate or LoRA vs LoKr? **Configuration race** train
 until its next probe, then the next one does, and after every round the lowest-scoring one is dropped. The winner trains
 on to the end with the run's own file names. On two GPUs, *One configuration per GPU at the same time* runs two
 contenders side by side. On the Monitor, the race table shows each contender's scores and the step they were probed at,
-and a **Drop** button takes one out by hand. The gallery puts the same generation of every contender side by side.
+and a **Drop** button takes one out by hand; the likeness chart draws each contender's face, body and combined lines
+in its own colour, named after it. The gallery puts the same generation of every contender side by side.
 
 **The race wizard.** On the Wizard's first page pick *Race several setups*. The usual pages then set up the base
 racer; two more follow:
