@@ -96,7 +96,8 @@ and a **Drop** button takes one out by hand. The gallery puts the same generatio
 - **OFT** and **DoRA** are adapters to race against LoKr 8; see [Training options](Training-options).
 - **Trigger attention on the subject** (`attn_localize`) reads where the trigger word's attention lands inside the
   model and pulls it onto the person's silhouette and face box, binding the identity to the trigger rather than to
-  the background or other people.
+  the background or other people. In LoRA Isolation's side-by-side pictures it is pulled onto your subject's panel
+  and off the stranger beside them.
 - **Identity alignment** (`id_align`) teaches the face's tokens after one block to carry that photo's identity (its
   ArcFace embedding), through a small helper network that is thrown away. Feedback at every noise level.
 - Both are training-only (the LoRA file is the same) and not yet measured for likeness: race them.
