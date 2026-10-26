@@ -14,6 +14,7 @@ A LoRA / LoKr trainer with a WebUI for **Krea 2**, **MOSS-Image** and **Bria FIB
 | Install it and train my first LoRA | [Getting started](Getting-started) |
 | Fit a model on a 12-16 GB card, or use two GPUs | [Models and memory](Models-and-memory) |
 | Train a person and measure how well it looks like them | [Character LoRAs](Character-LoRAs) |
+| Compare my past runs' likeness scores side by side | [Previous runs](Previous-runs) |
 | Clean up a dataset, or keep my subject off other people | [Dataset tools](Dataset-tools) |
 | Compare settings, schedules, fine-tune, keep fewer saves | [Training options](Training-options) |
 | Use the LoRA, or score images, in ComfyUI | [ComfyUI](ComfyUI) |
@@ -27,6 +28,8 @@ A LoRA / LoKr trainer with a WebUI for **Krea 2**, **MOSS-Image** and **Bria FIB
 - **LoRA and LoKr** adapters, or a **full fine-tune** that is then extracted into a LoRA.
 - **Likeness probes**: every few steps it renders a headshot and a full-body image and scores them against your
   reference photos, keeps the best checkpoint, can stop early and can steer the learning rate.
+- **Run history**: every run's likeness scores are kept, and any number of runs can be overlaid on the Previous Runs
+  tab to compare them.
 - **Configuration races**: train several setups in one run and let the probes pick the winner, one contender per GPU
   if you have two.
 - **LoRA Isolation**: keeps your character's look off everyone else in a picture.

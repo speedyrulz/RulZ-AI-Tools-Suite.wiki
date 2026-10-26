@@ -3,6 +3,7 @@
 - [Getting started](Getting-started)
 - [Models and memory](Models-and-memory)
 - [Character LoRAs](Character-LoRAs)
+- [Previous runs](Previous-runs)
 - [Dataset tools](Dataset-tools)
 - [Training options](Training-options)
 - [ComfyUI](ComfyUI)

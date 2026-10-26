@@ -1,0 +1,33 @@
+# Previous runs
+
+The **Previous Runs** tab keeps the likeness history of every run, a bit like TensorBoard, so you can lay runs over each
+other and see which setup learned the likeness faster or higher, even after a later run reused the same job name.
+
+## What is saved
+
+Every run that has likeness scores writes one small file in `output/_history/` while it trains (a crash keeps what was
+saved) and once more when it ends. It keeps what the Monitor's two likeness charts show, on the run's own normalized scale
+(0 = a stranger, 100 = the references):
+
+- **Identity similarity:** the mean face and mean body score of the sample images at each sampling step.
+- **Likeness probes & controller:** the smoothed face, body and combined score at each probe.
+
+It also keeps the run's name, start time, state, step count and the main settings (adapter, learning rate, loss and score
+weights, and so on). Runs from before the history existed are imported from their job folders when the tab first opens,
+or any time with **Import old runs**.
+
+## Comparing runs
+
+1. Tick any number of runs in the table. It lists each run's start, state, steps, adapter, learning rate, last face, body
+   and combined score, and its best combined score.
+2. The two charts overlay them: one colour per run, solid lines for the face, dashed for the body and thick for the
+   combined score. The checkboxes above each chart hide the lines you do not want.
+3. **Rename** gives a run a name of your own, which the table and the legends use. **Remove from history** deletes its
+   history file only; the job folder, its LoRA files and samples are never touched.
+
+A run that is still training updates on the page by itself.
+
+Runs saved before the face scale was stretched (see [Character LoRAs](Character-LoRAs)) used the plain face scale, so
+their face numbers read higher than a new run's for the same likeness; compare those with care.
+
+See [Character LoRAs](Character-LoRAs) for what the scores mean.

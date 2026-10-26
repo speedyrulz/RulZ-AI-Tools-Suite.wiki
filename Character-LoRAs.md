@@ -41,6 +41,13 @@ Raw, the two live on different scales, so the likeness scale is **normalized**: 
 step-0 probe of the base model without your LoRA) and **100 = what a typical reference scores against the others**,
 capped at 100. Everything the controller does, and everything the Monitor shows, uses that scale.
 
+**The face scale is stretched.** A face score saturates: a decent likeness already matches your references, so on the
+plain scale the face hit 100 early while the pictures still improved, and read far above the body for pictures that look
+equally close. The face's 100 therefore sits 1.35 times as far above a stranger as your references do (`face_scale_span`),
+and the face score is raised to the power 1.5 (`face_scale_curve`): a face that used to read 90 now reads about 54, your
+references' own face level reads about 64, and the score keeps climbing past it. The body scale is unchanged (set both
+face numbers to 1 for the old scale). Runs saved before this used the plain scale.
+
 ## 3. Likeness probes
 
 Set **Probe every N steps** (it is off by default). Each probe renders a fixed-seed headshot and full-body image with
@@ -52,6 +59,9 @@ the turbo LoRA (cheap), scores them, smooths the scores and records them. The co
 - when the face lags the body (or the other way round), sample close-ups more often and shift the noise levels.
 
 The scores never enter the loss. Use the same references and prompts for a whole run so the numbers compare.
+
+Every run's scores are kept after it ends: overlay any number of runs on the **Previous Runs** tab (see
+[Previous runs](Previous-runs)).
 
 ## 4. Race setups against each other
 
