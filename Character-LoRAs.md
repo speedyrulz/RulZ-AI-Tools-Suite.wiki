@@ -100,6 +100,9 @@ and a **Drop** button takes one out by hand. The gallery puts the same generatio
   and off the stranger beside them.
 - **Identity alignment** (`id_align`) teaches the face's tokens after one block to carry that photo's identity (its
   ArcFace embedding), through a small helper network that is thrown away. Feedback at every noise level.
+- **Body alignment** (`body_align`) does the same for the build: the person's tokens outside the face are mapped
+  onto the photo's DINOv2 body-window embedding (what the body probe scores). Only photos showing the neck to
+  mid-thigh count.
 - Both are training-only (the LoRA file is the same) and not yet measured for likeness: race them.
 - **LoKr** instead of a LoRA is Fizgig's best measured likeness setting (factor 8); the Wizard recommends it for a
   character (except on FIBO 2.0, whose LoKr loads only back into RulzTrainer).
