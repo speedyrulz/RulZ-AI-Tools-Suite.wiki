@@ -63,6 +63,23 @@ The scores never enter the loss. Use the same references and prompts for a whole
 Every run's scores are kept after it ends: overlay any number of runs on the **Previous Runs** tab (see
 [Previous runs](Previous-runs)).
 
+## 3a. Self-training on its best pictures
+
+**Self-train on its best pictures** (`selftrain`; Likeness probes section, *Likeness-filtered self-training*; or the
+Wizard's Samples step) runs once halfway through the steps (`selftrain_at`, `0.5`; `0.5, 0.75` for two rounds):
+
+1. the LoRA draws 32 pictures of your person over varied close-up, upper-body and full-body prompts;
+2. pictures with several faces, no face, an unsure or cut-off face, or blurrier than your photos are left out;
+3. the rest are scored like the probes; only those above both the floor (60) and the probes' current score are kept,
+   best first, no near-copies, at most a fifth of your photos;
+4. they train beside your photos at half weight, with their prompt as the caption, until the end or the next round,
+   which replaces them.
+
+It costs a few minutes (one round of renders). It shows the LoRA its own best pictures of the person in scenes your
+photos never had, but it can only teach what the LoRA already draws on a good seed, and training on its own output can
+copy its flaws, so the share stays small and the rounds few. Look at the kept pictures in `<job>/selftrain/`
+(`selftrain.json` says why each other one was left out) and race it against a run without it.
+
 ## 3b. Second stage: likeness reward fine-tuning
 
 `reward_steps` (Likeness probes section, *Second stage*; or the Wizard's Samples step) adds a stage after the regular
@@ -87,6 +104,51 @@ until its next probe, then the next one does, and after every round the lowest-s
 on to the end with the run's own file names. On two GPUs, *One configuration per GPU at the same time* runs two
 contenders side by side. On the Monitor, the race table shows each contender's scores and the step they were probed at,
 and a **Drop** button takes one out by hand. The gallery puts the same generation of every contender side by side.
+
+**The race wizard.** On the Wizard's first page pick *Race several setups*. The usual pages then set up the base
+racer; two more follow:
+
+1. **Racers:** how many, which settings may differ between them (anything a race row may change, including
+   self-training and the seed), and a card per racer with a field for each, filled in with the base value. Change only
+   what that racer should do differently.
+2. **Race rules:** drop the lowest after each round (and after how many warm-up rounds), and drop a racer when it stops
+   improving (and after how many probes), with the cost in training steps.
+
+The review offers *Start the race*, or *Adjust in all settings* to continue on the Train tab, whose Configuration race
+section has the same rows.
+
+Some settings learn slowly but end higher, and dropping the lowest each round cuts them early. Two switches in the race
+section change that:
+
+- **Drop each one when it stops improving** (`race_patience_drop`, with *Probes without improvement*, 3): a contender
+  leaves once its own probes have not improved for that many in a row, however it compares with the others, and the
+  rest race on.
+- **Drop the lowest after each round** (`race_drop_lowest`) off: nobody is cut for being behind; every contender trains
+  all the steps unless the patience drop ends it (up to one full run each; Steps must be a multiple of the probe
+  interval).
+
+With either, the winner is the contender with the **highest score at any point**, decided at the end: its best
+checkpoint becomes `<job>_best.safetensors` and its settings `<job>_winner.yaml`. The last one racing still trains to
+the end as `<job>.safetensors`; the log says when that is not the winner.
+
+A race row may also set its own **seed** (`seed=7`): that contender starts from its own LoRA weights and sees its own
+image order and noise. Rows that differ only in seed are seed twins, the ingredients of a seed soup. Self-training can
+differ per racer too (`selftrain=true`, its round at that racer's own steps), but not with one racer per GPU.
+
+## 4b. Seed soup
+
+Two or three trainings of the same person each learn the likeness plus some quirks of their own. The **Seed soup**
+section (Train tab) averages what they change in the model into one LoRA, so what they agree on stays and the quirks
+fade: the "model soup" idea (Wortsman et al., 2022), untested here so far.
+
+- List the LoRA files (LoRA or LoKr of the same model; not OFT or DoRA), one per line: different seeds, or a race's
+  `_best` files.
+- **Average now** makes the plain average at once (`<job>_soup_plain.safetensors`).
+- **Pick the soup with the probes when I press Start**: Start trains nothing; it scores each file with the likeness
+  probes, then adds them best-first, keeping each only when the soup scores at least as well, at strengths 1.0, 1.15
+  and 1.3 (an average of runs that disagree is a little weaker). The result is `<job>_soup.safetensors`, the scores
+  are in `soup/soup.json`.
+- **Rank** 32 keeps what the files share; 0 keeps the average exactly (LoRA files only).
 
 ## 5. Make the identity stick
 

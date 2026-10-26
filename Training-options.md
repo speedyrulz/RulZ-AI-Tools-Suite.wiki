@@ -25,6 +25,21 @@ A guide to the options beyond the basics. Every one is on the Train tab and in t
   step they move back a little, the bounded drift of *Preserve and Personalize*, ICLR 2026) instead of decaying toward
   zero.
 
+## Likeness-filtered self-training
+
+`selftrain` renders `selftrain_images` (32) pictures with the LoRA at `selftrain_at` (0.5) of the steps, keeps the clean
+ones that score above `selftrain_min_likeness` (60) and the probes' smoothed score, up to `selftrain_share` (0.2) of the
+photos, and trains on them at `selftrain_weight` (0.5) in place of the last round's. Prompts: `selftrain_prompts`
+(empty: varied ones from the trigger word). Needs face or body references; not in a race. See
+[Character LoRAs](Character-LoRAs).
+
+## Seed soup
+
+`soup_files` (2+ LoRA / LoKr files, with `steps: 0`) averages their weight changes into one LoRA instead of training,
+picked greedily by the likeness probes at `soup_strengths` (1.0, 1.15, 1.3), saved at `soup_rank` (32; 0 = exact) as
+`<job>_soup.safetensors`. `scripts/soup.py` makes the plain average without the model. See
+[Character LoRAs](Character-LoRAs).
+
 ## Second stage: likeness reward fine-tuning
 
 `reward_steps` > 0 runs an online reinforcement-learning stage after the steps: groups of the LoRA's own pictures
