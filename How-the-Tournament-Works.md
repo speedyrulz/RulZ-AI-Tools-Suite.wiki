@@ -1,0 +1,46 @@
+# How the Tournament Works
+
+It's a single-elimination bracket: every image that loses a match is out, and the last image standing is the champion. With *n* images there are always exactly *n − 1* matches.
+
+## Pairing
+
+Images are paired in order: 1 v 2, 3 v 4, 5 v 6, and so on. Newly added folders are sorted in natural order, so `photo 2` comes before `photo 10`. When every match in a round is done, the winners meet in the same order in the next round.
+
+## Odd numbers and byes
+
+If a round has an odd number of images, the last image **advances automatically** (a *bye*). In the next round that image goes **first**, so it faces the winner of the first match. The image left over at the end of that round gets the next bye. That keeps one image from getting a free pass every round.
+
+### Example: 7 images
+
+| Round | Matches |
+|---|---|
+| 1 | 1 v 2, 3 v 4, 5 v 6, and **7 gets a bye** |
+| 2 | 7 v W(1,2), and W(3,4) v W(5,6) |
+| 3 | The final between the two winners |
+
+### Example: 10 images
+
+| Round | Matches |
+|---|---|
+| 1 | 1v2, 3v4, 5v6, 7v8, 9v10 (five winners) |
+| 2 | W(1,2) v W(3,4), W(5,6) v W(7,8), and **W(9,10) gets a bye** |
+| 3 | The bye goes first: W(9,10) v the winner of the first round-2 match, and **the other round-2 winner gets a bye** |
+| 4 | The final |
+
+That's 9 matches for 10 images.
+
+The status line at the bottom of the window always shows the round, which match you're on, how many images are left, and who has the bye.
+
+## Adding images mid-tournament
+
+- Images you add **during** a tournament join the end of the current round.
+- Images you add **after** a champion is decided challenge the champion.
+- Images that are already in the tournament are skipped.
+
+## Undo
+
+**Undo** (`Ctrl+Z` or `Backspace`) steps back one match at a time, up to 500 picks. With *Move to Losers folder* or *Leave in place*, it also puts the image back where it was. After *Send to Recycle Bin* or *Delete permanently*, Undo is unavailable, because the app can't bring those files back. See [Options and Settings](Options-and-Settings).
+
+## Saving and resuming
+
+Progress is saved after every pick. If you close the app mid-tournament, it offers to resume the next time it starts. Images that were moved or deleted outside the app in the meantime are dropped from the bracket automatically.
