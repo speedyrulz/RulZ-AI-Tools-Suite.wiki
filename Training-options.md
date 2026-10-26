@@ -21,7 +21,16 @@ A guide to the options beyond the basics. Every one is on the Train tab and in t
 - **Full fine-tune, then extract a LoRA** (`finetune`): trains the model's own weights one window of layers at a time
   and saves LoRAs extracted from the result (rank 64 by default). It needs a much lower learning rate (1e-5) and long
   runs, and has no race, data parallel or weight average. Fizgig found an extracted LoRA beats one trained at the same
-  rank; not yet measured here.
+  rank; not yet measured here. Its weights are held near the original model's (`finetune_anchor`, 0.01: after each
+  step they move back a little, the bounded drift of *Preserve and Personalize*, ICLR 2026) instead of decaying toward
+  zero.
+
+## Second stage: likeness reward fine-tuning
+
+`reward_steps` > 0 runs an online reinforcement-learning stage after the steps: groups of the LoRA's own pictures
+are rated by the likeness scorers and the better ones made more likely (Flow-GRPO). Settings: images per step (4), KL
+penalty (0.04), learning rate (2e-5), trained denoising steps (4), sampler noise (0.7), size and prompts. See
+[Character LoRAs](Character-LoRAs).
 
 ## Training-only losses inside the model
 

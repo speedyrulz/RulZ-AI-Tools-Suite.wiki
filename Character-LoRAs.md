@@ -63,6 +63,23 @@ The scores never enter the loss. Use the same references and prompts for a whole
 Every run's scores are kept after it ends: overlay any number of runs on the **Previous Runs** tab (see
 [Previous runs](Previous-runs)).
 
+## 3b. Second stage: likeness reward fine-tuning
+
+`reward_steps` (Likeness probes section, *Second stage*; or the Wizard's Samples step) adds a stage after the regular
+steps that trains on likeness itself, after Flow-GRPO (NeurIPS 2025):
+
+1. the LoRA renders a group of pictures (4) of a new prompt from different seeds, with a stochastic sampler;
+2. the probes' scorers rate each one's likeness (face and body, on the normalized scale);
+3. the pictures are compared within the group, and the moves that led to the better ones are made more likely, the
+   worse ones less, with a KL penalty that keeps the LoRA near the first stage's.
+
+It aims straight at what you want, over prompts the photos never had, but it is the most expensive stage (every step
+renders a group of pictures) and it can learn what the scorer likes more than what a person sees. Keep the probes on
+(they keep the best checkpoint and can stop it) and look at the results. The first stage's LoRA stays
+`<job>.safetensors`; the stage saves `<job>_reward_<step>`, `<job>_reward.safetensors` and, when a probe beats
+the best so far, `<job>_reward_best.safetensors`. On Krea 2 with a 16 GB card a reward step took about 77 s. With **steps 0** and a LoRA in
+*Resume from*, it runs alone, for example on a race winner's file.
+
 ## 4. Race setups against each other
 
 Not sure about rank, learning rate or LoRA vs LoKr? **Configuration race** trains several rows in one run; each trains
