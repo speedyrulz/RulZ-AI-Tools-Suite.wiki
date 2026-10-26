@@ -1,1 +1,39 @@
-Welcome to the RulzTrainer wiki!
+# RulzTrainer
+
+A LoRA / LoKr trainer with a WebUI for **Krea 2**, **MOSS-Image** and **Bria FIBO 2.0**. The trained files load in ComfyUI.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/speedyrulz/RulzTrainer/main/docs/screenshots/01-train-dark.png" width="46%">
+  <img src="https://raw.githubusercontent.com/speedyrulz/RulzTrainer/main/docs/screenshots/04-monitor.png" width="46%">
+</p>
+
+## Start here
+
+| I want to... | Go to |
+|---|---|
+| Install it and train my first LoRA | [Getting started](Getting-started) |
+| Fit a model on a 12-16 GB card, or use two GPUs | [Models and memory](Models-and-memory) |
+| Train a person and measure how well it looks like them | [Character LoRAs](Character-LoRAs) |
+| Clean up a dataset, or keep my subject off other people | [Dataset tools](Dataset-tools) |
+| Compare settings, schedules, fine-tune, keep fewer saves | [Training options](Training-options) |
+| Use the LoRA, or score images, in ComfyUI | [ComfyUI](ComfyUI) |
+| Train on a rented GPU or from my phone | [Cloud and remote](Cloud-and-remote) |
+| Fix an error | [Troubleshooting](Troubleshooting) |
+
+## What it can do
+
+- **Three models**, from ComfyUI's single safetensors files (int8 by default, downloaded on the first run), with each
+  model's turbo LoRA for fast sample previews.
+- **LoRA and LoKr** adapters, or a **full fine-tune** that is then extracted into a LoRA.
+- **Likeness probes**: every few steps it renders a headshot and a full-body image and scores them against your
+  reference photos, keeps the best checkpoint, can stop early and can steer the learning rate.
+- **Configuration races**: train several setups in one run and let the probes pick the winner, one contender per GPU
+  if you have two.
+- **LoRA Isolation**: keeps your character's look off everyone else in a picture.
+- **A dataset page** to upload, caption, find face and body outliers and move them out without deleting anything.
+- **Small cards**: int8 / nvfp4 weights, block swap, selective checkpointing, two-GPU data parallel or model split.
+- **Remote**: a vast.ai template and Tailscale access.
+
+The full reference, with every option and the measurements behind the defaults, is the
+[README](https://github.com/speedyrulz/RulzTrainer#readme). New releases are on the
+[Releases](https://github.com/speedyrulz/RulzTrainer/releases) page.
