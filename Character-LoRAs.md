@@ -65,6 +65,11 @@ the turbo LoRA (cheap), scores them, smooths the scores and records them. The co
 
 The scores never enter the loss. Use the same references and prompts for a whole run so the numbers compare.
 
+**Export spreadsheet** (Monitor, *Likeness probes & controller*, during or after a run) downloads the run's probe
+scores as an Excel file: every probe's smoothed and per-probe face, body and combined score, the best one, the raw
+similarities, and the run's scale on its own sheet. The scores are formulas, so changing a span, curve or weight there
+rescores the run. In a race each configuration gets its own sheets.
+
 Every run's scores are kept after it ends: overlay any number of runs on the **Previous Runs** tab (see
 [Previous runs](Previous-runs)).
 
