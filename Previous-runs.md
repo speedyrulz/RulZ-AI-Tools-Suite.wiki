@@ -26,6 +26,11 @@ or any time with **Import old runs**.
    this existed, while their job folder is still there.
 3. **Rename** gives a run a name of your own, which the table and the legends use. **Remove from history** deletes its
    history file only; the job folder, its LoRA files and samples are never touched.
+4. **Export spreadsheet** downloads each ticked run's likeness spreadsheet, the same file as the Monitor's: every
+   probe's face, body and combined score as formulas, with the run's scale on an editable Scale sheet. It is built from
+   the raw probe scores the history keeps, so it works even after a new run has reused the job folder. Runs saved
+   before v2.9.0 have those scores only while their job folder still holds the run (opening the tab or **Import old
+   runs** adds them then).
 
 A run that is still training updates on the page by itself.
 
