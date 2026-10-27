@@ -59,6 +59,8 @@ Set **Probe every N steps** (it is off by default). Each probe renders a fixed-s
 the turbo LoRA (cheap), scores them, smooths the scores and records them. The controller can, each on its own switch:
 
 - keep `<job>_best.safetensors` at the best smoothed score;
+- keep `<job>_best_face.safetensors` and/or `<job>_best_body.safetensors` at the best smoothed face or body score
+  (two more switches, off by default, independent of the overall best);
 - stop after N probes without improvement (off by default);
 - nudge the learning rate up or down with the trend;
 - when the face lags the body (or the other way round), sample close-ups more often and shift the noise levels.
