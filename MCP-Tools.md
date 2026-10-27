@@ -37,6 +37,19 @@ Servers started with `npx`, `uvx` and similar need Node.js or uv installed. RulZ
 
 Each server card shows its state (connecting, connected, error or disabled), the tools it offers and a **Log** with the server's own error output. Use the reconnect button after fixing a problem.
 
+## Built-in file tools
+
+Besides your own servers, the page always shows a built-in server called **rulz** with two read-only tools:
+
+| Tool | What it does |
+| --- | --- |
+| `list_directory` | Lists a folder's files and subfolders with sizes, up to three levels deep. |
+| `find_files` | Finds files or folders by name under a folder, using a wildcard such as `*.exe` or plain text. |
+
+They let the model find exact paths before it uses other tools. For example, given only `C:\Program Files\Some App`, it can look inside and pass the program's `.exe` to [REA](https://github.com/morluto/rea) instead of guessing the name. They show names and sizes only: they can't read or change files.
+
+They work anywhere your Windows account can read, take absolute paths (`%VARIABLES%` such as `%ProgramData%` are expanded), and ask for approval like any other tool. In on-demand mode they stay loaded, since they are small. Switch them off on their card if you don't want them.
+
 ## Approving tool calls
 
 By default, **every tool call asks first**. The dialog shows the arguments and offers:
