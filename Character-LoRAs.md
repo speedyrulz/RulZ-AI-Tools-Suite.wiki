@@ -61,6 +61,9 @@ the turbo LoRA (cheap), scores them, smooths the scores and records them. The co
 - keep `<job>_best.safetensors` at the best smoothed score;
 - keep `<job>_best_face.safetensors` and/or `<job>_best_body.safetensors` at the best smoothed face or body score
   (two more switches, off by default, independent of the overall best);
+- *New best on any rise* (off by default): normally a best file is replaced only when the smoothed score beats it by
+  more than the noise band, so the log can show a score slightly above "best" without a new save. Switched on, any
+  higher smoothed score replaces it. Early stop still counts only a rise beyond the band as progress;
 - stop after N probes without improvement (off by default);
 - nudge the learning rate up or down with the trend;
 - when the face lags the body (or the other way round), sample close-ups more often and shift the noise levels.
