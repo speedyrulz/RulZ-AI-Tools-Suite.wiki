@@ -34,6 +34,13 @@ or any time with **Import old runs**.
 
 A run that is still training updates on the page by itself.
 
+**Comparing on one scale.** Runs trained with different face / body scale settings (or before a default changed) score
+on different rulers. Switch on **Compare on one scale** above the likeness chart and set the face span and curve, the
+body span and curve and the face weight: every ticked run and the table are rescored with those, each still from its
+own step-0 floor and references. **Recommended** fills in face 1.1 / 3, body 1 / 1 and 80% face, which spreads the
+face lines apart and keeps the body (which rarely differs between runs) from swinging the combined score. Runs saved
+before v2.9.0 need their raw probe scores for this; a note names any that stay on their own scale.
+
 **Comparing probe images.** Below the charts, *Probe images* shows the ticked runs' probes side by side: choose Face or
 Body and a probe step, and each run (or each racer of a race) shows its images from that step in one row, with their
 scores. Tick the box under any two images, from any run and any step, to open them side by side, large. A note warns
