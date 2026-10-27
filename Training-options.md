@@ -45,7 +45,8 @@ picked greedily by the likeness probes at `soup_strengths` (1.0, 1.15, 1.3), sav
 
 `reward_steps` > 0 runs an online reinforcement-learning stage after the steps: groups of the LoRA's own pictures
 are rated by the likeness scorers and the better ones made more likely (Flow-GRPO). Settings: images per step (4), KL
-penalty (0.04), learning rate (2e-5), trained denoising steps (4), sampler noise (0.7), size and prompts. See
+penalty (0.04), learning rate (2e-5), trained denoising steps (4), sampler noise (0.7), size and prompts. The probes keep running every `probe_every` reward steps and once more as the stage ends, so
+the final LoRA's likeness is always scored. See
 [Character LoRAs](Character-LoRAs).
 
 ## Training-only losses inside the model

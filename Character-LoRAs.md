@@ -109,7 +109,8 @@ It aims straight at what you want, over prompts the photos never had, but it is 
 renders a group of pictures) and it can learn what the scorer likes more than what a person sees. Keep the probes on
 (they keep the best checkpoint and can stop it) and look at the results. The first stage's LoRA stays
 `<job>.safetensors`; the stage saves `<job>_reward_<step>`, `<job>_reward.safetensors` and, when a probe beats
-the best so far, `<job>_reward_best.safetensors`. On Krea 2 with a 16 GB card a reward step took about 77 s. With **steps 0** and a LoRA in
+the best so far, `<job>_reward_best.safetensors`. A closing probe scores the stage's final LoRA when its last step
+wasn't already probed, so the chart always shows where the stage ended. On Krea 2 with a 16 GB card a reward step took about 77 s. With **steps 0** and a LoRA in
 *Resume from*, it runs alone, for example on a race winner's file.
 
 ## 4. Race setups against each other
