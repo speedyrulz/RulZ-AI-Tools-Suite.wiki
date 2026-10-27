@@ -45,8 +45,13 @@ capped at 100. Everything the controller does, and everything the Monitor shows,
 plain scale the face hit 100 early while the pictures still improved, and read far above the body for pictures that look
 equally close. The face's 100 therefore sits 1.35 times as far above a stranger as your references do (`face_scale_span`),
 and the face score is raised to the power 1.5 (`face_scale_curve`): a face that used to read 90 now reads about 54, your
-references' own face level reads about 64, and the score keeps climbing past it. The body scale is unchanged (set both
-face numbers to 1 for the old scale). Runs saved before this used the plain scale.
+references' own face level reads about 64, and the score keeps climbing past it.
+
+**So is the body scale** (since v2.2.0; `body_scale_span` 1.35, `body_scale_curve` 1.5). With only the face stretched the
+body hit 100 while the face read 50-60: a body score saturates too, because a probe that copies your photos' outfit and
+setting matches them better than your references, in their different outfits, match each other. Now your references'
+own level reads about 64 on both, so a body at 100 and a face at 55 no longer happen for pictures that look equally
+close. Set both numbers of a kind to 1 for its old scale. Runs saved before these changes used the plain scales.
 
 ## 3. Likeness probes
 
