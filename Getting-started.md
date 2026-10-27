@@ -32,6 +32,11 @@ Or by hand: `pip install -r requirements.txt`, then `python webui.py --port 7870
    10 to 20 GB depending on the model and the quantization). *Download now* fetches them ahead of time.
 4. **Start training.** The **Monitor** tab shows progress, the loss curve, sample images and, for a character, the
    likeness scores. Training runs as its own process, so closing or reloading the page does not stop it.
+   **Add to queue** instead lines the run up to start by itself once the current one (and any queued before it) is
+   done. The Monitor's *Queue* section reorders, removes, pauses and resumes waiting runs. *Kill* pauses the queue,
+   *Stop* moves on to the next run. Each queued run keeps a copy of the settings it was added with, so you can set up
+   the next one right away. Keep the WebUI running: it is what starts the next run (a WebUI restarted with runs
+   waiting pauses the queue until you resume it).
 5. **Collect the result.** `output/<job>/<job>.safetensors` is the final LoRA, and `output/<job>/<job>_<step>.safetensors`
    are the checkpoints saved along the way. The Monitor's *Log and saved files* section has a download button for each
    of them.
