@@ -29,6 +29,13 @@ or any time with **Import old runs**.
 
 A run that is still training updates on the page by itself.
 
+**Comparing probe images.** Below the charts, *Probe images* shows the ticked runs' probes side by side: choose Face or
+Body and a probe step, and each run (or each racer of a race) shows its images from that step in one row, with their
+scores. Tick the box under any two images, from any run and any step, to open them side by side, large. A note warns
+when the runs used different probe settings, since their probes are then not the same test. The images are kept with
+each run, so reusing a job name does not lose them; runs from before v2.4.0 get theirs with **Import old runs** while
+their job folder still holds that run.
+
 Runs saved before the face scale was stretched (see [Character LoRAs](Character-LoRAs)) used the plain face scale, so
 their face numbers read higher than a new run's for the same likeness; compare those with care.
 
