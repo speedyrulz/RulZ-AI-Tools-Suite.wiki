@@ -1,7 +1,7 @@
 # Training options
 
 A guide to the options beyond the basics. Every one is on the Train tab and in the YAML config; the
-[README](https://github.com/speedyrulz/RulzTrainer#readme) has the full detail.
+[README](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/blob/main/apps/RulzTrainer/README.md#readme) has the full detail.
 
 ## Adapter
 

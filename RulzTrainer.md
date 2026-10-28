@@ -39,5 +39,5 @@ A LoRA / LoKr trainer with a WebUI for **Krea 2**, **MOSS-Image**, **Bria FIBO 2
 - **Remote**: a vast.ai template and Tailscale access.
 
 The full reference, with every option and the measurements behind the defaults, is the
-[README](https://github.com/speedyrulz/RulzTrainer#readme). New releases are on the
+[README](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/blob/main/apps/RulzTrainer/README.md#readme). New releases are on the
 [Releases](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/releases) page.
