@@ -18,7 +18,8 @@ Everything runs on your computer. [RulZ LLM Suite](https://github.com/speedyrulz
 
 | Version | Highlights |
 | --- | --- |
-| **0.8.0** | Thinking settings (on/off, reasoning effort, budget), GPU split with a slider per GPU, draft (MTP) tuning and a live memory estimate in [Model Settings](Model-Settings). The new load controls need RulZ LLM Suite 0.3.7 or later. |
+| **0.9.1** | The model's [thinking](Projects-and-Tasks#thinking) is shown live in a box above each reply that folds away when it answers. |
+| 0.8.0 | Thinking settings (on/off, reasoning effort, budget), GPU split with a slider per GPU, draft (MTP) tuning and a live memory estimate in [Model Settings](Model-Settings). The new load controls need RulZ LLM Suite 0.3.7 or later. |
 | 0.7.0 | Model quick switch in the top bar; **Settings → Model settings** for generation and load settings ([Model Settings](Model-Settings)). Load settings need RulZ LLM Suite 0.3.5 or later. |
 | 0.6.0 | [Phone access](Phone-Access) over Tailscale for RulZ Coding Agent for Android. |
 | 0.5.0 | [Extra tools](Extra-Tools-MCP): tool servers (MCP) set up in RulZ LLM Suite, such as REA. |

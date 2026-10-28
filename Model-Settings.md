@@ -33,7 +33,7 @@ For models that can reason before answering, such as Qwen3 or Gemma 4. Coder mod
 | **Thinking budget (tokens)** | The most it may think before it must answer. Empty means no limit, and 0 skips thinking. |
 | **When the budget runs out, add** | An optional nudge such as "Time to answer." Shown once a budget is set. |
 
-**Off** wins over the effort and the budget. These are sent the same way RulZ LLM Suite's chat sends them.
+**Off** wins over the effort and the budget. These are sent the same way RulZ LLM Suite's chat sends them. To see what the model thought, open the **Thinking** box above its reply ([Projects and Tasks](Projects-and-Tasks#thinking)).
 
 **Recommended values:** Qwen3-Coder models use Qwen's published settings (temperature 0.7, top P 0.8, top K 20, repeat penalty 1.05). Other models use RulZ LLM Suite's defaults. **Back to recommended** clears your values for that model. Changes apply from the agent's next step. (Summaries of older conversation keep a fixed low temperature.)
 

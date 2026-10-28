@@ -16,6 +16,18 @@ A **project** is a folder on your computer. Each request you send is a **task**:
 
 ![A changed file as a diff](https://raw.githubusercontent.com/speedyrulz/rulz-coding-agent/master/docs/screenshots/file-diff.png)
 
+## Thinking
+
+Models that reason before they answer (such as Qwen3, Gemma 4, gpt-oss or DeepSeek-R1) get a **Thinking…** box above each of their replies in the conversation:
+
+- It **opens and fills in live** while the model thinks, so you can follow its reasoning as it works.
+- It **folds away** once the model starts answering (or moves straight on to a step), and then reads **Thought process**.
+- **Click it** to open or close it at any time, including for earlier replies. The thinking is saved with the project's conversation.
+- Models that write their thinking inline as `<think>…</think>` get the same box; that text no longer appears in the reply.
+- The thinking is **only shown to you**. It is never sent back to the model, so it doesn't use up the model's memory.
+
+Coder models usually don't think, so they show no box. To turn thinking on or off or limit how long it lasts, see [Model Settings → Thinking](Model-Settings#thinking). The Android app doesn't show thinking yet.
+
 ## Stopping
 
 **Stop** or **Esc** stops the task right away, even in the middle of a command, and kills the command's whole process tree. Whatever was done so far is kept, and **Undo last task** can remove it.
