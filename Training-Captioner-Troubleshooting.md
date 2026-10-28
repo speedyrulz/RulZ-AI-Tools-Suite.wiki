@@ -5,7 +5,7 @@ First step for almost everything: open **View ▸ Log**. It shows the exact `lla
 ## Setup errors
 
 ### "llama-server.exe not found: set its path in Settings."
-The app could not find llama.cpp. Put it in a `llama.cpp` folder next to `main.py`, or browse to it in **Settings ▸ Backend**. See [Installation](Installation#4-get-llamacpp-for-the-built-in-managed-backend).
+The app could not find llama.cpp. Put it in a `llama.cpp` folder next to `main.py`, or browse to it in **Settings ▸ Backend**. See [Installation](Training-Captioner-Installation#4-get-llamacpp-for-the-built-in-managed-backend).
 
 ### "Model (.gguf) not found" / "mmproj file not found"
 The paths in Settings are wrong or the file moved. Re-browse to them.
@@ -75,7 +75,7 @@ Captions are read and written as UTF-8. Files saved by other tools in a differen
 ## App problems
 
 ### `run.bat` closes immediately or says setup failed
-Python 3.10+ must be installed and on `PATH`. Open a terminal and run `python --version`. Then run the manual steps in [Installation](Installation#2-run-it) to see the error.
+Python 3.10+ must be installed and on `PATH`. Open a terminal and run `python --version`. Then run the manual steps in [Installation](Training-Captioner-Installation#2-run-it) to see the error.
 
 ### Window is blank or the theme looks wrong
 Toggle **View ▸ Light mode**. If that does not help, delete `%APPDATA%\RulzCaptioner\settings.json` to reset settings.
@@ -89,7 +89,7 @@ taskkill /F /IM llama-server.exe
 
 ## Still stuck?
 
-Open an [issue](https://github.com/speedyrulz/Rulz-Training-Captioner/issues) and include:
+Open an [issue](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/issues) and include:
 
 - your GPU(s) and the model/quant you use
 - the first 30 lines of **View ▸ Log** (it contains the command line and any error)

@@ -46,7 +46,7 @@ They are added by the app, not the model, so they are always exact.
 - **Describe what you want the model to *not* learn as part of the subject.** For a character LoRA, caption clothing and setting but not the fixed traits.
 - **Keep it short.** Small models follow a few clear rules better than a page of them.
 - **Test on a few images first.** Select 3–5 images, press **Caption Selected**, tweak the prompt, repeat.
-- **Length is capped** by *Max new tokens* in [Settings](Settings-Reference#generation-tab). Raise it for long paragraphs.
+- **Length is capped** by *Max new tokens* in [Settings](Training-Captioner-Settings-Reference#generation-tab). Raise it for long paragraphs.
 
 ## Example prompts
 

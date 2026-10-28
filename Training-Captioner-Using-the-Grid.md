@@ -1,6 +1,6 @@
 # Using the Grid
 
-![Editing a caption in the grid](https://raw.githubusercontent.com/speedyrulz/Rulz-Training-Captioner/main/docs/screenshots/04-edit-caption.png)
+![Editing a caption in the grid](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/apps/Rulz-Training-Captioner/docs/screenshots/04-edit-caption.png)
 
 ## Adding images
 
@@ -89,4 +89,4 @@ The status bar shows totals: images, captioned and missing.
 
 **View ▸ Light mode** switches between the dark (black and red) and light theme immediately.
 
-![Caption grid, light theme](https://raw.githubusercontent.com/speedyrulz/Rulz-Training-Captioner/main/docs/screenshots/02-main-light.png)
+![Caption grid, light theme](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/apps/Rulz-Training-Captioner/docs/screenshots/02-main-light.png)

@@ -2,7 +2,7 @@
 
 A Windows desktop app for captioning image datasets (LoRA / fine-tune training data) with a **local vision LLM**. Nothing is uploaded anywhere: the model runs on your own GPU(s).
 
-![Caption grid, dark theme](https://raw.githubusercontent.com/speedyrulz/Rulz-Training-Captioner/main/docs/screenshots/01-main-dark.png)
+![Caption grid, dark theme](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/apps/Rulz-Training-Captioner/docs/screenshots/01-main-dark.png)
 
 ## What it does
 
@@ -18,14 +18,14 @@ A Windows desktop app for captioning image datasets (LoRA / fine-tune training d
 
 | If you want to… | Read |
 | --- | --- |
-| Install and run the app | [Installation](Installation) |
-| Caption your first folder | [Quick Start](Quick-Start) |
-| Learn the grid, editing and shortcuts | [Using the Grid](Using-the-Grid) |
-| Write and save caption prompts | [Prompts](Prompts) |
-| Pick a model and set up llama.cpp | [Models and Backends](Models-and-Backends) |
-| Use two or more GPUs | [Multi-GPU](Multi-GPU) |
-| Look up every setting | [Settings Reference](Settings-Reference) |
-| Fix a problem | [Troubleshooting](Troubleshooting) |
+| Install and run the app | [Installation](Training-Captioner-Installation) |
+| Caption your first folder | [Quick Start](Training-Captioner-Quick-Start) |
+| Learn the grid, editing and shortcuts | [Using the Grid](Training-Captioner-Using-the-Grid) |
+| Write and save caption prompts | [Prompts](Training-Captioner-Prompts) |
+| Pick a model and set up llama.cpp | [Models and Backends](Training-Captioner-Models-and-Backends) |
+| Use two or more GPUs | [Multi-GPU](Training-Captioner-Multi-GPU) |
+| Look up every setting | [Settings Reference](Training-Captioner-Settings-Reference) |
+| Fix a problem | [Troubleshooting](Training-Captioner-Troubleshooting) |
 
 ## Requirements
 
@@ -35,6 +35,6 @@ A Windows desktop app for captioning image datasets (LoRA / fine-tune training d
 
 ## Links
 
-- Source code: <https://github.com/speedyrulz/Rulz-Training-Captioner>
-- Report a bug or request a feature: [Issues](https://github.com/speedyrulz/Rulz-Training-Captioner/issues)
-- License: MIT. The RulZ name and logo are excluded from it (see [LOGO-NOTICE](https://github.com/speedyrulz/Rulz-Training-Captioner/blob/main/LOGO-NOTICE.md)).
+- Source code: <https://github.com/speedyrulz/RulZ-AI-Tools-Suite/tree/main/apps/Rulz-Training-Captioner>
+- Report a bug or request a feature: [Issues](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/issues)
+- License: MIT. The RulZ name and logo are excluded from it (see [LOGO-NOTICE](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/blob/main/apps/Rulz-Training-Captioner/LOGO-NOTICE.md)).

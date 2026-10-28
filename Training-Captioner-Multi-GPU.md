@@ -48,4 +48,4 @@ Run `nvidia-smi` in a terminal (or look at Task Manager ▸ Performance ▸ GPU)
 
 ## Not using NVIDIA?
 
-If `nvidia-smi` is not found the GPU list is empty and llama-server picks its own devices. Multi-GPU control in this app relies on `CUDA_VISIBLE_DEVICES`, so it is only supported for NVIDIA/CUDA. For other hardware run your own server and use an [external backend](Models-and-Backends#using-an-external-server).
+If `nvidia-smi` is not found the GPU list is empty and llama-server picks its own devices. Multi-GPU control in this app relies on `CUDA_VISIBLE_DEVICES`, so it is only supported for NVIDIA/CUDA. For other hardware run your own server and use an [external backend](Training-Captioner-Models-and-Backends#using-an-external-server).

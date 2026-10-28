@@ -8,7 +8,7 @@ This is the default and the only mode that can split a model across GPUs for you
 
 ### What you need
 
-1. **llama-server.exe**: see [Installation](Installation#4-get-llamacpp-for-the-built-in-managed-backend)
+1. **llama-server.exe**: see [Installation](Training-Captioner-Installation#4-get-llamacpp-for-the-built-in-managed-backend)
 2. A **vision-capable GGUF model**
 3. Its **mmproj** (vision projector) GGUF
 
@@ -35,7 +35,7 @@ Rules of thumb:
 - **GPU layers (`-ngl`)**: 99 puts the whole model on the GPU(s). Lower it to keep some layers on the CPU if you run out of VRAM (much slower).
 - **Extra llama-server args**: anything else, e.g. `--flash-attn on`. Passed straight through.
 
-See [Settings Reference](Settings-Reference) for everything.
+See [Settings Reference](Training-Captioner-Settings-Reference) for everything.
 
 ### What the app runs
 

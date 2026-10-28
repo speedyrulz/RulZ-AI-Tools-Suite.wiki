@@ -5,7 +5,7 @@
 Clone or download the repository:
 
 ```bash
-git clone https://github.com/speedyrulz/Rulz-Training-Captioner.git
+git clone https://github.com/speedyrulz/RulZ-AI-Tools-Suite/tree/main/apps/Rulz-Training-Captioner
 ```
 
 (or use **Code ▸ Download ZIP** on the GitHub page and unzip it anywhere).
@@ -34,7 +34,7 @@ python -m venv .venv
 
 The first time the app opens it asks whether you want the **dark** (black and red) or **light** look. The answer is remembered; change it any time with **View ▸ Light mode**.
 
-![Choose your look dialog](https://raw.githubusercontent.com/speedyrulz/Rulz-Training-Captioner/main/docs/screenshots/03-choose-your-look.png)
+![Choose your look dialog](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/apps/Rulz-Training-Captioner/docs/screenshots/03-choose-your-look.png)
 
 ## 4. Get llama.cpp (for the built-in "managed" backend)
 
@@ -48,11 +48,11 @@ The app can start `llama-server.exe` for you. You supply the binaries:
 2. Create a folder named **`llama.cpp`** next to `main.py` and unzip **both** zips into it. The app finds `llama.cpp\llama-server.exe` automatically.
 3. To update later, unzip a newer build over the same folder.
 
-Prefer to keep llama.cpp somewhere else, or already run LM Studio / Ollama? You can browse to any `llama-server.exe` in **Settings ▸ Backend**, or use an [external server](Models-and-Backends#using-an-external-server).
+Prefer to keep llama.cpp somewhere else, or already run LM Studio / Ollama? You can browse to any `llama-server.exe` in **Settings ▸ Backend**, or use an [external server](Training-Captioner-Models-and-Backends#using-an-external-server).
 
 ## 5. Get a model
 
-See [Models and Backends](Models-and-Backends). In short: download a **vision** GGUF plus its **mmproj** file and point Settings at them.
+See [Models and Backends](Training-Captioner-Models-and-Backends). In short: download a **vision** GGUF plus its **mmproj** file and point Settings at them.
 
 ## Where settings are stored
 
