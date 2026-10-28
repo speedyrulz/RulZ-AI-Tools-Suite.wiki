@@ -1,0 +1,17 @@
+**[RulZ Image Tournament](Image-Tournament)**
+
+**Using the app**
+- [Getting Started](Image-Tournament-Getting-Started)
+- [How the Tournament Works](Image-Tournament-How-the-Tournament-Works)
+- [Comparing Images](Image-Tournament-Comparing-Images)
+- [Controls and Shortcuts](Image-Tournament-Controls-and-Shortcuts)
+- [Options and Settings](Image-Tournament-Options-and-Settings)
+- [Supported Formats](Image-Tournament-Supported-Formats)
+- [Troubleshooting and FAQ](Image-Tournament-Troubleshooting-and-FAQ)
+
+**Developers**
+- [Building from Source](Image-Tournament-Building-from-Source)
+
+**Links**
+- [Source code](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/tree/main/apps/RulZ-Image-Tournament)
+- [Issues](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/issues)
