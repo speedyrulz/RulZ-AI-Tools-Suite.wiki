@@ -8,7 +8,7 @@ The screenshots on this wiki show photographs published by **NASA** (U.S. govern
 - **MediaPipe BlazePose** (person detector and pose landmarks): Google MediaPipe, via the OpenCV Model Zoo
 - **FER+** emotion model: [ONNX Model Zoo](https://github.com/onnx/models)
 
-Licenses are listed in [models/README.md](https://github.com/speedyrulz/RulZ-Image-Organizer/blob/main/models/README.md).
+Licenses are listed in [models/README.md](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/blob/main/apps/RulZ-Image-Organizer/models/README.md).
 
 ## Built with
 Python, [Qt for Python (PySide6)](https://doc.qt.io/qtforpython-6/), [OpenCV](https://opencv.org/), [NumPy](https://numpy.org/), [Pillow](https://python-pillow.org/), [pillow-heif](https://github.com/bigcat88/pillow_heif), SQLite and [PyInstaller](https://pyinstaller.org/).

@@ -2,7 +2,7 @@
 
 The **Library** page controls which folders RulZ watches and how it groups faces.
 
-![Library page](images/library-dark.jpg)
+![Library page](images/image-organizer/library-dark.jpg)
 
 ## Folders
 - **Add folder...** adds a folder and everything inside it. Adding a folder that is already covered by another one is refused; adding a parent folder absorbs its sub-folders.
@@ -31,7 +31,7 @@ Scanning runs in the background and you can **Pause** it. A paused or interrupte
 ## What is analyzed for each photo
 1. A thumbnail is saved to speed up browsing.
 2. Faces are found and each gets a numeric "fingerprint" used to group the same person.
-3. For each face: expression, head direction and, when the legs are visible, body pose ([[How It Works]]).
+3. For each face: expression, head direction and, when the legs are visible, body pose ([[How It Works|Image-Organizer-How-It-Works]]).
 4. Photos are dated from the camera's EXIF date taken, or the file date if there is none.
 
 ## Face grouping sensitivity

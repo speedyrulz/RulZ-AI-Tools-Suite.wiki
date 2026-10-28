@@ -2,7 +2,7 @@
 
 Click any photo to open it full size.
 
-![Viewer with a named face](images/viewer-face.jpg)
+![Viewer with a named face](images/image-organizer/viewer-face.jpg)
 
 ## Navigating
 - `←` / `→` (or `Space`) move through the photos you opened it from, such as one month, a search result or a person's photos.
@@ -12,9 +12,9 @@ Click any photo to open it full size.
 ## The info panel
 It shows the date taken, size, file name and folder, then **People**: one row for every face found. Each row lists what RulZ worked out:
 
-![Expression, direction and pose tags](images/viewer-pose.jpg)
+![Expression, direction and pose tags](images/image-organizer/viewer-pose.jpg)
 
-For example **Smiling · Facing camera · Standing**. These tags are estimates, see [[Search and Filters]].
+For example **Smiling · Facing camera · Standing**. These tags are estimates, see [[Search and Filters|Image-Organizer-Search-and-Filters]].
 
 ## Correcting a face
 Click a face box (or its row in the panel) to open a menu:

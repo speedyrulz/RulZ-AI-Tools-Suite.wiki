@@ -20,7 +20,7 @@ For every photo, in the background:
 - Faces you assigned by hand are never moved, and a face you rejected from someone is never offered to them again.
 
 ## Why some things are "estimated"
-These are small, fast models running on your own PC rather than large cloud models, so they trade some accuracy for privacy and speed. See [[Search and Filters]] for the main limits.
+These are small, fast models running on your own PC rather than large cloud models, so they trade some accuracy for privacy and speed. See [[Search and Filters|Image-Organizer-Search-and-Filters]] for the main limits.
 
 ## Where things live
 
@@ -43,13 +43,13 @@ These are small, fast models running on your own PC rather than large cloud mode
 | FER+ | Expressions | MIT |
 | MediaPipe BlazePose (detector and landmarks) | Body pose | Apache 2.0 |
 
-Details and sources are in [models/README.md](https://github.com/speedyrulz/RulZ-Image-Organizer/blob/main/models/README.md).
+Details and sources are in [models/README.md](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/blob/main/apps/RulZ-Image-Organizer/models/README.md).
 
 ## Building from source
 You need Windows and Python 3.10 or newer.
 
 ```powershell
-git clone https://github.com/speedyrulz/RulZ-Image-Organizer.git
+git clone https://github.com/speedyrulz/RulZ-AI-Tools-Suite/tree/main/apps/RulZ-Image-Organizer
 cd RulZ-Image-Organizer
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
@@ -65,4 +65,4 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1
 This downloads any missing models and builds `dist\RulZ Image Organizer\RulZ Image Organizer.exe` with PyInstaller. Double-clicking `Launch RulZ Image Organizer.bat` starts the built app, or the source version if it hasn't been built.
 
 ## License
-Source code: [MIT License](https://github.com/speedyrulz/RulZ-Image-Organizer/blob/main/LICENSE). The RulZ name and logo are not covered by it; see [LOGO-NOTICE.md](https://github.com/speedyrulz/RulZ-Image-Organizer/blob/main/LOGO-NOTICE.md). The models keep their own licenses.
+Source code: [MIT License](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/blob/main/apps/RulZ-Image-Organizer/LICENSE). The RulZ name and logo are not covered by it; see [LOGO-NOTICE.md](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/blob/main/apps/RulZ-Image-Organizer/LOGO-NOTICE.md). The models keep their own licenses.

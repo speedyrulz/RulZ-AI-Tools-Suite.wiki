@@ -45,7 +45,7 @@ Open the person, go to **Faces**, select the wrong ones and use **Not {name}** o
 Select the groups on the People page and click **Merge**, or move the slider towards **Looser**.
 
 **A face was missed.**
-Use **Tag a face** in the [[Photo Viewer]] and drag a box around it.
+Use **Tag a face** in the [[Photo Viewer|Image-Organizer-Photo-Viewer]] and drag a box around it.
 
 **Will "Apply and regroup" delete my names?**
 No. It only rebuilds unnamed groups. Names and manual corrections are kept.
@@ -53,7 +53,7 @@ No. It only rebuilds unnamed groups. Names and manual corrections are kept.
 ## Search
 
 **Searching a name finds nothing.**
-Searches use the names you gave on the People page. Name the group first. See [[Search and Filters]].
+Searches use the names you gave on the People page. Name the group first. See [[Search and Filters|Image-Organizer-Search-and-Filters]].
 
 **A pose search misses people.**
 Pose is only decided when the person's legs are visible, so close-ups and waist-up shots have none.
@@ -67,4 +67,4 @@ Expressions are estimates. You can see what RulZ decided for each face in the vi
 It is built for Windows. The source is Python and may run elsewhere, but only Windows is tested.
 
 **I found a bug or have an idea.**
-Please [open an issue](https://github.com/speedyrulz/RulZ-Image-Organizer/issues). Don't attach private photos.
+Please [open an issue](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/issues). Don't attach private photos.

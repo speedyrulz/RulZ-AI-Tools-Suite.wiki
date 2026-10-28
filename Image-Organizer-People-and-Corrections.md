@@ -2,9 +2,9 @@
 
 The **People** page shows everyone RulZ found, as circles. **Named** people come first, then **Unnamed groups** waiting for a name.
 
-![People page](images/people-dark.jpg)
+![People page](images/image-organizer/people-dark.jpg)
 
-A group needs the same face in at least two photos before it appears. People who show up only once stay unassigned (you can still tag them by hand, see [[Photo Viewer]]).
+A group needs the same face in at least two photos before it appears. People who show up only once stay unassigned (you can still tag them by hand, see [[Photo Viewer|Image-Organizer-Photo-Viewer]]).
 
 ## Name someone
 Click a circle to open the person, then click their name (or **Rename**) and type a name. If you type a name you've already used, RulZ asks whether they are the same person and offers to **merge** the two.
@@ -21,7 +21,7 @@ Tick the small circle on any tile (or `Ctrl`+click, or `Shift`+click for a range
 Right-click a person for the same actions plus **Show photos in timeline**.
 
 ## A person's page
-![A person's photos](images/person-photos.jpg)
+![A person's photos](images/image-organizer/person-photos.jpg)
 
 It has three tabs:
 
@@ -32,7 +32,7 @@ It has three tabs:
 ### Fixing wrong faces
 Open the **Faces** tab, select the faces that don't belong, and choose:
 
-![Faces tab with a face selected](images/person-faces.jpg)
+![Faces tab with a face selected](images/image-organizer/person-faces.jpg)
 
 | Button | Use it when |
 | --- | --- |
@@ -42,7 +42,7 @@ Open the **Faces** tab, select the faces that don't belong, and choose:
 | **Not a face** | It's a poster, a statue or a false detection. It's hidden everywhere. |
 
 ### Reviewing suggestions
-![Review suggestions](images/person-suggestions.jpg)
+![Review suggestions](images/image-organizer/person-suggestions.jpg)
 
 Select the right faces and click **Yes, it's {name}**, or select wrong ones and click **No, not them**. A "No" is remembered so the same face isn't suggested again.
 
