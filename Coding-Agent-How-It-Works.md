@@ -2,7 +2,7 @@
 
 - **Connection:** tries the saved address, then `127.0.0.1:1234` and `:1235`. It tells RulZ apart from LM Studio by the extra fields RulZ adds to `/v1/models` (`path`, `state`, …).
 - **Agent loop:** streams `/v1/chat/completions` with tools until the model answers without a tool call. The tools are `list_files`, `find_files`, `search_text`, `read_file`, `write_file`, `edit_file`, `delete_path`, `run_command`, `start_background_command`, `check_background_command`, `stop_background_command`, `check_page` and `ask_user`, plus `find_tools` and `load_tools` when tool servers are set up.
-- **Generation settings:** each request carries the model's [How it writes](Model-Settings#how-it-writes) values over the recommended ones. The answer length is capped by **Longest answer** and by what's left of the context.
+- **Generation settings:** each request carries the model's [How it writes](Coding-Agent-Model-Settings#how-it-writes) values over the recommended ones. The answer length is capped by **Longest answer** and by what's left of the context.
 - **Thinking:** sent as `chat_template_kwargs.enable_thinking`, `reasoning_effort`, `thinking_budget_tokens` and `reasoning_budget_message`, like RulZ LLM Suite's chat.
 - **Load settings:** read and saved through RulZ LLM Suite's `GET`/`POST /v1/models/{id}/load-config` (0.3.5+). Only changed settings are sent, and saving restarts a loaded model. While you edit, `"dry_run": true` requests fetch the memory estimate (0.3.7+).
 - **Checking pages:** `check_page` opens a local address or an HTML file in the project in a hidden, sandboxed window with throwaway storage. It reports script errors, files that failed to load, and the text, buttons and fields the page shows.

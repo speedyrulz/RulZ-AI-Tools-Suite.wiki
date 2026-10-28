@@ -16,11 +16,11 @@ RulZ's server is protected with a key. Copy it from RulZ LLM Suite's **Developer
 
 ## "The model could not be loaded"
 
-RulZ couldn't load the model, usually because it doesn't fit in memory. Try a smaller context length, **GPU layers: Auto**, or a `q8_0` memory cache in [Model Settings → How it loads](Model-Settings#how-it-loads). Or pick a smaller model.
+RulZ couldn't load the model, usually because it doesn't fit in memory. Try a smaller context length, **GPU layers: Auto**, or a `q8_0` memory cache in [Model Settings → How it loads](Coding-Agent-Model-Settings#how-it-loads). Or pick a smaller model.
 
 ## "The conversation got too long for the model"
 
-Raise the **context length** in [Model Settings](Model-Settings#how-it-loads), or start a fresh task. Your [Notes](Notes-and-Instructions) carry over.
+Raise the **context length** in [Model Settings](Coding-Agent-Model-Settings#how-it-loads), or start a fresh task. Your [Notes](Coding-Agent-Notes-and-Instructions) carry over.
 
 ## "This version of RulZ LLM Suite cannot change load settings from here"
 
@@ -33,7 +33,7 @@ Saving restarts the model, which would cut off its answer. Wait for the task to 
 ## The agent keeps repeating itself or stops early
 
 - Check the Memory meter. If it's nearly full, raise the context length.
-- In [How it writes](Model-Settings#how-it-writes), try **Back to recommended**. A very low temperature can make some models loop.
+- In [How it writes](Coding-Agent-Model-Settings#how-it-writes), try **Back to recommended**. A very low temperature can make some models loop.
 - Qwen3-Coder gives the best results.
 
 ## I don't see the GPU split or draft settings
@@ -49,4 +49,4 @@ The model's chat template must support thinking. Coder models such as Qwen3-Code
 
 ## The phone can't connect
 
-See [Phone Access](Phone-Access). Make sure Tailscale is connected on both devices and that Windows was allowed to let the app use your networks.
+See [Phone Access](Coding-Agent-Phone-Access). Make sure Tailscale is connected on both devices and that Windows was allowed to let the app use your networks.

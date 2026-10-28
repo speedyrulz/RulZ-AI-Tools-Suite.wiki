@@ -2,7 +2,7 @@
 
 ## Run my app
 
-![Run my app panel](https://raw.githubusercontent.com/speedyrulz/rulz-coding-agent/master/docs/screenshots/run-my-app.png)
+![Run my app panel](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/apps/rulz-coding-agent/docs/screenshots/run-my-app.png)
 
 **Run my app** starts the project and shows its output in a panel:
 - Node projects run `npm start` or `npm run dev`.

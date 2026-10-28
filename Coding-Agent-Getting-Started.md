@@ -3,7 +3,7 @@
 ## What you need
 
 - Windows 10 or 11.
-- [RulZ LLM Suite](https://github.com/speedyrulz/rulz-llm-suite) with at least one model. **Qwen3-Coder** works best. A larger context length (32K or more) lets the agent take on bigger projects.
+- [RulZ LLM Suite](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/tree/main/apps/rulz-llm-suite) with at least one model. **Qwen3-Coder** works best. A larger context length (32K or more) lets the agent take on bigger projects.
 - Optional: [Git for Windows](https://git-scm.com/download/win), which makes Undo faster and more exact. Without it, files are copied aside instead.
 
 ## 1. Start the RulZ server
@@ -12,16 +12,16 @@ In RulZ LLM Suite, open the **Developer** page and click **Start server**. If LM
 
 ## 2. Install the Coding Agent
 
-Download `RulZ-Coding-Agent-Setup-<version>.exe` from [Releases](https://github.com/speedyrulz/rulz-coding-agent/releases) and run it. To run from source instead, use `install.bat` and then `run.bat`.
+Download `RulZ-Coding-Agent-Setup-<version>.exe` from [Releases](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/releases) and run it. To run from source instead, use `install.bat` and then `run.bat`.
 
 ## 3. The first-run wizard
 
-![First-run wizard](https://raw.githubusercontent.com/speedyrulz/rulz-coding-agent/master/docs/screenshots/first-run-wizard.png)
+![First-run wizard](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/apps/rulz-coding-agent/docs/screenshots/first-run-wizard.png)
 
 The wizard:
 1. finds RulZ LLM Suite,
 2. lets you pick a model,
-3. explains approvals (see [Approvals and Safety](Approvals-and-Safety)),
+3. explains approvals (see [Approvals and Safety](Coding-Agent-Approvals-and-Safety)),
 4. creates your first project. New projects go in `C:\coding` unless you choose another folder in **Settings → Show details**.
 
 ## 4. Ask for something

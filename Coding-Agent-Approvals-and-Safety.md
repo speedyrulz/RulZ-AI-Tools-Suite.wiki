@@ -1,6 +1,6 @@
 # Approvals and Safety
 
-![Approval prompt before a command](https://raw.githubusercontent.com/speedyrulz/rulz-coding-agent/master/docs/screenshots/approval.png)
+![Approval prompt before a command](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/apps/rulz-coding-agent/docs/screenshots/approval.png)
 
 ## Approval levels
 
@@ -37,4 +37,4 @@ The agent refuses these and explains why:
 - **Path guard:** file tools only work inside the project folder. `..`, absolute paths elsewhere, and links that lead out are rejected.
 - **Commands** run in PowerShell in the project folder, with a time limit (10 minutes by default; change it in **Settings → Show details**).
 - **Page checks** open only local pages or the project's own HTML files, in a hidden, sandboxed window. Internet addresses, downloads, pop-ups and permission requests are blocked.
-- **Extra tools:** a tool server's ordinary tools ask once per task (with **Allow for this task**), and tools the server marks as destructive ask every time. See [Extra Tools (MCP)](Extra-Tools-MCP).
+- **Extra tools:** a tool server's ordinary tools ask once per task (with **Allow for this task**), and tools the server marks as destructive ask every time. See [Extra Tools (MCP)](Coding-Agent-Extra-Tools-MCP).

@@ -4,7 +4,7 @@ A **project** is a folder on your computer. Each request you send is a **task**:
 
 ## The workspace
 
-![Workspace](https://raw.githubusercontent.com/speedyrulz/rulz-coding-agent/master/docs/screenshots/conversation-light.png)
+![Workspace](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/apps/rulz-coding-agent/docs/screenshots/conversation-light.png)
 
 | Area | What it shows |
 | --- | --- |
@@ -12,9 +12,9 @@ A **project** is a folder on your computer. Each request you send is a **task**:
 | **Steps** (right) | Each action, such as "Installing the pieces your app needs", with a status icon. Click a step to see the exact command and its output. |
 | **Files changed** | Every file the task created, changed or deleted. Click one to see the changes. |
 | **Memory** (under the message box) | How full the model's context is, for example "23% of 100K", using the exact token counts RulZ reports. |
-| **Model** (top bar) | The model in use and whether it's ready. Click it to switch ([Model Settings](Model-Settings)). |
+| **Model** (top bar) | The model in use and whether it's ready. Click it to switch ([Model Settings](Coding-Agent-Model-Settings)). |
 
-![A changed file as a diff](https://raw.githubusercontent.com/speedyrulz/rulz-coding-agent/master/docs/screenshots/file-diff.png)
+![A changed file as a diff](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/apps/rulz-coding-agent/docs/screenshots/file-diff.png)
 
 ## Thinking
 
@@ -26,7 +26,7 @@ Models that reason before they answer (such as Qwen3, Gemma 4, gpt-oss or DeepSe
 - Models that write their thinking inline as `<think>…</think>` get the same box; that text no longer appears in the reply.
 - The thinking is **only shown to you**. It is never sent back to the model, so it doesn't use up the model's memory.
 
-Coder models usually don't think, so they show no box. To turn thinking on or off or limit how long it lasts, see [Model Settings → Thinking](Model-Settings#thinking). The Android app doesn't show thinking yet.
+Coder models usually don't think, so they show no box. To turn thinking on or off or limit how long it lasts, see [Model Settings → Thinking](Coding-Agent-Model-Settings#thinking). The Android app doesn't show thinking yet.
 
 ## Stopping
 
@@ -50,4 +50,4 @@ The agent pauses and asks whether to keep going, try another way, or stop when i
 
 ## Long conversations
 
-Requests stay under about 80% of the model's context. Older tool results are shortened first. If that isn't enough, older turns are summarised. Your current task, the safety rules and your [Notes](Notes-and-Instructions) are never dropped. If the model is loaded with 16K context or less, the agent says once that bigger projects need more. You can raise it in [Model Settings](Model-Settings#how-it-loads).
+Requests stay under about 80% of the model's context. Older tool results are shortened first. If that isn't enough, older turns are summarised. Your current task, the safety rules and your [Notes](Coding-Agent-Notes-and-Instructions) are never dropped. If the model is loaded with 16K context or less, the agent says once that bigger projects need more. You can raise it in [Model Settings](Coding-Agent-Model-Settings#how-it-loads).

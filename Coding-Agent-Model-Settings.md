@@ -33,7 +33,7 @@ For models that can reason before answering, such as Qwen3 or Gemma 4. Coder mod
 | **Thinking budget (tokens)** | The most it may think before it must answer. Empty means no limit, and 0 skips thinking. |
 | **When the budget runs out, add** | An optional nudge such as "Time to answer." Shown once a budget is set. |
 
-**Off** wins over the effort and the budget. These are sent the same way RulZ LLM Suite's chat sends them. To see what the model thought, open the **Thinking** box above its reply ([Projects and Tasks](Projects-and-Tasks#thinking)).
+**Off** wins over the effort and the budget. These are sent the same way RulZ LLM Suite's chat sends them. To see what the model thought, open the **Thinking** box above its reply ([Projects and Tasks](Coding-Agent-Projects-and-Tasks#thinking)).
 
 **Recommended values:** Qwen3-Coder models use Qwen's published settings (temperature 0.7, top P 0.8, top K 20, repeat penalty 1.05). Other models use RulZ LLM Suite's defaults. **Back to recommended** clears your values for that model. Changes apply from the agent's next step. (Summaries of older conversation keep a fixed low temperature.)
 
@@ -87,8 +87,8 @@ Changes wait until you press **Save** (or **Save and restart model** when the mo
 
 The line next to the button shows whether the model is loaded and with how much context. "Using RulZ LLM Suite defaults" means this model has no saved settings of its own yet.
 
-**Requirement:** load settings need **RulZ LLM Suite 0.3.5 or later**, and the GPU split, draft tuning and memory estimate need **0.3.7 or later**. With 0.3.5 or 0.3.6 those controls are hidden, and only the settings you change are sent. With an older version, this section says to update it. You can still change these settings on RulZ LLM Suite's Models page. (Technical details: [load-config endpoint](https://github.com/speedyrulz/rulz-llm-suite/wiki/Local-API-Server#load-settings-from-other-apps).)
+**Requirement:** load settings need **RulZ LLM Suite 0.3.5 or later**, and the GPU split, draft tuning and memory estimate need **0.3.7 or later**. With 0.3.5 or 0.3.6 those controls are hidden, and only the settings you change are sent. With an older version, this section says to update it. You can still change these settings on RulZ LLM Suite's Models page. (Technical details: [load-config endpoint](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/wiki/LLM-Suite-Local-API-Server#load-settings-from-other-apps).)
 
 ## From the phone
 
-Since [RulZ Coding Agent for Android](Phone-Access) 0.3.0, the phone has the same Model settings (**Settings → AI model → Model settings**), and tapping the model under the project name opens a quick switch. Changes made there are saved on the computer, so both stay in sync. Older phone versions can only pick the model; their tasks still use the settings saved here.
+Since [RulZ Coding Agent for Android](Coding-Agent-Phone-Access) 0.3.0, the phone has the same Model settings (**Settings → AI model → Model settings**), and tapping the model under the project name opens a quick switch. Changes made there are saved on the computer, so both stay in sync. Older phone versions can only pick the model; their tasks still use the settings saved here.
