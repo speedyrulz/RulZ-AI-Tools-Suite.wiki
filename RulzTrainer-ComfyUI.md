@@ -35,6 +35,6 @@ recommended. Then load `workflows/RulzTrainer Likeness Scoring.json` from that f
 | **Likeness Score** | Scores one image, a batch or folders. Gives overall, face and body averages and every image's own scores, on the normalized scale. |
 | **Likeness Export** | A toggle that writes an .xlsx (Summary, Images and References sheets) or CSV files to ComfyUI's output folder. |
 
-The scale is the trainer's, including the stretched, curved face scale (see [Character LoRAs](Character-LoRAs)).
+The scale is the trainer's, including the stretched, curved face scale (see [Character LoRAs](RulzTrainer-Character-LoRAs)).
 Optional base-model images set the 0 of the scale, like the step-0 probe does, and a trainer job folder gives that run's
 exact scale. Paths are as the ComfyUI process sees them (a ComfyUI in WSL reads `C:\ai` as `/mnt/c/ai`).

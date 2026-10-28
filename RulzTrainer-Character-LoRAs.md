@@ -89,7 +89,7 @@ similarities, and the run's scale on its own sheet. The scores are formulas, so 
 rescores the run. In a race each configuration gets its own sheets.
 
 Every run's scores are kept after it ends: overlay any number of runs on the **Previous Runs** tab (see
-[Previous runs](Previous-runs)).
+[Previous runs](RulzTrainer-Previous-runs)).
 
 ## 3a. Self-training on its best pictures
 
@@ -205,7 +205,7 @@ fade: the "model soup" idea (Wortsman et al., 2022), untested here so far.
 - **Region-weighted loss** puts more weight on the face, then the person, than the background.
 - **Automatic face and bust crops** add close-ups of every image with a face.
 - **Weight average (`lora_ema`)** makes checkpoints and probes use a smoothed copy of the LoRA.
-- **OFT** and **DoRA** are adapters to race against LoKr 8; see [Training options](Training-options).
+- **OFT** and **DoRA** are adapters to race against LoKr 8; see [Training options](RulzTrainer-Training-options).
 - **Trigger attention on the subject** (`attn_localize`) reads where the trigger word's attention lands inside the
   model and pulls it onto the person's silhouette and face box, binding the identity to the trigger rather than to
   the background or other people. In LoRA Isolation's side-by-side pictures it is pulled onto your subject's panel
@@ -219,8 +219,8 @@ fade: the "model soup" idea (Wortsman et al., 2022), untested here so far.
 - **LoKr** instead of a LoRA is Fizgig's best measured likeness setting (factor 8). The Wizard recommends a LoRA for
   every model: in RulzTrainer's tests so far a LoRA reached likeness much sooner, though LoKr showed some positives.
   A FIBO 2.0 LoKr loads only back into RulzTrainer.
-- **Look warm-up** eases the dataset's look outliers in at a lower loss weight: see [Dataset tools](Dataset-tools).
-- **LoRA Isolation** stops the look leaking onto other people: see [Dataset tools](Dataset-tools).
+- **Look warm-up** eases the dataset's look outliers in at a lower loss weight: see [Dataset tools](RulzTrainer-Dataset-tools).
+- **LoRA Isolation** stops the look leaking onto other people: see [Dataset tools](RulzTrainer-Dataset-tools).
 
 The README sections *Identity similarity*, *Likeness probes and controller* and *Configuration race* hold every option
 and the measurements.

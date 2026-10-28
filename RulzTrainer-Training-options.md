@@ -32,14 +32,14 @@ A guide to the options beyond the basics. Every one is on the Train tab and in t
 ones that score above `selftrain_min_likeness` (60) and the probes' smoothed score, up to `selftrain_share` (0.2) of the
 photos, and trains on them at `selftrain_weight` (0.5) in place of the last round's. Prompts: `selftrain_prompts`
 (empty: varied ones from the trigger word). Needs face or body references; not in a race. See
-[Character LoRAs](Character-LoRAs).
+[Character LoRAs](RulzTrainer-Character-LoRAs).
 
 ## Seed soup
 
 `soup_files` (2+ LoRA / LoKr files, with `steps: 0`) averages their weight changes into one LoRA instead of training,
 picked greedily by the likeness probes at `soup_strengths` (1.0, 1.15, 1.3), saved at `soup_rank` (32; 0 = exact) as
 `<job>_soup.safetensors`. `scripts/soup.py` makes the plain average without the model. See
-[Character LoRAs](Character-LoRAs).
+[Character LoRAs](RulzTrainer-Character-LoRAs).
 
 ## Second stage: likeness reward fine-tuning
 
@@ -49,7 +49,7 @@ penalty (0.04), learning rate (2e-5), trained denoising steps (4), sampler noise
 the final LoRA's likeness is always scored. Each picture's face and body scores are capped far below a stranger's, so
 a body that differs from the body references only in clothing or framing (clothed prompts, unclothed references)
 can't outweigh the face; reward prompts like the body references, or body weight 0, let the body count. See
-[Character LoRAs](Character-LoRAs).
+[Character LoRAs](RulzTrainer-Character-LoRAs).
 
 ## Training-only losses inside the model
 

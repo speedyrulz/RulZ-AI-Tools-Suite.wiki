@@ -5,7 +5,7 @@
 In this order: use `int8_convrot` (or `nvfp4` on RTX 50-series) for the diffusion model; keep gradient checkpointing on and
 batch size 1; lower the training resolution; set **Block swap** to stream part of the model from system RAM; on two GPUs
 use model split. The trainer already retries a step that runs out of memory with fewer blocks kept uncheckpointed. See
-[Models and memory](Models-and-memory).
+[Models and memory](RulzTrainer-Models-and-memory).
 
 ## Samples look like noise or ignore the prompt
 
@@ -38,4 +38,4 @@ tab.
 
 ## Still stuck
 
-Open an [issue](https://github.com/speedyrulz/RulzTrainer/issues) with the contents of `output/<job>/train.log`.
+Open an [issue](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/issues) with the contents of `output/<job>/train.log`.

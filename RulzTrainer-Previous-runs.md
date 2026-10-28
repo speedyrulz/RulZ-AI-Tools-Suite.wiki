@@ -48,7 +48,7 @@ when the runs used different probe settings, since their probes are then not the
 each run, so reusing a job name does not lose them; runs from before v2.4.0 get theirs with **Import old runs** while
 their job folder still holds that run.
 
-Runs saved before the face scale was stretched (see [Character LoRAs](Character-LoRAs)) used the plain face scale, so
+Runs saved before the face scale was stretched (see [Character LoRAs](RulzTrainer-Character-LoRAs)) used the plain face scale, so
 their face numbers read higher than a new run's for the same likeness; compare those with care.
 
-See [Character LoRAs](Character-LoRAs) for what the scores mean.
+See [Character LoRAs](RulzTrainer-Character-LoRAs) for what the scores mean.

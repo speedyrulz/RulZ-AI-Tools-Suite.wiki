@@ -4,7 +4,7 @@
 
 You need an NVIDIA GPU, Python and a CUDA build of PyTorch (the installers handle it).
 
-**Windows:** download the source from the [latest release](https://github.com/speedyrulz/RulzTrainer/releases/latest),
+**Windows:** download the source from the [latest release](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/releases),
 double-click `install.bat`, then `run_webui.bat`. It opens the WebUI in your browser. (A different CUDA build: pass its
 PyTorch index URL to `install.bat`, for example `install.bat https://download.pytorch.org/whl/cu128`.)
 
@@ -23,11 +23,11 @@ Or by hand: `pip install -r requirements.txt`, then `python webui.py --port 7870
    a normal range for a person.
 2. **Open the Wizard.** It walks through goal, model, GPUs, dataset, training, samples and review, explains each
    setting and recommends a value from your GPU memory and your dataset. *Apply recommended* takes them all. For a person it also
-   asks whether the face, the body or both should count (see [Character LoRAs](Character-LoRAs)). The wizard covers the
+   asks whether the face, the body or both should count (see [Character LoRAs](RulzTrainer-Character-LoRAs)). The wizard covers the
    adapter (LoRA or LoKr), block swap for a card the model does not fit, the noise levels (`logsnr` for styles), LoRA
    Isolation, the look warm-up and how many checkpoints to keep. For a person it can also set up a **race** instead
    of one run: pick *Race several setups*, set up the base racer on the usual pages, then choose how many racers, what
-   each one changes, and the race's rules (see [Character LoRAs](Character-LoRAs#4-race-setups-against-each-other)).
+   each one changes, and the race's rules (see [Character LoRAs](RulzTrainer-Character-LoRAs#4-race-setups-against-each-other)).
 3. **Pick the model.** The default is single safetensors files from Comfy-Org, downloaded on the first run (about
    10 to 20 GB depending on the model and the quantization). *Download now* fetches them ahead of time.
 4. **Start training.** The **Monitor** tab shows progress, the loss curve, sample images and, for a character, the
@@ -65,5 +65,5 @@ steps (Qwen-Image 2.1: 8). Sample size is an aspect ratio plus a resolution in m
 The WebUI has a dark and a light look; the sun / moon button at the top right switches. *Stop* saves the LoRA and
 ends the run, *Kill* ends it at once without a save.
 
-Next: [Models and memory](Models-and-memory) if the card is small, or [Character LoRAs](Character-LoRAs) if you are
+Next: [Models and memory](RulzTrainer-Models-and-memory) if the card is small, or [Character LoRAs](RulzTrainer-Character-LoRAs) if you are
 training a person.
