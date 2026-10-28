@@ -16,7 +16,7 @@ The same settings appear in **My Models** (as that model's saved defaults) and i
 | **Flash attention** | Auto, On or Off. Auto is right for almost everyone. |
 | **K cache / V cache** | The numeric type of the KV cache. `F16` is the default; `Q8_0` roughly halves its memory with little quality loss; lower types save more at a cost. A quantized V cache needs flash attention. |
 | **Vision projector** | Shown when the model has an `mmproj` file. On by default; turn it off to save its memory when you don't need images. |
-| **Speculative decoding** | Shown when the model has a draft head, with its own settings. See [Speculative decoding](#speculative-decoding). |
+| **Speculative decoding** | Shown when the model has built-in MTP layers or a draft head, or when any draft file is in your models folder, with its own settings. See [Speculative decoding](#speculative-decoding). |
 
 ### Advanced
 
@@ -64,6 +64,24 @@ Some models ship with a small **draft head** file next to them (`mtp-*.gguf` is 
 - **Draft tokens per step** defaults to 2. In testing on a Gemma 4 26B-A4B model with its MTP head, 2 beat llama.cpp's default of 3, with roughly 60 to 70 percent of the drafted tokens accepted and, on a single GPU, around 45 percent more tokens per second.
 - The draft head adds a little VRAM (about 0.2 GB in that case).
 - Your results depend on the model, your GPUs and the kind of text. Compare tokens per second in the chat stats with the switch on and off.
+
+### Built-in MTP layers
+
+Some models carry their MTP layers **inside the main model file** instead of a separate one. Many Qwen 3.5 and later GGUFs with "MTP" in the name do this. RulZ looks for those layers when it scans the file, and uses them by default. llama.cpp then runs them on the model's own weights, so there is no extra file to load and **Draft head placement** isn't shown. **My Models** lists them as **Built-in MTP layers** in the model's details.
+
+A file only counts if the layers are really there. Some conversions keep the MTP setting but strip the layers out, and those are treated as having none.
+
+### Choosing the draft model
+
+With speculative decoding on, **Draft model** picks which draft to use:
+
+| Choice | What it uses |
+| --- | --- |
+| **Automatic** | What was found with the model: its built-in MTP layers, or else a draft file in the same folder. The label shows which. |
+| **Built-in MTP layers** | The model's own layers (listed only when it has them). |
+| *A file name* | Any draft file anywhere in your models folder, with its folder in brackets. This lets several quantizations of one model share a single head, for example a Q6_K using the `mtp-*.gguf` that sits next to the Q5_K_M. |
+
+The draft must come from the **same base model**. A mismatched one fails to load or only slows things down. The choice is saved with the model's settings and the memory estimate follows it. To switch drafting off completely, use the switch above.
 
 ### Draft head settings
 
