@@ -1,0 +1,18 @@
+**[Home](Clip-Extractor)**
+
+**Getting started**
+- [Installation](Clip-Extractor-Installation)
+- [Quick Start](Clip-Extractor-Quick-Start)
+- [Keyboard Shortcuts](Clip-Extractor-Keyboard-Shortcuts)
+
+**User guide**
+- [Playback and Marks](Clip-Extractor-Playback-and-Marks)
+- [Fixed-Length Clips](Clip-Extractor-Fixed-Length-Clips)
+- [Exporting](Clip-Extractor-Exporting)
+- [Crop, Rotate and Flip](Clip-Extractor-Crop-Rotate-and-Flip)
+- [Colour Matching](Clip-Extractor-Colour-Matching)
+- [Preferences and Themes](Clip-Extractor-Preferences-and-Themes)
+
+**Help**
+- [Troubleshooting](Clip-Extractor-Troubleshooting)
+- [Building from Source](Clip-Extractor-Building-from-Source)

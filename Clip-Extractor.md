@@ -1,0 +1,35 @@
+# RulZ Simple Video Clip Extractor
+
+A small Windows app for cutting **frame-accurate clips** out of videos. Step frame by frame or keyframe by keyframe, mark a start and an end (or pick a fixed length), and export either a **lossless** copy or a re-encode with **NVIDIA NVENC**.
+
+<img src="https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/apps/rulz-simple-video-clip-extractor/docs/screenshots/main-dark.png" alt="RulZ Simple Video Clip Extractor, dark theme" width="800">
+
+## Start here
+
+| I want to... | Go to |
+| --- | --- |
+| Install the app | [Installation](Clip-Extractor-Installation) |
+| Cut my first clip in a minute | [Quick Start](Clip-Extractor-Quick-Start) |
+| Look up a key | [Keyboard Shortcuts](Clip-Extractor-Keyboard-Shortcuts) |
+
+## User guide
+
+- [Playback and Marks](Clip-Extractor-Playback-and-Marks): stepping, keyframes, In/Out, saving a frame
+- [Fixed-Length Clips](Clip-Extractor-Fixed-Length-Clips): pick a clip by length and slide it along the timeline
+- [Exporting](Clip-Extractor-Exporting): lossless vs NVENC, Quick export, frame rate, file names
+- [Crop, Rotate and Flip](Clip-Extractor-Crop-Rotate-and-Flip)
+- [Colour Matching](Clip-Extractor-Colour-Matching): match a person's skin tone to a reference photo
+- [Preferences and Themes](Clip-Extractor-Preferences-and-Themes)
+
+## Help
+
+- [Troubleshooting](Clip-Extractor-Troubleshooting)
+- [Building from Source](Clip-Extractor-Building-from-Source)
+
+## Links
+
+- [Latest release](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/releases) (Windows zip)
+- [Source code](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/tree/main/apps/rulz-simple-video-clip-extractor)
+- [Report a problem](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/issues)
+
+The source code is MIT licensed. The RulZ name and logo are not; see the [license section of the README](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/blob/main/apps/rulz-simple-video-clip-extractor/README.md#license).

@@ -1,0 +1,65 @@
+# Keyboard Shortcuts
+
+Every action also has an on-screen button; hover over a button to see its key.
+
+## Playback
+
+| Action | Key |
+| --- | --- |
+| Play / pause | Space |
+| Previous frame | Left |
+| Next frame | Right |
+| Previous keyframe | Shift+Left |
+| Next keyframe | Shift+Right |
+| Go to start | Home |
+| Go to end | End |
+| Mute | M |
+
+## Marks and export
+
+| Action | Key |
+| --- | --- |
+| Mark In | I |
+| Mark Out | O |
+| Export (dialog) | Ctrl+E |
+| Quick export | Ctrl+Shift+E |
+| Open last export | Ctrl+Shift+O |
+| Save current frame as PNG | S |
+
+## View
+
+| Action | Key |
+| --- | --- |
+| Rotate 90° clockwise | R |
+| Flip horizontally | F |
+| Toggle crop box | C |
+| Match colour to reference photo | B |
+
+## Fixed-length clips
+
+Turn the mode on with **L**. Then:
+
+| Action | Key |
+| --- | --- |
+| Toggle fixed length | L |
+| Next clip (start right after this one) | N |
+| Start the clip at the playhead | I |
+| Move the clip one frame back / forward | Ctrl+Left / Ctrl+Right |
+| Move the clip to the previous / next keyframe | Ctrl+Shift+Left / Ctrl+Shift+Right |
+| Move the clip to the start / end of the video | Ctrl+Home / Ctrl+End |
+| Playhead to clip start | Home |
+
+In this mode the normal playback keys stay **inside** the selection.
+
+## Files and app
+
+| Action | Key |
+| --- | --- |
+| Open a video | Ctrl+O |
+| Close video | Ctrl+W |
+| Preferences | Ctrl+, |
+| Quit | Ctrl+Q |
+
+## When keys seem not to work
+
+Typing in a box (such as the clip length) keeps the keyboard focus there. Press **Enter** or **Esc**, or click the video, to give the keys back to the player.
