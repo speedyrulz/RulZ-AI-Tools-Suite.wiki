@@ -75,7 +75,7 @@ Since **0.3.5**, other programs can read and change a model's saved load setting
 curl http://127.0.0.1:1234/v1/models/YOUR-MODEL-NAME/load-config
 ```
 
-The reply has `config` (the settings below), `custom` (`false` while the model still uses **Settings → Default load settings**), `max_context_length`, `state` and, when loaded, `loaded_config` and `loaded_context_length`. Since **0.3.7** it also has `gpus` (index, name, used and total MiB), `has_draft` (whether the model has a draft head) and `estimate` (the same memory estimate as the load panel, including the per-GPU breakdown).
+The reply has `config` (the settings below), `custom` (`false` while the model still uses **Settings → Default load settings**), `max_context_length`, `state` and, when loaded, `loaded_config` and `loaded_context_length`. Since **0.3.7** it also has `gpus` (index, name, used and total MiB), `has_draft` (whether the model has a draft head) and `estimate` (the same memory estimate as the load panel, including the per-GPU breakdown). Since **0.3.9** it also has `default_draft` (what automatic uses: `name`, `kind`, `built_in`, or `null`) and `draft_choices`, the drafts that can be picked. Each has an `id` (`"builtin"` for the model's own MTP layers, otherwise the file's path relative to the models folder), `name`, `folder`, `kind` and `built_in`.
 
 To change them, `POST` the fields you want; the rest stay as they are:
 
@@ -98,6 +98,7 @@ curl http://127.0.0.1:1234/v1/models/YOUR-MODEL-NAME/load-config -H "Content-Typ
 | `draftPMin` (0.3.7+) | 0 to 1, or `null` |
 | `draftSampling` (0.3.7+) | `"auto"`, `"greedy"`, `"probabilistic"` |
 | `draftGpu` (0.3.7+) | `"auto"`, `"gpu"`, `"cpu"` |
+| `draftFile` (0.3.9+) | `null` for automatic, `"builtin"`, or the `id` of one of `draft_choices`. Anything else is refused, so a client can't point llama-server at an arbitrary file. |
 | `draftCacheTypeK`, `draftCacheTypeV` (0.3.7+) | the KV cache types above |
 
 - If the model is loaded, it **restarts** with the new settings. Send `"reload": false` to only save them for next time. While it restarts, requests for it wait for the load as usual.
