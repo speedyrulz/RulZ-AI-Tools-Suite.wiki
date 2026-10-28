@@ -53,6 +53,7 @@ If a request has no `model` field, the server uses the single loaded model if th
 | `POST /v1/responses` | OpenAI Responses API. |
 | `POST /v1/messages`, `POST /v1/messages/count_tokens` | Anthropic Messages API. |
 | `POST /tokenize`, `/detokenize`, `/apply-template`, `/infill`, `/reranking` | llama.cpp's own helper endpoints. |
+| `GET /v1/models/{id}/load-config`, `POST` the same | Read or change a model's saved load settings. See [below](#load-settings-from-other-apps). (0.3.5+) |
 | `GET /props`, `/slots`, `/metrics` | llama.cpp status endpoints; pass `?model=` to say which model. |
 | `GET /health` | Returns `{"status":"ok"}`. |
 
@@ -65,6 +66,35 @@ curl http://127.0.0.1:1234/v1/messages \
   -H "Content-Type: application/json" -H "anthropic-version: 2023-06-01" \
   -d '{"model":"YOUR-MODEL-NAME","max_tokens":256,"messages":[{"role":"user","content":"Hello!"}]}'
 ```
+
+## Load settings from other apps
+
+Since **0.3.5**, other programs can read and change a model's saved load settings (the same defaults that **Remember settings for this model** saves; see [Loading Models](Loading-Models)). RulZ Coding Agent's **Settings → Model settings** uses this.
+
+```
+curl http://127.0.0.1:1234/v1/models/YOUR-MODEL-NAME/load-config
+```
+
+The reply has `config` (the settings below), `custom` (`false` while the model still uses **Settings → Default load settings**), `max_context_length`, `state` and, when loaded, `loaded_config` and `loaded_context_length`.
+
+To change them, `POST` the fields you want; the rest stay as they are:
+
+```
+curl http://127.0.0.1:1234/v1/models/YOUR-MODEL-NAME/load-config   -H "Content-Type: application/json"   -d '{"config":{"contextLength":32768,"gpuLayers":"all","cacheTypeK":"q8_0","cacheTypeV":"q8_0"},"reload":true}'
+```
+
+| Field | Values |
+| --- | --- |
+| `contextLength` | 512 or more, or `null` for **Auto (fit)** |
+| `gpuLayers` | `"auto"`, `"all"` or a number |
+| `flashAttention` | `"auto"`, `"on"`, `"off"` |
+| `cacheTypeK`, `cacheTypeV` | `f16`, `bf16`, `f32`, `q8_0`, `q5_1`, `q5_0`, `q4_1`, `q4_0`, `iq4_nl` |
+| `parallel` | 1 to 64 |
+| `useDraft` | `true` / `false` |
+
+- If the model is loaded, it **restarts** with the new settings. Send `"reload": false` to only save them for next time. While it restarts, requests for it wait for the load as usual.
+- Bad values and any other fields are refused with `400`. File paths (chat template) and extra llama-server arguments can only be changed in the app, because the server may be reachable from your network.
+- The API key setting applies here like everywhere else.
 
 ## Access and security
 

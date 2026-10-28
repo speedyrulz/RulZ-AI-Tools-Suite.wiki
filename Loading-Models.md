@@ -58,6 +58,8 @@ Some models ship with a small **draft head** file next to them (`mtp-*.gguf` is 
 
 **Remember settings for this model** (bottom of the load panel) saves what you chose as that model's defaults. **Reset** next to it forgets them.
 
+Other apps can change these saved defaults through the [API server](Local-API-Server#load-settings-from-other-apps). RulZ Coding Agent's **Model settings** does this, for example. Changes made there show up here the next time you open the load panel.
+
 ## Several models at once
 
 By default, loading a model **unloads the previous one**. Turn that off in **Settings → Models** to keep several loaded; each is a separate process with its own memory. The top bar shows every loaded model with its progress, a log button and an eject button; **Ctrl+E** ejects them all.
