@@ -152,7 +152,9 @@ section change that:
 
 - **Drop each one when it stops improving** (`race_patience_drop`, with *Probes without improvement*, 3): a contender
   leaves once its own probes have not improved for that many in a row, however it compares with the others, and the
-  rest race on.
+  rest race on. **Keep one whose likeness is rising again** (`race_patience_rising`) gives it a chance after a dip:
+  out of patience, it stays as long as each probe's smoothed likeness beats its previous probe's, and leaves at the
+  first one that does not.
 - **Drop the lowest after each round** (`race_drop_lowest`) off: nobody is cut for being behind; every contender trains
   all the steps unless the patience drop ends it (up to one full run each; Steps must be a multiple of the probe
   interval).
