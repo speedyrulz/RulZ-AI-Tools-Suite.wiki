@@ -1,0 +1,41 @@
+# Troubleshooting
+
+## "Looking for RulZ LLM Suite…" never finishes
+
+- Open RulZ LLM Suite, go to the **Developer** page and click **Start server**.
+- If LM Studio is running, it holds port 1234. Set RulZ to **1235** and start the server again. The Coding Agent checks both ports.
+- If RulZ runs on another port or computer, enter its address in **Settings → Show details → RulZ LLM Suite address**.
+
+## It found LM Studio instead
+
+Something else answered on the port. Set RulZ LLM Suite's port to **1235** on its Developer page and click **Start server**.
+
+## It asks for an API key
+
+RulZ's server is protected with a key. Copy it from RulZ LLM Suite's **Developer** page and paste it in when asked, or in **Settings → Show details → API key**.
+
+## "The model could not be loaded"
+
+RulZ couldn't load the model, usually because it doesn't fit in memory. Try a smaller context length, **GPU layers: Auto**, or a `q8_0` memory cache in [Model Settings → How it loads](Model-Settings#how-it-loads). Or pick a smaller model.
+
+## "The conversation got too long for the model"
+
+Raise the **context length** in [Model Settings](Model-Settings#how-it-loads), or start a fresh task. Your [Notes](Notes-and-Instructions) carry over.
+
+## "This version of RulZ LLM Suite cannot change load settings from here"
+
+Update RulZ LLM Suite to 0.3.5 or later, or change the settings on its Models page.
+
+## "A task is running" when saving load settings
+
+Saving restarts the model, which would cut off its answer. Wait for the task to finish, or press **Stop**, then save.
+
+## The agent keeps repeating itself or stops early
+
+- Check the Memory meter. If it's nearly full, raise the context length.
+- In [How it writes](Model-Settings#how-it-writes), try **Back to recommended**. A very low temperature can make some models loop.
+- Qwen3-Coder gives the best results.
+
+## The phone can't connect
+
+See [Phone Access](Phone-Access). Make sure Tailscale is connected on both devices and that Windows was allowed to let the app use your networks.

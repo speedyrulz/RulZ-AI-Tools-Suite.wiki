@@ -1,1 +1,28 @@
-Welcome to the rulz-coding-agent wiki!
+# RulZ Coding Agent
+
+RulZ Coding Agent is a Windows desktop app that builds software from plain English. You describe an app ("make a video upscaler with a drag-and-drop window"), and a local AI model creates the files, installs what they need, runs the app, reads the errors and fixes them. It asks for your OK before risky steps.
+
+Everything runs on your computer. [RulZ LLM Suite](https://github.com/speedyrulz/rulz-llm-suite) serves the model, and this app is the "hands" that edit files and run commands. There are no cloud services and no accounts.
+
+![Conversation, Steps and Files changed](https://raw.githubusercontent.com/speedyrulz/rulz-coding-agent/master/docs/screenshots/conversation-dark.png)
+
+## Start here
+
+- [Getting Started](Getting-Started): install, connect to RulZ LLM Suite, and make your first project.
+- [Projects and Tasks](Projects-and-Tasks): the conversation, steps, changed files, Undo and History.
+- [Approvals and Safety](Approvals-and-Safety): what the agent asks before doing, and what it never does.
+- [Model Settings](Model-Settings): switch models and tune how the model writes and loads (new in 0.7.0).
+- [Phone Access](Phone-Access): control your projects from the Android app.
+
+## What's new
+
+| Version | Highlights |
+| --- | --- |
+| **0.7.0** | Model quick switch in the top bar; **Settings → Model settings** for generation and load settings ([Model Settings](Model-Settings)). Load settings need RulZ LLM Suite 0.3.5 or later. |
+| 0.6.0 | [Phone access](Phone-Access) over Tailscale for RulZ Coding Agent for Android. |
+| 0.5.0 | [Extra tools](Extra-Tools-MCP): tool servers (MCP) set up in RulZ LLM Suite, such as REA. |
+| 0.4.0 | Memory meter, project [Notes](Notes-and-Instructions), instructions for every project, and [Share my app](Run-and-Share). |
+| 0.3.0 | History panel with **Go back to before this**. |
+| 0.2.0 | **Fix this** button and page checking. |
+
+Downloads are on the [Releases](https://github.com/speedyrulz/rulz-coding-agent/releases) page.
