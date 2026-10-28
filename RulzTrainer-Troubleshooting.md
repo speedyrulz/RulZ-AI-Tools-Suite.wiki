@@ -1,0 +1,41 @@
+# Troubleshooting
+
+## Out of GPU memory
+
+In this order: use `int8_convrot` (or `nvfp4` on RTX 50-series) for the diffusion model; keep gradient checkpointing on and
+batch size 1; lower the training resolution; set **Block swap** to stream part of the model from system RAM; on two GPUs
+use model split. The trainer already retries a step that runs out of memory with fewer blocks kept uncheckpointed. See
+[Models and memory](RulzTrainer-Models-and-memory).
+
+## Samples look like noise or ignore the prompt
+
+- A MOSS-Image run from before v1.2.0 may have read prompts with the wrong tokenizer. Update, and the affected text caches
+  are re-encoded automatically.
+- With a turbo LoRA the sampler must use its own settings (about 8 steps, guidance 1); a plain model needs its full steps
+  and guidance. The log warns when the two are mismatched.
+- Check that the sample VAE matches the model (MOSS-Image uses the Flux2 "small" VAE).
+
+## "No face" in the probes or the dataset scan
+
+The detector can miss a face that fills the whole frame; the trainer retries it on a larger canvas. If the face is
+turned away or cropped, add front-facing references. A body score needs shoulders and hips in the frame.
+
+## SAM 3 does not load
+
+`facebook/sam3` is gated on Hugging Face. Accept its license on the model page and log in with `hf auth login` (or put
+`HF_TOKEN` in the environment). Without it body proportions use MediaPipe alone. The default `appearance` body score does
+not use SAM 3.
+
+## Crash in the body scan on some images
+
+MediaPipe 1.0.0 and 1.0.1 abort the whole program when reading a person mask of some image widths. RulzTrainer works
+around it on those versions; upgrading MediaPipe to 1.1 or newer removes the need.
+
+## The WebUI cannot find my files on a remote machine
+
+Browse dialogs only work on the machine whose screen you are looking at. Type the server's path, or upload on the Dataset
+tab.
+
+## Still stuck
+
+Open an [issue](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/issues) with the contents of `output/<job>/train.log`.

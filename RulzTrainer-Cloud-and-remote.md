@@ -1,0 +1,32 @@
+# Cloud and remote
+
+## vast.ai
+
+The repo is public, so a vast.ai template only has to point at it. Everything is in `scripts/vast/`.
+
+1. Install the CLI and log in: `pip install vastai`, then `vastai set api-key <your key>`.
+2. Create the template once with `bash scripts/vast/create_template.sh`, or in the web editor with the settings in the
+   README's *Running on vast.ai* section (image `vastai/pytorch:cuda-12.8.1-auto`, ports 1111 / 7870 / 8080 / 22, the
+   provisioning script URL, 120 GB of disk).
+3. Rent a GPU from the template. The instance installs RulzTrainer and starts the WebUI; open it from the instance's
+   *RulzTrainer* link.
+4. Upload your dataset on the **Dataset** tab (uploads go to the instance), train, and download the LoRA.
+
+Models download from Hugging Face on the first run; none of the default single-file repos needs a token. A token
+(`HF_TOKEN`) is only needed for gated repos such as SAM 3 or the original MOSS-Image repos.
+
+## From your phone or another computer (Tailscale)
+
+Start the WebUI with Tailscale: double-click `run_webui_tailscale.bat` on Windows, or `./run_webui.sh 7870 127.0.0.1
+tailscale` on Linux. It runs `tailscale serve`, so the WebUI stays on `127.0.0.1` and Tailscale publishes it over HTTPS at
+`https://<machine>.<tailnet>.ts.net:7870`. Only devices logged in to your tailnet can open it. You need Tailscale
+installed and logged in, and HTTPS certificates turned on for the tailnet.
+
+Remote browsers get no native *Browse* buttons (those dialogs would open on the training machine's screen): type paths,
+or use the in-page file browser and the dataset upload.
+
+## A job keeps running without the page
+
+Training is its own process. Closing the tab, opening the WebUI from another device or restarting the WebUI does not stop
+it; the page reconnects to the running job and opens on the Monitor. Its *Log and saved files* section has a download
+button for every LoRA the run has saved, so the files come straight to the computer you are browsing from.

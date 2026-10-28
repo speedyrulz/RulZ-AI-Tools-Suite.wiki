@@ -1,0 +1,104 @@
+# Training options
+
+A guide to the options beyond the basics. Every one is on the Train tab and in the YAML config; the
+[README](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/blob/main/apps/RulzTrainer/README.md#readme) has the full detail.
+
+## Adapter
+
+- **LoRA** (rank and alpha; rank 16 by default).
+- **LoKr** (`network_type: lokr`): a Kronecker adapter with one dial, `lokr_factor` (8 is Fizgig's measured default: its
+  best likeness and more natural skin, about 20% slower steps). Files load in ComfyUI.
+- **OFT** (`network_type: oft`): rotates each layer's output channels in blocks (`oft_block_size`, 32) instead of
+  adding to the weights, which keeps the base model's structure. The OFT paper found it held a subject's identity
+  better than LoRA and stayed stable in long runs (on Stable Diffusion; not yet measured here). `oft_constraint` > 0
+  caps how far a layer rotates.
+- **DoRA** (`dora: true`, on a LoRA or a LoKr): splits each layer's weight into a direction, which the adapter
+  changes, and a magnitude per input channel that trains on its own.
+- Measured on Krea 2 (0.25 MP, 16 GB card): a step took 3.5 s with LoKr 8, 2.6 s with OFT block 32 (a third of the
+  weights) and 4.9 s with LoKr 8 + DoRA.
+- OFT and DoRA files load in ComfyUI exactly as trained (checked against ComfyUI's own adapter code); diffusers cannot
+  read them. Race them against LoKr 8 to see which gives your subject the best likeness.
+- **Training adapter** (`training_adapter`, LoRA tab): a LoRA that stays on while your LoRA trains and off for samples and probes, and is never saved into your file. Qwen-Image 2.1 uses Fizgig's by default (`auto`, downloaded): Fizgig measured that Qwen-Image 2.1 LoRAs trained without one collapse into texture or wobble part-way, with nothing in the loss to show it (likeness 77 with it, 56 without). The other models have none of their own; any LoRA file can be used, at `training_adapter_strength`.
+- **Full fine-tune, then extract a LoRA** (`finetune`): trains the model's own weights one window of layers at a time
+  and saves LoRAs extracted from the result (rank 64 by default). It needs a much lower learning rate (1e-5) and long
+  runs, and has no race, data parallel or weight average. Fizgig found an extracted LoRA beats one trained at the same
+  rank; not yet measured here. Its weights are held near the original model's (`finetune_anchor`, 0.01: after each
+  step they move back a little, the bounded drift of *Preserve and Personalize*, ICLR 2026) instead of decaying toward
+  zero.
+
+## Likeness-filtered self-training
+
+`selftrain` renders `selftrain_images` (32) pictures with the LoRA at `selftrain_at` (0.5) of the steps, keeps the clean
+ones that score above `selftrain_min_likeness` (60) and the probes' smoothed score, up to `selftrain_share` (0.2) of the
+photos, and trains on them at `selftrain_weight` (0.5) in place of the last round's. Prompts: `selftrain_prompts`
+(empty: varied ones from the trigger word). Needs face or body references; not in a race. See
+[Character LoRAs](RulzTrainer-Character-LoRAs).
+
+## Seed soup
+
+`soup_files` (2+ LoRA / LoKr files, with `steps: 0`) averages their weight changes into one LoRA instead of training,
+picked greedily by the likeness probes at `soup_strengths` (1.0, 1.15, 1.3), saved at `soup_rank` (32; 0 = exact) as
+`<job>_soup.safetensors`. `scripts/soup.py` makes the plain average without the model. See
+[Character LoRAs](RulzTrainer-Character-LoRAs).
+
+## Second stage: likeness reward fine-tuning
+
+`reward_steps` > 0 runs an online reinforcement-learning stage after the steps: groups of the LoRA's own pictures
+are rated by the likeness scorers and the better ones made more likely (Flow-GRPO). Settings: images per step (4), KL
+penalty (0.04), learning rate (2e-5), trained denoising steps (4), sampler noise (0.7), size and prompts. The probes keep running every `probe_every` reward steps and once more as the stage ends, so
+the final LoRA's likeness is always scored. Each picture's face and body scores are capped far below a stranger's, so
+a body that differs from the body references only in clothing or framing (clothed prompts, unclothed references)
+can't outweigh the face; reward prompts like the body references, or body weight 0, let the body count. See
+[Character LoRAs](RulzTrainer-Character-LoRAs).
+
+## Training-only losses inside the model
+
+- **Trigger attention on the subject** (`attn_localize`, weight 0.05): in a few attention layers, the share of each
+  picture region's attention to the caption that goes to the trigger word; the loss is the part of it off the person.
+  Needs a trigger word; on FIBO 2.0 it is read in the injection blocks' cross-attention.
+- **Identity alignment** (`id_align`, weight 0.05): the face tokens after one block, averaged and mapped by a small
+  throwaway network onto the photo's ArcFace embedding (REPA-style representation alignment, aimed at identity).
+- Both reuse the region maps and face analysis, change nothing in the saved file and cost about nothing in step time
+  on Krea 2. They are race keys; the parallel race and a fine-tune run without them.
+
+## Noise levels (timestep sampling)
+
+- **logit_normal** (the default), **sigmoid**, **uniform**, and the model families' own **reference** recipe.
+- **identity**, **content**: more low-noise steps, where faces and detail form. **style** and **logsnr**: more very noisy
+  steps, where an art style is learned (`logsnr` is the style-friendly sampler from a paper; for style LoRAs).
+- **Clean-end share** (`clean_share`): sets what share of steps land in the clean half, and can change by epoch. Fizgig's
+  *Slide* for MOSS-Image is `60:7:30:15:2`: 60% until epoch 7, sliding to 30% by epoch 15, then back to 60% every second
+  epoch. A *Slide* button fills it in.
+
+## Saving
+
+- **Save every N steps** writes a checkpoint; **Checkpoints to keep** deletes the oldest beyond the newest N (0 keeps
+  all). The final file, the best-likeness file and a race's dropped files are never deleted.
+- **Training states** (`save_state`) let you resume exactly where a run stopped.
+- **Weight average** (`lora_ema`) makes checkpoints and samples use a smoothed copy of the weights.
+
+## The Wizard's recommendations
+
+Besides memory and speed settings, the Wizard recommends: a learning rate of 1e-5 with adafactor for a full fine-tune
+(and no rate for automagic3, which sets its own); LoKr for a character and LoRA otherwise; no rank or alpha for LoKr or a
+fine-tune; the `logsnr` noise mode for a style; and a step count of about 100 epochs, counting repeats and crop images.
+A fine-tune or block swap is recommended one GPU, since neither runs data parallel.
+
+## Samples
+
+Samples and probes use each model's own **turbo LoRA** by default so they render in 4 to 12 steps, at an aspect ratio and
+a resolution in megapixels that you choose. Turn the turbo LoRA off in the Samples settings to sample the plain model
+with its full steps and guidance.
+
+## Learning rate and optimizers
+
+AdamW, AdamW 8-bit, Adafactor and Automagic 3 (it sets its own rate per layer type). LoRA+ trains the up matrices faster.
+The likeness controller can hill-climb a rate multiplier for you. See also the **per-image loss watch**, which flags
+images that stop teaching the model and can throttle or exclude them.
+
+## Several datasets and resolutions
+
+Train at several resolutions at once (the images are bucketed by shape), or step up from low to high resolution as the
+likeness plateaus. Each dataset can have its own resolutions and repeats.
+
+Buckets keep the pixel count of the selected resolution (like ai-toolkit): 0.25 MP is ~512x512 of area, 4 MP ~2048x2048, whatever the aspect ratio. `min_bucket_side` / `max_bucket_side` only bite on extreme aspect ratios; the minimum is capped at half the resolution and the maximum raised to twice it.

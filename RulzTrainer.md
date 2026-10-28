@@ -1,0 +1,43 @@
+# RulzTrainer
+
+A LoRA / LoKr trainer with a WebUI for **Krea 2**, **MOSS-Image**, **Bria FIBO 2.0** and **Qwen-Image 2.1**. The trained files load in ComfyUI.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/apps/RulzTrainer/docs/screenshots/01-train-dark.png" width="46%">
+  <img src="https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/apps/RulzTrainer/docs/screenshots/04-monitor.png" width="46%">
+</p>
+
+## Start here
+
+| I want to... | Go to |
+|---|---|
+| Install it and train my first LoRA | [Getting started](RulzTrainer-Getting-started) |
+| Fit a model on a 12-16 GB card, or use two GPUs | [Models and memory](RulzTrainer-Models-and-memory) |
+| Train a person and measure how well it looks like them | [Character LoRAs](RulzTrainer-Character-LoRAs) |
+| Compare my past runs' likeness scores side by side | [Previous runs](RulzTrainer-Previous-runs) |
+| Clean up a dataset, or keep my subject off other people | [Dataset tools](RulzTrainer-Dataset-tools) |
+| Compare settings, schedules, fine-tune, keep fewer saves | [Training options](RulzTrainer-Training-options) |
+| Use the LoRA, or score images, in ComfyUI | [ComfyUI](RulzTrainer-ComfyUI) |
+| Train on a rented GPU or from my phone | [Cloud and remote](RulzTrainer-Cloud-and-remote) |
+| Fix an error | [Troubleshooting](RulzTrainer-Troubleshooting) |
+
+## What it can do
+
+- **Four models**, from ComfyUI's single safetensors files (int8 by default, downloaded on the first run), with each
+  model's turbo LoRA for fast sample previews.
+- **LoRA, LoKr, OFT and DoRA** adapters, or a **full fine-tune** that is then extracted into a LoRA.
+- **Likeness probes**: every few steps it renders a headshot and a full-body image and scores them against your
+  reference photos, keeps the best checkpoint, can stop early and can steer the learning rate.
+- **Run history**: every run's likeness scores are kept, and any number of runs can be overlaid on the Previous Runs
+  tab to compare them.
+- **Configuration races**: train several setups in one run and let the probes pick the winner, one contender per GPU
+  if you have two, or run them as a relay where every racer continues from each round's winner (the best of
+  several seeds at every probe).
+- **LoRA Isolation**: keeps your character's look off everyone else in a picture.
+- **A dataset page** to upload, caption, find face and body outliers and move them out without deleting anything.
+- **Small cards**: int8 / nvfp4 weights, block swap, selective checkpointing, two-GPU data parallel or model split.
+- **Remote**: a vast.ai template and Tailscale access.
+
+The full reference, with every option and the measurements behind the defaults, is the
+[README](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/blob/main/apps/RulzTrainer/README.md#readme). New releases are on the
+[Releases](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/releases) page.
