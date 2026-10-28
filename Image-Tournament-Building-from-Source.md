@@ -38,4 +38,4 @@ Replace `assets\logo-source.webp` (a logo on a white background), run `python to
 
 ## Contributing
 
-Issues and pull requests are welcome at the [repository](https://github.com/speedyrulz/RulZ-Image-Tournament). The source is under the MIT License. The RulZ name and logo are excluded from it. If you fork or redistribute the project, replace the branding; see [LOGO-NOTICE.md](https://github.com/speedyrulz/RulZ-Image-Tournament/blob/main/LOGO-NOTICE.md).
+Issues and pull requests are welcome at the [repository](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/tree/main/apps/RulZ-Image-Tournament). The source is under the MIT License. The RulZ name and logo are excluded from it. If you fork or redistribute the project, replace the branding; see [LOGO-NOTICE.md](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/blob/main/apps/RulZ-Image-Tournament/LOGO-NOTICE.md).

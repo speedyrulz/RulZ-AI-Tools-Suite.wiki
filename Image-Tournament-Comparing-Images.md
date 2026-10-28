@@ -4,7 +4,7 @@
 
 | Side by Side | Split |
 |---|---|
-| ![Side by side](https://raw.githubusercontent.com/speedyrulz/RulZ-Image-Tournament/main/docs/screenshots/01-dark.png) | ![Split view](https://raw.githubusercontent.com/speedyrulz/RulZ-Image-Tournament/main/docs/screenshots/03-split-view.png) |
+| ![Side by side](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/apps/RulZ-Image-Tournament/docs/screenshots/01-dark.png) | ![Split view](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/apps/RulZ-Image-Tournament/docs/screenshots/03-split-view.png) |
 | The two images next to each other. | The images are laid over each other, with a divider between them. |
 
 Switch with the **Side by Side** / **Split** buttons, or press `V`.
@@ -20,7 +20,7 @@ The left image shows on the left of the divider, and the right image on the righ
 - **Double-click**, the **Fit** button, or `F` resets the view.
 - Past 300% zoom, the true pixels are shown without smoothing, so you can judge fine detail honestly.
 
-![Both images zoomed to the same spot](https://raw.githubusercontent.com/speedyrulz/RulZ-Image-Tournament/main/docs/screenshots/04-synced-zoom.png)
+![Both images zoomed to the same spot](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/apps/RulZ-Image-Tournament/docs/screenshots/04-synced-zoom.png)
 
 ### Both images move together
 

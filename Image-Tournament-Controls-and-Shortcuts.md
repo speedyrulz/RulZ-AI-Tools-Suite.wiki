@@ -37,4 +37,4 @@ Hover over any button for a tooltip.
 
 ## Drag and drop
 
-Drag image files, or whole folders, from Explorer into the window at any time. Dropping onto an empty window starts a tournament. Dropping onto a running one adds the images (see [How the Tournament Works](How-the-Tournament-Works)).
+Drag image files, or whole folders, from Explorer into the window at any time. Dropping onto an empty window starts a tournament. Dropping onto a running one adds the images (see [How the Tournament Works](Image-Tournament-How-the-Tournament-Works)).

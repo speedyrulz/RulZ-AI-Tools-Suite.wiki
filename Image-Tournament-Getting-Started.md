@@ -6,7 +6,7 @@ Windows 10 or 11. Nothing else: the app uses .NET Framework 4.8, which is built 
 
 ## Get the app
 
-1. Download or clone the [repository](https://github.com/speedyrulz/RulZ-Image-Tournament) (green **Code** button, then **Download ZIP**, and unzip it).
+1. Download or clone the [repository](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/tree/main/apps/RulZ-Image-Tournament) (green **Code** button, then **Download ZIP**, and unzip it).
 2. Double-click **`launch.bat`**. The first time, it builds the app, which takes a few seconds. After that it starts right away.
 
 You can also drop images or folders onto `launch.bat` to start a tournament with them.
@@ -25,14 +25,14 @@ Run `install.bat` again to update the installed copy later. To remove everything
 
 The first time the app starts, it asks you to **choose your look**, Dark or Light. Closing that window without choosing keeps Dark. You can change it any time with the **Light mode** checkbox at the right end of the toolbar.
 
-![The first-run Choose your look window](https://raw.githubusercontent.com/speedyrulz/RulZ-Image-Tournament/main/docs/screenshots/05-choose-your-look.png)
+![The first-run Choose your look window](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/apps/RulZ-Image-Tournament/docs/screenshots/05-choose-your-look.png)
 
 ## Your first tournament
 
 1. **Add images.** Use **Add Images…** to pick files, **Add Folder…** to pick a folder, or drag files and folders into the window.
-2. **Decide what happens to losers.** The **Loser** dropdown defaults to *Move to Losers folder*. See [Options and Settings](Options-and-Settings) for the other choices.
+2. **Decide what happens to losers.** The **Loser** dropdown defaults to *Move to Losers folder*. See [Options and Settings](Image-Tournament-Options-and-Settings) for the other choices.
 3. **Pick.** Two images appear. Click **Keep Left** or **Keep Right**, or press `←` / `→`. The other image is dealt with, and the next pair appears.
-4. **Look closer when it's a tough call.** Zoom with the mouse wheel, drag to pan, or switch to split view with `V`. See [Comparing Images](Comparing-Images).
+4. **Look closer when it's a tough call.** Zoom with the mouse wheel, drag to pan, or switch to split view with `V`. See [Comparing Images](Image-Tournament-Comparing-Images).
 5. **Finish.** When one image is left, it's shown as the **Champion**. Use **Show in Explorer** to find it, or **New Tournament** to start over.
 
 Made a wrong pick? Press `Ctrl+Z` to undo. If you picked with the default *Move to Losers folder*, the image is moved back for you.
