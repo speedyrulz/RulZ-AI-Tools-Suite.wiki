@@ -69,7 +69,7 @@ curl http://127.0.0.1:1234/v1/messages \
 
 ## Load settings from other apps
 
-Since **0.3.5**, other programs can read and change a model's saved load settings (the same defaults that **Remember settings for this model** saves; see [Loading Models](Loading-Models)). RulZ Coding Agent's **Settings → Model settings** uses this.
+Since **0.3.5**, other programs can read and change a model's saved load settings (the same defaults that **Remember settings for this model** saves; see [Loading Models](LLM-Suite-Loading-Models)). RulZ Coding Agent's **Settings → Model settings** uses this.
 
 ```
 curl http://127.0.0.1:1234/v1/models/YOUR-MODEL-NAME/load-config

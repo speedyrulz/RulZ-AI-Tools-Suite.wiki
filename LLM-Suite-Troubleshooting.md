@@ -16,7 +16,7 @@ Other codes: `0xC000007B` means a DLL of the wrong architecture (32-bit versus 6
 
 ### The engine is "not available"
 
-RulZ couldn't find `llama-server.exe`. Set the folder that contains it in **Settings → Engine** and press **Test**; the card lists every place it looked. See [Building the Engine](Building-the-Engine).
+RulZ couldn't find `llama-server.exe`. Set the folder that contains it in **Settings → Engine** and press **Test**; the card lists every place it looked. See [Building the Engine](LLM-Suite-Building-the-Engine).
 
 ### No GPUs are listed
 
@@ -40,7 +40,7 @@ Your llama.cpp is too old for that model. Update and rebuild llama.cpp, then pre
 
 ### It loads but generates slowly
 
-The estimate probably said **Partly on CPU**. Layers that don't fit in VRAM run on the CPU, which is far slower. Reduce the context or cache size, or pick a smaller model or quantization. See also [speculative decoding](Loading-Models#speculative-decoding) for models that have a draft head.
+The estimate probably said **Partly on CPU**. Layers that don't fit in VRAM run on the CPU, which is far slower. Reduce the context or cache size, or pick a smaller model or quantization. See also [speculative decoding](LLM-Suite-Loading-Models#speculative-decoding) for models that have a draft head.
 
 ### My model isn't in the list
 
@@ -51,7 +51,7 @@ The estimate probably said **Partly on CPU**. Layers that don't fit in VRAM run 
 
 ### A projector or draft head isn't picked up
 
-Sidecar files must be in the **same folder** as the model, and their names must follow the usual pattern (`mmproj…`, `mtp-…`). See [Model Library](Model-Library#sidecar-files).
+Sidecar files must be in the **same folder** as the model, and their names must follow the usual pattern (`mmproj…`, `mtp-…`). See [Model Library](LLM-Suite-Model-Library#sidecar-files).
 
 ## Chat
 
@@ -61,11 +61,11 @@ A message says the model has no vision projector loaded. Use a model with a proj
 
 ### The model forgot the start of a long chat
 
-The context window filled up and **Truncate middle** dropped older messages. Load the model with a larger context, use a [handoff](Chat#handoff-to-a-new-chat), or switch the behaviour to **Stop and show an error** in the chat settings.
+The context window filled up and **Truncate middle** dropped older messages. Load the model with a larger context, use a [handoff](LLM-Suite-Chat#handoff-to-a-new-chat), or switch the behaviour to **Stop and show an error** in the chat settings.
 
 ### "The enabled MCP tools take about … tokens"
 
-The tool descriptions alone use most of the model's context. On the MCP Tools page set **Tool loading** to **On demand** (or **Auto**), disable tools you don't need, or load the model with a larger context. See [MCP Tools](MCP-Tools#tool-loading-modes).
+The tool descriptions alone use most of the model's context. On the MCP Tools page set **Tool loading** to **On demand** (or **Auto**), disable tools you don't need, or load the model with a larger context. See [MCP Tools](LLM-Suite-MCP-Tools#tool-loading-modes).
 
 ## MCP
 
@@ -92,7 +92,7 @@ Another program, often LM Studio's server, is using it. Stop that program or cha
 
 ### A model I loaded disappeared
 
-With **Settings → Models → Unload the previous model when loading another** on (the default), a request that makes the API server load a different model unloads the others first. Turn the setting off to keep several models loaded. Models the server loaded itself are also unloaded after the idle time; see [Local API Server](Local-API-Server#idle-unload).
+With **Settings → Models → Unload the previous model when loading another** on (the default), a request that makes the API server load a different model unloads the others first. Turn the setting off to keep several models loaded. Models the server loaded itself are also unloaded after the idle time; see [Local API Server](LLM-Suite-Local-API-Server#idle-unload).
 
 ### 401 Unauthorized
 
@@ -110,4 +110,4 @@ electron-builder unpacks signing tools that contain symlinks, which Windows only
 
 ## Still stuck?
 
-Press **F12** to open the developer tools and look at the Console, check the model's log from the top bar, and open an [issue](https://github.com/speedyrulz/rulz-llm-suite/issues) with the error text. Remove any API keys and tokens first.
+Press **F12** to open the developer tools and look at the Console, check the model's log from the top bar, and open an [issue](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/issues) with the error text. Remove any API keys and tokens first.

@@ -6,7 +6,7 @@
 
 ## Adding servers
 
-Servers are configured in `mcp.json`, in the same `mcpServers` format LM Studio and Cursor use. Edit it in the panel on the right of the MCP Tools page and press **Save & reconnect** (or Ctrl+S). The file lives in your [data folder](Settings-and-Data#where-your-data-is-stored), so you can also edit it with any editor.
+Servers are configured in `mcp.json`, in the same `mcpServers` format LM Studio and Cursor use. Edit it in the panel on the right of the MCP Tools page and press **Save & reconnect** (or Ctrl+S). The file lives in your [data folder](LLM-Suite-Settings-and-Data#where-your-data-is-stored), so you can also edit it with any editor.
 
 **Add example** inserts a ready-made entry. A server is either a local program (`command`) or a remote one (`url`):
 

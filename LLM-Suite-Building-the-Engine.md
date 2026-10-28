@@ -51,7 +51,7 @@ A program started from Explorer gets a smaller `PATH` than one started from a te
 - the CUDA runtime: `%CUDA_PATH%\bin\x64` and `%CUDA_PATH%\bin`;
 - OpenSSL: `C:\OpenSSL-Win64\bin`, `C:\Program Files\OpenSSL-Win64\bin` and `C:\Program Files\OpenSSL\bin`.
 
-If your DLLs live somewhere else, the simplest fix is to copy them next to `llama-server.exe` (for OpenSSL, `libcrypto-3-x64.dll` and `libssl-3-x64.dll`). If `llama-server` still fails to start with Windows error `0xC0000135`, see [Troubleshooting](Troubleshooting#llama-server-failed-to-start).
+If your DLLs live somewhere else, the simplest fix is to copy them next to `llama-server.exe` (for OpenSSL, `libcrypto-3-x64.dll` and `libssl-3-x64.dll`). If `llama-server` still fails to start with Windows error `0xC0000135`, see [Troubleshooting](LLM-Suite-Troubleshooting#llama-server-failed-to-start).
 
 ## GPU numbering
 
@@ -59,4 +59,4 @@ Child processes get `CUDA_DEVICE_ORDER=PCI_BUS_ID`, so "GPU0" and "GPU1" in RulZ
 
 ## Keeping the engine up to date
 
-New llama.cpp versions add model architectures and speed-ups, and RulZ passes recent flags such as `--spec-type` for [speculative decoding](Loading-Models#speculative-decoding). If a new model fails to load with an "unknown architecture" error, update llama.cpp, rebuild, and press **Test** in **Settings → Engine**.
+New llama.cpp versions add model architectures and speed-ups, and RulZ passes recent flags such as `--spec-type` for [speculative decoding](LLM-Suite-Loading-Models#speculative-decoding). If a new model fails to load with an "unknown architecture" error, update llama.cpp, rebuild, and press **Test** in **Settings → Engine**.

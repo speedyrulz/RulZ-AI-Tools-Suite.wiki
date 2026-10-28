@@ -2,7 +2,7 @@
 
 The **My Models** page (Ctrl+2) lists every GGUF model in your models folder.
 
-![My Models page](https://raw.githubusercontent.com/speedyrulz/rulz-llm-suite/master/docs/screenshots/my-models.png)
+![My Models page](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/apps/rulz-llm-suite/docs/screenshots/my-models.png)
 
 ## How the folder is scanned
 
@@ -20,8 +20,8 @@ Some models come with extra files. RulZ pairs them with the model automatically 
 
 | Sidecar | How it is recognised | What it enables |
 | --- | --- | --- |
-| **Vision projector** | The file's architecture is `clip`, or its name contains `mmproj` | Image input. See [Chat](Chat#attachments). |
-| **Draft head** | The file name starts with `mtp`, `eagle3`, `dflash` or `dspark` (or its architecture ends in `-assistant`) | [Speculative decoding](Loading-Models#speculative-decoding) |
+| **Vision projector** | The file's architecture is `clip`, or its name contains `mmproj` | Image input. See [Chat](LLM-Suite-Chat#attachments). |
+| **Draft head** | The file name starts with `mtp`, `eagle3`, `dflash` or `dspark` (or its architecture ends in `-assistant`) | [Speculative decoding](LLM-Suite-Loading-Models#speculative-decoding) |
 | **Extra shards** | `name-00002-of-00005.gguf` and so on | Joined into one model; only the first shard is listed |
 
 Keep each model, with its own projector and draft head, **in its own folder**. If a folder holds several models, every model in it gets the same sidecar, which only works if they share one.
@@ -32,7 +32,7 @@ A model whose name merely contains "MTP" (for example `Some-Model-MTP-Q4_K_M.ggu
 
 Click a row to open the details panel: architecture, layers, attention heads, experts, sliding window, whether a chat template is included, the sidecar files, and the file path.
 
-At the bottom of the panel you can edit the model's **default load settings** and press **Save as default**. These are used whenever the model is loaded without opening the load panel, for example by a chat or by the [API server](Local-API-Server). **Reset** goes back to the app defaults from **Settings → Default load settings**.
+At the bottom of the panel you can edit the model's **default load settings** and press **Save as default**. These are used whenever the model is loaded without opening the load panel, for example by a chat or by the [API server](LLM-Suite-Local-API-Server). **Reset** goes back to the app defaults from **Settings → Default load settings**.
 
 ## Other actions
 

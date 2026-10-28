@@ -2,7 +2,7 @@
 
 Press **Ctrl+L** to open the model picker. Choose a model on the left, adjust its settings on the right, and click **Load model**.
 
-![The load panel](https://raw.githubusercontent.com/speedyrulz/rulz-llm-suite/master/docs/screenshots/load-model.png)
+![The load panel](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/apps/rulz-llm-suite/docs/screenshots/load-model.png)
 
 The same settings appear in **My Models** (as that model's saved defaults) and in **Settings → Default load settings** (for models without their own).
 
@@ -100,14 +100,14 @@ With speculative decoding on, a box of settings appears below the switch. Anythi
 
 **Remember settings for this model** (bottom of the load panel) saves what you chose as that model's defaults. **Reset** next to it forgets them.
 
-Other apps can change these saved defaults through the [API server](Local-API-Server#load-settings-from-other-apps). RulZ Coding Agent's **Model settings** does this, for example. Changes made there show up here the next time you open the load panel.
+Other apps can change these saved defaults through the [API server](LLM-Suite-Local-API-Server#load-settings-from-other-apps). RulZ Coding Agent's **Model settings** does this, for example. Changes made there show up here the next time you open the load panel.
 
 ## Several models at once
 
 By default, loading a model **unloads the previous one**. Turn that off in **Settings → Models** to keep several loaded; each is a separate process with its own memory. The top bar shows every loaded model with its progress, a log button and an eject button; **Ctrl+E** ejects them all.
 
-The chat sends messages to the model that is **selected** in the top bar. The [API server](Local-API-Server) can use any loaded model, or load one on demand.
+The chat sends messages to the model that is **selected** in the top bar. The [API server](LLM-Suite-Local-API-Server) can use any loaded model, or load one on demand.
 
 ## Load progress and errors
 
-The top bar shows a progress bar based on llama-server's output. If a load fails, an error appears with the most relevant log lines; open the full log with the file icon on that model's chip. See [Troubleshooting](Troubleshooting) for common failures.
+The top bar shows a progress bar based on llama-server's output. If a load fails, an error appears with the most relevant log lines; open the full log with the file icon on that model's chip. See [Troubleshooting](LLM-Suite-Troubleshooting) for common failures.

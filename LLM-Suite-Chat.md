@@ -2,7 +2,7 @@
 
 The Chat page (Ctrl+1) has your chats on the left, the conversation in the middle, and that chat's settings on the right (hide them with **Ctrl+B**).
 
-![Chat](https://raw.githubusercontent.com/speedyrulz/rulz-llm-suite/master/docs/screenshots/chat-dark.png)
+![Chat](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/apps/rulz-llm-suite/docs/screenshots/chat-dark.png)
 
 ## Chats
 
@@ -40,7 +40,7 @@ With **Thinking** set to **Off**, the effort and budget settings are hidden and 
 
 Click the paperclip, drag files onto the window, or paste.
 
-- **Images** (up to 20 MB) are sent to the model **if it was loaded with a vision projector**. Otherwise you get a warning and the images are ignored. See [Model Library](Model-Library#sidecar-files).
+- **Images** (up to 20 MB) are sent to the model **if it was loaded with a vision projector**. Otherwise you get a warning and the images are ignored. See [Model Library](LLM-Suite-Model-Library#sidecar-files).
 - **Text and code files** (up to 2 MB) are inserted into your message as fenced code blocks.
 
 ### Working with messages
@@ -76,7 +76,7 @@ To leave room for the summary, the model's reasoning is switched off while it wr
 | **System prompt** | Instructions the model sees at the start of the chat. |
 | **Sampling** | Temperature, Top K, Top P, Min P, repeat, presence and frequency penalties, max response tokens, seed and stop strings. The reset button restores the defaults from **Settings → New chats**. |
 | **Thinking** | Thinking on or off, reasoning effort, thinking budget and budget message. See [Thinking mode](#thinking-mode). |
-| **Tools (MCP)** | Switch tool use on or off for chats and see what is loaded. See [MCP Tools](MCP-Tools). |
+| **Tools (MCP)** | Switch tool use on or off for chats and see what is loaded. See [MCP Tools](LLM-Suite-MCP-Tools). |
 | **Structured output** | Constrain replies to a JSON schema. The schema must be valid JSON. |
 | **Context** | The overflow behaviour described above. |
 

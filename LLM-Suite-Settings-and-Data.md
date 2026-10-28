@@ -6,24 +6,24 @@ Open it with **Ctrl+5**.
 
 | Section | What it holds |
 | --- | --- |
-| **Engine** | The folder with `llama-server.exe`, a **Test** button, and the detected version and GPUs. See [Building the Engine](Building-the-Engine). |
-| **Models** | The models folder, and whether loading a model **unloads the previous one** (on by default). See [Model Library](Model-Library). |
-| **Default load settings** | Load settings used for models that have none of their own. Press **Save load defaults** to apply. See [Loading Models](Loading-Models). |
-| **New chats** | The default system prompt, sampling values (temperature, top P, top K, min P, repeat penalty) and [thinking settings](Chat#thinking-mode) for new chats, and whether reasoning blocks start expanded. Existing chats keep their own settings. |
+| **Engine** | The folder with `llama-server.exe`, a **Test** button, and the detected version and GPUs. See [Building the Engine](LLM-Suite-Building-the-Engine). |
+| **Models** | The models folder, and whether loading a model **unloads the previous one** (on by default). See [Model Library](LLM-Suite-Model-Library). |
+| **Default load settings** | Load settings used for models that have none of their own. Press **Save load defaults** to apply. See [Loading Models](LLM-Suite-Loading-Models). |
+| **New chats** | The default system prompt, sampling values (temperature, top P, top K, min P, repeat penalty) and [thinking settings](LLM-Suite-Chat#thinking-mode) for new chats, and whether reasoning blocks start expanded. Existing chats keep their own settings. |
 | **Appearance** | **Dark**, **Light** or **System**. The sun/moon button in the top bar switches between dark and light quickly. Also **Minimize to system tray** and **Close to system tray** (both off by default); see [Running in the system tray](#running-in-the-system-tray). |
-| **Keyboard shortcuts** | See [Keyboard Shortcuts](Keyboard-Shortcuts). |
+| **Keyboard shortcuts** | See [Keyboard Shortcuts](LLM-Suite-Keyboard-Shortcuts). |
 | **About** | The app version and a button that opens the data folder. |
 
 Some settings live on the page they belong to rather than here:
 
-- **MCP Tools page** — tool use on or off, tool approval, tool loading mode and budget, shortening old tool results. See [MCP Tools](MCP-Tools).
-- **Developer page** — port, access, API key, idle unload. See [Local API Server](Local-API-Server).
-- **Chat settings panel** — system prompt, sampling, presets, structured output and what to do when the context fills up, for the current chat. See [Chat](Chat).
-- **Load panel and My Models** — per-model load settings. See [Loading Models](Loading-Models).
+- **MCP Tools page** — tool use on or off, tool approval, tool loading mode and budget, shortening old tool results. See [MCP Tools](LLM-Suite-MCP-Tools).
+- **Developer page** — port, access, API key, idle unload. See [Local API Server](LLM-Suite-Local-API-Server).
+- **Chat settings panel** — system prompt, sampling, presets, structured output and what to do when the context fills up, for the current chat. See [Chat](LLM-Suite-Chat).
+- **Load panel and My Models** — per-model load settings. See [Loading Models](LLM-Suite-Loading-Models).
 
 ## Running in the system tray
 
-Two switches under **Settings → Appearance** let the app keep running out of the way, with loaded models and the [Local API Server](Local-API-Server) still working:
+Two switches under **Settings → Appearance** let the app keep running out of the way, with loaded models and the [Local API Server](LLM-Suite-Local-API-Server) still working:
 
 - **Minimize to system tray** — minimizing hides the window from the taskbar and shows a RulZ LLM Suite icon in the notification area (by the clock).
 - **Close to system tray** — the window's close button (**X**) hides the window to the tray instead of quitting.
