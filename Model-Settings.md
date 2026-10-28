@@ -59,7 +59,16 @@ Shown when you have two or more graphics cards.
 
 ### Draft model (MTP)
 
-Shown when the model has a draft head and **Speed up with a draft model** is on.
+Shown when **Speed up with a draft model** is on and the model has a draft, or there are draft files to pick from. The switch's hint says what **Automatic** uses.
+
+**Draft model** (RulZ LLM Suite 0.3.9 or later) picks which draft RulZ uses:
+
+- **Automatic**: what RulZ found with the model. That's its built-in MTP layers if it has them, or else a draft file in the same folder.
+- **Built-in MTP layers**: many Qwen 3.5 and later "MTP" models carry these inside the model file, so no separate file is needed.
+- **A draft file** from anywhere in RulZ's models folder, shown with its folder. This lets other quantizations of the same model share one `mtp-*.gguf`.
+
+The draft must come from the same base model, or it won't load or will only slow things down. **Run the draft on** is hidden for built-in layers, because they run on the model's own weights.
+
 
 | Setting | What it does |
 | --- | --- |

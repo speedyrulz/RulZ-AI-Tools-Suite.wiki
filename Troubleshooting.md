@@ -39,7 +39,8 @@ Saving restarts the model, which would cut off its answer. Wait for the task to 
 ## I don't see the GPU split or draft settings
 
 - The **GPU split** only shows with two or more GPUs.
-- The **draft** settings only show when the model has a draft (MTP) head and **Speed up with a draft model** is on.
+- The **draft** settings only show when **Speed up with a draft model** is on and the model has a draft, or there's a draft file to pick. With RulZ LLM Suite older than 0.3.9, a model whose MTP layers are built into the file shows "This model has no draft (MTP) head". Update RulZ LLM Suite to use them.
+- **Draft model** needs RulZ LLM Suite **0.3.9 or later**.
 - Both need RulZ LLM Suite **0.3.7 or later**.
 
 ## Thinking settings change nothing
