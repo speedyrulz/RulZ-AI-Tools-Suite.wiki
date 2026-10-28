@@ -82,4 +82,4 @@ The line next to the button shows whether the model is loaded and with how much 
 
 ## From the phone
 
-The [Android app](Phone-Access) can change the model and these settings too, because it uses the same settings as this window.
+The [Android app](Phone-Access) can pick the model (its Settings page), and every task it starts uses the model settings saved here. Changing the model settings themselves is only possible on the computer for now.
