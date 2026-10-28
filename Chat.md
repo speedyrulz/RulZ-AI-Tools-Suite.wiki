@@ -23,6 +23,19 @@ Each reply shows its **tokens per second**, the number of generated tokens, the 
 
 Models that "think" before answering show a collapsible **Thinking** block with a running timer; it folds away when the answer starts. **Settings → New chats → Expand reasoning blocks by default** keeps them open.
 
+### Thinking mode
+
+The **Thinking** section of the chat settings panel controls how much a reasoning model thinks. The settings are sent with each message, so changes apply to the next reply without reloading the model.
+
+| Setting | What it does |
+| --- | --- |
+| **Thinking** | **Auto** keeps the model's own behaviour; **On** or **Off** asks the chat template to think or skip thinking (the template's `enable_thinking` switch). |
+| **Reasoning effort** | **Minimal** through **Max**, for models whose template takes an effort level (gpt-oss, for example). **Model's default** sends nothing. |
+| **Thinking budget** | The most tokens the model may spend thinking before it has to answer. Empty = unlimited; 0 skips thinking. |
+| **Budget message** | Shown once a budget is set: text added when the budget runs out, such as "Okay, time to give the answer." |
+
+With **Thinking** set to **Off**, the effort and budget settings are hidden and not sent. Presets save these settings along with sampling, and **Settings → New chats** sets them for new chats. Models that don't support a setting simply ignore it.
+
 ### Attachments
 
 Click the paperclip, drag files onto the window, or paste.
@@ -59,9 +72,10 @@ To leave room for the summary, the model's reasoning is switched off while it wr
 
 | Section | What it holds |
 | --- | --- |
-| **Preset** | Save the chat's system prompt and sampling settings under a name, and apply or delete presets. |
+| **Preset** | Save the chat's system prompt, sampling and thinking settings under a name, and apply or delete presets. |
 | **System prompt** | Instructions the model sees at the start of the chat. |
 | **Sampling** | Temperature, Top K, Top P, Min P, repeat, presence and frequency penalties, max response tokens, seed and stop strings. The reset button restores the defaults from **Settings → New chats**. |
+| **Thinking** | Thinking on or off, reasoning effort, thinking budget and budget message. See [Thinking mode](#thinking-mode). |
 | **Tools (MCP)** | Switch tool use on or off for chats and see what is loaded. See [MCP Tools](MCP-Tools). |
 | **Structured output** | Constrain replies to a JSON schema. The schema must be valid JSON. |
 | **Context** | The overflow behaviour described above. |

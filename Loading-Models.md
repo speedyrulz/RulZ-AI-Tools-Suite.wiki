@@ -12,17 +12,16 @@ The same settings appear in **My Models** (as that model's saved defaults) and i
 | --- | --- |
 | **Context length** | How many tokens the model can see at once. The slider goes up to the model's trained maximum. **Auto (fit)** lets llama.cpp choose what fits in memory. Default: 8K. Longer contexts need more memory for the KV cache. |
 | **GPU offload** | **Auto** fits as many layers as possible into free VRAM; **All layers on GPU** forces everything onto the GPU; **Custom** sets an exact layer count. Layers that don't fit run on the CPU, which is slower. |
-| **GPUs** | **Split across all GPUs**, **Only GPU *n*** (to keep a model on one card), or **Custom split** with per-GPU proportions such as `3,1`. |
+| **GPUs** | **Split across all GPUs (by free memory)**, **Only GPU *n*** (to keep a model on one card), or **Custom split**, which gives each GPU a slider. See [Splitting a model across GPUs](#splitting-a-model-across-gpus). |
 | **Flash attention** | Auto, On or Off. Auto is right for almost everyone. |
 | **K cache / V cache** | The numeric type of the KV cache. `F16` is the default; `Q8_0` roughly halves its memory with little quality loss; lower types save more at a cost. A quantized V cache needs flash attention. |
 | **Vision projector** | Shown when the model has an `mmproj` file. On by default; turn it off to save its memory when you don't need images. |
-| **Speculative decoding** | Shown when the model has a draft head. See below. |
+| **Speculative decoding** | Shown when the model has a draft head, with its own settings. See [Speculative decoding](#speculative-decoding). |
 
 ### Advanced
 
 | Setting | What it does |
 | --- | --- |
-| **Draft tokens per step** | How many tokens the draft head proposes each step (default 2). |
 | **CPU threads** | Empty means automatic. |
 | **Batch size / Micro-batch size** | How many prompt tokens are processed at once. Larger values read long prompts faster and use more memory. |
 | **Parallel slots** | How many requests share the context at once (default 1). |
@@ -43,7 +42,19 @@ Below the settings, an estimate shows what the load is expected to need: the **w
 - **Likely out of memory**
 - **VRAM unknown** — `nvidia-smi` isn't available
 
-The estimate errs on the high side and is a guide, not a guarantee; it never blocks a load. If other programs are using your GPUs, free VRAM is lower than the card's total, and the estimate accounts for that.
+Under the totals, each GPU the model would use gets its own line: its share of the model, the estimated VRAM it needs against the VRAM it has free, and a bar that turns red when that GPU would overflow. **Fits in VRAM** only appears when *every* GPU fits on its own, so a split that overloads a smaller card is flagged even if the cards have enough room in total.
+
+The estimate errs on the high side and is a guide, not a guarantee; it never blocks a load. If other programs are using your GPUs, free VRAM is lower than the card's total, and the estimate accounts for that. When loading a model unloads the previous one, the memory that model is using on each GPU counts as free.
+
+## Splitting a model across GPUs
+
+With more than one GPU, the **GPUs** setting decides where the model goes:
+
+- **Split across all GPUs (by free memory)** — llama.cpp's default: each GPU takes a share in proportion to its free VRAM.
+- **Only GPU *n*** — the whole model on one card.
+- **Custom split** — one slider per GPU, from 0 to 100%. Moving one slider rescales the others so the total always stays at 100%; with two GPUs they simply trade off. A GPU at 0% isn't used. Next to each slider is that GPU's estimated VRAM against its free VRAM, shown in red when it won't fit.
+
+The custom split is passed to llama.cpp as `--tensor-split` and is saved with the model's settings like everything else. The model weights, KV cache and draft head are divided by the shares; each GPU in use also needs a fixed amount for its own working buffers, and the vision projector (if any) goes on the first GPU.
 
 ## Speculative decoding
 
@@ -53,6 +64,19 @@ Some models ship with a small **draft head** file next to them (`mtp-*.gguf` is 
 - **Draft tokens per step** defaults to 2. In testing on a Gemma 4 26B-A4B model with its MTP head, 2 beat llama.cpp's default of 3, with roughly 60 to 70 percent of the drafted tokens accepted and, on a single GPU, around 45 percent more tokens per second.
 - The draft head adds a little VRAM (about 0.2 GB in that case).
 - Your results depend on the model, your GPUs and the kind of text. Compare tokens per second in the chat stats with the switch on and off.
+
+### Draft head settings
+
+With speculative decoding on, a box of settings appears below the switch. Anything left at its default isn't passed to llama.cpp, so its own default applies. The same settings are under **Settings → Default load settings** for models that have a draft head.
+
+| Setting | What it does | llama-server flag |
+| --- | --- | --- |
+| **Draft tokens per step** | Most tokens drafted at once. Default 2; empty uses llama.cpp's 3. | `--spec-draft-n-max` |
+| **Minimum draft tokens** | Skip drafting when fewer tokens would be proposed. Empty = 0. | `--spec-draft-n-min` |
+| **Minimum draft confidence** | Stop a draft early once the draft head's confidence drops below this (0–1). Empty = 0. | `--spec-draft-p-min` |
+| **Draft sampling** | **Greedy** takes the draft head's top pick; **Probabilistic** samples it and checks it by rejection sampling. **Auto** leaves it to llama.cpp. | `--spec-draft-sampling` |
+| **Draft head placement** | **GPU**, **CPU** or **Auto**. CPU frees its VRAM (and removes it from the estimate) but drafts more slowly. | `--spec-draft-ngl` |
+| **Draft K cache / V cache** | Numeric type of the draft head's own KV cache. Default `F16`. | `--spec-draft-type-k` / `-v` |
 
 ## Remember settings
 

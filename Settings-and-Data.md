@@ -9,7 +9,7 @@ Open it with **Ctrl+5**.
 | **Engine** | The folder with `llama-server.exe`, a **Test** button, and the detected version and GPUs. See [Building the Engine](Building-the-Engine). |
 | **Models** | The models folder, and whether loading a model **unloads the previous one** (on by default). See [Model Library](Model-Library). |
 | **Default load settings** | Load settings used for models that have none of their own. Press **Save load defaults** to apply. See [Loading Models](Loading-Models). |
-| **New chats** | The default system prompt and sampling values (temperature, top P, top K, min P, repeat penalty) for new chats, and whether reasoning blocks start expanded. Existing chats keep their own settings. |
+| **New chats** | The default system prompt, sampling values (temperature, top P, top K, min P, repeat penalty) and [thinking settings](Chat#thinking-mode) for new chats, and whether reasoning blocks start expanded. Existing chats keep their own settings. |
 | **Appearance** | **Dark**, **Light** or **System**. The sun/moon button in the top bar switches between dark and light quickly. Also **Minimize to system tray** and **Close to system tray** (both off by default); see [Running in the system tray](#running-in-the-system-tray). |
 | **Keyboard shortcuts** | See [Keyboard Shortcuts](Keyboard-Shortcuts). |
 | **About** | The app version and a button that opens the data folder. |
