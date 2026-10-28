@@ -32,4 +32,4 @@ A small Windows app for cutting **frame-accurate clips** out of videos. Step fra
 - [Source code](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/tree/main/apps/rulz-simple-video-clip-extractor)
 - [Report a problem](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/issues)
 
-The source code is MIT licensed. The RulZ name and logo are not; see the [license section of the README](https://github.com/speedyrulz/rulz-simple-video-clip-extractor#license).
+The source code is MIT licensed. The RulZ name and logo are not; see the [license section of the README](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/blob/main/apps/rulz-simple-video-clip-extractor/README.md#license).
