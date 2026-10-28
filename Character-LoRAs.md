@@ -56,7 +56,8 @@ close. Set both numbers of a kind to 1 for its old scale. Runs saved before thes
 ## 3. Likeness probes
 
 Set **Probe every N steps** (it is off by default). Each probe renders a fixed-seed headshot and full-body image with
-the turbo LoRA (cheap), scores them, smooths the scores and records them. The controller can, each on its own switch:
+the turbo LoRA (cheap), scores them, smooths the scores and records them. The last step is always probed too, so the
+final LoRA has its own score. The controller can, each on its own switch:
 
 - keep `<job>_best.safetensors` at the best smoothed score;
 - keep `<job>_best_face.safetensors` and/or `<job>_best_body.safetensors` at the best smoothed face or body score
