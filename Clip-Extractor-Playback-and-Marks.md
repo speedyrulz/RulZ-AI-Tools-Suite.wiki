@@ -25,7 +25,7 @@ Playback has sound. The speaker button mutes (**M**) and the slider sets the vol
 - Pressing O on the very last frame includes it (Out becomes the end of the video).
 - **Clear** removes both marks.
 
-The In and Out labels say `● K` when a mark sits on a keyframe. When both marks are on keyframes (or at the very start or end of the file) the clip can be exported **losslessly**. See [Exporting](Exporting).
+The In and Out labels say `● K` when a mark sits on a keyframe. When both marks are on keyframes (or at the very start or end of the file) the clip can be exported **losslessly**. See [Exporting](Clip-Extractor-Exporting).
 
 The marked range is shaded dark red on the timeline, with a white IN marker and a red OUT marker.
 
@@ -45,5 +45,5 @@ Rotation, flip, crop and colour matching are all applied to the PNG, so it match
 
 ## See also
 
-- [Fixed-Length Clips](Fixed-Length-Clips) for picking a clip by duration instead of two marks
-- [Keyboard Shortcuts](Keyboard-Shortcuts)
+- [Fixed-Length Clips](Clip-Extractor-Fixed-Length-Clips) for picking a clip by duration instead of two marks
+- [Keyboard Shortcuts](Clip-Extractor-Keyboard-Shortcuts)

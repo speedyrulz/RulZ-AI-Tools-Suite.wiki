@@ -2,10 +2,10 @@
 
 ## Run from source
 
-You need Windows, **Python 3.10 or newer**, and ffmpeg on your PATH (see [Installation](Installation)).
+You need Windows, **Python 3.10 or newer**, and ffmpeg on your PATH (see [Installation](Clip-Extractor-Installation)).
 
 ```
-git clone https://github.com/speedyrulz/rulz-simple-video-clip-extractor.git
+git clone https://github.com/speedyrulz/RulZ-AI-Tools-Suite/tree/main/apps/rulz-simple-video-clip-extractor
 cd rulz-simple-video-clip-extractor
 run.bat
 ```

@@ -51,4 +51,4 @@ Rotate and flip always act on **what you see on screen**, in any order: Rotate a
 
 Rotation and flip reset when you open another video.
 
-See [Exporting](Exporting) for the full picture.
+See [Exporting](Clip-Extractor-Exporting) for the full picture.

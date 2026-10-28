@@ -14,7 +14,7 @@ By default Quick export uses the same settings as Export. Untick **Use the same 
 
 ### Crop & clip
 - The **aspect ratio** the crop box starts locked to.
-- The default **fixed clip length**, in seconds or frames, and which unit is the one exported exactly. See [Fixed-Length Clips](Fixed-Length-Clips).
+- The default **fixed clip length**, in seconds or frames, and which unit is the one exported exactly. See [Fixed-Length Clips](Clip-Extractor-Fixed-Length-Clips).
 
 ### Output
 Save files **next to the source video**, or into a **folder you choose**. This applies to exports and to frame PNGs.
@@ -41,7 +41,7 @@ It leaves your output folder and theme alone.
 
 ## Themes
 
-<img src="https://raw.githubusercontent.com/speedyrulz/rulz-simple-video-clip-extractor/main/docs/screenshots/main-light.png" alt="Light theme" width="520">
+<img src="https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/apps/rulz-simple-video-clip-extractor/docs/screenshots/main-light.png" alt="Light theme" width="520">
 
 The app has a **Dark** look (black and red, the default) and a **Light** look (white and red).
 

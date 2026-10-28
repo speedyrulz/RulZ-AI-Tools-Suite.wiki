@@ -54,10 +54,10 @@ Mark In moves the clip to start at the current frame; Mark Out moves it to end j
 
 ## Exporting and lossless
 
-Export and Quick export use the selection. Lossless is still offered when both ends happen to land on keyframes and no crop, flip or colour match is active; otherwise the clip is re-encoded. Crop works at the same time. See [Exporting](Exporting).
+Export and Quick export use the selection. Lossless is still offered when both ends happen to land on keyframes and no crop, flip or colour match is active; otherwise the clip is re-encoded. Crop works at the same time. See [Exporting](Clip-Extractor-Exporting).
 
 Turning fixed length off restores your In/Out marks.
 
 ## Defaults
 
-The starting length and unit are set in *Settings > Preferences > Crop & clip*. See [Preferences and Themes](Preferences-and-Themes).
+The starting length and unit are set in *Settings > Preferences > Crop & clip*. See [Preferences and Themes](Clip-Extractor-Preferences-and-Themes).

@@ -8,7 +8,7 @@ The app needs `ffmpeg` and `ffprobe` on your PATH. Install them with:
 winget install Gyan.FFmpeg
 ```
 
-Then open a **new** terminal (or sign out and back in) and check `ffmpeg -version` works. Then start the app again. See [Installation](Installation).
+Then open a **new** terminal (or sign out and back in) and check `ffmpeg -version` works. Then start the app again. See [Installation](Clip-Extractor-Installation).
 
 ## Windows warns about an unknown publisher
 
@@ -24,7 +24,7 @@ The error window shows the exact ffmpeg command and its log. Common causes:
 
 ## Lossless is greyed out
 
-The dialog says why. Lossless needs both marks on keyframes, and no crop, scale, flip or colour match. Move the marks with **Shift+Left / Shift+Right** to land on keyframes, or choose NVENC. See [Exporting](Exporting).
+The dialog says why. Lossless needs both marks on keyframes, and no crop, scale, flip or colour match. Move the marks with **Shift+Left / Shift+Right** to land on keyframes, or choose NVENC. See [Exporting](Clip-Extractor-Exporting).
 
 ## The keyboard shortcuts stopped working
 
@@ -58,12 +58,12 @@ Rotate it with **R**. Phone videos with their own rotation flag normally show up
 - Keep "Use only skin-coloured pixels" ticked, so hair and background do not skew it.
 - Lower **Strength**, or untick **Match contrast**.
 
-See [Colour Matching](Colour-Matching).
+See [Colour Matching](Clip-Extractor-Colour-Matching).
 
 ## Reset everything
 
-Delete the registry key `HKEY_CURRENT_USER\Software\SimpleCut`. See [Preferences and Themes](Preferences-and-Themes#where-settings-are-stored).
+Delete the registry key `HKEY_CURRENT_USER\Software\SimpleCut`. See [Preferences and Themes](Clip-Extractor-Preferences-and-Themes#where-settings-are-stored).
 
 ## Still stuck?
 
-[Open an issue](https://github.com/speedyrulz/rulz-simple-video-clip-extractor/issues) and include your Windows version, the video's format (codec and container), and what the error window said.
+[Open an issue](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/issues) and include your Windows version, the video's format (codec and container), and what the error window said.

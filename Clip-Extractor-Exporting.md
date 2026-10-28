@@ -1,6 +1,6 @@
 # Exporting
 
-<img src="https://raw.githubusercontent.com/speedyrulz/rulz-simple-video-clip-extractor/main/docs/screenshots/export-dialog.png" alt="Export dialog" width="520">
+<img src="https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/apps/rulz-simple-video-clip-extractor/docs/screenshots/export-dialog.png" alt="Export dialog" width="520">
 
 There are two ways to export a clip: the **Export dialog** (Ctrl+E) where you choose options, and **Quick export** (Ctrl+Shift+E) which uses your saved defaults with no dialog.
 
@@ -53,7 +53,7 @@ NVENC exports write a keyframe every second, so the clips are easy to step throu
 - Applies the current rotation, flip, crop, scale and colour match.
 - Shows progress and a **Cancel** button in the status bar. Cancelling removes the partial file.
 
-Quick export can have its own settings, separate from the Export dialog, and can be told to cut losslessly when the clip qualifies. See [Preferences and Themes](Preferences-and-Themes).
+Quick export can have its own settings, separate from the Export dialog, and can be told to cut losslessly when the clip qualifies. See [Preferences and Themes](Clip-Extractor-Preferences-and-Themes).
 
 ## Where files go and how they are named
 
@@ -74,6 +74,6 @@ Audio packets do not line up exactly with video keyframes, so a lossless clip ma
 
 ## See also
 
-- [Crop, Rotate and Flip](Crop-Rotate-and-Flip)
-- [Colour Matching](Colour-Matching)
-- [Troubleshooting](Troubleshooting) if an export fails or a player shows the wrong length
+- [Crop, Rotate and Flip](Clip-Extractor-Crop-Rotate-and-Flip)
+- [Colour Matching](Clip-Extractor-Colour-Matching)
+- [Troubleshooting](Clip-Extractor-Troubleshooting) if an export fails or a player shows the wrong length

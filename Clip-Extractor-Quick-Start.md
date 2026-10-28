@@ -33,6 +33,6 @@ The finished file is saved next to the source video unless you picked an output 
 
 ## Next steps
 
-- Want every clip the same length? See [Fixed-Length Clips](Fixed-Length-Clips).
-- Want to know why Lossless is sometimes greyed out? See [Exporting](Exporting).
-- All the keys: [Keyboard Shortcuts](Keyboard-Shortcuts).
+- Want every clip the same length? See [Fixed-Length Clips](Clip-Extractor-Fixed-Length-Clips).
+- Want to know why Lossless is sometimes greyed out? See [Exporting](Clip-Extractor-Exporting).
+- All the keys: [Keyboard Shortcuts](Clip-Extractor-Keyboard-Shortcuts).

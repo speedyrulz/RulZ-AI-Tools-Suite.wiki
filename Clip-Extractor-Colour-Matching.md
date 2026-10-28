@@ -1,6 +1,6 @@
 # Colour Matching
 
-<img src="https://raw.githubusercontent.com/speedyrulz/rulz-simple-video-clip-extractor/main/docs/screenshots/colour-match.png" alt="Colour match dialog" width="800">
+<img src="https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/apps/rulz-simple-video-clip-extractor/docs/screenshots/colour-match.png" alt="Colour match dialog" width="800">
 
 Fix a video with the wrong colour balance or lighting by matching a person's **skin tone** to a **reference photo** of the same person.
 
@@ -45,4 +45,4 @@ It does not relight a face: a shadow across the cheek stays a shadow. It also as
 
 The repository includes `samples/skin_cast.mp4`, a deliberately blue, under-exposed video, and `samples/skin_reference.png`, the same scene with correct colour. Open the video, match it to the photo, and the original skin tone comes back.
 
-See [Exporting](Exporting) and [Playback and Marks](Playback-and-Marks).
+See [Exporting](Clip-Extractor-Exporting) and [Playback and Marks](Clip-Extractor-Playback-and-Marks).
