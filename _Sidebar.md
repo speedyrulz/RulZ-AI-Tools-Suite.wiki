@@ -4,3 +4,166 @@
 - [Installing and Updating Apps](Installing-and-Updating-Apps)
 - [Prerequisites](Prerequisites)
 - [Settings and Launcher Updates](Settings-and-Launcher-Updates)
+
+**The apps**
+
+<details>
+<summary>RulzTrainer</summary>
+
+- [[Overview|RulzTrainer]]
+- [Getting started](RulzTrainer-Getting-started)
+- [Models and memory](RulzTrainer-Models-and-memory)
+- [Character LoRAs](RulzTrainer-Character-LoRAs)
+- [Previous runs](RulzTrainer-Previous-runs)
+- [Dataset tools](RulzTrainer-Dataset-tools)
+- [Training options](RulzTrainer-Training-options)
+- [ComfyUI](RulzTrainer-ComfyUI)
+- [Cloud and remote](RulzTrainer-Cloud-and-remote)
+- [Troubleshooting](RulzTrainer-Troubleshooting)
+
+[README (full reference)](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/blob/main/apps/RulzTrainer/README.md#readme)
+[Releases](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/releases)
+
+</details>
+
+<details>
+<summary>Rulz Training Captioner</summary>
+
+- [[Overview|Training-Captioner]]
+
+**Getting started**
+- [Installation](Training-Captioner-Installation)
+- [Quick Start](Training-Captioner-Quick-Start)
+
+**Using the app**
+- [Using the Grid](Training-Captioner-Using-the-Grid)
+- [Prompts](Training-Captioner-Prompts)
+
+**Models and GPUs**
+- [Models and Backends](Training-Captioner-Models-and-Backends)
+- [Multi-GPU](Training-Captioner-Multi-GPU)
+
+**Reference**
+- [Settings Reference](Training-Captioner-Settings-Reference)
+- [Troubleshooting](Training-Captioner-Troubleshooting)
+
+[GitHub repository](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/tree/main/apps/Rulz-Training-Captioner)
+
+</details>
+
+<details>
+<summary>RulZ LLM Suite</summary>
+
+- [[Overview|LLM-Suite]]
+
+**Using the app**
+- [Getting Started](LLM-Suite-Getting-Started)
+- [Building the Engine](LLM-Suite-Building-the-Engine)
+- [Model Library](LLM-Suite-Model-Library)
+- [Loading Models](LLM-Suite-Loading-Models)
+- [Chat](LLM-Suite-Chat)
+- [MCP Tools](LLM-Suite-MCP-Tools)
+- [Local API Server](LLM-Suite-Local-API-Server)
+
+**Reference**
+- [Keyboard Shortcuts](LLM-Suite-Keyboard-Shortcuts)
+- [Settings and Data](LLM-Suite-Settings-and-Data)
+- [Troubleshooting](LLM-Suite-Troubleshooting)
+
+**Contributing**
+- [Development](LLM-Suite-Development)
+
+---
+[Releases](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/releases) · [Issues](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/issues) · [Source](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/tree/main/apps/rulz-llm-suite)
+
+</details>
+
+<details>
+<summary>RulZ Coding Agent</summary>
+
+- [[Overview|Coding-Agent]]
+
+**Using the app**
+- [Getting Started](Coding-Agent-Getting-Started)
+- [Projects and Tasks](Coding-Agent-Projects-and-Tasks)
+- [Approvals and Safety](Coding-Agent-Approvals-and-Safety)
+- [Model Settings](Coding-Agent-Model-Settings)
+- [Run and Share](Coding-Agent-Run-and-Share)
+- [Notes and Instructions](Coding-Agent-Notes-and-Instructions)
+- [Extra Tools (MCP)](Coding-Agent-Extra-Tools-MCP)
+- [Phone Access](Coding-Agent-Phone-Access)
+
+**Reference**
+- [How It Works](Coding-Agent-How-It-Works)
+- [Troubleshooting](Coding-Agent-Troubleshooting)
+
+**Contributing**
+- [Development](Coding-Agent-Development)
+
+---
+[Releases](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/releases) · [Issues](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/issues) · [Source](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/tree/main/apps/rulz-coding-agent)
+
+</details>
+
+<details>
+<summary>RulZ Image Organizer</summary>
+
+- [[Overview|Image-Organizer]]
+
+**Using RulZ**
+- [[Getting Started|Image-Organizer-Getting-Started]]
+- [[Library and Scanning|Image-Organizer-Library-and-Scanning]]
+- [[People and Corrections|Image-Organizer-People-and-Corrections]]
+- [[Search and Filters|Image-Organizer-Search-and-Filters]]
+- [[Photo Viewer|Image-Organizer-Photo-Viewer]]
+- [[Appearance|Image-Organizer-Appearance]]
+
+**More**
+- [[FAQ and Troubleshooting|Image-Organizer-FAQ-and-Troubleshooting]]
+- [[How It Works|Image-Organizer-How-It-Works]]
+- [[Credits|Image-Organizer-Credits]]
+
+</details>
+
+<details>
+<summary>RulZ Image Tournament</summary>
+
+- [[Overview|Image-Tournament]]
+
+**Using the app**
+- [Getting Started](Image-Tournament-Getting-Started)
+- [How the Tournament Works](Image-Tournament-How-the-Tournament-Works)
+- [Comparing Images](Image-Tournament-Comparing-Images)
+- [Controls and Shortcuts](Image-Tournament-Controls-and-Shortcuts)
+- [Options and Settings](Image-Tournament-Options-and-Settings)
+- [Supported Formats](Image-Tournament-Supported-Formats)
+- [Troubleshooting and FAQ](Image-Tournament-Troubleshooting-and-FAQ)
+
+**Developers**
+- [Building from Source](Image-Tournament-Building-from-Source)
+
+</details>
+
+<details>
+<summary>RulZ Simple Video Clip Extractor</summary>
+
+- [[Overview|Clip-Extractor]]
+
+**Getting started**
+- [Installation](Clip-Extractor-Installation)
+- [Quick Start](Clip-Extractor-Quick-Start)
+- [Keyboard Shortcuts](Clip-Extractor-Keyboard-Shortcuts)
+
+**User guide**
+- [Playback and Marks](Clip-Extractor-Playback-and-Marks)
+- [Fixed-Length Clips](Clip-Extractor-Fixed-Length-Clips)
+- [Exporting](Clip-Extractor-Exporting)
+- [Crop, Rotate and Flip](Clip-Extractor-Crop-Rotate-and-Flip)
+- [Colour Matching](Clip-Extractor-Colour-Matching)
+- [Preferences and Themes](Clip-Extractor-Preferences-and-Themes)
+
+**Help**
+- [Troubleshooting](Clip-Extractor-Troubleshooting)
+- [Building from Source](Clip-Extractor-Building-from-Source)
+
+</details>

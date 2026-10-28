@@ -16,15 +16,17 @@ launcher keeps itself up to date (see [Settings and Launcher Updates](Settings-a
 
 ## The apps
 
-| App | Category | What it does |
+| App (guide) | Category | What it does |
 | --- | --- | --- |
-| [RulzTrainer](https://github.com/speedyrulz/RulzTrainer) | AI Training | LoRA trainer for MOSS-Image, FIBO 2.0 and Krea 2, with a guided WebUI |
-| [Rulz Training Captioner](https://github.com/speedyrulz/Rulz-Training-Captioner) | AI Training | Captions image datasets with a local vision LLM |
-| [RulZ LLM Suite](https://github.com/speedyrulz/rulz-llm-suite) | LLM | Local LLMs with llama.cpp: models, chat, MCP tools, API server |
-| [RulZ Coding Agent](https://github.com/speedyrulz/rulz-coding-agent) | LLM | Describe an app in plain English and a local model builds it |
-| [RulZ Image Organizer](https://github.com/speedyrulz/RulZ-Image-Organizer) | Photos | Offline face grouping and search for your photo library |
-| [RulZ Image Tournament](https://github.com/speedyrulz/RulZ-Image-Tournament) | Photos | Finds your favorite image, two at a time |
-| [RulZ Simple Video Clip Extractor](https://github.com/speedyrulz/rulz-simple-video-clip-extractor) | Video | Frame-accurate clips with lossless cuts and NVENC export |
+| [RulzTrainer](RulzTrainer) | AI Training | LoRA trainer for MOSS-Image, FIBO 2.0 and Krea 2, with a guided WebUI |
+| [Rulz Training Captioner](Training-Captioner) | AI Training | Captions image datasets with a local vision LLM |
+| [RulZ LLM Suite](LLM-Suite) | LLM | Local LLMs with llama.cpp: models, chat, MCP tools, API server |
+| [RulZ Coding Agent](Coding-Agent) | LLM | Describe an app in plain English and a local model builds it |
+| [RulZ Image Organizer](Image-Organizer) | Photos | Offline face grouping and search for your photo library |
+| [RulZ Image Tournament](Image-Tournament) | Photos | Finds your favorite image, two at a time |
+| [RulZ Simple Video Clip Extractor](Clip-Extractor) | Video | Frame-accurate clips with lossless cuts and NVENC export |
+
+Every app's source is in [apps/](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/tree/main/apps) in this repository, and its downloads are on the [Releases page](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/releases) (tagged with the app's name).
 
 ## Pages
 
