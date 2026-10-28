@@ -1,6 +1,6 @@
 # Phone Access
 
-With [RulZ Coding Agent for Android](https://github.com/speedyrulz/rulz-coding-agent-android), you can watch and control your projects from your phone: give it tasks, answer approvals, follow the steps and changed files, run your app, and undo. Everything still runs on the computer.
+With [RulZ Coding Agent for Android](https://github.com/speedyrulz/rulz-coding-agent-android), you can watch and control your projects from your phone: give it tasks, answer approvals, follow the steps and changed files, run your app, and undo. Since 0.3.0 it can also switch models and change [Model Settings](Model-Settings). Everything still runs on the computer.
 
 ## Setup
 

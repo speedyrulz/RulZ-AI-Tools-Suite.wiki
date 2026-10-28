@@ -82,4 +82,4 @@ The line next to the button shows whether the model is loaded and with how much 
 
 ## From the phone
 
-The [Android app](Phone-Access) can pick the model (its Settings page), and every task it starts uses the model settings saved here. Changing the model settings themselves is only possible on the computer for now.
+Since [RulZ Coding Agent for Android](Phone-Access) 0.3.0, the phone has the same Model settings (**Settings → AI model → Model settings**), and tapping the model under the project name opens a quick switch. Changes made there are saved on the computer, so both stay in sync. Older phone versions can only pick the model; their tasks still use the settings saved here.
