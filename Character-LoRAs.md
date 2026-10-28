@@ -36,6 +36,18 @@ from the neck to mid-thigh or lower (three-quarter and full-length shots; vary t
   skin and clothing count. A portrait with no hips in the frame gets no body score. The `proportions` option compares
   skeleton ratios from MediaPipe, optionally with SAM 3 silhouettes (SAM 3 is gated on Hugging Face: accept its
   license and log in, or it falls back to MediaPipe).
+- **Body, pose-independent** (`skeleton3d`, `smplx`): build rather than look, so clothing, skin and nudity don't
+  count. *proportions 3D* takes bone-length ratios from MediaPipe's 3D landmarks (a bent leg is still the same leg)
+  and silhouette widths only where the person stands upright facing the camera. *SMPL-X body shape* fits the SMPL-X
+  body model with [NLF](https://github.com/isarandi/nlf) and measures it in its T-pose: bust, waist, hip and thigh
+  girths and limb lengths over the height, and waist / hip. It needs pictures down to the knees and NLF's model,
+  downloaded by hand because of its noncommercial license: put `nlf_l_multi_0.3.2.patch6.torchscript` (550 MB, from
+  the v0.3.2 release) in `models/nlf/`. Both compare against the references' own spread: a measurement that varies
+  between your photos counts for little.
+  Tested on one woman's photos and 32 runs: the 2D `proportions` scored a stranger *above* her own photos, the 3D
+  skeleton put a stranger at her level (adults' bone ratios differ less than the estimates' noise), and SMPL-X
+  separated them (a stranger 32, her photos 68) and rose about 16 points with training, mostly from the waist, bust,
+  hip and thigh girths. For build, use SMPL-X with a few full-length photos among the body references.
 
 Raw, the two live on different scales, so the likeness scale is **normalized**: **0 = what a stranger scores** (the
 step-0 probe of the base model without your LoRA) and **100 = what a typical reference scores against the others**,
