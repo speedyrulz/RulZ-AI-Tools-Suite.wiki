@@ -36,6 +36,16 @@ Saving restarts the model, which would cut off its answer. Wait for the task to 
 - In [How it writes](Model-Settings#how-it-writes), try **Back to recommended**. A very low temperature can make some models loop.
 - Qwen3-Coder gives the best results.
 
+## I don't see the GPU split or draft settings
+
+- The **GPU split** only shows with two or more GPUs.
+- The **draft** settings only show when the model has a draft (MTP) head and **Speed up with a draft model** is on.
+- Both need RulZ LLM Suite **0.3.7 or later**.
+
+## Thinking settings change nothing
+
+The model's chat template must support thinking. Coder models such as Qwen3-Coder don't think, so these settings have no effect on them.
+
 ## The phone can't connect
 
 See [Phone Access](Phone-Access). Make sure Tailscale is connected on both devices and that Windows was allowed to let the app use your networks.

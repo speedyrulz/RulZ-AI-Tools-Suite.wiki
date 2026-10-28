@@ -11,14 +11,15 @@ Everything runs on your computer. [RulZ LLM Suite](https://github.com/speedyrulz
 - [Getting Started](Getting-Started): install, connect to RulZ LLM Suite, and make your first project.
 - [Projects and Tasks](Projects-and-Tasks): the conversation, steps, changed files, Undo and History.
 - [Approvals and Safety](Approvals-and-Safety): what the agent asks before doing, and what it never does.
-- [Model Settings](Model-Settings): switch models and tune how the model writes and loads (new in 0.7.0).
+- [Model Settings](Model-Settings): switch models, and tune how the model writes, thinks and loads.
 - [Phone Access](Phone-Access): control your projects from the Android app.
 
 ## What's new
 
 | Version | Highlights |
 | --- | --- |
-| **0.7.0** | Model quick switch in the top bar; **Settings → Model settings** for generation and load settings ([Model Settings](Model-Settings)). Load settings need RulZ LLM Suite 0.3.5 or later. |
+| **0.8.0** | Thinking settings (on/off, reasoning effort, budget), GPU split with a slider per GPU, draft (MTP) tuning and a live memory estimate in [Model Settings](Model-Settings). The new load controls need RulZ LLM Suite 0.3.7 or later. |
+| 0.7.0 | Model quick switch in the top bar; **Settings → Model settings** for generation and load settings ([Model Settings](Model-Settings)). Load settings need RulZ LLM Suite 0.3.5 or later. |
 | 0.6.0 | [Phone access](Phone-Access) over Tailscale for RulZ Coding Agent for Android. |
 | 0.5.0 | [Extra tools](Extra-Tools-MCP): tool servers (MCP) set up in RulZ LLM Suite, such as REA. |
 | 0.4.0 | Memory meter, project [Notes](Notes-and-Instructions), instructions for every project, and [Share my app](Run-and-Share). |
