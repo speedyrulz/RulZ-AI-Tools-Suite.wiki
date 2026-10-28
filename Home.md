@@ -5,8 +5,8 @@ keep it updated, and launch it, all from one window.
 
 ![The launcher's home page](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/docs/screenshots/home-dark.png)
 
-**Latest version: 1.4.0.** It adds [Update all](Installing-and-Updating-Apps#update-all), which updates every
-installed app that has a newer release in one click.
+**Latest version: 1.5.0.** Every app now lives in this repository: its source in `apps/`, its downloads on this
+repository's Releases page and its guide in this wiki. Apps you already have keep updating as before.
 
 ## Get it
 
