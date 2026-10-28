@@ -75,12 +75,12 @@ Since **0.3.5**, other programs can read and change a model's saved load setting
 curl http://127.0.0.1:1234/v1/models/YOUR-MODEL-NAME/load-config
 ```
 
-The reply has `config` (the settings below), `custom` (`false` while the model still uses **Settings → Default load settings**), `max_context_length`, `state` and, when loaded, `loaded_config` and `loaded_context_length`.
+The reply has `config` (the settings below), `custom` (`false` while the model still uses **Settings → Default load settings**), `max_context_length`, `state` and, when loaded, `loaded_config` and `loaded_context_length`. Since **0.3.7** it also has `gpus` (index, name, used and total MiB), `has_draft` (whether the model has a draft head) and `estimate` (the same memory estimate as the load panel, including the per-GPU breakdown).
 
 To change them, `POST` the fields you want; the rest stay as they are:
 
 ```
-curl http://127.0.0.1:1234/v1/models/YOUR-MODEL-NAME/load-config   -H "Content-Type: application/json"   -d '{"config":{"contextLength":32768,"gpuLayers":"all","cacheTypeK":"q8_0","cacheTypeV":"q8_0"},"reload":true}'
+curl http://127.0.0.1:1234/v1/models/YOUR-MODEL-NAME/load-config -H "Content-Type: application/json" -d '{"config":{"contextLength":32768,"gpuLayers":"all","cacheTypeK":"q8_0","cacheTypeV":"q8_0"},"reload":true}'
 ```
 
 | Field | Values |
@@ -91,8 +91,17 @@ curl http://127.0.0.1:1234/v1/models/YOUR-MODEL-NAME/load-config   -H "Content-T
 | `cacheTypeK`, `cacheTypeV` | `f16`, `bf16`, `f32`, `q8_0`, `q5_1`, `q5_0`, `q4_1`, `q4_0`, `iq4_nl` |
 | `parallel` | 1 to 64 |
 | `useDraft` | `true` / `false` |
+| `splitMode` (0.3.7+) | `"auto"`, `"single"`, `"custom"` |
+| `mainGpu` (0.3.7+) | GPU index used with `"single"` |
+| `tensorSplit` (0.3.7+) | proportions per GPU for `"custom"`, numbers and commas only, e.g. `"60,40"` |
+| `draftTokens`, `draftMinTokens` (0.3.7+) | 1 to 64 and 0 to 64, or `null` for llama.cpp's default |
+| `draftPMin` (0.3.7+) | 0 to 1, or `null` |
+| `draftSampling` (0.3.7+) | `"auto"`, `"greedy"`, `"probabilistic"` |
+| `draftGpu` (0.3.7+) | `"auto"`, `"gpu"`, `"cpu"` |
+| `draftCacheTypeK`, `draftCacheTypeV` (0.3.7+) | the KV cache types above |
 
 - If the model is loaded, it **restarts** with the new settings. Send `"reload": false` to only save them for next time. While it restarts, requests for it wait for the load as usual.
+- `"dry_run": true` (0.3.7+) saves nothing and restarts nothing: the reply shows the changed settings with their memory estimate, so a form can show whether they fit while you edit.
 - Bad values and any other fields are refused with `400`. File paths (chat template) and extra llama-server arguments can only be changed in the app, because the server may be reachable from your network.
 - The API key setting applies here like everywhere else.
 
