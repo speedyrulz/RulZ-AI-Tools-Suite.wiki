@@ -31,7 +31,8 @@ A LoRA / LoKr trainer with a WebUI for **Krea 2**, **MOSS-Image**, **Bria FIBO 2
 - **Run history**: every run's likeness scores are kept, and any number of runs can be overlaid on the Previous Runs
   tab to compare them.
 - **Configuration races**: train several setups in one run and let the probes pick the winner, one contender per GPU
-  if you have two.
+  if you have two, or run them as a relay where every racer continues from each round's winner (the best of
+  several seeds at every probe).
 - **LoRA Isolation**: keeps your character's look off everyone else in a picture.
 - **A dataset page** to upload, caption, find face and body outliers and move them out without deleting anything.
 - **Small cards**: int8 / nvfp4 weights, block swap, selective checkpointing, two-GPU data parallel or model split.

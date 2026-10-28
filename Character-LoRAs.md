@@ -165,6 +165,24 @@ A race row may also set its own **seed** (`seed=7`): that contender starts from 
 image order and noise. Rows that differ only in seed are seed twins, the ingredients of a seed soup. Self-training can
 differ per racer too (`selftrain=true`, its round at that racer's own steps), but not with one racer per GPU.
 
+### The relay: keep the best seed at every probe
+
+Instead of training whole runs on different seeds and comparing them afterwards, a **relay** (`race_follow`) keeps
+the best seed as it goes. Turn on **Relay: everyone continues from the round's winner** (or press **Add seed racers**
+with seeds such as `1-4`: one racer per seed, relay on). Then:
+
+1. Every racer trains until the next probe with its own seed (its own image order and noise) and is probed.
+2. The racer with the highest smoothed score wins the round.
+3. Every other racer takes over the winner's LoRA: its weights, optimizer state, weight average and likeness history.
+   It keeps its own settings and seed, so the next round tries a few different paths from the best LoRA so far.
+4. After the last round, that round's winner is the run's LoRA (`<job>.safetensors`). The others are kept as
+   `<job>_<name>_final.safetensors`, and the best checkpoint any of them reached is `<job>_best.safetensors`.
+
+Nobody is dropped, so every racer trains all the steps: 4 seeds cost 4 runs' steps. Racers can also differ in other
+settings (learning rate, LoRA+, timesteps...), but not in the LoRA's shape (rank, alpha, layers, adapter type), and
+the relay does not run with one racer per GPU. Probe scores are a little noisy, so part of each round's pick is luck;
+more seeds per probe make it steadier. The Monitor's race table shows which racer led the last round.
+
 ## 4b. Seed soup
 
 Two or three trainings of the same person each learn the likeness plus some quirks of their own. The **Seed soup**
