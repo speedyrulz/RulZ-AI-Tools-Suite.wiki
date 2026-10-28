@@ -1,0 +1,37 @@
+# RulZ Image Organizer
+
+**RulZ Image Organizer** is a free Windows app that works like the People view in Google Photos. Point it at your photo folders and it finds every face, groups the same person together, and lets you search by who is in a photo, their **expression**, which way they're **facing**, and their **pose**.
+
+Everything runs on your own PC. Your photos and face data never leave your computer, and your files are never moved, renamed or changed.
+
+![People page with named and unnamed groups](images/image-organizer/people-dark.jpg)
+
+## Start here
+
+| I want to... | Read |
+| --- | --- |
+| Install the app and add my photos | [[Getting Started|Image-Organizer-Getting-Started]] |
+| Understand scanning and my folders | [[Library and Scanning|Image-Organizer-Library-and-Scanning]] |
+| Name people, merge groups, fix mistakes | [[People and Corrections|Image-Organizer-People-and-Corrections]] |
+| Find photos by person, smile, direction or pose | [[Search and Filters|Image-Organizer-Search-and-Filters]] |
+| Use the full-size viewer, tag a missed face | [[Photo Viewer|Image-Organizer-Photo-Viewer]] |
+| Switch between dark and light | [[Appearance|Image-Organizer-Appearance]] |
+| Fix a problem or answer a question | [[FAQ and Troubleshooting|Image-Organizer-FAQ-and-Troubleshooting]] |
+| Build it from source, or see how it works | [[How It Works|Image-Organizer-How-It-Works]] |
+
+## Highlights
+
+- **Automatic people groups** that you name, merge and correct. Your corrections are never undone by later scans.
+- **Search like you talk:** `Mom smiling, Dad`, `facing left`, `standing`.
+- **Handles big libraries:** tens of thousands of photos, with thumbnails cached on disk.
+- **Formats:** JPG, PNG, WebP, BMP, GIF, TIFF and HEIC (iPhone).
+- **Dark (black and red) or light**, remembered between runs.
+- **Open source** under the MIT License.
+
+## Links
+
+- [Download the latest release](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/releases)
+- [Source code](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/tree/main/apps/RulZ-Image-Organizer)
+- [Report a problem](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/issues)
+
+<sub>The screenshots in this wiki use public-domain NASA photographs. See [[Credits|Image-Organizer-Credits]].</sub>
