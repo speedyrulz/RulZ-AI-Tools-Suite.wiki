@@ -21,7 +21,7 @@ Each reply shows its **tokens per second**, the number of generated tokens, the 
 
 ### Reasoning
 
-Models that "think" before answering show a collapsible **Thinking** block with a running timer; it folds away when the answer starts. **Settings → New chats → Expand reasoning blocks by default** keeps them open.
+Models that "think" before answering show a collapsible **Thinking** block with a running timer; it folds away when the answer starts. **Settings → New chats → Expand reasoning blocks by default** keeps them open, including in chats you open later. **Keep reasoning open after the answer** (since 0.4.0) only stops a block from folding when the answer starts, so older replies still open folded. Either way you can fold a block by clicking it.
 
 ### Thinking mode
 

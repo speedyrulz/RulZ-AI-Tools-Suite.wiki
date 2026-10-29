@@ -35,6 +35,8 @@ For models that can reason before answering, such as Qwen3 or Gemma 4. Coder mod
 
 **Off** wins over the effort and the budget. These are sent the same way RulZ LLM Suite's chat sends them. To see what the model thought, open the **Thinking** box above its reply ([Projects and Tasks](Coding-Agent-Projects-and-Tasks#thinking)).
 
+Whether that box stays open after the answer starts is not a per-model setting: it's the **Keep thinking open after the answer** switch near the top of **Settings** (since 0.11.0), and it applies to every model.
+
 **Recommended values:** Qwen3-Coder models use Qwen's published settings (temperature 0.7, top P 0.8, top K 20, repeat penalty 1.05). Other models use RulZ LLM Suite's defaults. **Back to recommended** clears your values for that model. Changes apply from the agent's next step. (Summaries of older conversation keep a fixed low temperature.)
 
 ## How it loads

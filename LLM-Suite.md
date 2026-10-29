@@ -17,6 +17,12 @@ RulZ LLM Suite is a Windows desktop app for running large language models on you
 - **Use tools through MCP** — connect MCP servers, approve each call, and let the model load only the tools it needs from large servers. → [MCP Tools](LLM-Suite-MCP-Tools)
 - **Serve a local API** — OpenAI- and Anthropic-compatible endpoints that load models on request and unload them when idle. → [Local API Server](LLM-Suite-Local-API-Server)
 
+## What's new
+
+| Version | Highlights |
+| --- | --- |
+| **0.4.0** | New setting **Settings → New chats → Keep reasoning open after the answer**: the [reasoning block](LLM-Suite-Chat#reasoning) stays open once the answer starts instead of folding away. Off by default. |
+
 ## Start here
 
 1. [Getting Started](LLM-Suite-Getting-Started) — install the app and load your first model.

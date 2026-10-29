@@ -28,7 +28,7 @@ The time saved is an estimate. Until the Coding Agent has seen this model write 
 Models that reason before they answer (such as Qwen3, Gemma 4, gpt-oss or DeepSeek-R1) get a **Thinking…** box above each of their replies in the conversation:
 
 - It **opens and fills in live** while the model thinks, so you can follow its reasoning as it works.
-- It **folds away** once the model starts answering (or moves straight on to a step), and then reads **Thought process**.
+- It **folds away** once the model starts answering (or moves straight on to a step), and then reads **Thought process**. To leave it open instead, turn on **Settings → Keep thinking open after the answer** (since 0.11.0); you can still fold it by hand.
 - **Click it** to open or close it at any time, including for earlier replies. The thinking is saved with the project's conversation.
 - Models that write their thinking inline as `<think>…</think>` get the same box; that text no longer appears in the reply.
 - Once thoughts start arriving, the box replaces the **Thinking…** status line, so it isn't shown twice.

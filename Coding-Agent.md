@@ -18,7 +18,8 @@ Everything runs on your computer. [RulZ LLM Suite](https://github.com/speedyrulz
 
 | Version | Highlights |
 | --- | --- |
-| **0.10.0** | A [Drafts](Coding-Agent-Projects-and-Tasks#drafts) readout next to the Memory meter shows how many drafted tokens the model accepted and about how much time drafting saved, per task. When thinking is turned off (or its budget is 0) the status now says so instead of just "Thinking…", and thoughts from more kinds of servers show up. |
+| **0.11.0** | New setting **Keep thinking open after the answer**: the [thinking box](Coding-Agent-Projects-and-Tasks#thinking) stays open once the model starts answering instead of folding away. Off by default. |
+| 0.10.0 | A [Drafts](Coding-Agent-Projects-and-Tasks#drafts) readout next to the Memory meter shows how many drafted tokens the model accepted and about how much time drafting saved, per task. When thinking is turned off (or its budget is 0) the status now says so instead of just "Thinking…", and thoughts from more kinds of servers show up. |
 | 0.9.2 | Pick the [draft model](Coding-Agent-Model-Settings#draft-model-mtp): automatic, the MTP layers built into the model, or any draft file in RulZ's models folder. Needs RulZ LLM Suite 0.3.9 or later. |
 | 0.9.1 | The model's [thinking](Coding-Agent-Projects-and-Tasks#thinking) is shown live in a box above each reply that folds away when it answers. |
 | 0.8.0 | Thinking settings (on/off, reasoning effort, budget), GPU split with a slider per GPU, draft (MTP) tuning and a live memory estimate in [Model Settings](Coding-Agent-Model-Settings). The new load controls need RulZ LLM Suite 0.3.7 or later. |
