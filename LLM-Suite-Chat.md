@@ -56,6 +56,8 @@ Click the paperclip, drag files onto the window, or paste.
 
 Hover a message for its actions: **copy**, **edit**, **regenerate** (or resend, for your own message), **continue** (keep going from where a reply stopped), **branch** (copy the chat up to that message into a new chat) and **delete**. Editing your own message can resend it from that point.
 
+**Copy** copies the message's text without its reasoning. **Delete** on your own message also deletes the reply that answers it, so no answer is left without its question; on a reply it deletes only that reply. Since 0.6.0 a pop-up offers **Undo**, which puts the deleted messages back where they were. Delete is unavailable while a reply is being written.
+
 ## Context
 
 A meter above the conversation shows how much of the model's context window the chat uses, for example `3.3K / 8K`. It includes the tool descriptions sent with every message, so it matches what the model actually receives.

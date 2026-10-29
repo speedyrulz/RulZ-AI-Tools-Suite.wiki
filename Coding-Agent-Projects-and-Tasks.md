@@ -50,6 +50,17 @@ Since 0.12.0 you can type in the message box while a task runs, for example to s
 
 When the agent asks you a question, the box answers the question instead.
 
+## Working with messages
+
+Since 0.13.0, hover a message in the conversation for its buttons. They are unavailable while a task runs (except Copy).
+
+- **Copy** copies the text of your request or of the agent's reply (without its thinking).
+- **Edit** and **Run again** appear on your latest request. Edit lets you change the wording first. If that task changed files, they are put back first (the same as **Undo last task**) and a notice says so; if there is no restore point, the agent refuses instead of dropping your changes. History keeps the first try, marked as undone.
+- **Delete** on a request removes it, the notes you added while it ran and the agent's replies from the conversation, and the agent forgets them. History still lists the task and its steps. A request whose file changes are still in your project can't be deleted: undo it first, or the agent would forget what it did to your files. Notes are deleted with their request.
+- **Delete** on a reply removes just that reply. The steps it took stay.
+
+Deleting asks for confirmation and can't be undone.
+
 ## Stopping
 
 **Stop** or **Esc** stops the task right away, even in the middle of a command, and kills the command's whole process tree. Whatever was done so far is kept, and **Undo last task** can remove it.
