@@ -1,7 +1,7 @@
 # Prerequisites
 
 Some apps need other programs: **Python**, **FFmpeg**, **Git**, an **NVIDIA GPU** (with its driver), or
-**.NET Framework**. Each app's page lists what it needs and whether each one is found.
+**.NET Framework**. (RulZ Image Crawler, for example, needs Python and an NVIDIA GPU with about 16 GB.) Each app's page lists what it needs and whether each one is found.
 
 ## Automatic installs
 

@@ -1,0 +1,54 @@
+# Searches and Settings
+
+## The checklist
+
+Your description is turned into a checklist (SUBJECT, REQUIRE, EXCLUDE, FALSE IF) that the model uses to judge every
+picture. Editing it is how you make a search stricter or looser:
+
+- Too many wrong matches? Add them to **EXCLUDE**, for example *"drawings or cartoons"* or *"soccer players"*.
+- Missing pictures you wanted? Make **REQUIRE** less demanding, or remove a line from EXCLUDE.
+
+**People are treated as adults.** When a description is about people, the checklist says the person must be an
+adult and lists children and teenagers under EXCLUDE, unless your description itself names a child.
+
+**Tag name** is a short name for the search, made from your description. It's used in the name of the results folder.
+
+## Settings
+
+| Setting | What it does | Default |
+| --- | --- | --- |
+| Save if confidence ≥ | Only matches the model is at least this sure of are saved (0 to 1). For small details such as hands or eyes, **0.8** works better | 0.7 |
+| Max pages | Website only: how many pages to visit at most | 10 |
+| Max link depth | Website only: how many clicks away from the first page it may go (0 = just that page) | 3 |
+| Max images | Stop after checking this many pictures | 300 |
+| Delay between pages (s) | Website only: a pause between pages, to be polite to the site | 1 |
+| Min size (megapixels, 0 = any) | Skip pictures smaller than this. 1 megapixel is about 1000 × 1000 pixels | 0 |
+| Get full-size originals | Website only: see below | On |
+| Respect robots.txt | Website only: skip pages the site asks robots not to visit | On |
+
+Tiny pictures (under 96 pixels on their short side, such as icons and buttons) are always skipped.
+
+## Full-size originals
+
+Websites often show small copies of pictures. With **Get full-size originals** on, the app first tries to get the
+original: the picture a thumbnail links to, or the address without the site's "make it smaller" markers (it knows
+the ones used by Wikimedia, WordPress, Shopify, Google/Blogger and common image services). If that doesn't work, it
+saves the page's own copy.
+
+It downloads at most two pictures at a time from each site. If a site answers "too many requests", the app uses the
+page's copies for that site until the site says it's fine again, and notes this under **Problems**.
+
+## Confidence
+
+Confidence is how sure the model is of its yes-or-no answer, from 0 to 1. Clear-cut pictures score about 1.00 and
+borderline ones lower. For simple descriptions almost everything is near 1.00; the slider on the results is most
+useful for subtle ones.
+
+## Speed and graphics cards
+
+Each new picture takes about 1 to 2 seconds. The app remembers its answers, so pictures it checked before with the
+same checklist are instant and running a search again is quick. Changing the checklist means pictures are checked
+again.
+
+The app loads one copy of the model on **every** NVIDIA card with at least about 14 GB of memory and shares the work
+between them. A card that's busy with something else is skipped.

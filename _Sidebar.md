@@ -145,6 +145,26 @@
 </details>
 
 <details>
+<summary>RulZ Image Crawler</summary>
+
+- [[Overview|Image-Crawler]]
+
+**Getting started**
+- [Installation](Image-Crawler-Installation)
+- [Quick Start](Image-Crawler-Quick-Start)
+
+**Using the app**
+- [Searches and Settings](Image-Crawler-Searches-and-Settings)
+- [Results and Past Searches](Image-Crawler-Results-and-Past-Searches)
+
+**Help**
+- [Troubleshooting](Image-Crawler-Troubleshooting)
+
+[README (full reference)](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/blob/main/apps/rulz-image-crawler/README.md#readme)
+
+</details>
+
+<details>
 <summary>RulZ Simple Video Clip Extractor</summary>
 
 - [[Overview|Clip-Extractor]]

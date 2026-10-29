@@ -25,6 +25,7 @@ At startup (if the update check is on) the launcher checks its own latest GitHub
 
 | Version | What changed |
 | --- | --- |
+| 1.6.0 | Added [RulZ Image Crawler](Image-Crawler) |
 | 1.5.0 | Apps install and update from the suite repository, where all their source, releases and guides now live; apps installed from source switch over on their next update |
 | 1.4.0 | **Update all** button updates every installed app with a newer release, one at a time |
 | 1.3.0 | Added RulZ Coding Agent |

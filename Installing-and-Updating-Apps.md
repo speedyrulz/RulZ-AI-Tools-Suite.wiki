@@ -33,6 +33,9 @@ Apps install in one of three ways:
 | Setup program | The latest release's installer runs silently |
 | From source | The repository is downloaded, then its own setup (for example a Python venv) runs |
 
+Some apps download more during setup: [RulZ Image Crawler](Image-Crawler-Installation), for example, fetches its
+9.7 GB AI model. If such a download is interrupted, **Repair** (in the ⋯ menu) picks it up where it stopped.
+
 ## Launching
 
 **Launch** starts the installed app. If *Close the launcher when an app is opened* is on in Settings, the launcher
