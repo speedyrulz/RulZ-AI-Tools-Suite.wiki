@@ -12,7 +12,14 @@ A **project** is a folder on your computer. Each request you send is a **task**:
 | **Steps** (right) | Each action, such as "Installing the pieces your app needs", with a status icon. Click a step to see the exact command and its output. |
 | **Files changed** | Every file the task created, changed or deleted. Click one to see the changes. |
 | **Memory** (under the message box) | How full the model's context is, for example "23% of 100K", using the exact token counts RulZ reports. |
+| **Drafts** (next to Memory) | *New in 0.10.0.* When the model drafts tokens ahead (a [draft model or MTP](Coding-Agent-Model-Settings#draft-model-mtp)): the share of drafted tokens it accepted and about how much writing time that saved. Hidden when the task didn't draft. |
 | **Model** (top bar) | The model in use and whether it's ready. Click it to switch ([Model Settings](Coding-Agent-Model-Settings)). |
+
+### Drafts
+
+*New in 0.10.0.* With a draft model or built-in MTP layers, the model guesses a few tokens ahead and keeps the guesses that turn out right. The **Drafts** readout shows that for the selected task (or the latest one): the acceptance rate, for example "94% accepted", and the time saved. Hover over it for the drafted, accepted and generated token counts and the writing time. The numbers are saved with the task.
+
+The time saved is an estimate. Until the Coding Agent has seen this model write without drafting, it shows an upper limit ("≤ 3.1 s saved"), because the server doesn't report what drafting itself costs. Turn **Speed up with a draft model** off for one task and it learns the model's plain speed, after which the figure is exact and can even say "slower" when drafting doesn't pay off.
 
 ![A changed file as a diff](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/apps/rulz-coding-agent/docs/screenshots/file-diff.png)
 
@@ -24,6 +31,8 @@ Models that reason before they answer (such as Qwen3, Gemma 4, gpt-oss or DeepSe
 - It **folds away** once the model starts answering (or moves straight on to a step), and then reads **Thought process**.
 - **Click it** to open or close it at any time, including for earlier replies. The thinking is saved with the project's conversation.
 - Models that write their thinking inline as `<think>…</think>` get the same box; that text no longer appears in the reply.
+- Once thoughts start arriving, the box replaces the **Thinking…** status line, so it isn't shown twice.
+- If thinking is turned off for the model, or its **Thinking budget** is 0, nothing is thought, and the status says *Working… (thinking is off in Model settings)* instead (since 0.10.0).
 - The thinking is **only shown to you**. It is never sent back to the model, so it doesn't use up the model's memory.
 
 Coder models usually don't think, so they show no box. To turn thinking on or off or limit how long it lasts, see [Model Settings → Thinking](Coding-Agent-Model-Settings#thinking). The Android app doesn't show thinking yet.

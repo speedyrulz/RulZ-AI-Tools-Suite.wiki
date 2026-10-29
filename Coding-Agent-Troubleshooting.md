@@ -43,6 +43,10 @@ Saving restarts the model, which would cut off its answer. Wait for the task to 
 - **Draft model** needs RulZ LLM Suite **0.3.9 or later**.
 - Both need RulZ LLM Suite **0.3.7 or later**.
 
+## It only says "Thinking…" and no thoughts appear
+
+Open [Model Settings → Thinking](Coding-Agent-Model-Settings#thinking) for the model in use. A **Thinking budget** of 0, or **Think before answering** set to Off, makes the model skip thinking completely. Clear the budget field (no limit) or set a number, and switch thinking to **Model's default** or **On**. Since 0.10.0 the status line says *thinking is off in Model settings* when this is the cause.
+
 ## Thinking settings change nothing
 
 The model's chat template must support thinking. Coder models such as Qwen3-Coder don't think, so these settings have no effect on them.

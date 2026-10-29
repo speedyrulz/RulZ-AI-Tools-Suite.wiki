@@ -30,7 +30,7 @@ For models that can reason before answering, such as Qwen3 or Gemma 4. Coder mod
 | --- | --- |
 | **Think before answering** | **Model's default**, **On** or **Off**. |
 | **Reasoning effort** | Minimal to Max, for models whose template takes one. **Template's default** leaves it to the model. |
-| **Thinking budget (tokens)** | The most it may think before it must answer. Empty means no limit, and 0 skips thinking. |
+| **Thinking budget (tokens)** | The most it may think before it must answer. Empty means no limit, and 0 skips thinking entirely, so no thoughts show (a warning next to the field says so since 0.10.0). |
 | **When the budget runs out, add** | An optional nudge such as "Time to answer." Shown once a budget is set. |
 
 **Off** wins over the effort and the budget. These are sent the same way RulZ LLM Suite's chat sends them. To see what the model thought, open the **Thinking** box above its reply ([Projects and Tasks](Coding-Agent-Projects-and-Tasks#thinking)).
