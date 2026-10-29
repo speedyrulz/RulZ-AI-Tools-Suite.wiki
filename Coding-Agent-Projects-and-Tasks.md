@@ -35,7 +35,7 @@ Models that reason before they answer (such as Qwen3, Gemma 4, gpt-oss or DeepSe
 - If thinking is turned off for the model, or its **Thinking budget** is 0, nothing is thought, and the status says *Working… (thinking is off in Model settings)* instead (since 0.10.0).
 - The thinking is **only shown to you**. It is never sent back to the model, so it doesn't use up the model's memory.
 
-Coder models usually don't think, so they show no box. To turn thinking on or off or limit how long it lasts, see [Model Settings → Thinking](Coding-Agent-Model-Settings#thinking). The Android app doesn't show thinking yet.
+Coder models usually don't think, so they show no box. To turn thinking on or off or limit how long it lasts, see [Model Settings → Thinking](Coding-Agent-Model-Settings#thinking). The [Android app](Coding-Agent-Phone-Access#on-the-phone) shows it too, since its 0.4.0.
 
 ## Stopping
 
