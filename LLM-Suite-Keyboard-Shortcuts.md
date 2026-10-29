@@ -11,7 +11,8 @@
 | **Ctrl+5** | Settings |
 | **Ctrl+E** | Eject all models |
 | **Ctrl+B** | Show or hide the chat settings panel |
-| **Enter** | Send the message |
+| **Enter** | Send the message; while a reply is being written, stop it and send your note now |
+| **Ctrl+Enter** | While a reply is being written, send your note after the reply finishes |
 | **Shift+Enter** | New line in the message box |
 | **Esc** | Stop the reply that is being generated (also skips pending tool calls) |
 | **Ctrl+S** | Save, while editing `mcp.json` on the MCP Tools page |

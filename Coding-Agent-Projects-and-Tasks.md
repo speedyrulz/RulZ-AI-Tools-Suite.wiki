@@ -37,6 +37,19 @@ Models that reason before they answer (such as Qwen3, Gemma 4, gpt-oss or DeepSe
 
 Coder models usually don't think, so they show no box. To turn thinking on or off or limit how long it lasts, see [Model Settings → Thinking](Coding-Agent-Model-Settings#thinking). The [Android app](Coding-Agent-Phone-Access#on-the-phone) shows it too, since its 0.4.0.
 
+## Adding a note while it works
+
+Since 0.12.0 you can type in the message box while a task runs, for example to say "use blue" or to tell it something it is thinking about that you already know.
+
+- **Enter** (or **Add note**) puts the note in the conversation **before the agent's next step**. Until then it waits above the message box, where **×** cancels it.
+- **Ctrl+Enter** (or **Now**, or the arrow on a waiting note) also **cuts the model's current reply short**, so the note applies at once. The cut reply stays in the conversation, and the agent gets a quote of its thinking so far with your note, so it carries on instead of starting over.
+- A command or tool that is running is **never** cut by a note; the note goes in as soon as it finishes. Only **Stop** ends a running command.
+- Notes show in the conversation where the agent read them, marked *Note added while I was working* (or *stopped my reply to add this*).
+- A note sent while the agent is writing its final answer makes it keep going, so it can act on the note.
+- If the task ends before a note was read, a notice shows the note that wasn't sent.
+
+When the agent asks you a question, the box answers the question instead.
+
 ## Stopping
 
 **Stop** or **Esc** stops the task right away, even in the middle of a command, and kills the command's whole process tree. Whatever was done so far is kept, and **Undo last task** can remove it.

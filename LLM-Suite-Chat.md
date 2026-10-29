@@ -17,6 +17,15 @@ Type in the box at the bottom and press **Enter** (Shift+Enter for a new line). 
 
 If the model you picked isn't loaded yet, sending a message loads it first with its saved settings.
 
+### Sending while it replies
+
+Since 0.5.0 you can keep typing while a reply is being written, for example when you see the model thinking about something you already know the answer to. While a reply streams in the open chat:
+
+- **Enter** (or the arrow button) is **Send now**: the reply stops, what it had so far stays in the chat (its thinking too, marked *Stopped here to add your note*), and your note is sent right away. The note reaches the model together with a quote of its thinking so far, so it carries on from there instead of starting over. The restart is quick because the engine reuses what it already read.
+- **Ctrl+Enter** (or the clock button) is **Send after reply**: the note waits above the message box and is sent as soon as the reply finishes. Use its arrow to send it now instead, or **×** to cancel it. If you press Stop yourself, a waiting note stays there until you send or cancel it.
+
+A local model can't read new input in the middle of a reply, which is why both options stop or wait for it.
+
 Each reply shows its **tokens per second**, the number of generated tokens, the time to first token, the prompt size (and how much was served from cache), and why it stopped.
 
 ### Reasoning

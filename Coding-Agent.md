@@ -19,7 +19,8 @@ Everything runs on your computer. [RulZ LLM Suite](https://github.com/speedyrulz
 | Version | Highlights |
 | --- | --- |
 | Android 0.4.0 | [RulZ Coding Agent for Android](Coding-Agent-Phone-Access#on-the-phone) shows the thinking box, the Drafts readout and the thinking-budget warning, and has **Keep thinking open after the answer**. Needs this app's 0.10.0 (0.11.0 for keeping thinking open) on the computer. |
-| **0.11.0** | New setting **Keep thinking open after the answer**: the [thinking box](Coding-Agent-Projects-and-Tasks#thinking) stays open once the model starts answering instead of folding away. Off by default. |
+| **0.12.0** | [Add a note while the agent works](Coding-Agent-Projects-and-Tasks#adding-a-note-while-it-works): it is read before the agent's next step, or right away with **Now**, which cuts the model's current reply short (running commands are never cut). |
+| 0.11.0 | New setting **Keep thinking open after the answer**: the [thinking box](Coding-Agent-Projects-and-Tasks#thinking) stays open once the model starts answering instead of folding away. Off by default. |
 | 0.10.0 | A [Drafts](Coding-Agent-Projects-and-Tasks#drafts) readout next to the Memory meter shows how many drafted tokens the model accepted and about how much time drafting saved, per task. When thinking is turned off (or its budget is 0) the status now says so instead of just "Thinking…", and thoughts from more kinds of servers show up. |
 | 0.9.2 | Pick the [draft model](Coding-Agent-Model-Settings#draft-model-mtp): automatic, the MTP layers built into the model, or any draft file in RulZ's models folder. Needs RulZ LLM Suite 0.3.9 or later. |
 | 0.9.1 | The model's [thinking](Coding-Agent-Projects-and-Tasks#thinking) is shown live in a box above each reply that folds away when it answers. |
