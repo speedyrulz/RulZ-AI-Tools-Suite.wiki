@@ -33,6 +33,15 @@ The same settings appear in **My Models** (as that model's saved defaults) and i
 
 RulZ always starts `llama-server` with `--jinja` (use the model's own chat template), `--reasoning-format deepseek` (so reasoning arrives separately from the answer), `--no-webui` and a localhost-only host.
 
+### Sampling defaults
+
+Since **0.9.0**, the **Sampling defaults** section (next to **Advanced**) sets how this model picks its words when **other programs** use it through the [Local API Server](LLM-Suite-Local-API-Server): **Temperature**, **Top K**, **Top P**, **Min P**, **Repeat penalty** and **Presence penalty**. Model makers often publish recommended values; this is where they go. Leave a box empty to keep llama.cpp's default.
+
+- The values are passed to `llama-server` when the model loads (`--temp`, `--top-k`, `--top-p`, `--min-p`, `--repeat-penalty`, `--presence-penalty`), so a request that leaves a value out gets yours. Reload the model after changing them.
+- **Override what programs send** also replaces the values a request sets. Turn it on for programs that always send their own, such as Claude Code with its temperature. Boxes you leave empty still keep the request's value.
+- **Save as default** so models the API server loads on its own use them too.
+- The chat in this app is not affected: it sends its own [sampling settings](LLM-Suite-Chat).
+
 ## Memory estimate
 
 Below the settings, an estimate shows what the load is expected to need: the **weights**, the **KV cache** for the chosen context and cache types, a small overhead, and the amount that goes on the GPU. It compares that with the VRAM currently free (from `nvidia-smi`) and shows one of:

@@ -107,6 +107,7 @@ curl http://127.0.0.1:1234/v1/models/YOUR-MODEL-NAME/load-config -H "Content-Typ
 | `draftGpu` (0.3.7+) | `"auto"`, `"gpu"`, `"cpu"` |
 | `draftFile` (0.3.9+) | `null` for automatic, `"builtin"`, or the `id` of one of `draft_choices`. Anything else is refused, so a client can't point llama-server at an arbitrary file. |
 | `draftCacheTypeK`, `draftCacheTypeV` (0.3.7+) | the KV cache types above |
+| `sampling` (0.9.0+) | The model's [sampling defaults](LLM-Suite-Loading-Models#sampling-defaults): any of `temperature` (0 to 5), `topK` (0 to 1000), `topP`, `minP` (0 to 1), `repeatPenalty` (0 to 5), `presencePenalty` (-2 to 2), each `null` to clear it, and `override` (`true`/`false`). Only the values you send change. |
 
 - If the model is loaded, it **restarts** with the new settings. Send `"reload": false` to only save them for next time. While it restarts, requests for it wait for the load as usual.
 - `"dry_run": true` (0.3.7+) saves nothing and restarts nothing: the reply shows the changed settings with their memory estimate, so a form can show whether they fit while you edit.
@@ -139,6 +140,8 @@ Command line and VS Code:
    In VS Code, put the two variables in the `claudeCode.environmentVariables` setting instead. Put the same `env` block in `C:\Users\<you>\.claude\settings.json` only if you want **every** Claude Code session to use your local models.
 
 Inside Claude Code, `/status` shows which address it is using. To switch to a different local model, load it in LLM Suite; Claude Code uses whatever is there. Claude Code sends all its requests to one address, so you can't send only the Haiku jobs to LLM Suite and the rest to Anthropic. Expect a local model to be slower and less capable than Claude at long, multi-step work.
+
+Claude Code sends its own temperature with every request. To use the model's recommended settings instead, set its [sampling defaults](LLM-Suite-Loading-Models#sampling-defaults) and turn on **Override what programs send**.
 
 ## Access and security
 
