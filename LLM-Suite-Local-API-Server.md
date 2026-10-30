@@ -141,6 +141,8 @@ Command line and VS Code:
 
 Inside Claude Code, `/status` shows which address it is using. To switch to a different local model, load it in LLM Suite; Claude Code uses whatever is there. Claude Code sends all its requests to one address, so you can't send only the Haiku jobs to LLM Suite and the rest to Anthropic. Expect a local model to be slower and less capable than Claude at long, multi-step work.
 
+Claude Code also sends part of its instructions as a system message partway through the conversation, which some chat templates (Qwen 3.5's, for example) refuse with *System message must be at the beginning*. Since **0.9.1** the server moves those messages into the request's system prompt on `/v1/messages`, so those models work too.
+
 Claude Code sends its own temperature with every request. To use the model's recommended settings instead, set its [sampling defaults](LLM-Suite-Loading-Models#sampling-defaults) and turn on **Override what programs send**.
 
 ## Access and security

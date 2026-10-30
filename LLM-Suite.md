@@ -21,7 +21,8 @@ RulZ LLM Suite is a Windows desktop app for running large language models on you
 
 | Version | Highlights |
 | --- | --- |
-| **0.9.0** | Each model has its own [sampling defaults](LLM-Suite-Loading-Models#sampling-defaults) (temperature, top P and more) for programs using the API, with a switch to [override what programs like Claude Code send](LLM-Suite-Loading-Models#sampling-defaults). |
+| **0.9.1** | Claude Code works with models whose chat templates only allow a system message at the start, such as Qwen 3.5-based ones: the [API server](LLM-Suite-Local-API-Server#using-claude-code-with-your-local-models) moves its later system messages into the system prompt. |
+| 0.9.0 | Each model has its own [sampling defaults](LLM-Suite-Loading-Models#sampling-defaults) (temperature, top P and more) for programs using the API, with a switch to [override what programs like Claude Code send](LLM-Suite-Loading-Models#sampling-defaults). |
 | 0.8.0 | Other programs can [unload a model](LLM-Suite-Local-API-Server#endpoints) with `POST /v1/models/{id}/unload` to free its memory when they're done with it. |
 | 0.7.0 | The [API server answers model names you don't have](LLM-Suite-Local-API-Server#a-model-you-dont-have) with your loaded or default model, so [Claude Code can use your local models](LLM-Suite-Local-API-Server#using-claude-code-with-your-local-models) with two settings. |
 | 0.6.0 | [Deleting a message](LLM-Suite-Chat#working-with-messages) also deletes the reply that answers it, and a pop-up offers **Undo** to put them back. |
