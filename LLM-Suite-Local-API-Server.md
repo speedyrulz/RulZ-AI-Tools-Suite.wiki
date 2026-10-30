@@ -59,6 +59,7 @@ The [request log](#request-log) shows "(asked for …)" next to the model when t
 | `POST /v1/responses` | OpenAI Responses API. |
 | `POST /v1/messages`, `POST /v1/messages/count_tokens` | Anthropic Messages API. |
 | `POST /tokenize`, `/detokenize`, `/apply-template`, `/infill`, `/reranking` | llama.cpp's own helper endpoints. |
+| `POST /v1/models/{id}/unload` | Unloads every running copy of that model, including one you loaded from the app, and replies with the model's entry plus `unloaded` (how many it stopped). (0.8.0+) |
 | `GET /v1/models/{id}/load-config`, `POST` the same | Read or change a model's saved load settings. See [below](#load-settings-from-other-apps). (0.3.5+) |
 | `GET /props`, `/slots`, `/metrics` | llama.cpp status endpoints; pass `?model=` to say which model. |
 | `GET /health` | Returns `{"status":"ok"}`. |
@@ -114,7 +115,12 @@ curl http://127.0.0.1:1234/v1/models/YOUR-MODEL-NAME/load-config -H "Content-Typ
 
 ## Using Claude Code with your local models
 
-Claude Code can send its requests to LLM Suite instead of to Anthropic.
+Claude Code can send its requests to LLM Suite instead of to Anthropic. How you set it up depends on which Claude Code you use:
+
+- **Command line (`claude` in a terminal) or the VS Code extension:** follow the steps below.
+- **The Claude desktop app's Code tab** ignores `ANTHROPIC_BASE_URL` in settings files and in Windows environment variables, so the folder and `.bat` methods below don't affect it. Use its own setting instead: **Help → Troubleshooting → Enable Developer Mode**, then **Developer → Configure Third-Party Inference**, and enter `http://127.0.0.1:1234`. This switches the **whole app**, not one folder, so turn it off again in the same place to go back to Claude. While it's on, cloud sessions and Remote Control aren't available. See Claude Code's [gateway docs](https://code.claude.com/docs/en/llm-gateway-connect.md).
+
+Command line and VS Code:
 
 1. In LLM Suite, load the model you want, or pick a **Default model** on the Developer page, and start the server. Turning on **Start the server when the app starts** saves remembering.
 2. Choose a model that is good at using tools (a coding or agent model), and load it with a large context; 64k tokens or more is a sensible floor, because Claude Code's instructions and tools alone are tens of thousands of tokens.
@@ -130,9 +136,9 @@ Claude Code can send its requests to LLM Suite instead of to Anthropic.
      ```json
      { "env": { "ANTHROPIC_BASE_URL": "http://127.0.0.1:1234", "ANTHROPIC_AUTH_TOKEN": "your-api-key-or-anything" } }
      ```
-   Put the same `env` block in `C:\Users\<you>\.claude\settings.json` only if you want **every** Claude Code session to use your local models.
+   In VS Code, put the two variables in the `claudeCode.environmentVariables` setting instead. Put the same `env` block in `C:\Users\<you>\.claude\settings.json` only if you want **every** Claude Code session to use your local models.
 
-To switch to a different local model, load it in LLM Suite; Claude Code uses whatever is there. Claude Code sends all its requests to one address, so you can't send only the Haiku jobs to LLM Suite and the rest to Anthropic. Expect a local model to be slower and less capable than Claude at long, multi-step work.
+Inside Claude Code, `/status` shows which address it is using. To switch to a different local model, load it in LLM Suite; Claude Code uses whatever is there. Claude Code sends all its requests to one address, so you can't send only the Haiku jobs to LLM Suite and the rest to Anthropic. Expect a local model to be slower and less capable than Claude at long, multi-step work.
 
 ## Access and security
 
