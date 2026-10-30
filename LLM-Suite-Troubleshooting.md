@@ -90,6 +90,10 @@ RulZ stops after 12 rounds of tool calls in one reply. Tighten your request, dis
 
 Another program, often LM Studio's server, is using it. Stop that program or change the **Port** on the Developer page and apply it.
 
+### "Model … was not found"
+
+The program asked for a model by a name that isn't in your library. Turn on **Answer any model name** under **Model loading** on the Developer page, and either load exactly one model or pick a **Default model**. See [A model you don't have](LLM-Suite-Local-API-Server#a-model-you-dont-have).
+
 ### A model I loaded disappeared
 
 With **Settings → Models → Unload the previous model when loading another** on (the default), a request that makes the API server load a different model unloads the others first. Turn the setting off to keep several models loaded. Models the server loaded itself are also unloaded after the idle time; see [Local API Server](LLM-Suite-Local-API-Server#idle-unload).

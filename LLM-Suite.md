@@ -21,7 +21,8 @@ RulZ LLM Suite is a Windows desktop app for running large language models on you
 
 | Version | Highlights |
 | --- | --- |
-| **0.6.0** | [Deleting a message](LLM-Suite-Chat#working-with-messages) also deletes the reply that answers it, and a pop-up offers **Undo** to put them back. |
+| **0.7.0** | The [API server answers model names you don't have](LLM-Suite-Local-API-Server#a-model-you-dont-have) with your loaded or default model, so [Claude Code can use your local models](LLM-Suite-Local-API-Server#using-claude-code-with-your-local-models) with two settings. |
+| 0.6.0 | [Deleting a message](LLM-Suite-Chat#working-with-messages) also deletes the reply that answers it, and a pop-up offers **Undo** to put them back. |
 | 0.5.0 | [Send a message while the model is replying](LLM-Suite-Chat#sending-while-it-replies): **Send now** stops the reply, keeps what it had (thinking included) and carries on with your note; **Send after reply** queues the note until the reply ends. |
 | 0.4.0 | New setting **Settings → New chats → Keep reasoning open after the answer**: the [reasoning block](LLM-Suite-Chat#reasoning) stays open once the answer starts instead of folding away. Off by default. |
 

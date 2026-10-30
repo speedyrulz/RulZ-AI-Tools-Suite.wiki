@@ -42,6 +42,12 @@ Models that **the server loaded** are unloaded after they have been idle for the
 
 If a request has no `model` field, the server uses the single loaded model if there is exactly one, otherwise the **Default model** from the page, otherwise it returns an error.
 
+### A model you don't have
+
+Some programs always ask for a model by their own name. Claude Code, for example, asks for `claude-sonnet-…`, and for a Haiku model for small background jobs. With **Answer any model name** on (the default since 0.7.0, under **Model loading**), a request for a model that isn't in your library gets the same model as a request with no `model`: the single loaded model, otherwise the **Default model**. If several models are loaded and no default model is set, it still returns an error that says so.
+
+The [request log](#request-log) shows "(asked for …)" next to the model when this happens, so a mistyped model name doesn't go unnoticed. Turn the switch off to get an error for any name you don't have.
+
 ## Endpoints
 
 | Endpoint | Notes |
@@ -105,6 +111,28 @@ curl http://127.0.0.1:1234/v1/models/YOUR-MODEL-NAME/load-config -H "Content-Typ
 - `"dry_run": true` (0.3.7+) saves nothing and restarts nothing: the reply shows the changed settings with their memory estimate, so a form can show whether they fit while you edit.
 - Bad values and any other fields are refused with `400`. File paths (chat template) and extra llama-server arguments can only be changed in the app, because the server may be reachable from your network.
 - The API key setting applies here like everywhere else.
+
+## Using Claude Code with your local models
+
+Claude Code can send its requests to LLM Suite instead of to Anthropic.
+
+1. In LLM Suite, load the model you want, or pick a **Default model** on the Developer page, and start the server. Turning on **Start the server when the app starts** saves remembering.
+2. Choose a model that is good at using tools (a coding or agent model), and load it with a large context; 64k tokens or more is a sensible floor, because Claude Code's instructions and tools alone are tens of thousands of tokens.
+3. Tell Claude Code where the server is. To keep your normal Claude models too, do this only where you want local models, using one of these:
+   - **A separate command.** Save this as `claude-local.bat` and run `claude-local` instead of `claude`. The settings last only for that window.
+     ```bat
+     @echo off
+     set ANTHROPIC_BASE_URL=http://127.0.0.1:1234
+     set ANTHROPIC_AUTH_TOKEN=your-api-key-or-anything
+     claude %*
+     ```
+   - **A local-only project folder.** Put this in that folder's `.claude\settings.local.json`. Sessions opened in that folder use LLM Suite, and every other folder uses Claude.
+     ```json
+     { "env": { "ANTHROPIC_BASE_URL": "http://127.0.0.1:1234", "ANTHROPIC_AUTH_TOKEN": "your-api-key-or-anything" } }
+     ```
+   Put the same `env` block in `C:\Users\<you>\.claude\settings.json` only if you want **every** Claude Code session to use your local models.
+
+To switch to a different local model, load it in LLM Suite; Claude Code uses whatever is there. Claude Code sends all its requests to one address, so you can't send only the Haiku jobs to LLM Suite and the rest to Anthropic. Expect a local model to be slower and less capable than Claude at long, multi-step work.
 
 ## Access and security
 
