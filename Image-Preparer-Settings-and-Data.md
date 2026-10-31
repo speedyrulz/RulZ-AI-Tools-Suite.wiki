@@ -1,0 +1,36 @@
+# Settings and Data
+
+The app has no settings page. It simply remembers what you last used.
+
+## What it remembers
+
+| What | Remembered? |
+| --- | --- |
+| The three global slider values | Yes |
+| **Balanced** or **Best quality (AI)** | Yes (it falls back to **Balanced** if the AI parts are missing) |
+| **Side by side** or **Slider** view | Yes |
+| The last folder you added pictures from, and the last folder you saved to | Yes |
+| The list of pictures | No: it starts empty each time |
+| Per-picture (**Custom**) values | No: they last until you close the app |
+
+These are stored in the Windows registry, under `HKEY_CURRENT_USER\Software\RulZ\RulZ Image Preparer`. To go back
+to the default sliders, close the app and delete that key (for example with Registry Editor).
+
+## Where files go
+
+| What | Where |
+| --- | --- |
+| The app | `%LOCALAPPDATA%\Programs\RulZ AI Tools\RulZ Image Preparer` (when installed by the launcher) |
+| Its Python environment, and PyTorch once the AI mode is set up | `.venv\` inside the app's folder |
+| The AI model (`fbcnn_color.pth`, 288 MB) | `%LOCALAPPDATA%\RulZ\Image Preparer\models` |
+| Your cleaned pictures | The folder you pick in **Save all…** |
+
+To open a `%LOCALAPPDATA%` folder, paste the path into the File Explorer address bar.
+
+The app never changes, moves or deletes your original pictures.
+
+## Uninstalling
+
+**Uninstall** (in the app's **⋯** menu in the launcher) moves the app's folder, including PyTorch, to the Recycle
+Bin. The AI model in `%LOCALAPPDATA%\RulZ\Image Preparer` and the remembered settings stay; delete them by hand if
+you want them gone. Your saved pictures are wherever you saved them, so they aren't touched.

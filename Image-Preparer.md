@@ -1,0 +1,55 @@
+# RulZ Image Preparer
+
+Cleans up a set of pictures before you use them to train an AI model. Drop in a folder of images, move three
+sliders, check the result on any picture, and save them all in one go. Everything runs on your own PC; nothing is
+uploaded.
+
+![The main window with a set of pictures and the three sliders](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/catalog/image-preparer/screenshots/01-grid.png)
+
+## What it does
+
+- **Color noise removal:** gets rid of the colored speckles (red, green and blue blotches) you see in photos taken
+  in low light. Only the color is smoothed, so detail stays sharp.
+- **JPEG artifact removal:** removes the damage JPEG compression leaves behind: little 8×8 squares, halos around
+  edges and blocky color. Pick **Balanced** (a fast filter) or **Best quality (AI)** (an AI model that runs on an
+  NVIDIA graphics card and does a much cleaner job).
+- **Detail recovery:** sharpens fine detail back up after the clean-up, without making leftover noise worse.
+- **One setting for all, or per picture:** the sliders on the main screen apply to every picture. Open any picture
+  to give it its own values.
+- **Before and after:** compare the original and the cleaned picture side by side, or with a divider you drag
+  across.
+- **Save all:** writes every picture, with its own settings, to a folder you choose. Your originals are never
+  changed.
+
+## Start here
+
+| If you want to… | Read |
+| --- | --- |
+| Install it and set up the AI mode | [Getting Started](Image-Preparer-Getting-Started) |
+| Know what each slider does and when to use it | [Clean-up Options](Image-Preparer-Clean-up-Options) |
+| Compare, fine-tune and save your pictures | [Comparing and Saving](Image-Preparer-Comparing-and-Saving) |
+| Find where settings and files are kept | [Settings and Data](Image-Preparer-Settings-and-Data) |
+| Fix a problem | [Troubleshooting](Image-Preparer-Troubleshooting) |
+
+## Requirements
+
+- Windows 10 or 11
+- Python 3.10 or newer: the launcher installs it for you if it's missing
+- About 250 MB of disk space for the app
+- **Only for Best quality (AI) mode:** an NVIDIA graphics card (GeForce 20-series or newer, RTX 50-series included)
+  with an up-to-date driver, and a few GB more for the AI parts (about 3 GB to download). Without a supported card
+  the AI mode still runs, but very slowly.
+
+## Links
+
+- Source code: <https://github.com/speedyrulz/RulZ-AI-Tools-Suite/tree/main/apps/RulZ-Image-Preparer>
+- Full technical README: [README](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/blob/main/apps/RulZ-Image-Preparer/README.md#readme)
+- Report a bug or request a feature: [Issues](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/issues)
+- License: MIT. The RulZ name and logo are excluded from it (see [LOGO-NOTICE](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/blob/main/apps/RulZ-Image-Preparer/LOGO-NOTICE.md)).
+  The AI model, [FBCNN](https://github.com/jiaxi-jiang/FBCNN), is by its authors under Apache-2.0.
+
+## What's new
+
+| Version | Highlights |
+| --- | --- |
+| **0.1.0** | First version in the RulZ AI Tools Suite: color noise removal, JPEG artifact removal (Balanced, or Best quality with AI), detail recovery, global and per-picture settings, side-by-side and slider comparison, and Save all. |

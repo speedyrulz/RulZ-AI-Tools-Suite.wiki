@@ -6,7 +6,8 @@ keep it updated, and launch it, all from one window.
 ![The launcher's home page](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/docs/screenshots/home-dark.png)
 
 **Latest version: 1.6.0.** New in the launcher: [RulZ Image Crawler](Image-Crawler), which finds the pictures you
-describe on a website or in a folder. Every app lives in this repository: its source in `apps/`, its downloads on
+describe on a website or in a folder. Coming in the next launcher version: [RulZ Image Preparer](Image-Preparer),
+which cleans up training images. Every app lives in this repository: its source in `apps/`, its downloads on
 this repository's Releases page and its guide in this wiki.
 
 ## Get it
@@ -27,6 +28,7 @@ launcher keeps itself up to date (see [Settings and Launcher Updates](Settings-a
 | [RulZ Image Tournament](Image-Tournament) | Photos | Finds your favorite image, two at a time |
 | [RulZ Simple Video Clip Extractor](Clip-Extractor) | Video | Frame-accurate clips with lossless cuts and NVENC export |
 | [RulZ Image Crawler](Image-Crawler) | Photos | Crawls a website or folder and keeps the images that match your description |
+| [RulZ Image Preparer](Image-Preparer) | AI Training | Cleans up training images: color noise, JPEG damage (fast filter or AI on your GPU) and lost detail |
 
 Every app's source is in [apps/](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/tree/main/apps) in this repository, and its downloads are on the [Releases page](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/releases) (tagged with the app's name).
 

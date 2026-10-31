@@ -165,6 +165,26 @@
 </details>
 
 <details>
+<summary>RulZ Image Preparer</summary>
+
+- [[Overview|Image-Preparer]]
+
+**Getting started**
+- [Getting Started](Image-Preparer-Getting-Started)
+
+**Using the app**
+- [Clean-up Options](Image-Preparer-Clean-up-Options)
+- [Comparing and Saving](Image-Preparer-Comparing-and-Saving)
+
+**Reference**
+- [Settings and Data](Image-Preparer-Settings-and-Data)
+- [Troubleshooting](Image-Preparer-Troubleshooting)
+
+[README (full reference)](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/blob/main/apps/RulZ-Image-Preparer/README.md#readme)
+
+</details>
+
+<details>
 <summary>RulZ Simple Video Clip Extractor</summary>
 
 - [[Overview|Clip-Extractor]]

@@ -36,6 +36,9 @@ Apps install in one of three ways:
 Some apps download more during setup: [RulZ Image Crawler](Image-Crawler-Installation), for example, fetches its
 9.7 GB AI model. If such a download is interrupted, **Repair** (in the ⋯ menu) picks it up where it stopped.
 
+Others set up their optional extras from inside the app instead: [RulZ Image Preparer](Image-Preparer-Getting-Started#setting-up-best-quality-ai-mode)
+installs its AI parts (about 3 GB) only the first time you pick its AI mode.
+
 ## Launching
 
 **Launch** starts the installed app. If *Close the launcher when an app is opened* is on in Settings, the launcher
