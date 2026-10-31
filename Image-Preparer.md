@@ -1,7 +1,8 @@
 # RulZ Image Preparer
 
-Cleans up a set of pictures before you use them to train an AI model. Drop in a folder of images, move three
-sliders, check the result on any picture, and save them all in one go. Everything runs on your own PC; nothing is
+Cleans up and crops a set of pictures before you use them to train an AI model. Drop in a folder of images, move
+three sliders, check the result on any picture, and save them all in one go. Or type what you want, such as
+"face", and crop every picture to it. Everything runs on your own PC; nothing is
 uploaded.
 
 ![The main window with a set of pictures and the three sliders](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/catalog/image-preparer/screenshots/01-grid.png)
@@ -18,6 +19,8 @@ uploaded.
   to give it its own values.
 - **Before and after:** compare the original and the cleaned picture side by side, or with a divider you drag
   across.
+- **Auto crop:** type what to crop (a face, a dog, a car) and an AI model (SAM 3.1) finds it in each picture.
+  Preview the crop, then crop and save them all, optionally cleaning them up in the same press.
 - **Save all:** writes every picture, with its own settings, to a folder you choose. Your originals are never
   changed.
 
@@ -28,6 +31,7 @@ uploaded.
 | Install it and set up the AI mode | [Getting Started](Image-Preparer-Getting-Started) |
 | Know what each slider does and when to use it | [Clean-up Options](Image-Preparer-Clean-up-Options) |
 | Compare, fine-tune and save your pictures | [Comparing and Saving](Image-Preparer-Comparing-and-Saving) |
+| Crop pictures to something you describe | [Auto Crop](Image-Preparer-Auto-Crop) |
 | Find where settings and files are kept | [Settings and Data](Image-Preparer-Settings-and-Data) |
 | Fix a problem | [Troubleshooting](Image-Preparer-Troubleshooting) |
 
@@ -36,9 +40,9 @@ uploaded.
 - Windows 10 or 11
 - Python 3.10 or newer: the launcher installs it for you if it's missing
 - About 250 MB of disk space for the app
-- **Only for Best quality (AI) mode:** an NVIDIA graphics card (GeForce 20-series or newer, RTX 50-series included)
-  with an up-to-date driver, and a few GB more for the AI parts (about 3 GB to download). Without a supported card
-  the AI mode still runs, but very slowly.
+- **Only for Best quality (AI) mode and Auto crop:** an NVIDIA graphics card (GeForce 20-series or newer, RTX 50-series included)
+  with an up-to-date driver, and a few GB more for the AI parts (about 3 GB to download, plus 1.7 GB for Auto
+  crop's model). Without a supported card the AI features still run, but very slowly.
 
 ## Links
 
@@ -46,10 +50,12 @@ uploaded.
 - Full technical README: [README](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/blob/main/apps/RulZ-Image-Preparer/README.md#readme)
 - Report a bug or request a feature: [Issues](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/issues)
 - License: MIT. The RulZ name and logo are excluded from it (see [LOGO-NOTICE](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/blob/main/apps/RulZ-Image-Preparer/LOGO-NOTICE.md)).
-  The AI model, [FBCNN](https://github.com/jiaxi-jiang/FBCNN), is by its authors under Apache-2.0.
+  The AI models are by their authors: [FBCNN](https://github.com/jiaxi-jiang/FBCNN) under Apache-2.0, and
+  SAM 3.1 by Meta under the SAM License.
 
 ## What's new
 
 | Version | Highlights |
 | --- | --- |
+| **0.2.0** | [Auto crop](Image-Preparer-Auto-Crop): crop pictures to something you describe, found by SAM 3.1, with every RulZ Mask Intelligent Crop setting, a preview, and optional clean-up in the same press. |
 | **0.1.0** | First version in the RulZ AI Tools Suite: color noise removal, JPEG artifact removal (Balanced, or Best quality with AI), detail recovery, global and per-picture settings, side-by-side and slider comparison, and Save all. |

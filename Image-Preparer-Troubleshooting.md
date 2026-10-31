@@ -82,6 +82,29 @@ That's on purpose: thumbnails only show color noise removal. Open a picture to s
 `Launch RulZ Image Preparer.bat` couldn't find Python. Install it from [python.org](https://www.python.org/) (tick
 **Add python.exe to PATH**), or install the app through the launcher, which installs Python for you.
 
+## Auto crop problems
+
+| Problem | What to do |
+| --- | --- |
+| *Installing the AI packages failed* in **Set up Auto crop** | Read the last lines of the messages in the window. The causes are the same as for [the Best quality setup](#the-ai-setup-fails); click **Try again**. |
+| *Download failed: …* or *…didn't match the expected file* | The SAM 3.1 download (1.7 GB from huggingface.co) was interrupted or damaged. Check your internet connection and click **Try again**. |
+| **"Nothing found for …"** | Try simpler or different words (`face` instead of `the woman's face`), or lower **Confidence**. Pictures where nothing is found are skipped when cropping. |
+| **It finds the wrong thing too** | Raise **Confidence**, use more specific words, or pick **Best match only**. |
+| **The crop is too tight or too loose** | Change **Padding** or **Measured against**; lower **Mask threshold** to make the found area bigger. |
+| **The first Preview takes a long time** | Normal: the AI takes up to half a minute to load each time you start the app. If every Preview is slow, it's running on the processor instead of the graphics card; see [Best quality (AI) is very slow](#best-quality-ai-is-very-slow), which has the same causes. |
+| *Couldn't check this picture: …* mentioning *CUDA out of memory* | The graphics card is full. Close games, other AI apps and loaded models, then click **Preview** again. Auto crop needs about 2 GB. |
+
+To install the Auto crop parts yourself, open a command prompt in the app's folder and run these two commands, in
+this order:
+
+```bash
+.venv\Scripts\python -m pip install -r requirements-ai.txt torchvision
+```
+
+```bash
+.venv\Scripts\python -m pip install -r requirements-crop.txt
+```
+
 ## Still stuck?
 
 Open an [issue](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/issues) with what you did, the exact message,

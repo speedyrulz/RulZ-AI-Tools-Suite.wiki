@@ -175,6 +175,7 @@
 **Using the app**
 - [Clean-up Options](Image-Preparer-Clean-up-Options)
 - [Comparing and Saving](Image-Preparer-Comparing-and-Saving)
+- [Auto Crop](Image-Preparer-Auto-Crop)
 
 **Reference**
 - [Settings and Data](Image-Preparer-Settings-and-Data)

@@ -5,7 +5,8 @@ keep it updated, and launch it, all from one window.
 
 ![The launcher's home page](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/docs/screenshots/home-dark.png)
 
-**Latest version: 1.7.0.** New in the launcher: [RulZ Image Preparer](Image-Preparer), which cleans up training
+**Latest version: 1.7.1.** New: RulZ Image Preparer 0.2.0 adds [Auto crop](Image-Preparer-Auto-Crop), which crops
+pictures to something you describe. Since 1.7.0: [RulZ Image Preparer](Image-Preparer), which cleans up training
 images. Since 1.6.0: [RulZ Image Crawler](Image-Crawler), which finds the pictures you describe on a website or in a
 folder. Every app lives in this repository: its source in `apps/`, its downloads on
 this repository's Releases page and its guide in this wiki.
@@ -28,7 +29,7 @@ launcher keeps itself up to date (see [Settings and Launcher Updates](Settings-a
 | [RulZ Image Tournament](Image-Tournament) | Photos | Finds your favorite image, two at a time |
 | [RulZ Simple Video Clip Extractor](Clip-Extractor) | Video | Frame-accurate clips with lossless cuts and NVENC export |
 | [RulZ Image Crawler](Image-Crawler) | Photos | Crawls a website or folder and keeps the images that match your description |
-| [RulZ Image Preparer](Image-Preparer) | AI Training | Cleans up training images: color noise, JPEG damage (fast filter or AI on your GPU) and lost detail |
+| [RulZ Image Preparer](Image-Preparer) | AI Training | Cleans up training images (color noise, JPEG damage, lost detail) and crops them to what you describe with AI |
 
 Every app's source is in [apps/](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/tree/main/apps) in this repository, and its downloads are on the [Releases page](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/releases) (tagged with the app's name).
 

@@ -11,8 +11,9 @@
    - installs the parts the app needs (PySide6, OpenCV and NumPy, about 250 MB).
 3. Click **Launch**.
 
-The AI parts are **not** installed at this point. You only need them for **Best quality (AI)** mode, and the app
-offers to set them up the first time you pick it (see [below](#setting-up-best-quality-ai-mode)).
+The AI parts are **not** installed at this point. You only need them for **Best quality (AI)** mode and
+[Auto crop](Image-Preparer-Auto-Crop), and the app offers to set them up the first time you use them (see
+[below](#setting-up-best-quality-ai-mode), and [Auto crop's setup](Image-Preparer-Auto-Crop#setting-it-up)).
 
 > RulZ Image Preparer is in launcher version **1.7.0** and later. If you don't see it, update the launcher first
 > (see [Settings and Launcher Updates](Settings-and-Launcher-Updates)).
