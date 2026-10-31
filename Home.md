@@ -5,8 +5,9 @@ keep it updated, and launch it, all from one window.
 
 ![The launcher's home page](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/docs/screenshots/home-dark.png)
 
-**Latest version: 1.7.1.** New: RulZ Image Preparer 0.2.0 adds [Auto crop](Image-Preparer-Auto-Crop), which crops
-pictures to something you describe. Since 1.7.0: [RulZ Image Preparer](Image-Preparer), which cleans up training
+**Latest version: 1.7.2.** New: RulZ Image Preparer 0.3.0 adds [Shadow areas](Image-Preparer-Shadow-Areas): paint over
+a shadow to brighten it. Since 0.2.0: [Auto crop](Image-Preparer-Auto-Crop), which crops pictures to something you
+describe. Since 1.7.0: [RulZ Image Preparer](Image-Preparer), which cleans up training
 images. Since 1.6.0: [RulZ Image Crawler](Image-Crawler), which finds the pictures you describe on a website or in a
 folder. Every app lives in this repository: its source in `apps/`, its downloads on
 this repository's Releases page and its guide in this wiki.

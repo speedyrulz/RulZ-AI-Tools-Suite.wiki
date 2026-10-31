@@ -25,6 +25,7 @@ At startup (if the update check is on) the launcher checks its own latest GitHub
 
 | Version | What changed |
 | --- | --- |
+| 1.7.2 | RulZ Image Preparer's description mentions its new [Shadow areas](Image-Preparer-Shadow-Areas) |
 | 1.7.1 | RulZ Image Preparer's description mentions its new [Auto crop](Image-Preparer-Auto-Crop) |
 | 1.7.0 | Added [RulZ Image Preparer](Image-Preparer) |
 | 1.6.0 | Added [RulZ Image Crawler](Image-Crawler) |

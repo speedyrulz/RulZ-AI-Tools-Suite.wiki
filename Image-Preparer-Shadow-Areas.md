@@ -1,0 +1,59 @@
+# Shadow Areas
+
+Paint over a shadow in a picture and RulZ Image Preparer brightens it to match the light around it. Texture,
+contrast and color are kept, and the edge blends into the rest of the picture.
+
+Added in RulZ Image Preparer 0.3.0.
+
+## How to use it
+
+1. Click a picture to open it on its own (side by side or slider view).
+2. Below the sliders, find the **Shadow areas** row and click **Paint** (or press `B`).
+3. Drag over the shadow on the picture. A circle shows the brush; what you paint is tinted red on the
+   **Original** side. Paint the whole shadow. Running a little past its edge is fine, because lit parts are
+   left alone.
+4. Watch the **Processed** side. It updates a moment after each stroke.
+5. Adjust **Shadow lift** and **Edge blend** until it looks right.
+6. Click **Paint** again (or press `Esc`) to stop painting.
+
+**Save all** writes the brightened pictures, and so does Auto crop when **Also remove noise and JPEG damage
+first** is ticked.
+
+## Controls
+
+| Control | What it does |
+| --- | --- |
+| **Paint** (`B`) | Left-drag to mark a shadow. Right-drag still moves the picture, and the mouse wheel still zooms. |
+| **Erase** (`E`) | Left-drag to rub out part of what you painted. |
+| **Brush** (`[` / `]`) | The brush size. It's remembered between sessions. |
+| **Show areas** | Keeps the red tint visible when you're not painting. |
+| **Undo** (`Ctrl+Z`) | Takes back the last stroke. |
+| **Clear** | Removes everything painted on this picture. |
+| **Shadow lift** (0–100, default 70) | How far the shadow is brightened. 100 matches the light around it; lower leaves some of the shadow, which often looks more natural. |
+| **Edge blend** (0–100, default 40) | How softly the brightened area fades into the rest of the picture. Raise it if you see an edge. |
+
+A picture with painted shadows shows **Shadows** on its card in the grid, and its thumbnail shows the change.
+
+## How it works
+
+It doesn't just turn up the brightness, which would wash the shadow out and flatten it. Instead:
+
+- The app separates the **lighting** from the **surface detail** (the bricks, the grain, the pattern).
+- It measures how much darker the painted shadow is than the area just around it.
+- It puts that light back, the way an extra lamp would. Everything in the shadow is brightened by the same
+  amount, so a dark tyre stays darker than a bright car door, and texture keeps its contrast.
+- Parts you painted that weren't in shadow are left almost unchanged.
+- Shadows outdoors are often bluish (lit only by the sky). That tint is matched to the surroundings.
+- The edge of the painted area is feathered so there's no visible seam.
+
+## Tips
+
+- Paint each separate shadow with its own strokes. The depth is measured from everything you painted on
+  the picture, so one deep and one light shadow together are both lifted to about the same degree. If they
+  differ a lot, do the deeper one and save, then the lighter one.
+- If the brightened area looks flat or too bright, lower **Shadow lift** to 50–70.
+- Painted areas are for this picture only and aren't kept after you close the app.
+- Painting over something that is simply dark (a black car, dark hair) where there's no shadow does nothing
+  useful. It works on shadows cast onto surfaces.
+
+See also: [Comparing and Saving](Image-Preparer-Comparing-and-Saving), [Auto Crop](Image-Preparer-Auto-Crop).

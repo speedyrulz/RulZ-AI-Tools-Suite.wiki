@@ -9,11 +9,12 @@
   **Delete**, or right-click and choose **Remove from list**. **Clear** empties the whole list. Neither touches the
   files on your disk.
 
-## Thumbnails only show color noise
+## Thumbnails only show color noise and shadows
 
-The cards on the main screen show **Color noise removal** only. JPEG squares and fine detail are far too small to
+The cards on the main screen show **Color noise removal** and any [painted shadow areas](Image-Preparer-Shadow-Areas) only. JPEG squares and fine detail are far too small to
 see at thumbnail size, so the app doesn't spend time on them there. Open a picture to judge those two. Each card
-lists the values it will be saved with, for example *Noise 50  JPEG 30*, or *No changes*.
+lists the values it will be saved with, for example *Noise 50  JPEG 30*, *Shadows* if you painted shadow areas, or
+*No changes*.
 
 ## The before-and-after view
 
@@ -28,7 +29,8 @@ Click a picture to open it full size. The original and the cleaned version appea
 | Drag the picture | Move around when zoomed in |
 | Double-click the picture, or **Fit** / **100%** | Switch between the whole picture and actual pixels |
 | **←** / **→**, or the arrow buttons | Go to the previous or next picture |
-| **Esc**, or **All images** | Go back to the main screen |
+| **Esc**, or **All images** | Go back to the main screen (while painting shadows, Esc stops painting first) |
+| **B** / **E**, **[** / **]**, **Ctrl+Z** | Paint or erase [shadow areas](Image-Preparer-Shadow-Areas), change the brush size, undo a stroke |
 
 Both sides zoom and move together. Judge noise and JPEG damage at **100%**: that's the only zoom where you see the
 real pixels. The app remembers whether you last used **Side by side** or **Slider**.

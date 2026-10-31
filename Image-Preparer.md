@@ -19,6 +19,8 @@ uploaded.
   to give it its own values.
 - **Before and after:** compare the original and the cleaned picture side by side, or with a divider you drag
   across.
+- **Shadow areas:** paint over a shadow and it's brightened to match the light around it, keeping texture,
+  contrast and color, with the edge blended in.
 - **Auto crop:** type what to crop (a face, a dog, a car) and an AI model (SAM 3.1) finds it in each picture.
   Preview the crop, then crop and save them all, optionally cleaning them up in the same press.
 - **Save all:** writes every picture, with its own settings, to a folder you choose. Your originals are never
@@ -31,6 +33,7 @@ uploaded.
 | Install it and set up the AI mode | [Getting Started](Image-Preparer-Getting-Started) |
 | Know what each slider does and when to use it | [Clean-up Options](Image-Preparer-Clean-up-Options) |
 | Compare, fine-tune and save your pictures | [Comparing and Saving](Image-Preparer-Comparing-and-Saving) |
+| Brighten shadows in a picture | [Shadow Areas](Image-Preparer-Shadow-Areas) |
 | Crop pictures to something you describe | [Auto Crop](Image-Preparer-Auto-Crop) |
 | Find where settings and files are kept | [Settings and Data](Image-Preparer-Settings-and-Data) |
 | Fix a problem | [Troubleshooting](Image-Preparer-Troubleshooting) |
@@ -57,5 +60,6 @@ uploaded.
 
 | Version | Highlights |
 | --- | --- |
+| **0.3.0** | [Shadow areas](Image-Preparer-Shadow-Areas): paint over shadows to brighten them to match their surroundings, keeping texture and contrast, with Shadow lift and Edge blend sliders. |
 | **0.2.0** | [Auto crop](Image-Preparer-Auto-Crop): crop pictures to something you describe, found by SAM 3.1, with every RulZ Mask Intelligent Crop setting, a preview, and optional clean-up in the same press. |
 | **0.1.0** | First version in the RulZ AI Tools Suite: color noise removal, JPEG artifact removal (Balanced, or Best quality with AI), detail recovery, global and per-picture settings, side-by-side and slider comparison, and Save all. |
