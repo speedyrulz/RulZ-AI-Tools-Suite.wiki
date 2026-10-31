@@ -60,6 +60,7 @@ uploaded.
 
 | Version | Highlights |
 | --- | --- |
+| **0.3.2** | Auto crop's number boxes (Padding, Top/Bottom/Left/Right, Divisible by, Confidence, Mask threshold) showed nothing and hid what you typed. Fixed. |
 | **0.3.1** | All three global sliders start at 0, so pictures are left as they are until you choose a setting (Color noise removal used to start at 50). Values you've set are kept. |
 | **0.3.0** | [Shadow areas](Image-Preparer-Shadow-Areas): paint over shadows to brighten them to match their surroundings, keeping texture and contrast, with Shadow lift and Edge blend sliders. |
 | **0.2.0** | [Auto crop](Image-Preparer-Auto-Crop): crop pictures to something you describe, found by SAM 3.1, with every RulZ Mask Intelligent Crop setting, a preview, and optional clean-up in the same press. |
