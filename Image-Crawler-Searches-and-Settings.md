@@ -24,7 +24,7 @@ adult and lists children and teenagers under EXCLUDE, unless your description it
 | Delay between pages (s) | Website only: a pause between pages, to be polite to the site | 1 |
 | Min size (megapixels, 0 = any) | Skip pictures smaller than this. 1 megapixel is about 1000 × 1000 pixels | 0 |
 | Get full-size originals | Website only: see below | On |
-| Respect robots.txt | Website only: skip pages the site asks robots not to visit | On |
+| Respect robots.txt | Website only: skip pages the site asks robots not to visit | Off |
 
 Tiny pictures (under 96 pixels on their short side, such as icons and buttons) are always skipped.
 
