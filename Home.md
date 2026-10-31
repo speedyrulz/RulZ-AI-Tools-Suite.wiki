@@ -5,7 +5,7 @@ keep it updated, and launch it, all from one window.
 
 ![The launcher's home page](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/docs/screenshots/home-dark.png)
 
-**Latest version: 1.8.0.** New: every app got a round of memory, speed and bug fixes (see each app's page), and the
+**Latest version: 1.8.1.** New: every app got a round of memory, speed and bug fixes (see each app's page), and the
 launcher now checks that your NVIDIA driver and card can run the apps' CUDA 13 builds before downloading them.
 Since 1.7.2: RulZ Image Preparer 0.3.0 adds [Shadow areas](Image-Preparer-Shadow-Areas): paint over
 a shadow to brighten it. Since 0.2.0: [Auto crop](Image-Preparer-Auto-Crop), which crops pictures to something you

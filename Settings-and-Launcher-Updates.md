@@ -25,7 +25,7 @@ At startup (if the update check is on) the launcher checks its own latest GitHub
 
 | Version | What changed |
 | --- | --- |
-| 1.8.0 | The GPU check needs NVIDIA driver 580 or newer and an RTX 20-series card or newer (the apps' CUDA 13 builds); downloads resume after a break and are checked against the release's checksums; the window opens faster; closing during an install asks first; a failed update check keeps the versions it knew; RulzTrainer updates no longer download PyTorch again when it's already installed |
+| 1.8.1 | The GPU check needs NVIDIA driver 580 or newer and an RTX 20-series card or newer (the apps' CUDA 13 builds); downloads resume after a break and are checked against the release's checksums; the window opens faster; closing during an install asks first; a failed update check keeps the versions it knew; RulzTrainer updates no longer download PyTorch again when it's already installed |
 | 1.7.2 | RulZ Image Preparer's description mentions its new [Shadow areas](Image-Preparer-Shadow-Areas) |
 | 1.7.1 | RulZ Image Preparer's description mentions its new [Auto crop](Image-Preparer-Auto-Crop) |
 | 1.7.0 | Added [RulZ Image Preparer](Image-Preparer) |
