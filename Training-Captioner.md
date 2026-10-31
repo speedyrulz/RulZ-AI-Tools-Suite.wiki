@@ -33,6 +33,12 @@ A Windows desktop app for captioning image datasets (LoRA / fine-tune training d
 - An NVIDIA GPU is recommended (CUDA builds of llama.cpp are what the app is tested with)
 - A vision-capable GGUF model **and its mmproj file**, or a running OpenAI-compatible server
 
+## Recent versions
+
+| Version | What changed |
+| --- | --- |
+| 1.2.0 | Faster captioning (pictures are shrunk while they load and the next one is prepared while the model works); busy-server errors are retried; a caption you type during Caption All is no longer overwritten; Start Servers with the same settings doesn't reload the model. |
+
 ## Links
 
 - Source code: <https://github.com/speedyrulz/RulZ-AI-Tools-Suite/tree/main/apps/Rulz-Training-Captioner>

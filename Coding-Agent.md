@@ -19,6 +19,7 @@ Everything runs on your computer. [RulZ LLM Suite](https://github.com/speedyrulz
 | Version | Highlights |
 | --- | --- |
 | Android 0.4.0 | [RulZ Coding Agent for Android](Coding-Agent-Phone-Access#on-the-phone) shows the thinking box, the Drafts readout and the thinking-budget warning, and has **Keep thinking open after the answer**. Needs this app's 0.10.0 (0.11.0 for keeping thinking open) on the computer. |
+| **0.14.0** | Tasks no longer fail with a "context too large" error after you reload a model with a different context size. Faster steps (no full project scan after every edit), smoother streaming, background commands left over from a crash are cleaned up at the next start, and the phone app is no longer sent your API key. |
 | **0.13.0** | [Copy, delete and run again](Coding-Agent-Projects-and-Tasks#working-with-messages) on the messages in the conversation: **Edit** or **Run again** your latest request (its file changes are undone first), **Delete** a request with its replies, or a single reply. |
 | 0.12.0 | [Add a note while the agent works](Coding-Agent-Projects-and-Tasks#adding-a-note-while-it-works): it is read before the agent's next step, or right away with **Now**, which cuts the model's current reply short (running commands are never cut). |
 | 0.11.0 | New setting **Keep thinking open after the answer**: the [thinking box](Coding-Agent-Projects-and-Tasks#thinking) stays open once the model starts answering instead of folding away. Off by default. |

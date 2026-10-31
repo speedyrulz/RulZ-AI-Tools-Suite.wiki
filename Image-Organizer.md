@@ -28,6 +28,12 @@ Everything runs on your own PC. Your photos and face data never leave your compu
 - **Dark (black and red) or light**, remembered between runs.
 - **Open source** under the MIT License.
 
+## Recent versions
+
+| Version | What changed |
+| --- | --- |
+| 1.3.0 | Scanning no longer locks the library (no more "database is locked"); faces are found on several threads; the photo viewer loads in the background; thumbnails load the ones you're looking at first; 16-bit images no longer turn white; closing during a scan finishes cleanly. |
+
 ## Links
 
 - [Download the latest release](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/releases)

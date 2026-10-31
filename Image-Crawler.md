@@ -46,4 +46,5 @@ your own graphics card and keeps only the ones that match. Nothing is uploaded a
 
 | Version | What changed |
 | --- | --- |
+| 1.1.0 | Uses about 1.8 GB less graphics memory per card (cards with 12 GB now qualify); pictures are shrunk while they load and ones already checked aren't decoded again; pages load faster |
 | 1.0.0 | First release in the RulZ AI Tools Suite: the launcher installs, updates and starts it |

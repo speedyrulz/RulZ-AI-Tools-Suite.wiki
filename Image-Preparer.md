@@ -60,6 +60,7 @@ uploaded.
 
 | Version | Highlights |
 | --- | --- |
+| **0.4.0** | Closing Auto crop gives back about 1.6 GB of graphics memory, and the JPEG clean-up model is released when you switch to Balanced or finish a batch. Pictures open about twice as fast and JPEG thumbnails about six times faster; Crop all cleans only the cropped area (much faster in Best); moving the colour or detail slider no longer re-runs JPEG clean-up. Fixed: the Auto crop preview crashing on an empty mask, and transparent PNG/WebP files ignoring their rotation. |
 | **0.3.2** | Auto crop's number boxes (Padding, Top/Bottom/Left/Right, Divisible by, Confidence, Mask threshold) showed nothing and hid what you typed. Fixed. |
 | **0.3.1** | All three global sliders start at 0, so pictures are left as they are until you choose a setting (Color noise removal used to start at 50). Values you've set are kept. |
 | **0.3.0** | [Shadow areas](Image-Preparer-Shadow-Areas): paint over shadows to brighten them to match their surroundings, keeping texture and contrast, with Shadow lift and Edge blend sliders. |

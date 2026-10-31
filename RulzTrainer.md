@@ -21,6 +21,12 @@ A LoRA / LoKr trainer with a WebUI for **Krea 2**, **MOSS-Image**, **Bria FIBO 2
 | Train on a rented GPU or from my phone | [Cloud and remote](RulzTrainer-Cloud-and-remote) |
 | Fix an error | [Troubleshooting](RulzTrainer-Troubleshooting) |
 
+## Recent versions
+
+| Version | What changed |
+| --- | --- |
+| 2.14.0 | Preview pictures need 1–2 GB less graphics memory and decode about 40% faster (MOSS-Image, FIBO and Krea 2); the text encoders load without their unused vision part (about 0.8 GB less); turbo-LoRA previews render faster; the two-GPU split works for FIBO and MOSS-Image; body scoring uses half the memory; a retry after running out of memory trains the same images. |
+
 ## What it can do
 
 - **Four models**, from ComfyUI's single safetensors files (int8 by default, downloaded on the first run), with each

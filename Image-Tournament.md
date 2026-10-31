@@ -26,6 +26,12 @@
 - **Undo, and resume where you left off:** progress is saved after every pick.
 - **Dark and light looks:** black and red by default, or a white look if you prefer.
 
+## Recent versions
+
+| Version | What changed |
+| --- | --- |
+| 1.1.1 | Arrow and number keys no longer pick a winner while a drop-down is open; mouse-wheel zoom keeps working after clicking a checkbox; adding big folders doesn't freeze the window; images load faster. |
+
 ## Links
 
 - [Source code and releases](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/tree/main/apps/RulZ-Image-Tournament)

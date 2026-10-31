@@ -26,6 +26,12 @@ A small Windows app for cutting **frame-accurate clips** out of videos. Step fra
 - [Troubleshooting](Clip-Extractor-Troubleshooting)
 - [Building from Source](Clip-Extractor-Building-from-Source)
 
+## Recent versions
+
+| Version | What changed |
+| --- | --- |
+| 1.2.0 | Stepping back a frame is nearly instant; NVENC exports decode on the GPU; cancelling an export deletes the half-written file without an error; if FFmpeg can't start you're told instead of the window locking up. |
+
 ## Links
 
 - [Latest release](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/releases) (Windows zip)

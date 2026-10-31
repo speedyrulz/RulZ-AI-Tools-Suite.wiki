@@ -50,5 +50,5 @@ Each new picture takes about 1 to 2 seconds. The app remembers its answers, so p
 same checklist are instant and running a search again is quick. Changing the checklist means pictures are checked
 again.
 
-The app loads one copy of the model on **every** NVIDIA card with at least about 14 GB of memory and shares the work
+The app loads one copy of the model on **every** NVIDIA card with at least about 12 GB of memory and shares the work
 between them. A card that's busy with something else is skipped.

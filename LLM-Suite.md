@@ -21,6 +21,7 @@ RulZ LLM Suite is a Windows desktop app for running large language models on you
 
 | Version | Highlights |
 | --- | --- |
+| **0.10.0** | New loads use a `Q8_0` KV cache by default (about half the memory); the **Save VRAM** button switches an existing model's settings to it. New **Keep vision projector on CPU** option. Two loads started together take turns instead of leaving two models in memory; stopping a model makes sure its process ends. Smoother streaming and a faster model library. |
 | **0.9.1** | Claude Code works with models whose chat templates only allow a system message at the start, such as Qwen 3.5-based ones: the [API server](LLM-Suite-Local-API-Server#using-claude-code-with-your-local-models) moves its later system messages into the system prompt. |
 | 0.9.0 | Each model has its own [sampling defaults](LLM-Suite-Loading-Models#sampling-defaults) (temperature, top P and more) for programs using the API, with a switch to [override what programs like Claude Code send](LLM-Suite-Loading-Models#sampling-defaults). |
 | 0.8.0 | Other programs can [unload a model](LLM-Suite-Local-API-Server#endpoints) with `POST /v1/models/{id}/unload` to free its memory when they're done with it. |

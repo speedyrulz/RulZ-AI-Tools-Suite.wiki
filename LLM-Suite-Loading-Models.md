@@ -14,8 +14,8 @@ The same settings appear in **My Models** (as that model's saved defaults) and i
 | **GPU offload** | **Auto** fits as many layers as possible into free VRAM; **All layers on GPU** forces everything onto the GPU; **Custom** sets an exact layer count. Layers that don't fit run on the CPU, which is slower. |
 | **GPUs** | **Split across all GPUs (by free memory)**, **Only GPU *n*** (to keep a model on one card), or **Custom split**, which gives each GPU a slider. See [Splitting a model across GPUs](#splitting-a-model-across-gpus). |
 | **Flash attention** | Auto, On or Off. Auto is right for almost everyone. |
-| **K cache / V cache** | The numeric type of the KV cache. `F16` is the default; `Q8_0` roughly halves its memory with little quality loss; lower types save more at a cost. A quantized V cache needs flash attention. |
-| **Vision projector** | Shown when the model has an `mmproj` file. On by default; turn it off to save its memory when you don't need images. |
+| **K cache / V cache** | The numeric type of the KV cache. `Q8_0` is the default for new models and roughly halves its memory with little quality loss (`F16` is full precision); the **Save VRAM (Q8_0)** and **Full precision (F16)** buttons set both at once; lower types save more at a cost. A quantized V cache needs flash attention. |
+| **Vision projector** | Shown when the model has an `mmproj` file. On by default; turn it off to save its memory when you don't need images. **Keep vision projector on CPU** keeps it loaded but in system memory, saving 0.5–1.5 GB of VRAM at the cost of slower image reading. |
 | **Speculative decoding** | Shown when the model has built-in MTP layers or a draft head, or when any draft file is in your models folder, with its own settings. See [Speculative decoding](#speculative-decoding). |
 
 ### Advanced
@@ -103,7 +103,7 @@ With speculative decoding on, a box of settings appears below the switch. Anythi
 | **Minimum draft confidence** | Stop a draft early once the draft head's confidence drops below this (0–1). Empty = 0. | `--spec-draft-p-min` |
 | **Draft sampling** | **Greedy** takes the draft head's top pick; **Probabilistic** samples it and checks it by rejection sampling. **Auto** leaves it to llama.cpp. | `--spec-draft-sampling` |
 | **Draft head placement** | **GPU**, **CPU** or **Auto**. CPU frees its VRAM (and removes it from the estimate) but drafts more slowly. | `--spec-draft-ngl` |
-| **Draft K cache / V cache** | Numeric type of the draft head's own KV cache. Default `F16`. | `--spec-draft-type-k` / `-v` |
+| **Draft K cache / V cache** | Numeric type of the draft head's own KV cache. Default `Q8_0`. | `--spec-draft-type-k` / `-v` |
 
 ## Remember settings
 
