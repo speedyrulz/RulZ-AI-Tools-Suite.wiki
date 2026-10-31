@@ -60,6 +60,7 @@ uploaded.
 
 | Version | Highlights |
 | --- | --- |
+| **0.3.1** | All three global sliders start at 0, so pictures are left as they are until you choose a setting (Color noise removal used to start at 50). Values you've set are kept. |
 | **0.3.0** | [Shadow areas](Image-Preparer-Shadow-Areas): paint over shadows to brighten them to match their surroundings, keeping texture and contrast, with Shadow lift and Edge blend sliders. |
 | **0.2.0** | [Auto crop](Image-Preparer-Auto-Crop): crop pictures to something you describe, found by SAM 3.1, with every RulZ Mask Intelligent Crop setting, a preview, and optional clean-up in the same press. |
 | **0.1.0** | First version in the RulZ AI Tools Suite: color noise removal, JPEG artifact removal (Balanced, or Best quality with AI), detail recovery, global and per-picture settings, side-by-side and slider comparison, and Save all. |

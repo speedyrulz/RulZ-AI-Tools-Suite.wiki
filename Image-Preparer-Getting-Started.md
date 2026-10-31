@@ -59,7 +59,7 @@ To install the AI parts by hand too, instead of from inside the app, also run
 3. Click a picture to see it full size, before and after.
 4. Click **Save all…** and pick a folder.
 
-On the very first start, **Color noise removal** is at 50 and the other two are at 0. After that the app remembers
+On the very first start, all three sliders are at 0, so nothing is changed until you choose a setting. After that the app remembers
 your slider values.
 
 ## Setting up Best quality (AI) mode

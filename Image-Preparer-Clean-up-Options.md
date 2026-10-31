@@ -15,8 +15,8 @@ low light or at a high ISO.
 **How it works:** it smooths only the color of the picture, following its edges, and leaves brightness alone. Fine
 detail, texture and sharpness stay as they were. Above about 15 it also knocks out single colored specks first.
 
-**When to use it:** most photos from phones and cameras benefit from a little. It starts at **50**. Lower it for
-clean studio shots; raise it for night photos. Too much can make small colored details (freckles, thin colored
+**When to use it:** most photos from phones and cameras benefit from a little: around **50** is a good start. It starts at
+**0** (off). Use less for clean studio shots; raise it for night photos. Too much can make small colored details (freckles, thin colored
 lines) fade into their surroundings.
 
 Black-and-white pictures have no color noise, so this slider does nothing to them.
