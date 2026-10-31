@@ -14,7 +14,7 @@
 The AI parts are **not** installed at this point. You only need them for **Best quality (AI)** mode, and the app
 offers to set them up the first time you pick it (see [below](#setting-up-best-quality-ai-mode)).
 
-> RulZ Image Preparer is in launcher versions **newer than 1.6.0**. If you don't see it, update the launcher first
+> RulZ Image Preparer is in launcher version **1.7.0** and later. If you don't see it, update the launcher first
 > (see [Settings and Launcher Updates](Settings-and-Launcher-Updates)).
 
 **Updates** show up as an **Update** button on the app's card. The AI parts you set up are kept.

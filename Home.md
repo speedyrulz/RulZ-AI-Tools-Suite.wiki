@@ -5,9 +5,9 @@ keep it updated, and launch it, all from one window.
 
 ![The launcher's home page](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/docs/screenshots/home-dark.png)
 
-**Latest version: 1.6.0.** New in the launcher: [RulZ Image Crawler](Image-Crawler), which finds the pictures you
-describe on a website or in a folder. Coming in the next launcher version: [RulZ Image Preparer](Image-Preparer),
-which cleans up training images. Every app lives in this repository: its source in `apps/`, its downloads on
+**Latest version: 1.7.0.** New in the launcher: [RulZ Image Preparer](Image-Preparer), which cleans up training
+images. Since 1.6.0: [RulZ Image Crawler](Image-Crawler), which finds the pictures you describe on a website or in a
+folder. Every app lives in this repository: its source in `apps/`, its downloads on
 this repository's Releases page and its guide in this wiki.
 
 ## Get it
