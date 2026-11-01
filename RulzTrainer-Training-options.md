@@ -39,6 +39,8 @@ training photos using the SSCD copy detector. Self-training leaves out a picture
 own typical match among themselves + 0.1 when higher) as "copies a photo"; each probe logs its closest photo and
 `likeness.jsonl` keeps `copy`, `copy_of` and `copy_baseline`.
 
+`probe_async` (off by default; WebUI: *Render probes on the second GPU*) renders the likeness probes on the idle second GPU (`probe_device`, default the first of `devices` that is not the training GPU) in a separate process with its own copy of the model, while training goes on; each probe's decisions land when it is scored, up to `probe_every` steps later, and a best checkpoint still saves exactly the weights that were scored. The final probe renders on the training GPU. Measured on Qwen 2.1 (training on a 5060 Ti, probes on a 4060 Ti): 10% faster with small probes every 20 steps, 24% faster with 3 seeds at 1024 px every 80 steps; slower when a probe takes longer on the second GPU than `probe_every` steps take. Needs `multi_gpu: off`; not used in a race or a fine-tune.
+
 ## Seed soup
 
 `soup_files` (2+ LoRA / LoKr files, with `steps: 0`) averages their weight changes into one LoRA instead of training,
