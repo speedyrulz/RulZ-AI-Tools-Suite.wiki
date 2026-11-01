@@ -88,7 +88,9 @@ A fine-tune or block swap is recommended one GPU, since neither runs data parall
 
 Samples and probes use each model's own **turbo LoRA** by default so they render in 4 to 12 steps, at an aspect ratio and
 a resolution in megapixels that you choose. Turn the turbo LoRA off in the Samples settings to sample the plain model
-with its full steps and guidance.
+with its full steps and guidance. When you train on a Turbo model (Krea 2 Turbo, Qwen-Image 2.1 Turbo) or sample with
+one, no turbo LoRA is added: the model is already distilled, and a second distill would make the previews differ from
+how the LoRA is used.
 
 ## Learning rate and optimizers
 
