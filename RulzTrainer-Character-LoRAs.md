@@ -106,7 +106,8 @@ Every run's scores are kept after it ends: overlay any number of runs on the **P
 Wizard's Samples step) runs once halfway through the steps (`selftrain_at`, `0.5`; `0.5, 0.75` for two rounds):
 
 1. the LoRA draws 32 pictures of your person over varied close-up, upper-body and full-body prompts;
-2. pictures with several faces, no face, an unsure or cut-off face, or blurrier than your photos are left out;
+2. pictures with several faces, no face, an unsure or cut-off face, or blurrier than your photos are left out, and
+   so are pictures that copy one of your photos (the copy check, below);
 3. the rest are scored like the probes; only those above both the floor (60) and the probes' current score are kept,
    best first, no near-copies, at most a fifth of your photos;
 4. they train beside your photos at half weight, with their prompt as the caption, until the end or the next round,
@@ -116,6 +117,15 @@ It costs a few minutes (one round of renders). It shows the LoRA its own best pi
 photos never had, but it can only teach what the LoRA already draws on a good seed, and training on its own output can
 copy its flaws, so the share stays small and the rounds few. Look at the kept pictures in `<job>/selftrain/`
 (`selftrain.json` says why each other one was left out) and race it against a run without it.
+
+**Copy check** (`copy_check`, *auto*: on with self-training; *Copy check (SSCD)* in the same section). A LoRA trained on
+a few photos can learn to redraw one of them, with the same pose, outfit and background, and self-training would teach
+that copy again. SSCD, a copy detector (about 99 MB, downloaded once; about 40 ms a picture on the GPU), compares
+every self-training picture with your photos and leaves out one above the **Copy limit** (`copy_max`, 0.5; raised to
+your photos' own typical match among themselves + 0.1 when they already look alike, as in one shoot in one room) as
+"copies a photo". For scale: a flipped copy of a photo scores about 0.94, a crop of one about 0.55, an unrelated
+picture about 0. The probes log their closest photo too ("copy" on the Monitor's probe line); that decides nothing.
+*on* turns it on for any run with probes.
 
 ## 3b. Second stage: likeness reward fine-tuning
 

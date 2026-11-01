@@ -31,8 +31,13 @@ A guide to the options beyond the basics. Every one is on the Train tab and in t
 `selftrain` renders `selftrain_images` (32) pictures with the LoRA at `selftrain_at` (0.5) of the steps, keeps the clean
 ones that score above `selftrain_min_likeness` (60) and the probes' smoothed score, up to `selftrain_share` (0.2) of the
 photos, and trains on them at `selftrain_weight` (0.5) in place of the last round's. Prompts: `selftrain_prompts`
-(empty: varied ones from the trigger word). Needs face or body references; not in a race. See
+(empty: varied ones from the trigger word). Needs face or body references; not with `race_parallel`. See
 [Character LoRAs](RulzTrainer-Character-LoRAs).
+
+`copy_check` (`auto`: on with self-training; `on`: also logged on every probe; `off`) compares pictures with the
+training photos using the SSCD copy detector. Self-training leaves out a picture above `copy_max` (0.5, or the photos'
+own typical match among themselves + 0.1 when higher) as "copies a photo"; each probe logs its closest photo and
+`likeness.jsonl` keeps `copy`, `copy_of` and `copy_baseline`.
 
 ## Seed soup
 
