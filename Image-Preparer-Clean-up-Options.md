@@ -62,11 +62,13 @@ look at the picture at **100%**. It starts at **0** (off). Too much gives bright
   its own value for that slider. Next to each slider it says **Global**, or for example **Custom · global 50** (it
   has its own value, and the global value is 50).
 - The **↺** button next to a slider sends that picture back to the global value. **Use global for all** does it for
-  all three sliders.
+  all three sliders. **Set all to 0** gives that picture its own value of 0 on all three sliders (turning its
+  clean-up off), without changing the global sliders.
 - Pictures with their own values get a red **Custom** badge on their card, and the count at the top says how many
   there are (for example *12 images · 3 custom*).
 - On the main screen, **Reset all to global** clears every picture's own values. To do it for only a few, select
   them, right-click and choose **Use global settings**.
+- On the main screen, **Set all to 0** moves all three global sliders back to 0 in one click.
 
 Changing a global slider updates every picture that follows it; pictures with their own value for that slider stay
 as they are.
