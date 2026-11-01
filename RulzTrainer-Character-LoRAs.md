@@ -78,7 +78,7 @@ final LoRA has its own score. The controller can, each on its own switch:
   more than the noise band, so the log can show a score slightly above "best" without a new save. Switched on, any
   higher smoothed score replaces it. Early stop still counts only a rise beyond the band as progress;
 - stop after N probes without improvement (off by default);
-- nudge the learning rate up or down with the trend;
+- nudge the learning rate up or down with the trend (with any optimizer, Automagic included);
 - when the face lags the body (or the other way round), sample close-ups more often and shift the noise levels.
 
 The scores never enter the loss. Use the same references and prompts for a whole run so the numbers compare.

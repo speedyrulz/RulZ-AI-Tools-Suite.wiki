@@ -80,8 +80,8 @@ can't outweigh the face; reward prompts like the body references, or body weight
 ## The Wizard's recommendations
 
 Besides memory and speed settings, the Wizard recommends: a learning rate of 1e-5 with adafactor for a full fine-tune
-(and no rate for automagic3, which sets its own); LoKr for a character and LoRA otherwise; no rank or alpha for LoKr or a
-fine-tune; the `logsnr` noise mode for a style; and a step count of about 100 epochs, counting repeats and crop images.
+(and no rate for automagic3 or automagic4, which set their own); LoRA for a character (it reached likeness sooner than
+LoKr in RulzTrainer's tests); no rank or alpha for LoKr or a fine-tune; the `logsnr` noise mode for a style; and a step count of about 100 epochs, counting repeats and crop images.
 A fine-tune or block swap is recommended one GPU, since neither runs data parallel.
 
 ## Samples
@@ -92,9 +92,16 @@ with its full steps and guidance.
 
 ## Learning rate and optimizers
 
-AdamW, AdamW 8-bit, Adafactor and Automagic 3 (it sets its own rate per layer type). LoRA+ trains the up matrices faster.
-The likeness controller can hill-climb a rate multiplier for you. See also the **per-image loss watch**, which flags
-images that stop teaching the model and can throttle or exclude them.
+AdamW, AdamW 8-bit, Adafactor, Automagic 3 and Automagic 4. The two Automagics set their own rate from the weights'
+update directions (the rate you enter is the start; **Automagic lr groups** `by_type` gives the text-side, attention,
+feed-forward and other layers their own rate). Automagic 4 also takes a smaller step for the most sensitive weights
+(**Sensitivity quantile**) and holds its rate on a noisy loss instead of drifting up: ai-toolkit's v4 raised the rate
+1.6% a step on gradient noise (doubling every 44 to 100 steps) until the LoRA turned to noise, which RulzTrainer's port
+fixes (**Vote** graded, **Max lr change** 5% a step). On a rank-16 LoRA its step is as fast as AdamW 8-bit's (about 3x
+slower at rank 64; Automagic 3's is about 10x slower than Automagic 4's), its state 1 byte per weight at the default **Polarity history** 8, and a full fine-tune's step no longer
+needs gigabytes of scratch memory. LoRA+ trains the up matrices faster (AdamW-style optimizers only). The likeness controller
+can hill-climb a rate multiplier for you. See also the **per-image loss watch**, which flags images that stop teaching
+the model and can throttle or exclude them. Which optimizer reaches likeness first is not measured yet: race them.
 
 ## Several datasets and resolutions
 

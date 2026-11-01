@@ -14,6 +14,11 @@ use model split. The trainer already retries a step that runs out of memory with
 - With a turbo LoRA the sampler must use its own settings (about 8 steps, guidance 1); a plain model needs its full steps
   and guidance. The log warns when the two are mismatched.
 - Check that the sample VAE matches the model (MOSS-Image uses the Flux2 "small" VAE).
+- With ai-toolkit's Automagic 4 the learning rate climbs 1.6% a step on a noisy loss (doubling every 44 to 100 steps)
+  and the LoRA turns to noise after a few hundred steps (ai-toolkit issues #1084 and #1091). RulzTrainer's
+  `automagic4` (v2.15.0) has a fixed controller; if you train MiniMax H3 or FLUX Klein in ai-toolkit, copy
+  `rulztrainer/optimizers/automagic4.py` over its `toolkit/optimizers/automagic4.py` (see the README). Capping
+  ai-toolkit's `max_lr` at the start rate stops the noise but under-trains (issue #1084).
 
 ## "No face" in the probes or the dataset scan
 
