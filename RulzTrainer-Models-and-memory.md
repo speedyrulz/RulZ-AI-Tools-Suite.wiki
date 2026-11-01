@@ -53,7 +53,11 @@ gives the faster one more batches per step.
 ## Speed
 
 - **torch.compile** (`compile_model: auto`) pays off on runs of 100+ steps.
-- **cuDNN attention** is picked automatically on Blackwell cards.
+- **cuDNN attention** is picked automatically on RTX 40 (Ada) and Blackwell cards (5-9% faster per step on the RTX
+  4060 Ti, 15-22% on the RTX 5060 Ti).
+- **Compile cache** (`compile_cache: auto`): compiled kernels are saved to `models/.rulz_compile`; put the file in
+  your vast.ai model bucket's `.rulz_compile` folder and a new rental of the same GPU skips most of the first
+  compile (82 -> 32 s measured).
 - **Native FP4 / W8A8 int8** matmuls are used where the card supports them.
 
 Details and measurements for every item: the README sections *Model sources and quantization*, *Using two GPUs*,

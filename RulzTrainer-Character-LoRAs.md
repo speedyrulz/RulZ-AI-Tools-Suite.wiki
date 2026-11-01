@@ -194,6 +194,10 @@ A race row may also set its own **seed** (`seed=7`): that contender starts from 
 image order and noise. Rows that differ only in seed are seed twins, the ingredients of a seed soup. Self-training can
 differ per racer too (`selftrain=true`, its round at that racer's own steps), but not with one racer per GPU.
 
+The quantized layers' backward is a race key too (`nvfp4_backward=fp4`, `int8_backward=int8`): one row with the faster
+FP4 backward beside the exact bf16 run, plus a bf16 row with its own seed for the seed spread, shows whether FP4 keeps
+the likeness on your photos (it is about 9% faster per step on Krea 2 nvfp4 on an RTX 50 card).
+
 ### The relay: keep the best seed at every probe
 
 Instead of training whole runs on different seeds and comparing them afterwards, a **relay** (`race_follow`) keeps
