@@ -30,7 +30,9 @@ Or by hand: `pip install -r requirements.txt`, then `python webui.py --port 7870
    each one changes, and the race's rules (see [Character LoRAs](RulzTrainer-Character-LoRAs#4-race-setups-against-each-other)).
 3. **Pick the model.** The default is single safetensors files from Comfy-Org, downloaded on the first run (about
    10 to 20 GB depending on the model and the quantization). *Download now* fetches them ahead of time.
-4. **Start training.** The **Monitor** tab shows progress, the loss curve, sample images and, for a character, the
+4. **Start training.** First it lists the usual mistakes, with **Start anyway** (it never blocks a run): images with
+   no caption, captions that already contain the trigger word (it is added to every caption, so they would have it
+   twice), and a learning rate far outside the usual range. The wizard's review shows the same list. The **Monitor** tab shows progress, the loss curve, sample images and, for a character, the
    likeness scores. Training runs as its own process, so closing or reloading the page does not stop it.
    **Add to queue** instead lines the run up to start by itself once the current one (and any queued before it) is
    done. The Monitor's *Queue* section reorders, removes, pauses and resumes waiting runs. *Kill* pauses the queue,

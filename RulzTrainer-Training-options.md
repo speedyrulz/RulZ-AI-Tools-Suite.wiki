@@ -74,8 +74,12 @@ can't outweigh the face; reward prompts like the body references, or body weight
 - **identity**, **content**: more low-noise steps, where faces and detail form. **style** and **logsnr**: more very noisy
   steps, where an art style is learned (`logsnr` is the style-friendly sampler from a paper; for style LoRAs).
 - **Clean-end share** (`clean_share`): sets what share of steps land in the clean half, and can change by epoch. Fizgig's
-  *Slide* for MOSS-Image is `60:7:30:15:2`: 60% until epoch 7, sliding to 30% by epoch 15, then back to 60% every second
-  epoch. A *Slide* button fills it in.
+  *Slide* for MOSS-Image is `60:7:30:8:3`: 60% until epoch 7, 30% at epoch 8, then 60% with every 3rd epoch at 30%. In
+  Fizgig's test it held likeness about 5 points higher than the older `60:7:30:15:2`. The fifth number means: after the
+  slide, train at the higher share, with every Nth epoch at the lower one, at half the learning rate (those epochs reset
+  the picture's structure without costing likeness). A full fine-tune counts rotations instead of epochs; its *Slide FT*
+  is `11:4:30:8:2`. The *Slide* and *Slide FT* buttons fill them in. Since 2.24.0, an older 5-number value follows
+  these rules too.
 
 ## Saving
 

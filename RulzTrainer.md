@@ -26,6 +26,7 @@ A LoRA / LoKr trainer with a WebUI for **Krea 2**, **MOSS-Image**, **Bria FIBO 2
 
 | Version | What changed |
 | --- | --- |
+| 2.24.0 | MOSS-Image's **Slide** clean-end schedule follows Fizgig's new default, `60:7:30:8:3` (about 5 points more likeness in Fizgig's test): after the slide the higher share, with every Nth epoch at the lower one at half the learning rate; full fine-tunes count rotations and get **Slide FT** (`11:4:30:8:2`). **Start** now warns about images with no caption, captions that already hold the trigger word, and a learning rate far outside the usual range, with *Start anyway*. |
 | 2.16.0 | Three new models: **FLUX 3 Klein** (Black Forest Labs, 5.5B; one 16 GB card in bf16 or int8), **Ideogram 4** (9.3B; JSON captions, non-commercial license) and **MiniMax H3** (33B video model, experimental: image LoRAs trained as one-frame videos, two 16 GB cards or block swap). FLUX 3 Klein and Ideogram 4 first shipped in 2.15.1. None has been through a real training run yet. |
 | 2.14.0 | Preview pictures need 1–2 GB less graphics memory and decode about 40% faster (MOSS-Image, FIBO and Krea 2); the text encoders load without their unused vision part (about 0.8 GB less); turbo-LoRA previews render faster; the two-GPU split works for FIBO and MOSS-Image; body scoring uses half the memory; a retry after running out of memory trains the same images. |
 
