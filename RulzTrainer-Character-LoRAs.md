@@ -83,6 +83,15 @@ final LoRA has its own score. The controller can, each on its own switch:
 
 The scores never enter the loss. Use the same references and prompts for a whole run so the numbers compare.
 
+**Gold face scorer.** The probes judge the face with ArcFace. The reward stage (3b), the identity loss on its
+*arcface* backend and identity alignment train against that same ArcFace, so they can raise its score without the face
+looking more like the person. The **Gold face scorer** (`face_gold`, *auto* by default) then adds FaceNet, a second
+recognizer that nothing trains on (about 110 MB, downloaded once; about 0.2 s per probe face). It scores the same faces
+against your face references on its own scale, and with *Best checkpoint, early stop and race follow it* (on) its
+score takes ArcFace's place in those decisions; the lr control and the curriculum keep ArcFace. The Monitor draws it as
+a dashed **face (FaceNet)** line next to ArcFace's face line: ArcFace pulling away from it is the warning sign.
+*auto* also turns it on for the probe noise check (4c); *FaceNet, always* turns it on for any run.
+
 **Export spreadsheet** (Monitor, *Likeness probes & controller*, during or after a run) downloads the run's probe
 scores as an Excel file: every probe's smoothed and per-probe face, body and combined score, the best one, the raw
 similarities, and the run's scale on its own sheet. The scores are formulas, so changing a span, curve or weight there
@@ -120,7 +129,9 @@ steps that trains on likeness itself, after Flow-GRPO (NeurIPS 2025):
 
 It aims straight at what you want, over prompts the photos never had, but it is the most expensive stage (every step
 renders a group of pictures) and it can learn what the scorer likes more than what a person sees. Keep the probes on
-(they keep the best checkpoint and can stop it) and look at the results. The first stage's LoRA stays
+(they keep the best checkpoint and can stop it) and look at the results. The gold face scorer (FaceNet, see 3) is on
+for this stage by default: it, not the ArcFace the stage trains on, picks the best checkpoint, and the log warns when
+ArcFace runs more than 10 points further ahead of it than when the stage began. The first stage's LoRA stays
 `<job>.safetensors`; the stage saves `<job>_reward_<step>`, `<job>_reward.safetensors` and, when a probe beats
 the best so far, `<job>_reward_best.safetensors`. A closing probe scores the stage's final LoRA when its last step
 wasn't already probed, so the chart always shows where the stage ended. On Krea 2 with a 16 GB card a reward step took about 77 s. With **steps 0** and a LoRA in
@@ -219,6 +230,8 @@ race or a best checkpoint that won by a few points, measure that luck once per m
   seeds (`suggested_noise_band`, for *Noise band* in the Likeness probes section).
 - Every probe now also keeps each seed's own score in `likeness.jsonl`; `python -m rulztrainer.likeness_stats
   output/<job>` gives a rough version of the same numbers from any run probed with 2 or more seeds.
+- The check also scores every face with the gold scorer (FaceNet, see 3) and reports its noise next to ArcFace's, with
+  a noise band for runs where the FaceNet face decides (`suggested_noise_band_gold`).
 
 ## 5. Make the identity stick
 
