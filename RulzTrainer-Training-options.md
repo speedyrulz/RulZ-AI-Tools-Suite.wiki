@@ -87,7 +87,7 @@ can't outweigh the face; reward prompts like the body references, or body weight
 ## The Wizard's recommendations
 
 Besides memory and speed settings, the Wizard recommends: a learning rate of 1e-5 with adafactor for a full fine-tune
-(and no rate for automagic3 or automagic4, which set their own); LoRA for a character (it reached likeness sooner than
+(and no rate for automagic3, automagic4 or keel, which set their own); LoRA for a character (it reached likeness sooner than
 LoKr in RulzTrainer's tests); no rank or alpha for LoKr or a fine-tune; the `logsnr` noise mode for a style; and a step count of about 100 epochs, counting repeats and crop images.
 A fine-tune or block swap is recommended one GPU, since neither runs data parallel.
 
@@ -101,7 +101,7 @@ how the LoRA is used.
 
 ## Learning rate and optimizers
 
-AdamW, AdamW 8-bit, Adafactor, Automagic 3 and Automagic 4. The two Automagics set their own rate from the weights'
+AdamW, AdamW 8-bit, Adafactor, Automagic 3, Automagic 4 and Keel. The two Automagics set their own rate from the weights'
 update directions (the rate you enter is the start; **Automagic lr groups** `by_type` gives the text-side, attention,
 feed-forward and other layers their own rate). Automagic 4 also takes a smaller step for the most sensitive weights
 (**Sensitivity quantile**) and holds its rate on a noisy loss instead of drifting up: ai-toolkit's v4 raised the rate
@@ -111,6 +111,20 @@ slower at rank 64; Automagic 3's is about 10x slower than Automagic 4's), its st
 needs gigabytes of scratch memory. LoRA+ trains the up matrices faster (AdamW-style optimizers only). The likeness controller
 can hill-climb a rate multiplier for you. See also the **per-image loss watch**, which flags images that stop teaching
 the model and can throttle or exclude them. Which optimizer reaches likeness first is not measured yet: race them.
+
+**Keel** (`optimizer: keel`, v2.22.0) is Automagic 4 built for character LoRAs: the same rate, groups and state, plus
+mechanisms aimed at keeping the identity. A *gauge preconditioner* scales each LoRA pair's two matrices so that neither
+takes the whole step; a *cautious mask* drops the elements where that preconditioned step disagrees with the raw
+gradient; *noise bands* give the quiet noise levels, where the face forms, steps as large as the loud ones (**Band
+weights** `identity` favours the middle levels); a *consensus gate* scales each element by how many of the step's photos
+agree on its direction (it needs a gradient accumulation of 2 or more); a *probe-gated lookahead* (off by default)
+anchors the weights at each probe that sets a new best likeness and, after a few probes without a gain, pulls the
+weights part of the way back toward the anchor and cuts the rate; and a *face-token gain* (off by default) moves the
+weights that serve the face's tokens more than the background's (it needs face detection). With every switch off it is
+Automagic 4 to the bit, and a Keel state resumes under Automagic 4 and the other way round. Every Keel setting is a
+race key. Whether it reaches likeness before Automagic 4 or AdamW 8-bit is not measured yet, so the Wizard still
+recommends AdamW 8-bit: race them. The design, the measurements to run and every option are in the README's *Keel*
+section and `docs/keel-optimizer.md`.
 
 ## Several datasets and resolutions
 
