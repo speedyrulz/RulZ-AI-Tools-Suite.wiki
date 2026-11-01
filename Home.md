@@ -24,7 +24,7 @@ launcher keeps itself up to date (see [Settings and Launcher Updates](Settings-a
 
 | App (guide) | Category | What it does |
 | --- | --- | --- |
-| [RulzTrainer](RulzTrainer) | AI Training | LoRA trainer for MOSS-Image, FIBO 2.0 and Krea 2, with a guided WebUI |
+| [RulzTrainer](RulzTrainer) | AI Training | LoRA trainer for MOSS-Image, FIBO 2.0, Krea 2, Qwen-Image 2.1, FLUX 3 Klein, Ideogram 4 and MiniMax H3, with a guided WebUI |
 | [Rulz Training Captioner](Training-Captioner) | AI Training | Captions image datasets with a local vision LLM |
 | [RulZ LLM Suite](LLM-Suite) | LLM | Local LLMs with llama.cpp: models, chat, MCP tools, API server |
 | [RulZ Coding Agent](Coding-Agent) | LLM | Describe an app in plain English and a local model builds it |

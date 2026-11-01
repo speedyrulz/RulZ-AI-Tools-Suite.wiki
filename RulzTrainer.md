@@ -1,6 +1,7 @@
 # RulzTrainer
 
-A LoRA / LoKr trainer with a WebUI for **Krea 2**, **MOSS-Image**, **Bria FIBO 2.0** and **Qwen-Image 2.1**. The trained files load in ComfyUI.
+A LoRA / LoKr trainer with a WebUI for **Krea 2**, **MOSS-Image**, **Bria FIBO 2.0**, **Qwen-Image 2.1**, **FLUX 3 Klein**, **Ideogram 4** and
+**MiniMax H3** (experimental). The trained files load in ComfyUI.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/apps/RulzTrainer/docs/screenshots/01-train-dark.png" width="46%">
@@ -25,12 +26,13 @@ A LoRA / LoKr trainer with a WebUI for **Krea 2**, **MOSS-Image**, **Bria FIBO 2
 
 | Version | What changed |
 | --- | --- |
+| 2.16.0 | Three new models: **FLUX 3 Klein** (Black Forest Labs, 5.5B; one 16 GB card in bf16 or int8), **Ideogram 4** (9.3B; JSON captions, non-commercial license) and **MiniMax H3** (33B video model, experimental: image LoRAs trained as one-frame videos, two 16 GB cards or block swap). FLUX 3 Klein and Ideogram 4 first shipped in 2.15.1. None has been through a real training run yet. |
 | 2.14.0 | Preview pictures need 1–2 GB less graphics memory and decode about 40% faster (MOSS-Image, FIBO and Krea 2); the text encoders load without their unused vision part (about 0.8 GB less); turbo-LoRA previews render faster; the two-GPU split works for FIBO and MOSS-Image; body scoring uses half the memory; a retry after running out of memory trains the same images. |
 
 ## What it can do
 
-- **Four models**, from ComfyUI's single safetensors files (int8 by default, downloaded on the first run), with each
-  model's turbo LoRA for fast sample previews.
+- **Seven models**, from ComfyUI's single safetensors files (int8 by default, downloaded on the first run), with each
+  model's turbo LoRA (where one exists) for fast sample previews.
 - **LoRA, LoKr, OFT and DoRA** adapters, or a **full fine-tune** that is then extracted into a LoRA.
 - **Self-tuning optimizers**: Automagic 3 and 4 (ported from ai-toolkit, with v4's runaway learning rate fixed) find
   the learning rate themselves, per layer type if you like.

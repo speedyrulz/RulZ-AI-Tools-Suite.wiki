@@ -3,7 +3,8 @@
 ## Where the models come from
 
 By default (`model_source: files`) the model you pick is downloaded as ComfyUI's **single safetensors files** from
-Comfy-Org's Hugging Face repackages on the first run, and reused after that. None of those repos is gated. You choose the
+Comfy-Org's Hugging Face repackages on the first run, and reused after that. None of those repos is gated; FLUX 3
+Klein's come from Black Forest Labs' own repo, which is (accept the license on the model page once). You choose the
 format of the diffusion model and the text encoder separately; **int8 ConvRot** is the default (about half of bf16,
 trains as fast, under 1% error).
 
@@ -13,6 +14,9 @@ trains as fast, under 1% error).
 | Krea 2 Raw / Turbo | Comfy-Org/Krea-2 | int8 13.5 GB, fp8 13.1 GB, bf16 26.3 GB | Qwen3-VL-4B int8 4.9 GB, bf16 8.9 GB |
 | FIBO 2.0 dev / Edit Turbo | Comfy-Org/Fibo-2.0 | int8 8.4 GB, bf16 16.5 GB | Qwen3-VL-4B (Krea 2's file) |
 | Qwen-Image 2.1 / Turbo | Comfy-Org/Qwen-Image-2.1 | int8 7.3 GB, bf16 14.2 GB | Qwen3-VL-8B int8 9.4 GB, bf16 17.5 GB |
+| FLUX 3 Klein Base / distilled | black-forest-labs/flux-3-image-klein-comfy (gated) | int8 5.8 GB, nvfp4 5.3 GB, bf16 11.1 GB | Qwen3-VL-4B int8 4.9 GB |
+| Ideogram 4 | Comfy-Org/Ideogram-4 | int8 9.6 GB, fp8 9.3 GB, nvfp4 5.5 GB (no bf16 release) | Qwen3-VL-8B (Qwen-Image 2.1's file) |
+| MiniMax H3 FL2VA | Comfy-Org/MiniMax-H3 | pruned int8 21.0 GB, pruned bf16 40.2 GB | Qwen3-VL-32B int8 27.1 GB, NVFP4 15.7 GB |
 
 Already have the files? Point the optional file fields (`transformer_file`, `text_encoder_file`, `vae_file`) at them;
 only the empty ones are downloaded. The original diffusers repos work too (`model_source: hf`).
@@ -38,6 +42,10 @@ From the cheapest change to the most involved:
 |---|---|
 | **Data parallel** | A model copy per GPU, each trains its own images, gradients are averaged. About 1.7 to 2x throughput. Each GPU must fit the whole model. |
 | **Model split** | The blocks are divided across GPUs: half the memory each, not faster. |
+
+MiniMax H3 does not fit one 16 GB card whole: use model split on two cards (about 10.5 GB of weights each), or block
+swap on one card with about 25 of its 50 blocks in system RAM (64 GB of RAM advised). Both are estimates, not yet
+measured.
 
 Samples and probes are rendered on both GPUs at once (`parallel_jobs`). If the two cards differ in speed, `dp_balance`
 gives the faster one more batches per step.
