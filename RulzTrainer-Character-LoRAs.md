@@ -141,8 +141,8 @@ racer; two more follow:
 1. **Racers:** how many, which settings may differ between them (anything a race row may change, including
    self-training and the seed), and a card per racer with a field for each, filled in with the base value. Change only
    what that racer should do differently.
-2. **Race rules:** drop the lowest after each round (and after how many warm-up rounds), and drop a racer when it stops
-   improving (and after how many probes), with the cost in training steps.
+2. **Race rules:** drop the lowest after each round (and after how many warm-up rounds, and whether only when the probe
+   seeds agree), and drop a racer when it stops improving (and after how many probes), with the cost in training steps.
 
 The review offers *Start the race*, or *Adjust in all settings* to continue on the Train tab, whose Configuration race
 section has the same rows.
@@ -159,7 +159,13 @@ section change that:
   all the steps unless the patience drop ends it (up to one full run each; Steps must be a multiple of the probe
   interval).
 
-With either, the winner is the contender with the **highest score at any point**, decided at the end: its best
+- **Drop only when the probe seeds agree** (`race_drop_confidence`, 0.9 is a good start): every racer is probed on
+  the same seeds, so each seed compares two of them like for like. The lowest leaves only when its scores, seed by
+  seed, sit below the round leader's with that confidence; a round too close to call drops nobody and the next one
+  adds its seeds to the evidence. After 3 such rounds in a row (`race_max_close_rounds`), or once it has trained all
+  the steps, it leaves anyway. The log says how sure each drop was. Use 2 or more probe seeds with it.
+
+With the patience drop or without dropping the lowest, the winner is the contender with the **highest score at any point**, decided at the end: its best
 checkpoint becomes `<job>_best.safetensors` and its settings `<job>_winner.yaml`. The last one racing still trains to
 the end as `<job>.safetensors`; the log says when that is not the winner.
 
@@ -199,6 +205,20 @@ fade: the "model soup" idea (Wortsman et al., 2022), untested here so far.
   and 1.3 (an average of runs that disagree is a little weaker). The result is `<job>_soup.safetensors`, the scores
   are in `soup/soup.json`.
 - **Rank** 32 keeps what the files share; 0 keeps the average exactly (LoRA files only).
+
+## 4c. How noisy are the probes?
+
+A probe renders a few seeds and averages their scores, so part of every score is the seeds' luck. Before trusting a
+race or a best checkpoint that won by a few points, measure that luck once per model:
+
+- In the **Probe noise check** section (Train tab), list two finished LoRAs of one run, a middle checkpoint and the
+  best one, switch on **Run the noise check when I press Start**, and press Start. Nothing trains.
+- It renders the base model, then each file on 16 seeds (the same seeds for both), and writes `noise/noise.json`
+  (the log has the summary): how far one seed strays from a file's average, how alike the two files score on the same
+  seed, how many probe seeds it takes to tell a 3, 5 or 8 point gap apart, and a **noise band** that fits your probe
+  seeds (`suggested_noise_band`, for *Noise band* in the Likeness probes section).
+- Every probe now also keeps each seed's own score in `likeness.jsonl`; `python -m rulztrainer.likeness_stats
+  output/<job>` gives a rough version of the same numbers from any run probed with 2 or more seeds.
 
 ## 5. Make the identity stick
 
