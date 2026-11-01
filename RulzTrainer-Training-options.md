@@ -87,7 +87,7 @@ can't outweigh the face; reward prompts like the body references, or body weight
 ## The Wizard's recommendations
 
 Besides memory and speed settings, the Wizard recommends: a learning rate of 1e-5 with adafactor for a full fine-tune
-(and no rate for automagic3, automagic4 or keel, which set their own); LoRA for a character (it reached likeness sooner than
+(and no rate for automagic3, automagic4, keel or keel_fb, which set their own); LoRA for a character (it reached likeness sooner than
 LoKr in RulzTrainer's tests); no rank or alpha for LoKr or a fine-tune; the `logsnr` noise mode for a style; and a step count of about 100 epochs, counting repeats and crop images.
 A fine-tune or block swap is recommended one GPU, since neither runs data parallel.
 
@@ -101,7 +101,7 @@ how the LoRA is used.
 
 ## Learning rate and optimizers
 
-AdamW, AdamW 8-bit, Adafactor, Automagic 3, Automagic 4 and Keel. The two Automagics set their own rate from the weights'
+AdamW, AdamW 8-bit, Adafactor, Automagic 3, Automagic 4, Keel and Keel (face + body). The two Automagics set their own rate from the weights'
 update directions (the rate you enter is the start; **Automagic lr groups** `by_type` gives the text-side, attention,
 feed-forward and other layers their own rate). Automagic 4 also takes a smaller step for the most sensitive weights
 (**Sensitivity quantile**) and holds its rate on a noisy loss instead of drifting up: ai-toolkit's v4 raised the rate
@@ -125,6 +125,21 @@ Automagic 4 to the bit, and a Keel state resumes under Automagic 4 and the other
 race key. Whether it reaches likeness before Automagic 4 or AdamW 8-bit is not measured yet, so the Wizard still
 recommends AdamW 8-bit: race them. The design, the measurements to run and every option are in the README's *Keel*
 section and `docs/keel-optimizer.md`.
+
+**Keel (face + body)** (`optimizer: keel_fb`, v2.23.0) is the same optimizer, one class, with the body treated as
+the face's equal. Two mechanisms differ. The *consensus vote* weighs each photo's gradient by its size (**Consensus
+vote** `magnitude`; `auto` picks it for `keel_fb` and the equal-vote sign count for `keel`), so a full-body photo
+outweighs a face close-up on the body's weights instead of each photo getting one vote on weights it knows nothing
+about. The *token gain* adds a *body share* next to the face's (**Body weight**, default 1): the person's tokens
+outside the face box, each region's share measured against its own typical value because the body covers far more
+tokens than the face, the two combined as a weighted geometric mean, and a step with no body (or no face) moving the
+gain by the other alone. It also brings the **Band weights** preset `subject`, a plateau over the middle noise levels,
+where the build is decided, instead of `identity`'s drop at the loud ones. With the default settings the two differ by
+the vote alone, since the gain is off in both: set **Face gain** to 0.5 or 1 to bring the body share in. The body share
+needs person masks (SAM 3 or MediaPipe), so region maps cached before they were needed give a one-time note in the log
+and the face share alone until they are rebuilt. The vote costs 4 bytes per weight during the step instead of 1. The
+probes' combined likeness score that the lookahead and the best checkpoint follow is still weighted toward the face,
+so set the probes' face and body weights equal when you race it. Unmeasured, like Keel: race `keel` against `keel_fb`.
 
 ## Several datasets and resolutions
 

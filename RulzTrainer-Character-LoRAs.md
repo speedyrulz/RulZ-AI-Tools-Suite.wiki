@@ -198,10 +198,11 @@ The quantized layers' backward is a race key too (`nvfp4_backward=fp4`, `int8_ba
 FP4 backward beside the exact bf16 run, plus a bf16 row with its own seed for the seed spread, shows whether FP4 keeps
 the likeness on your photos (it is about 9% faster per step on Krea 2 nvfp4 on an RTX 50 card).
 
-The optimizer and every Keel setting are race keys too (`optimizer=keel`, `keel_band_weights=identity`,
-`keel_consensus=0`, `keel_lookahead=true`, `keel_face_gain=1`): Keel against Automagic 4 and AdamW 8-bit, then its
-switches one at a time, shows which of them help the likeness on your photos; `docs/keel-optimizer.md` lists those
-races.
+The optimizer and every Keel setting are race keys too (`optimizer=keel`, `optimizer=keel_fb`,
+`keel_band_weights=identity`, `keel_consensus=0`, `keel_consensus_mode=magnitude`, `keel_lookahead=true`,
+`keel_face_gain=1`, `keel_body_weight=1`): Keel against Automagic 4 and AdamW 8-bit, then its switches one at a
+time, then `keel` against `keel_fb`, shows which of them help the likeness on your photos; `docs/keel-optimizer.md`
+lists those races.
 
 ### The relay: keep the best seed at every probe
 
@@ -260,6 +261,10 @@ race or a best checkpoint that won by a few points, measure that luck once per m
 - **Keel optimizer** (`optimizer: keel`, v2.22.0) is Automagic 4 with identity mechanisms built in: a LoRA gauge
   preconditioner, a cautious mask, noise bands, a cross-photo consensus gate, a probe-gated lookahead and a face-token
   gain; see [Training options](RulzTrainer-Training-options). Not yet measured for likeness: race it.
+- **Keel (face + body)** (`optimizer: keel_fb`, v2.23.0) is the same optimizer with the body treated as the face's
+  equal: the photos' consensus vote counts each gradient by its size, so a full-body photo outweighs a face close-up
+  on the body's weights, and the token gain adds a body share next to the face's (it needs person masks). With the
+  gain off, the default, it differs from Keel by the vote alone. Unmeasured: race it against `keel`.
 - **OFT** and **DoRA** are adapters to race against LoKr 8; see [Training options](RulzTrainer-Training-options).
 - **Trigger attention on the subject** (`attn_localize`) reads where the trigger word's attention lands inside the
   model and pulls it onto the person's silhouette and face box, binding the identity to the trigger rather than to
