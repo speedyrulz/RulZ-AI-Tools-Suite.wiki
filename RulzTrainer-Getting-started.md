@@ -40,8 +40,8 @@ Or by hand: `pip install -r requirements.txt`, then `python webui.py --port 7870
    the next one right away. Keep the WebUI running: it is what starts the next run (a WebUI restarted with runs
    waiting pauses the queue until you resume it).
 5. **Collect the result.** `output/<job>/<job>.safetensors` is the final LoRA, and `output/<job>/<job>_<step>.safetensors`
-   are the checkpoints saved along the way. The Monitor's *Log and saved files* section has a download button for each
-   of them.
+   are the checkpoints saved along the way. The Monitor's *Log and saved files* section downloads any of them (pick one in
+   the dropdown), all of them as one zip, or the run's logs and settings as a zip.
 
 The **Train** tab holds every option, one section at a time: pick it in the list on the left (Job, Model, Dataset, LoRA
 and so on). Each setting's explanation sits beside it, and rarely changed ones are folded under *Advanced*. *Save* and

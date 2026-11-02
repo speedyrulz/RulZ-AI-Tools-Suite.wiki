@@ -31,6 +31,9 @@ or any time with **Import old runs**.
    the raw probe scores the history keeps, so it works even after a new run has reused the job folder. Runs saved
    before v2.9.0 have those scores only while their job folder still holds the run (opening the tab or **Import old
    runs** adds them then).
+5. **Saved files** downloads a ticked run's LoRAs (one picked in a dropdown, or all of them as a zip) and its logs and
+   settings as a zip, while its job folder still holds that run. When a later run of the same job name has reused the
+   folder, the section says so instead.
 
 A run that is still training updates on the page by itself.
 
