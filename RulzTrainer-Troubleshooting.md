@@ -19,6 +19,9 @@ use model split. The trainer already retries a step that runs out of memory with
   `automagic4` (v2.15.0) has a fixed controller; if you train MiniMax H3 or FLUX Klein in ai-toolkit, copy
   `rulztrainer/optimizers/automagic4.py` over its `toolkit/optimizers/automagic4.py` (see the README). Capping
   ai-toolkit's `max_lr` at the start rate stops the noise but under-trains (issue #1084).
+- Look at the Monitor's **Gradient norm** chart (since 2.26.0). A norm that climbs steadily, sits above the dashed clip
+  line on most steps, or shows "not finite" means the learning rate is too high for this run; lower it or keep
+  **Max grad norm** on.
 
 ## "No face" in the probes or the dataset scan
 

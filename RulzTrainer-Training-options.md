@@ -80,6 +80,12 @@ can't outweigh the face; reward prompts like the body references, or body weight
   the picture's structure without costing likeness). A full fine-tune counts rotations instead of epochs; its *Slide FT*
   is `11:4:30:8:2`. The *Slide* and *Slide FT* buttons fill them in. Since 2.24.0, an older 5-number value follows
   these rules too.
+- **Timestep buckets** (`timestep_buckets`, from musubi-tuner, since 2.26.0; 0 = off): with N buckets the noise levels
+  are cut into N equal slices, and every N steps draw one level from each slice in shuffled order, so no slice is
+  skipped by chance (10 free draws cover about 6.5 of 10 slices; bucketed, at least 9). The mix of noise levels is the
+  same as without buckets, with every sampler, shift and clean-end share. A training state remembers the order, so a
+  resume continues it. The *reference* sampler is not bucketed. It is a race key. Under *Advanced > Timesteps, loss
+  weighting and gradients* on the Train tab.
 
 ## Loss type (`loss_type`)
 
@@ -97,6 +103,23 @@ can't outweigh the face; reward prompts like the body references, or body weight
   all). The final file, the best-likeness file and a race's dropped files are never deleted.
 - **Training states** (`save_state`) let you resume exactly where a run stopped.
 - **Weight average** (`lora_ema`) makes checkpoints and samples use a smoothed copy of the weights.
+
+## Post-hoc EMA
+
+Since 2.26.0 (from musubi-tuner): a smoothed average made after the run from the checkpoints it saved, so you can try
+several blends without training again. The section is on the Train tab, after *Seed soup*.
+
+- **Use this job's checkpoints** fills in the job's step checkpoints; any LoRA or LoKr files of one run work. They are
+  put in step order.
+- **Power (EDM2)** (the default) weights each checkpoint by how far into the run it was saved. **sigma_rel** sets how
+  wide the average is: 0.05 to 0.2, smaller leans on the last checkpoints. At 0.15, four checkpoints give the newest
+  about 69%.
+- **Decay per checkpoint** is musubi-tuner's recipe: the oldest file starts as the whole average and each later one
+  is mixed in at 1 - **Decay**. With few checkpoints a high decay leans on the oldest (0.9 over four puts 73% there),
+  so the default here is 0.5. **End decay** slides the decay to another value over the files.
+- **Average now** saves `<job>_posthoc_ema_<settings>.safetensors` in the job folder and says each file's weight and
+  about which step the average sits at. **Rank** sets the result's rank (empty: the checkpoints'; 0: exact).
+- `scripts/posthoc_ema.py` does the same from the command line (its `--beta` defaults to musubi-tuner's 0.95).
 
 ## The Wizard's recommendations
 
