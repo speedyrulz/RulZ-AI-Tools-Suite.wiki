@@ -1,0 +1,37 @@
+# Settings and Troubleshooting
+
+## What's saved
+
+The app saves only your **Dark or Light** choice, in `%APPDATA%\RulZ Image Grid\settings.ini`. The grid itself
+(pictures, labels, columns and other options) isn't saved: each time you open the app you start a new grid.
+
+To keep the settings file somewhere else (for example on a USB stick), set the `RULZ_IMAGEGRID_DATA` environment
+variable to a folder before starting the app; it then uses `RULZ_IMAGEGRID_DATA\RulZ Image Grid`.
+
+## Keyboard shortcuts
+
+| Keys | What it does |
+| --- | --- |
+| Ctrl+O | Add images |
+| Ctrl+E | Export |
+| Delete | Remove the selected picture from the grid |
+| Esc | Cancel a drag |
+| Ctrl + mouse wheel | Zoom |
+
+## Problems
+
+**"These files could not be opened".** The file is damaged or isn't a supported format. HEIC/HEIF pictures need
+the free *HEIF Image Extensions* from the Microsoft Store.
+
+**The text looks tiny on screen.** Sizes are in pixels of the full-size export, and the grid is shown scaled down
+to fit. Click **100%** next to the Zoom slider to see the real size, or try **Auto-size text & padding**.
+
+**The background turned white.** JPG can't be transparent. Export as PNG to keep a transparent background.
+
+**Export says the image is too large, or saving fails.** Lower the **Scale** in the Export window, or use fewer
+columns' worth of very large pictures.
+
+**The app doesn't start.** It needs .NET Framework 4.8, which Windows 10 (version 1903 and later) and Windows 11
+already have. On an older Windows 10, install it from Microsoft or let the launcher's prerequisite check guide you.
+
+Still stuck? Open an [issue](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/issues).

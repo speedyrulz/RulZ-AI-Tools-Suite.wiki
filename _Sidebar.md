@@ -187,6 +187,23 @@
 </details>
 
 <details>
+<summary>RulZ Image Grid</summary>
+
+- [[Overview|Image-Grid]]
+
+**Using the app**
+- [Getting Started](Image-Grid-Getting-Started)
+- [Building a Grid](Image-Grid-Building-a-Grid)
+- [Exporting](Image-Grid-Exporting)
+
+**Help**
+- [Settings and Troubleshooting](Image-Grid-Settings-and-Troubleshooting)
+
+[README (full reference)](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/blob/main/apps/RulZ-Image-Grid/README.md#readme)
+
+</details>
+
+<details>
 <summary>RulZ Simple Video Clip Extractor</summary>
 
 - [[Overview|Clip-Extractor]]
