@@ -43,8 +43,9 @@ Or by hand: `pip install -r requirements.txt`, then `python webui.py --port 7870
    are the checkpoints saved along the way. The Monitor's *Log and saved files* section has a download button for each
    of them.
 
-The **Train** tab holds every option, grouped by topic, with rarely changed ones folded under *Advanced*. *Save* and
-*Load* keep the whole form as a YAML file in `configs/`. The same settings run from the command line:
+The **Train** tab holds every option, one section at a time: pick it in the list on the left (Job, Model, Dataset, LoRA
+and so on). Each setting's explanation sits beside it, and rarely changed ones are folded under *Advanced*. *Save* and
+*Load* (in the *Job* section) keep the whole form as a YAML file in `configs/`. The same settings run from the command line:
 
 ```bash
 python -m rulztrainer.train --config configs/example.yaml --set steps=1000 --set job_name=my_lora
