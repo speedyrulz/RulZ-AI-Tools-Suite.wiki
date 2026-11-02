@@ -24,6 +24,7 @@ adult and lists children and teenagers under EXCLUDE, unless your description it
 | Delay between pages (s) | Website only: a pause between pages, to be polite to the site | 1 |
 | Min size (megapixels, 0 = any) | Skip pictures smaller than this. 1 megapixel is about 1000 × 1000 pixels | 0 |
 | Get full-size originals | Website only: see below | On |
+| Stay in this folder | Website only: only visit pages in the start address's folder and below. See below | Off |
 | Respect robots.txt | Website only: skip pages the site asks robots not to visit | Off |
 
 Tiny pictures (under 96 pixels on their short side, such as icons and buttons) are always skipped.
@@ -37,6 +38,19 @@ saves the page's own copy.
 
 It downloads at most two pictures at a time from each site. If a site answers "too many requests", the app uses the
 page's copies for that site until the site says it's fine again, and notes this under **Problems**.
+
+## Stay in this folder
+
+Normally the app follows any link on the same website, so a search that starts in one gallery can drift to the
+home page and other sections. Tick **Stay in this folder** to keep it inside the address you started from and
+anything below it.
+
+| You start at | It visits | It skips |
+| --- | --- | --- |
+| `example.com/gallery/cats` | `/gallery/cats/…` | `/gallery/dogs/`, `/blog/`, the home page |
+
+`…/cats`, `…/cats/` and `…/cats/index.html` all mean the same folder. Pictures on those pages are still saved even
+if the site stores them somewhere else.
 
 ## Confidence
 

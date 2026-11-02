@@ -31,6 +31,7 @@ make REQUIRE less strict. Check **Save if confidence ≥** and **Min size** too.
 - Some sites block automatic visitors or need you to log in; the app can't see those pictures.
 - **Respect robots.txt** skips pages the site asks robots not to visit.
 - Raise **Max pages** and **Max link depth** to go further into the site.
+- **Stay in this folder** keeps the app out of pages above or beside the start address; untick it to roam the whole site.
 - "Too many requests" under **Problems** means the site is slowing the app down; raise **Delay between pages**.
 
 ## It's slow
