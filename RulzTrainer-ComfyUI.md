@@ -35,10 +35,18 @@ recommended. Then load `workflows/RulzTrainer Likeness Scoring.json` from that f
 
 | Node | What it does |
 |---|---|
-| **Likeness References** | The person to score against: shared references, or separate face and body references; files, folders or connected images. |
-| **Likeness Score** | Scores one image, a batch or folders. Gives overall, face and body averages and every image's own scores, on the normalized scale. |
+| **Likeness References** | The person to score against: shared references, or separate face and body references; files, folders or connected images. *gold_face* also loads the held-out FaceNet face recognizer (on by default). |
+| **Likeness Score** | Scores one image, a batch or folders. Gives overall, face, gold face and body averages and every image's own scores, on the normalized scale. |
 | **Likeness Export** | A toggle that writes an .xlsx (Summary, Images and References sheets) or CSV files to ComfyUI's output folder. |
 
 The scale is the trainer's, including the stretched, curved face scale (see [Character LoRAs](RulzTrainer-Character-LoRAs)).
 Optional base-model images set the 0 of the scale, like the step-0 probe does, and a trainer job folder gives that run's
 exact scale. Paths are as the ComfyUI process sees them (a ComfyUI in WSL reads `C:\ai` as `/mnt/c/ai`).
+
+**Gold face.** The trainer's probes can score each face a second time with FaceNet (VGGFace2), which nothing ever
+trains on (`face_gold`). A run that trains against ArcFace (the reward stage, the identity loss, identity alignment) can
+raise the ArcFace face score without the person looking more alike; the gold face shows when that happens. The nodes
+score it too, on its own scale shaped like the face's (the FaceNet weights download into the checkout's `models/` the
+first time). *overall_face* on the Score node picks the face in the overall score: **gold** as the trainer does when its
+gold scorer is on, **arcface** as a run without it, or **auto**, which follows the trainer job folder when you give one
+and uses ArcFace otherwise. The overall with ArcFace's face is always in the details and the spreadsheet.
