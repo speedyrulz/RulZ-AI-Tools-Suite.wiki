@@ -136,6 +136,16 @@ with its full steps and guidance. When you train on a Turbo model (Krea 2 Turbo,
 one, no turbo LoRA is added: the model is already distilled, and a second distill would make the previews differ from
 how the LoRA is used.
 
+A **Sampling LoRA** (`sample_lora`, since 2.27.0) is added to previews only; it is never trained or saved. On **auto**
+(the default), MOSS-Image Base previews get Kijai's SFT LoRA
+(`Kijai/MOSS-image_experimental`, `moss_image_sft_lora_blocks_21_to_49_rank_512_bf16.safetensors`, 1.16 GB): it is SFT
+minus Base, so at strength 1 the samples show how the LoRA looks on SFT. It is not added on SFT, when you sample with a
+separate model, on other models, or for a full fine-tune. Choose **None** to preview plain Base, or **A LoRA file** for
+another one (Kijai's full rank-512 version covers every block); **Sampling LoRA strength** sets its weight.
+
+Each model's sampling files belong to it: when you switch models, the WebUI clears a sampling model, turbo LoRA,
+sampling LoRA or training adapter whose file name names another model, and **Start** refuses a run that still has one.
+
 ## Learning rate and optimizers
 
 AdamW, AdamW 8-bit, Adafactor, Automagic 3, Automagic 4, Keel and Keel (face + body). The two Automagics set their own rate from the weights'

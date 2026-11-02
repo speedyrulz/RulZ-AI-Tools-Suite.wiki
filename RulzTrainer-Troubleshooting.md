@@ -13,6 +13,10 @@ use model split. The trainer already retries a step that runs out of memory with
   are re-encoded automatically.
 - With a turbo LoRA the sampler must use its own settings (about 8 steps, guidance 1); a plain model needs its full steps
   and guidance. The log warns when the two are mismatched.
+- Previews on another model, or MOSS-Image without its turbo LoRA after training Krea 2 first: before 2.27.0 the
+  hidden "Preview with Krea 2 Turbo" sampling model stayed set after a model switch. Update; Start now names any other
+  model's file still set (clear it, or set it to auto). A turbo or sampling LoRA that fits none of the model's layers
+  now stops the run with an error.
 - Check that the sample VAE matches the model (MOSS-Image uses the Flux2 "small" VAE).
 - With ai-toolkit's Automagic 4 the learning rate climbs 1.6% a step on a noisy loss (doubling every 44 to 100 steps)
   and the LoRA turns to noise after a few hundred steps (ai-toolkit issues #1084 and #1091). RulzTrainer's
