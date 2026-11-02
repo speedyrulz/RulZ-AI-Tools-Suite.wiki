@@ -5,7 +5,7 @@ like your references, and use that number to keep the best checkpoint, steer the
 
 ## 0. How much of the person? (Wizard)
 
-On the Wizard's first page, *Character / person* asks what the likeness should cover. Each choice sets the loss weights
+On the Wizard's first page (Start), the focus cards ask what the likeness should cover. Each choice sets the loss weights
 (the face region and the whole-person region), the share of the face and body scores in the overall score, the crops,
 the probes and the references:
 
@@ -103,7 +103,7 @@ Every run's scores are kept after it ends: overlay any number of runs on the **P
 ## 3a. Self-training on its best pictures
 
 **Self-train on its best pictures** (`selftrain`; Likeness probes section, *Likeness-filtered self-training*; or the
-Wizard's Samples step) runs once halfway through the steps (`selftrain_at`, `0.5`; `0.5, 0.75` for two rounds):
+Wizard's experimental extras) runs once halfway through the steps (`selftrain_at`, `0.5`; `0.5, 0.75` for two rounds):
 
 1. the LoRA draws 32 pictures of your person over varied close-up, upper-body and full-body prompts;
 2. pictures with several faces, no face, an unsure or cut-off face, or blurrier than your photos are left out, and
@@ -129,7 +129,7 @@ picture about 0. The probes log their closest photo too ("copy" on the Monitor's
 
 ## 3b. Second stage: likeness reward fine-tuning
 
-`reward_steps` (Likeness probes section, *Second stage*; or the Wizard's Samples step) adds a stage after the regular
+`reward_steps` (Likeness probes section, *Second stage*; or the Wizard's experimental extras) adds a stage after the regular
 steps that trains on likeness itself, after Flow-GRPO (NeurIPS 2025):
 
 1. the LoRA renders a group of pictures (4) of a new prompt from different seeds, with a stochastic sampler;
@@ -156,8 +156,8 @@ contenders side by side. On the Monitor, the race table shows each contender's s
 and a **Drop** button takes one out by hand; the likeness chart draws each contender's face, body and combined lines
 in its own colour, named after it. The gallery puts the same generation of every contender side by side.
 
-**The race wizard.** On the Wizard's first page pick *Race several setups*. The usual pages then set up the base
-racer; two more follow:
+**The race wizard.** On the Wizard's last page answer *Yes* to experimental settings and turn on *Configuration race*.
+The usual pages set up the base racer; below the switch you then set:
 
 1. **Racers:** how many, which settings may differ between them (anything a race row may change, including
    self-training and the seed), and a card per racer with a field for each, filled in with the base value. Change only

@@ -21,13 +21,15 @@ Or by hand: `pip install -r requirements.txt`, then `python webui.py --port 7870
 1. **Make a dataset.** On the **Dataset** tab click *Create dataset*, name it, open it and upload your images. A caption
    is a `.txt` file with the same name as the image; you can also type captions in the grid. 20 to 60 varied images is
    a normal range for a person.
-2. **Open the Wizard.** It walks through goal, model, GPUs, dataset, training, samples and review, explains each
-   setting and recommends a value from your GPU memory and your dataset. *Apply recommended* takes them all. For a person it also
-   asks whether the face, the body or both should count (see [Character LoRAs](RulzTrainer-Character-LoRAs)). The wizard covers the
-   adapter (LoRA or LoKr), block swap for a card the model does not fit, the noise levels (`logsnr` for styles), LoRA
-   Isolation, the look warm-up and how many checkpoints to keep. For a person it can also set up a **race** instead
-   of one run: pick *Race several setups*, set up the base racer on the usual pages, then choose how many racers, what
-   each one changes, and the race's rules (see [Character LoRAs](RulzTrainer-Character-LoRAs#4-race-setups-against-each-other)).
+2. **Open the Wizard.** It sets up a character / person LoRA in six pages: Start (name, trigger word and whether the
+   face, the body or both should count, see [Character LoRAs](RulzTrainer-Character-LoRAs)), Model, Photos, Training,
+   Samples & probes, and Extras & start. It starts from rank/alpha 32, AdamW 8-bit and a learning rate of 1e-4, and
+   fills in the memory, resolution and sample settings from your GPUs and photos. The **Advanced** switch on the first
+   page (the same switch as on the Train tab) shows every setting on each page. The last page asks whether you want
+   experimental settings; *Yes* lists them with a badge for how well each is tested and a *What is this?* button that
+   explains it and what testing found. A **race** of several setups is one of them (see
+   [Character LoRAs](RulzTrainer-Character-LoRAs#4-race-setups-against-each-other)). Styles and concepts are set up on
+   the Train tab.
 3. **Pick the model.** The default is single safetensors files from Comfy-Org, downloaded on the first run (about
    10 to 20 GB depending on the model and the quantization). *Download now* fetches them ahead of time.
 4. **Start training.** First it lists the usual mistakes, with **Start anyway** (it never blocks a run): images with

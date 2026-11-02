@@ -124,7 +124,7 @@ several blends without training again. The section is on the Train tab, after *S
 
 ## The Wizard's recommendations
 
-Besides memory and speed settings, the Wizard recommends: a learning rate of 1e-5 with adafactor for a full fine-tune
+Besides memory and speed settings, the Wizard starts a character from rank/alpha 32, AdamW 8-bit and a learning rate of 1e-4, and recommends: a learning rate of 1e-5 with adafactor for a full fine-tune
 (and no rate for automagic3, automagic4, keel or keel_fb, which set their own); LoRA for a character (it reached likeness sooner than
 LoKr in RulzTrainer's tests); no rank or alpha for LoKr or a fine-tune; the `logsnr` noise mode for a style; and a step count of about 100 epochs, counting repeats and crop images.
 A fine-tune or block swap is recommended one GPU, since neither runs data parallel.
