@@ -81,6 +81,16 @@ can't outweigh the face; reward prompts like the body references, or body weight
   is `11:4:30:8:2`. The *Slide* and *Slide FT* buttons fill them in. Since 2.24.0, an older 5-number value follows
   these rules too.
 
+## Loss type (`loss_type`)
+
+- **mse** (the default): the plain loss.
+- **band** (experimental, from AI-Toolkit, since 2.25.0): splits each error into fine-to-coarse detail bands and drops
+  the bands the noise has buried at that step, so very noisy steps stop pushing on details nobody could see. With
+  almost no noise it is the same as mse; coarse shapes still train at high noise.
+- Band's loss value runs lower than mse's (most at high noise), so the loss chart can't compare the two: judge by
+  samples and likeness probes. It is a race key, so race `band` against `mse` on your own data. Under *Advanced >
+  Timesteps, loss weighting and gradients* on the Train tab; it works with region weights and loss weighting.
+
 ## Saving
 
 - **Save every N steps** writes a checkpoint; **Checkpoints to keep** deletes the oldest beyond the newest N (0 keeps
