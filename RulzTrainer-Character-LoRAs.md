@@ -200,7 +200,8 @@ section change that:
 
 With the patience drop or without dropping the lowest, the winner is the contender with the **highest score at any point**, decided at the end: its best
 checkpoint becomes `<job>_best.safetensors` and its settings `<job>_winner.yaml`. The last one racing still trains to
-the end as `<job>.safetensors`; the log says when that is not the winner.
+the end as `<job>.safetensors`; the log says when that is not the winner. Its best checkpoints stay in its own
+`<job>_<name>_best.safetensors` (since v2.35.1), so every configuration keeps a complete best file.
 
 A race row may also set its own **seed** (`seed=7`): that contender starts from its own LoRA weights and sees its own
 image order and noise. Rows that differ only in seed are seed twins, the ingredients of a seed soup. Self-training can
