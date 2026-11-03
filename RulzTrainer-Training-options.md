@@ -189,6 +189,11 @@ and the face share alone until they are rebuilt. The vote costs 4 bytes per weig
 probes' combined likeness score that the lookahead and the best checkpoint follow is still weighted toward the face,
 so set the probes' face and body weights equal when you race it. Unmeasured, like Keel: race `keel` against `keel_fb`.
 
+**Hull** (design only, v2.35.2) is a planned optimizer written from scratch for body identity: build, proportions,
+structure and skin detail, with the face no worse. It is not an option yet. `docs/hull-optimizer.md` describes its
+update rule, the body mechanisms, the judges, how it would be validated on synthetic characters and consenting
+volunteers, and the order it would be built and raced in, each part staying only if a race shows it helps.
+
 ## Several datasets and resolutions
 
 Train at several resolutions at once (the images are bucketed by shape), or step up from low to high resolution as the
