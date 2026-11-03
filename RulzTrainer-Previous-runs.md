@@ -37,6 +37,29 @@ or any time with **Import old runs**.
 
 A run that is still training updates on the page by itself.
 
+## Scoring sample folders
+
+The **Score sample folders** section of this tab compares finished runs from any trainer (ai-toolkit, Fizgig,
+OneTrainer, or this one) on the same scores, in one spreadsheet. It needs only their sample pictures:
+
+1. **Face references** and **Body references**: your reference photos, files or folders, one per line (the same kind
+   you tick as *Face ref* and *Body ref*).
+2. **Baseline folder**: the base model's renders of the same sample prompts *without* a LoRA. Its face pictures are the
+   face score's zero and its body pictures, 4 to 8 seeds of the body prompt, are the anchored body score's zero.
+3. **Runs**: one per line, `name = folder`. Sub-folders are included. A picture whose file or folder name says *face* is
+   scored for the face, *body* for the body, and neither for both. Its step comes from the file name (`step000200`,
+   `200.png`).
+4. **Face weight %** sets the face's share of the combined score (70 by default).
+5. **Score and export** shows the progress, then each run's late average (from half of the largest step on), and
+   downloads the spreadsheet, also saved in `output/_compare/`.
+
+The spreadsheet has a *Summary* (each run's late face, gold face, body and combined score, how much its body varies
+between checkpoints, its best checkpoint, and three charts), *By step*, *Pictures* with every raw score, and a *Scale*
+sheet whose floors, levels, weights and late step you can edit: every score follows. Five runs of ten checkpoints take
+about a minute and a half on an RTX 5060 Ti once the models are downloaded. Without the WebUI:
+`python -m rulztrainer.score_folders --face-refs <folder> --body-refs <folder> --baseline <folder> --run "name=<folder>"`
+(one `--run` per run).
+
 **Comparing on one scale.** Runs trained with different face / body scale settings (or before a default changed) score
 on different rulers. Switch on **Compare on one scale** above the likeness chart and set the face span and curve, the
 body span and curve and the face weight: every ticked run and the table are rescored with those, each still from its

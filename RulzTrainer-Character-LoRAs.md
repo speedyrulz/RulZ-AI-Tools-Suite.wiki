@@ -48,6 +48,17 @@ from the neck to mid-thigh or lower (three-quarter and full-length shots; vary t
   skeleton put a stranger at her level (adults' bone ratios differ less than the estimates' noise), and SMPL-X
   separated them (a stranger 32, her photos 68) and rose about 16 points with training, mostly from the waist, bust,
   hip and thigh girths. For build, use SMPL-X with a few full-length photos among the body references.
+- **Body, anchored** (`anchored`, since v2.35.0): the `appearance` body window with its photographic look taken out
+  (each colour channel evened out, then shrunk and enlarged so grain and sharpness drop out), embedded with SigLIP 2
+  and DINOv2. Instead of matching your photos, it measures how far the picture has moved from the base model's people
+  toward them: **0 = the base model** (the step-0 body probe without your LoRA, rendered with 8 seeds for this; the
+  probe runs even with *probe at start* off) and **100 = your body references' average**, on a straight scale.
+  Tested on five runs of one woman: every other body score rated her own photos at or below the base model's renders,
+  because her photos differ more in pose, outfit and light than the base model's woman differs from her. *anchored*
+  told the trained samples from the base model's in 96% of pairs (*appearance* 80%, the proportion scores 34-59%).
+  A probe in one fixed outfit and scene stays well below 100 (her own photo in the probe scene scored about 40), so
+  compare runs and checkpoints with each other. It downloads about 1.9 GB of models once and uses about 0.4 GB of GPU
+  memory. Tested on one character so far, so `appearance` stays the default.
 
 Raw, the two live on different scales, so the likeness scale is **normalized**: **0 = what a stranger scores** (the
 step-0 probe of the base model without your LoRA) and **100 = what a typical reference scores against the others**,
@@ -64,6 +75,7 @@ body hit 100 while the face read 50-60: a body score saturates too, because a pr
 setting matches them better than your references, in their different outfits, match each other. Now your references'
 own level reads about 64 on both, so a body at 100 and a face at 55 no longer happen for pictures that look equally
 close. Set both numbers of a kind to 1 for its old scale. Runs saved before these changes used the plain scales.
+The *anchored* body score is on the likeness scale already and is used as it is: the body span and curve don't apply.
 
 ## 3. Likeness probes
 
