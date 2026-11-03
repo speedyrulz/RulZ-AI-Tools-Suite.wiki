@@ -189,10 +189,23 @@ and the face share alone until they are rebuilt. The vote costs 4 bytes per weig
 probes' combined likeness score that the lookahead and the best checkpoint follow is still weighted toward the face,
 so set the probes' face and body weights equal when you race it. Unmeasured, like Keel: race `keel` against `keel_fb`.
 
-**Hull** (design only, v2.35.2) is a planned optimizer written from scratch for body identity: build, proportions,
-structure and skin detail, with the face no worse. It is not an option yet. `docs/hull-optimizer.md` describes its
-update rule, the body mechanisms, the judges, how it would be validated on synthetic characters and consenting
-volunteers, and the order it would be built and raced in, each part staying only if a race shows it helps.
+**Hull** (`optimizer: hull`, base rule only, v2.36.0) is an optimizer written from scratch, planned for body identity:
+build, proportions, structure and skin detail, with the face no worse. Only the base rule is built: it takes evenly
+sized steps on each layer, measured as a change in the layer's weights, however the LoRA's two matrices happen to be
+scaled. None of the body mechanisms exist yet, it has not trained a real model or been raced, and nothing shows it beats
+AdamW. Treat it as an experiment.
+
+*Hull step* (`hull_rho`) is the size of a step, as a change relative to each layer's frozen weight. It has no default,
+and no recommended value yet, so you have to set one. The learning-rate schedule acts on it, and *Learning rate* and
+*Max grad norm* are not what sets its step. Hull trains plain LoRAs only: LoKr, OFT, DoRA and fine-tuning are refused.
+So is anything that could raise its step or train on a judge: the likeness learning-rate controller, the curriculum,
+a *loss watch* multiplier above 1, a FaceNet identity loss, reward fine-tuning and self-training. In a race it needs the
+gold face scorer on FaceNet and the copy check on. A step costs about 100 to 150 ms more than fused AdamW, around 6% of
+a typical training step.
+
+`docs/hull-optimizer.md` describes the whole plan: the update rule, the body mechanisms, the judges, how it would be
+validated on synthetic characters and consenting volunteers, and the order it would be built and raced in, each part
+staying only if a race shows it helps.
 
 ## Several datasets and resolutions
 
