@@ -18,7 +18,8 @@ A failed sample, probe or self-training round does not stop the run: the log sho
 ## "Step left out: its gradients are not finite"
 
 That step held broken numbers, so it was skipped and the LoRA is unchanged. An odd one is harmless. 25 in a row stop the
-run, because it is diverging: try a lower learning rate or another quantized backward.
+run, because it is diverging: try a lower learning rate or another quantized backward. An undecided race goes on, because
+its probes drop that configuration; a race's winner training on alone stops like any run.
 
 ## Samples look like noise or ignore the prompt
 
