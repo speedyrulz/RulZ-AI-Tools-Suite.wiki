@@ -187,7 +187,27 @@ the vote alone, since the gain is off in both: set **Face gain** to 0.5 or 1 to 
 needs person masks (SAM 3 or MediaPipe), so region maps cached before they were needed give a one-time note in the log
 and the face share alone until they are rebuilt. The vote costs 4 bytes per weight during the step instead of 1. The
 probes' combined likeness score that the lookahead and the best checkpoint follow is still weighted toward the face,
-so set the probes' face and body weights equal when you race it. Unmeasured, like Keel: race `keel` against `keel_fb`.
+so set the probes' face and body weights equal when you race it. Not measured yet: race `keel` against `keel_fb` with
+gradient accumulation of 2 or more, or the vote has nothing to compare.
+
+**What real Keel tests have shown so far.** These come from two races on one small body-only set of generated images,
+on Qwen-Image 2.1 at 1 MP with 8 probe seeds, so read them as a good start and not as settled:
+
+| Setting | Tested | Result | Recommendation |
+|---|---|---|---|
+| Automagic lr groups | one rate against `by_type`, 2000 steps | One rate won, 27.2 to 22.8 on the body score (p = 0.03) | Use one rate |
+| Max lr | 1e-3, 5e-4, 3e-4, 1000 steps | A tie: 33.1, 30.2, 32.2, no gap held across seeds | Keep 1e-3, or 3e-4 for the gentlest setting |
+| Steps | 1000 and 2000 | Still improving near the end of both | Plan on more than 1000 |
+| Body probe | one like the data, one in a new pose and scene | Only the new pose showed the body carrying over | Use a probe unlike your data as well |
+
+Keel against AdamW 8-bit, `keel_fb`, the face gain, the consensus gate, the lookahead and the band weights have no
+results yet, so the Wizard still recommends AdamW 8-bit. Leave them at their defaults unless you are racing them.
+
+When you compare runs, use 8 probe seeds and turn the copy check on. Reference races between Hull and AdamW 8-bit at
+0.25 MP showed the same settings and seed scoring 57.2 and 40.0 in different races, and the 57.2 was the only run over
+the copy limit, memorising one photo. A gap of up to about 15 points between two single runs can be chance, and a very
+high score can be copying. Repeat a close race with a second seed. Remove any watermark from your images too: one was
+learned into some probes. The full tables are in `docs/keel-test-results.md`.
 
 **Hull** (`optimizer: hull`, base rule only, v2.36.0) is an optimizer written from scratch, planned for body identity:
 build, proportions, structure and skin detail, with the face no worse. Only the base rule is built: it takes evenly
@@ -196,7 +216,8 @@ scaled. None of the body mechanisms exist yet, it has not trained a real model o
 AdamW. Treat it as an experiment.
 
 *Hull step* (`hull_rho`, on the Train tab under Optimization; the wizard does not offer Hull) is the size of a step, as a change relative to each layer's frozen weight. It has no default,
-and no recommended value yet, so you have to set one. The learning-rate schedule acts on it, and *Learning rate* and
+so you have to set one. Start at 0.0002: in those reference races it matched AdamW 8-bit, while 0.0001 scored clearly
+lower without copying less. The learning-rate schedule acts on it, and *Learning rate* and
 *Max grad norm* are not what sets its step. Hull trains plain LoRAs only: LoKr, OFT, DoRA and fine-tuning are refused.
 So is anything that could raise its step or train on a judge: the likeness learning-rate controller, the curriculum,
 a *loss watch* multiplier above 1, a FaceNet identity loss, reward fine-tuning and self-training. In a race it needs the
