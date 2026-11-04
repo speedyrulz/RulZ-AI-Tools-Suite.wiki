@@ -195,7 +195,7 @@ sized steps on each layer, measured as a change in the layer's weights, however 
 scaled. None of the body mechanisms exist yet, it has not trained a real model or been raced, and nothing shows it beats
 AdamW. Treat it as an experiment.
 
-*Hull step* (`hull_rho`) is the size of a step, as a change relative to each layer's frozen weight. It has no default,
+*Hull step* (`hull_rho`, on the Train tab under Optimization; the wizard does not offer Hull) is the size of a step, as a change relative to each layer's frozen weight. It has no default,
 and no recommended value yet, so you have to set one. The learning-rate schedule acts on it, and *Learning rate* and
 *Max grad norm* are not what sets its step. Hull trains plain LoRAs only: LoKr, OFT, DoRA and fine-tuning are refused.
 So is anything that could raise its step or train on a judge: the likeness learning-rate controller, the curriculum,
