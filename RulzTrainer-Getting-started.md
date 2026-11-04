@@ -47,7 +47,10 @@ Or by hand: `pip install -r requirements.txt`, then `python webui.py --port 7870
 
 The **Train** tab holds every option, one section at a time: pick it in the list on the left (Job, Model, Dataset, LoRA
 and so on). Each setting's explanation sits beside it, and rarely changed ones are folded under *Advanced*. *Save* and
-*Load* (in the *Job* section) keep the whole form as a YAML file in `configs/`. The same settings run from the command line:
+*Load* (in the *Job* section) keep the whole form as a YAML file in `configs/`; *Download* and *Upload* beside them do the
+same with a file on the device your browser runs on, for when the WebUI runs on another computer. The page keeps every
+setting and the *Advanced* switch as you change them, so a reload or a restart comes back as you left it, and *Reset* puts
+the defaults back. The same settings run from the command line:
 
 ```bash
 python -m rulztrainer.train --config configs/example.yaml --set steps=1000 --set job_name=my_lora
