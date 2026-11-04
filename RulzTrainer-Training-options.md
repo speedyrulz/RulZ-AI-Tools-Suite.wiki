@@ -102,7 +102,7 @@ can't outweigh the face; reward prompts like the body references, or body weight
 
 - **Save every N steps** writes a checkpoint; **Checkpoints to keep** deletes the oldest beyond the newest N (0 keeps
   all). The final file, the best-likeness file and a race's dropped files are never deleted.
-- **Training states** (`save_state`) let you resume exactly where a run stopped.
+- **Training states** (`save_state`, on by default, keeps the newest 1) let you resume where a run stopped, with the best score, patience and likeness scale it had. Point *Resume from training state folder* at a `state_XXXXXX` folder in the job's output. Races and full fine-tunes keep no states.
 - **Weight average** (`lora_ema`) makes checkpoints and samples use a smoothed copy of the weights.
 
 ## Post-hoc EMA

@@ -7,6 +7,19 @@ batch size 1; lower the training resolution; set **Block swap** to stream part o
 use model split. The trainer already retries a step that runs out of memory with fewer blocks kept uncheckpointed. See
 [Models and memory](RulzTrainer-Models-and-memory).
 
+## A run stopped with an error
+
+The run saves its LoRA and a training state from its last finished step first, and the log names the folder to resume
+from: put it in *Resume from training state folder*. A race saves the configurations that were training, without a
+state, so it cannot be resumed. A hard kill or a power cut skips this save, so resume from the last regular state.
+
+A failed sample, probe or self-training round does not stop the run: the log shows why, and training goes on without it.
+
+## "Step left out: its gradients are not finite"
+
+That step held broken numbers, so it was skipped and the LoRA is unchanged. An odd one is harmless. 25 in a row stop the
+run, because it is diverging: try a lower learning rate or another quantized backward.
+
 ## Samples look like noise or ignore the prompt
 
 - A MOSS-Image run from before v1.2.0 may have read prompts with the wrong tokenizer. Update, and the affected text caches
