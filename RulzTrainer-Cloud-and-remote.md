@@ -15,6 +15,36 @@ The repo is public, so a vast.ai template only has to point at it. Everything is
 Models download from Hugging Face on the first run; none of the default single-file repos needs a token. A token
 (`HF_TOKEN`) is only needed for gated repos such as SAM 3 or the original MOSS-Image repos.
 
+## Work on an instance from your own computer
+
+`scripts/vast/rulz_remote.py` reaches the RulzTrainer on an instance over ssh: its runs, logs and likeness probes,
+starting and stopping runs, and fetching their files. It is made for an AI assistant with a shell as much as for you:
+tell Claude Code that an instance is up and ask it to run a test, and it can start the run, watch it and read the probes
+itself.
+
+You need the `vastai` CLI with your API key, and an ssh key added to your vast.ai account (*Account*, *SSH Keys*). Nothing
+is installed on the instance, and one that is already running works as it is.
+
+```bash
+python scripts/vast/rulz_remote.py connect                  # find the instance, test ssh, show its state
+python scripts/vast/rulz_remote.py jobs                     # every run: step, loss, best probe
+python scripts/vast/rulz_remote.py log my_lora -n 200       # train.log; --console for tracebacks, --grep REGEX
+python scripts/vast/rulz_remote.py probes my_lora --last 5  # the likeness scores of the last probes
+python scripts/vast/rulz_remote.py pull my_lora --what logs --what probes   # to ~/.rulz_vast/runs/<instance>
+python scripts/vast/rulz_remote.py start --job test1 --from my_lora --set steps=300 --dry-run
+python scripts/vast/rulz_remote.py wait test1               # blocks until the run ends
+```
+
+- `start` puts the run in the WebUI's queue, so it shows on the **Monitor** like one you queued yourself, waits its turn
+  behind a running job, and *Stop* on the page stops it. `--dry-run` shows what would change and queues nothing.
+- `sync` copies your own checkout's code to the instance, to test a change before a release.
+- `connect --wait 600` waits for an instance that is still installing. `connect --attach-key` adds your ssh key to an
+  instance you rented before you added the key to your account.
+
+Reading changes nothing on the instance. The tool never rents, stops or destroys an instance, so one you leave running
+keeps billing, and its disk goes with it when you destroy it: `pull` what you want to keep first. The README's *Running
+on vast.ai* section lists every command.
+
 ## From your phone or another computer (Tailscale)
 
 Start the WebUI with Tailscale: double-click `run_webui_tailscale.bat` on Windows, or `./run_webui.sh 7870 127.0.0.1
