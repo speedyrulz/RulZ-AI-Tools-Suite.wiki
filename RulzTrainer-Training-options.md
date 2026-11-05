@@ -224,7 +224,7 @@ A later check found no reason to expect a gain: body gradients agreed no better 
 
 *Hull step* (`hull_rho`, on the Train tab under Optimization; the wizard does not offer Hull) is the size of a step, as a change relative to each layer's frozen weight. It has no default,
 so you have to set one. Start at 0.0002: in those reference races it matched AdamW 8-bit, while 0.0001 scored clearly
-lower without copying less. The learning-rate schedule acts on it, and *Learning rate* and
+lower without copying less. Four more runs of each, on one fictional character, tied too: best smoothed score 33.5 against 33.6, give or take about 6, with identical runs up to 10 points apart. That shows no gain from Hull, and it does not show the two are equal. AdamW 8-bit remains the recommendation, and Hull's development is paused. The learning-rate schedule acts on it, and *Learning rate* and
 *Max grad norm* are not what sets its step. Hull trains plain LoRAs only: LoKr, OFT, DoRA and fine-tuning are refused.
 So is anything that could raise its step or train on a judge: the likeness learning-rate controller, the curriculum,
 a *loss watch* multiplier above 1, a FaceNet identity loss, reward fine-tuning and self-training. In a race it needs the
