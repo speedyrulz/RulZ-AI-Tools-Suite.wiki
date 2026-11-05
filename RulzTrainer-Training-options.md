@@ -209,11 +209,17 @@ the copy limit, memorising one photo. A gap of up to about 15 points between two
 high score can be copying. Repeat a close race with a second seed. Remove any watermark from your images too: one was
 learned into some probes. The full tables are in `docs/keel-test-results.md`.
 
-**Hull** (`optimizer: hull`, base rule only, v2.36.0) is an optimizer written from scratch, planned for body identity:
-build, proportions, structure and skin detail, with the face no worse. Only the base rule is built: it takes evenly
-sized steps on each layer, measured as a change in the layer's weights, however the LoRA's two matrices happen to be
-scaled. None of the body mechanisms exist yet, it has not trained a real model or been raced, and nothing shows it beats
-AdamW. Treat it as an experiment.
+**Hull** (`optimizer: hull`, v2.36.0) is an optimizer written from scratch, planned for body identity: build,
+proportions, structure and skin detail, with the face no worse. Its base rule takes evenly sized steps on each layer,
+measured as a change in the layer's weights, however the LoRA's two matrices happen to be scaled. In races it about
+matches AdamW 8-bit, and nothing shows it beats AdamW. Treat it as an experiment.
+
+*Hull body regions* (`hull_regions`, v2.40.0, off by default) is the first body mechanism. Set to *Body parts*, it
+finds skin, hair, clothes and face in each photo and pushes the update harder on body skin and the body's outline, by
+*Hull body gain* (`hull_gain_body`, 1.5). **Leave it off unless you are testing it.** In two races on one fictional
+character it did not improve the body: it tied on one seed and scored 26.3 against 41.0 on the other, with a lower body
+and face score. It adds about 9% to a step with torch.compile off and about 2% compared with compile on, and it needs
+compile off. It refuses flip augmentation, region-weighted loss and a parallel race.
 
 *Hull step* (`hull_rho`, on the Train tab under Optimization; the wizard does not offer Hull) is the size of a step, as a change relative to each layer's frozen weight. It has no default,
 so you have to set one. Start at 0.0002: in those reference races it matched AdamW 8-bit, while 0.0001 scored clearly
