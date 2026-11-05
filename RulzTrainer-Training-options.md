@@ -220,6 +220,7 @@ finds skin, hair, clothes and face in each photo and pushes the update harder on
 character it did not improve the body: it tied on one seed and scored 26.3 against 41.0 on the other, with a lower body
 and face score. It adds about 9% to a step with torch.compile off and about 2% compared with compile on, and it needs
 compile off. It refuses flip augmentation, region-weighted loss and a parallel race.
+A later check found no reason to expect a gain: body gradients agreed no better than face or background ones, though that was one character, and the check can't tell photos apart from noise.
 
 *Hull step* (`hull_rho`, on the Train tab under Optimization; the wizard does not offer Hull) is the size of a step, as a change relative to each layer's frozen weight. It has no default,
 so you have to set one. Start at 0.0002: in those reference races it matched AdamW 8-bit, while 0.0001 scored clearly
