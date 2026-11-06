@@ -3,7 +3,7 @@
 ## Using your LoRA
 
 Copy the trained `.safetensors` into `ComfyUI/models/loras/` and add a standard **Load LoRA** node after *Load Diffusion
-Model*. MOSS-Image, Krea 2, FIBO 2.0, Qwen-Image 2.1, FLUX 3 Klein, Ideogram 4 and MiniMax H3 are supported by current ComfyUI
+Model*. MOSS-Image, Krea 2, FIBO 2.0, Qwen-Image 2.1, FLUX 3 Klein, FLUX.2 Klein 9B, Ideogram 4 and MiniMax H3 are supported by current ComfyUI
 builds, so no plugin is needed. LoKr files
 (`lokr_w1` / `lokr_w2`) load too; diffusers has no LoKr loader, so a FIBO 2.0 LoKr loads only back into RulzTrainer.
 
@@ -11,6 +11,7 @@ builds, so no plugin is needed. LoKr files
 - **FIBO 2.0**: train on dev, use on Edit Turbo (about 4 steps).
 - **Qwen-Image 2.1**: use on the base model (25 steps, CFG 1) or Turbo / the Turbo LoRA (8 steps, CFG 1). The file uses diffusers names; ComfyUI maps the feed-forward's gate and up halves onto its fused layer. The training adapter is not in your file and is not needed to use the LoRA.
 - **FLUX 3 Klein**: use on Base (50 steps, CFG 3.5) or on the distilled Klein (16 steps, CFG 1). The file uses BFL's own names with alpha folded in, which ComfyUI and diffusers both read.
+- **FLUX.2 Klein 9B**: use on Base (20 steps, CFG 3.5) or on the distilled Klein (4 steps, CFG 1). The file uses BFL's own names with alpha folded in, as ai-toolkit writes them. Loading one in ComfyUI has not been tried yet.
 - **Ideogram 4**: use *LoraLoaderModelOnly* on the conditional model (`ideogram4_*`, not `ideogram4_unconditional_*`). The file keeps the checkpoint's names (fused `attention.qkv`), as ai-toolkit's Ideogram LoRAs do.
 - **MiniMax H3**: a standard Load LoRA on the FL2VA model; the file uses the `lora_A` / `lora_B` layout (alpha = rank) that ComfyUI, musubi-tuner and diffusers read. It was trained on stills; how well it carries into motion is not known yet.
 - **LoRA Isolation**: prompt with the joined trigger (`gweltman`, not `gwelt, a man`).

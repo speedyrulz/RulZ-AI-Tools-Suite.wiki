@@ -4,7 +4,8 @@
 
 By default (`model_source: files`) the model you pick is downloaded as ComfyUI's **single safetensors files** from
 Comfy-Org's Hugging Face repackages on the first run, and reused after that. None of those repos is gated; FLUX 3
-Klein's come from Black Forest Labs' own repo, which is (accept the license on the model page once). You choose the
+Klein's come from Black Forest Labs' own repo, which is (accept the license on the model page once). FLUX.2 Klein 9B's diffusion model is gated the same way, while its text
+encoder and VAE are not. You choose the
 format of the diffusion model and the text encoder separately; **int8 ConvRot** is the default (about half of bf16,
 trains as fast, under 1% error).
 
@@ -15,6 +16,7 @@ trains as fast, under 1% error).
 | FIBO 2.0 dev / Edit Turbo | Comfy-Org/Fibo-2.0 | int8 8.4 GB, bf16 16.5 GB | Qwen3-VL-4B (Krea 2's file) |
 | Qwen-Image 2.1 / Turbo | Comfy-Org/Qwen-Image-2.1 | int8 7.3 GB, bf16 14.2 GB | Qwen3-VL-8B int8 9.4 GB, bf16 17.5 GB |
 | FLUX 3 Klein Base / distilled | black-forest-labs/flux-3-image-klein-comfy (gated) | int8 5.8 GB, nvfp4 5.3 GB, bf16 11.1 GB | Qwen3-VL-4B int8 4.9 GB |
+| FLUX.2 Klein 9B Base / distilled | black-forest-labs/FLUX.2-klein-base-9b-fp8, FLUX.2-klein-9b-fp8 (gated); text encoder from Comfy-Org/Flux-2-Klein-9B | fp8 8.9 GB, bf16 16.9 GB (no int8 release; *auto* quantizes on load: nvfp4 below 18 GB, int8 from 18 GB, bf16 from 30 GB) | Qwen3-8B fp8 or bf16 |
 | Ideogram 4 | Comfy-Org/Ideogram-4 | int8 9.6 GB, fp8 9.3 GB, nvfp4 5.5 GB (no bf16 release) | Qwen3-VL-8B (Qwen-Image 2.1's file) |
 | MiniMax H3 FL2VA | Comfy-Org/MiniMax-H3 | pruned int8 21.0 GB, pruned bf16 40.2 GB | Qwen3-VL-32B int8 27.1 GB, NVFP4 15.7 GB |
 

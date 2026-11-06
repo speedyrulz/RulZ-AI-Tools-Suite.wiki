@@ -1,6 +1,6 @@
 # RulzTrainer
 
-A LoRA / LoKr trainer with a WebUI for **Krea 2**, **MOSS-Image**, **Bria FIBO 2.0**, **Qwen-Image 2.1**, **FLUX 3 Klein**, **Ideogram 4** and
+A LoRA / LoKr trainer with a WebUI for **Krea 2**, **MOSS-Image**, **Bria FIBO 2.0**, **Qwen-Image 2.1**, **FLUX 3 Klein**, **FLUX.2 Klein 9B**, **Ideogram 4** and
 **MiniMax H3** (experimental). The trained files load in ComfyUI.
 
 <p align="center">
@@ -26,6 +26,7 @@ A LoRA / LoKr trainer with a WebUI for **Krea 2**, **MOSS-Image**, **Bria FIBO 2
 
 | Version | What changed |
 | --- | --- |
+| 2.41.0 | New model: **FLUX.2 Klein 9B** (Black Forest Labs, 9B; non-commercial license, gated on Hugging Face), for text-to-image LoRAs. Pick *FLUX-2-Klein-9B-Base* to train; the 4-step distilled Klein works for previews. It passes its checks against diffusers and the real model file, but has not had a real training run yet. FLUX.2 dev and Klein 4B are not supported. |
 | 2.40.2 | **Hull test results:** four runs each of Hull and AdamW 8-bit on one fictional character tied, and identical runs differed by up to 10 points. Hull's development is paused, and it stays an experimental option. Training itself is unchanged. |
 | 2.40.1 | **Hull body agreement check:** a new script, `scripts/hull_agreement.py`, measures whether body, face and background gradients agree across steps. On one fictional character, the body agreed no better than the rest, so *Hull body regions* stays off. Training itself is unchanged. |
 | 2.40.0 | **Hull body regions, off by default:** `hull_regions: parts` is the first of Hull's body mechanisms. It finds the body in each photo and pushes the update harder there. In two races it did not improve the body, so leave it off unless you are testing it. See [Training options](RulzTrainer-Training-options). A race configuration that turns it on now gets the region maps it needs. |
