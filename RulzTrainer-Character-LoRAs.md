@@ -139,6 +139,12 @@ your photos' own typical match among themselves + 0.1 when they already look ali
 picture about 0. The probes log their closest photo too ("copy" on the Monitor's probe line); that decides nothing.
 *on* turns it on for any run with probes.
 
+**Near-duplicate photos.** Before training, unless the copy check is off, the trainer compares your training photos
+with each other and names any two that match above the copy limit, in the log and on the Monitor. Such a pair is nearly
+one picture shown twice, so it is trained about twice as often as one photo and is the likeliest to be memorised. It
+only warns: to act on it, remove one photo of the pair and start again. At the default *auto* setting, a run with two or
+more photos downloads the copy detector (about 99 MB, once).
+
 ## 3b. Second stage: likeness reward fine-tuning
 
 `reward_steps` (Likeness probes section, *Second stage*; or the Wizard's experimental extras) adds a stage after the regular
