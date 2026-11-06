@@ -26,6 +26,7 @@ A LoRA / LoKr trainer with a WebUI for **Krea 2**, **MOSS-Image**, **Bria FIBO 2
 
 | Version | What changed |
 | --- | --- |
+| 2.41.1 | **FLUX.2 Klein 9B previews are faster:** Base now samples with a turbo LoRA by default (vafipas663's, a 1.2 GB download), at strength 1, 4 steps and CFG 1. Its author reports static noise above strength 0.5, so lower *Turbo LoRA strength* if previews come out noisy. Not yet tried on real weights. Your trained LoRA is not affected. |
 | 2.41.0 | New model: **FLUX.2 Klein 9B** (Black Forest Labs, 9B; non-commercial license, gated on Hugging Face), for text-to-image LoRAs. Pick *FLUX-2-Klein-9B-Base* to train; the 4-step distilled Klein works for previews. It passes its checks against diffusers and the real model file, but has not had a real training run yet. FLUX.2 dev and Klein 4B are not supported. |
 | 2.40.2 | **Hull test results:** four runs each of Hull and AdamW 8-bit on one fictional character tied, and identical runs differed by up to 10 points. Hull's development is paused, and it stays an experimental option. Training itself is unchanged. |
 | 2.40.1 | **Hull body agreement check:** a new script, `scripts/hull_agreement.py`, measures whether body, face and background gradients agree across steps. On one fictional character, the body agreed no better than the rest, so *Hull body regions* stays off. Training itself is unchanged. |

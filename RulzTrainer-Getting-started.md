@@ -71,8 +71,8 @@ python -m rulztrainer.train --config configs/example.yaml --set steps=1000 --set
 
 Each model has its own sample defaults and turbo LoRA (`turbo_lora: auto` downloads it), so previews take 4 to 12
 steps (Qwen-Image 2.1, Ideogram 4 and MiniMax H3: 8). FLUX 3 Klein has no turbo LoRA: its previews take 50 steps
-unless you set the distilled Klein as the sampling model (16 steps). FLUX.2 Klein 9B has none either: 20 steps, or 4 with its
-distilled model. Sample size is an aspect ratio plus a resolution in megapixels.
+unless you set the distilled Klein as the sampling model (16 steps). FLUX.2 Klein 9B previews take 4 steps with its turbo LoRA at
+strength 1; lower the strength if they come out as static, which its author reports above 0.5. Sample size is an aspect ratio plus a resolution in megapixels.
 
 ## Look and feel
 
