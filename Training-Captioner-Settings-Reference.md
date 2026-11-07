@@ -24,7 +24,7 @@ Open with **Server ▸ Settings…** or `Ctrl+,`. Settings are saved to `%APPDAT
 
 | Setting | Default | Notes |
 | --- | --- | --- |
-| **GPU checkboxes** | all | Cards to use (managed backend, NVIDIA only) |
+| **GPU checkboxes** | none ticked | Cards to use (managed backend, NVIDIA only). With none ticked, one llama-server starts and picks the GPUs itself. See [Multi-GPU](Training-Captioner-Multi-GPU) |
 | **Parallel / Split** | Parallel | One model copy per GPU, or one model across all ticked GPUs. See [Multi-GPU](Training-Captioner-Multi-GPU) |
 | **Tensor split** | blank | Split mode only. Blank = automatic, or ratios like `16,16` |
 | **Concurrent requests per server** | 1 | Images handled at once by each server (also applies per URL in external mode). Costs VRAM |

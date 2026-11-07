@@ -10,7 +10,7 @@ Open **Settings** (`Ctrl+,`) ▸ **Backend** and fill in:
 - **Model (.gguf)**: your vision model
 - **Vision projector (mmproj)**: the matching `mmproj` file
 
-On the **GPUs** tab tick the cards you want and choose **Parallel** (one model copy per GPU, fastest) or **Split** (one model spread over all ticked GPUs, for models too big for one card). See [Multi-GPU](Training-Captioner-Multi-GPU).
+On the **GPUs** tab tick the cards you want and choose **Parallel** (one model copy per GPU, fastest) or **Split** (one model spread over all ticked GPUs, for models too big for one card). With none ticked, one server uses all your GPUs. See [Multi-GPU](Training-Captioner-Multi-GPU).
 
 ![Settings dialog](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/apps/Rulz-Training-Captioner/docs/screenshots/05-settings-light.png)
 

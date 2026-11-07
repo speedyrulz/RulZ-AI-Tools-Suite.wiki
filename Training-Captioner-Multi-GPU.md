@@ -4,6 +4,8 @@ With the **managed backend** the app can use several GPUs in two different ways.
 
 The tab lists every NVIDIA GPU found by `nvidia-smi`. Tick the ones to use. The numbers are the ones `nvidia-smi` shows, so ticking GPU 1 uses the card `nvidia-smi` calls GPU 1, even with mixed cards (before 1.3.0, CUDA could number the fastest card first and pick the other one).
 
+**With no GPU ticked**, one llama-server starts and picks the GPUs itself: it spreads one copy of the model over all of them, much like **Split**. The tab says so under the list. Before 1.4.0 the tab showed every GPU ticked when none was saved, and pressing OK then saved them all, which quietly switched to one server per GPU in Parallel mode. If you see no GPU ticked after updating, that is what was running all along.
+
 ## Parallel: one copy of the model per GPU
 
 Each ticked GPU gets its **own llama-server** with a full copy of the model. Images are handed out to whichever server is free, so two GPUs caption roughly twice as fast as one.
@@ -45,7 +47,7 @@ Total workers = (servers) × (concurrent requests).
 
 ## When the servers close
 
-The servers stay loaded between runs and close when you choose **Server ▸ Stop Servers** or close the app. Since 1.3.0 they also close if the app crashes or is ended from Task Manager, so they never keep holding VRAM.
+The servers stay loaded between runs and close when you choose **Server ▸ Stop Servers** or close the app. Since 1.3.0 they also close if the app crashes or is ended from Task Manager, so they never keep holding VRAM. Since 1.4.0 stopping them is almost instant (it used to take most of a second per server), so changing a setting and captioning again restarts the servers sooner.
 
 ## Checking your VRAM
 

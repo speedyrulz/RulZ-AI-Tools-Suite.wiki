@@ -64,6 +64,14 @@ The file is corrupt or in an unsupported format. The image is marked red and ski
 ### Some images failed
 They are marked red. Fix the cause, then select them and press **Caption Selected**.
 
+A `FAILED photo.jpg: Could not write …\photo.txt` line means the model answered but the caption file couldn't be saved: the folder is read-only, the disk is full, or a folder named `photo.txt` is in the way. Since 1.4.0 these count in the job's *N failed* total.
+
+### `Read timed out` in the log
+The server took more than 15 minutes to answer for one image. Since 1.4.0 that image fails straight away instead of being tried three more times, which could hold it for an hour. A reply that slow usually means thinking is on or the model doesn't fit in VRAM; see *Very slow captions* above.
+
+### "… folder(s) couldn't be read"
+While adding images, a folder (or subfolder) couldn't be opened: no permission, or a network or USB drive that went away. The log names each one. The other folders are still added; fix access and add that folder again.
+
 ### "… stopped responding; the other server(s) take over its images"
 In Parallel mode one llama-server stopped answering, usually because it ran out of VRAM and closed. Its images go to the other servers, so the job still finishes. Check the log for that server's last output, and lower *Context per request* or *Concurrent requests* for the next run.
 

@@ -11,7 +11,9 @@
 | Add a folder and its subfolders | **File ▸ Add Folder (with subfolders)…** |
 | Drag and drop | Drop files or folders on the window. **Folders dropped this way include their subfolders.** |
 
-Supported formats: JPG, JPEG, PNG, WebP, BMP, GIF, TIF, TIFF. Images already in the list are not added twice, and the list is sorted in natural order (`img2` before `img10`).
+Supported formats: JPG, JPEG, PNG, WebP, BMP, GIF, TIF, TIFF. Images already in the list are not added twice. Each batch you add is sorted folder by folder, then in natural order (`img2` before `img10`), so images from different subfolders don't get mixed together.
+
+Folders are read in the background (since 1.4.0): the status bar counts the images as they are read, and you can keep working meanwhile. A folder that can't be opened (no permission, a disconnected drive) is skipped and named in **View ▸ Log**; the rest is still added. **Clear List** also cancels a folder that is still being read.
 
 If images you add share a name with different extensions (`photo.png` and `photo.jpg`), the app warns you: they would share one caption file, `photo.txt`. Rename or remove one of each pair.
 
@@ -30,8 +32,8 @@ Removing images from the list never deletes files on disk.
 | Green | Has a caption |
 | Amber | No caption yet |
 | Purple | Queued for captioning |
-| Blue | Being captioned right now |
-| Red | Captioning failed (see **View ▸ Log**) |
+| Blue | Being captioned right now (before 1.4.0 this dot never appeared) |
+| Red | Captioning failed, or the caption couldn't be saved (see **View ▸ Log**) |
 
 ## Editing captions
 
