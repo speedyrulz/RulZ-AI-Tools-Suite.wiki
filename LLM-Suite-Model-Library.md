@@ -24,7 +24,7 @@ Some models come with extra files. RulZ pairs them with the model automatically 
 | **Draft head** | The file name starts with `mtp`, `eagle3`, `dflash` or `dspark` (or its architecture ends in `-assistant`) | [Speculative decoding](LLM-Suite-Loading-Models#speculative-decoding) |
 | **Extra shards** | `name-00002-of-00005.gguf` and so on | Joined into one model; only the first shard is listed |
 
-Keep each model, with its own projector and draft head, **in its own folder**. If a folder holds several models, every model in it gets the same sidecar, which only works if they share one.
+Keeping each model, with its own projector and draft head, **in its own folder** is simplest. In a folder with several models, each sidecar goes to the model whose name it matches (quantization tags and words like `mmproj` aside), so `mmproj-Qwen3.5-9B-F16.gguf` goes to `Qwen3.5-9B-Q4_K_M.gguf`. A sidecar with a generic name such as `mmproj-F16.gguf` is only used when the model name stored inside it matches, or when the folder holds one model or several quantizations of one model.
 
 A model whose name merely contains "MTP" (for example `Some-Model-MTP-Q4_K_M.gguf`) is still treated as a model; draft heads are the small files that *start* with `mtp`.
 

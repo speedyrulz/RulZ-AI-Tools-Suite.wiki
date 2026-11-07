@@ -14,7 +14,7 @@
 | **Enter** | Send the message; while a reply is being written, stop it and send your note now |
 | **Ctrl+Enter** | While a reply is being written, send your note after the reply finishes |
 | **Shift+Enter** | New line in the message box |
-| **Esc** | Stop the reply that is being generated (also skips pending tool calls) |
+| **Esc** | Stop the reply in the chat on screen (also cancels a running tool call and skips pending ones). An open dialog or menu, or a field you are editing, takes Esc first. |
 | **Ctrl+S** | Save, while editing `mcp.json` on the MCP Tools page |
 | **F12** | Open the developer tools (for debugging the app itself) |
 

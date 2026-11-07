@@ -48,7 +48,7 @@ Besides your own servers, the page always shows a built-in server called **rulz*
 
 They let the model find exact paths before it uses other tools. For example, given only `C:\Program Files\Some App`, it can look inside and pass the program's `.exe` to [REA](https://github.com/morluto/rea) instead of guessing the name. They show names and sizes only: they can't read or change files.
 
-They work anywhere your Windows account can read, take absolute paths (`%VARIABLES%` such as `%ProgramData%` are expanded), and ask for approval like any other tool. In on-demand mode they stay loaded, since they are small. Switch them off on their card if you don't want them.
+They work anywhere your Windows account can read, take absolute paths (`%VARIABLES%` such as `%ProgramData%` are expanded), and ask for approval like any other tool. Network paths (`\\server\share`) are refused, so a tool call can't make Windows send your sign-in to another computer. In on-demand mode they stay loaded, since they are small. Switch them off on their card if you don't want them.
 
 ## Approving tool calls
 
@@ -58,7 +58,7 @@ By default, **every tool call asks first**. The dialog shows the arguments and o
 - **Allow once**.
 - **Always allow this tool** — skips the question for that tool from now on.
 
-Tools you always allow are listed on the MCP Tools page; click one to require approval again. The switch **Ask before running a tool** turns approval off entirely, which is only a good idea for servers and tools you fully trust. Stopping a reply (Esc) during the tool phase skips the remaining calls.
+Tools you always allow are listed on the MCP Tools page; click one to require approval again. The switch **Ask before running a tool** turns approval off entirely, which is only a good idea for servers and tools you fully trust. Stopping a reply (Esc or the stop button) during the tool phase cancels the call that is running and skips the rest. The approval question shows on every page, so a chat working in the background can still ask; pressing Esc in it denies just that call.
 
 Calls and results appear in the chat as expandable blocks with the arguments and the full result.
 

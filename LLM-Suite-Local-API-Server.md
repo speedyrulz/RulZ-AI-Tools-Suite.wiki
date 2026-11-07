@@ -30,13 +30,13 @@ The `model` field is the name shown on **My Models** (the file name without `.gg
 
 ### Load on request
 
-If a request names a model that **isn't loaded**, the server loads it with that model's saved settings and then answers. The request log shows a `load` state while that happens, and several simultaneous requests for the same model share one load. If loading fails, the client gets a clear error (`503`).
+If a request names a model that **isn't loaded**, the server loads it with that model's saved settings and then answers. The request log shows a `load` state while that happens, and several simultaneous requests for the same model share one load. If loading fails, the client gets a clear error (`503`). A model that is already loaded or loading, whether you loaded it or another request did, is used as it is, even if its settings differ from the saved ones.
 
 Loading for a request follows the app's **Unload the previous model when loading another** setting (**Settings → Models**, on by default). With it on, a request for a different model unloads whatever is loaded first, including models you loaded yourself, so clients that alternate between two models will keep reloading them. To serve several models at once, turn that setting off (and make sure they fit in memory together).
 
 ### Idle unload
 
-Models that **the server loaded** are unloaded after they have been idle for the **Unload after idle** time (default 10 minutes; `0` means never). The idle timer never unloads a model you loaded yourself from the app, and ejecting a model by hand removes it from this tracking. The Developer page marks each loaded model as loaded by the **server** or by the **app**.
+Models that **the server loaded** are unloaded after they have been idle for the **Unload after idle** time (default 10 minutes; `0` means never). A model is busy while any request or chat uses it, including a long streamed reply and a chat waiting for you to approve a tool, and the idle time counts from when the last one finished. The idle timer never unloads a model you loaded yourself from the app, and loading or ejecting a model by hand removes it from this tracking. The Developer page marks each loaded model as loaded by the **server** or by the **app**.
 
 ### No model in the request
 
@@ -154,7 +154,7 @@ Claude Code sends its own temperature with every request. To use the model's rec
 | **Allow browser apps (CORS)** | Lets web pages on any origin call the API. |
 | **Start the server when the app starts** | Off by default. |
 
-**If you choose Local network, set an API key.** Anyone who can reach the port could otherwise use your GPU and your models. Port and binding changes apply after you stop and start the server.
+**If you choose Local network, set an API key.** Anyone who can reach the port could otherwise use your GPU and your models. Changing the port (**Apply port**) or **Reachable from** while the server runs restarts it, so the change applies at once.
 
 ## Request log
 

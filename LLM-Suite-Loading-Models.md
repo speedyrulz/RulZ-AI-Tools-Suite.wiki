@@ -76,7 +76,7 @@ Some models ship with a small **draft head** file next to them (`mtp-*.gguf` is 
 
 ### Built-in MTP layers
 
-Some models carry their MTP layers **inside the main model file** instead of a separate one. Many Qwen 3.5 and later GGUFs with "MTP" in the name do this. RulZ looks for those layers when it scans the file, and uses them by default. llama.cpp then runs them on the model's own weights, so there is no extra file to load and **Draft head placement** isn't shown. **My Models** lists them as **Built-in MTP layers** in the model's details.
+Some models carry their MTP layers **inside the main model file** instead of a separate one. Many Qwen 3.5 and later GGUFs with "MTP" in the name do this. RulZ looks for those layers when it scans the file (in every part of a split model), and uses them by default. llama.cpp then runs them on the model's own weights, so there is no extra file to load and **Draft head placement** isn't shown. **My Models** lists them as **Built-in MTP layers** in the model's details.
 
 A file only counts if the layers are really there. Some conversions keep the MTP setting but strip the layers out, and those are treated as having none.
 

@@ -13,7 +13,7 @@ The Chat page (Ctrl+1) has your chats on the left, the conversation in the middl
 
 ## Sending messages
 
-Type in the box at the bottom and press **Enter** (Shift+Enter for a new line). **Esc** or the stop button stops a reply.
+Type in the box at the bottom and press **Enter** (Shift+Enter for a new line). **Esc** or the stop button stops a reply. If a dialog or menu is open, or you are editing a message or a title, Esc closes or cancels that instead.
 
 If the model you picked isn't loaded yet, sending a message loads it first with its saved settings.
 
@@ -64,7 +64,7 @@ A meter above the conversation shows how much of the model's context window the 
 
 When a chat grows past the window, **Chat settings → Context** decides what happens:
 
-- **Truncate middle** (default) drops the oldest messages in the middle, keeping the system prompt and your first message.
+- **Truncate middle** (default) drops the oldest exchanges in the middle, each with its replies and tool calls, and keeps the system prompt, your first message and the current exchange. If that still isn't enough, your first message goes next, then the older tool steps of the current reply.
 - **Stop and show an error** leaves the chat alone and tells you to load a larger context or start a new chat.
 
 ### Handoff to a new chat

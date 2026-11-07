@@ -51,7 +51,7 @@ The estimate probably said **Partly on CPU**. Layers that don't fit in VRAM run 
 
 ### A projector or draft head isn't picked up
 
-Sidecar files must be in the **same folder** as the model, and their names must follow the usual pattern (`mmproj…`, `mtp-…`). See [Model Library](LLM-Suite-Model-Library#sidecar-files).
+Sidecar files must be in the **same folder** as the model, and their names must follow the usual pattern (`mmproj…`, `mtp-…`). In a folder with several models, put the model's name in the sidecar's name (for example `mmproj-Qwen3.5-9B-F16.gguf`) so it goes to the right one. See [Model Library](LLM-Suite-Model-Library#sidecar-files).
 
 ## Chat
 
@@ -61,7 +61,7 @@ A message says the model has no vision projector loaded. Use a model with a proj
 
 ### The model forgot the start of a long chat
 
-The context window filled up and **Truncate middle** dropped older messages. Load the model with a larger context, use a [handoff](LLM-Suite-Chat#handoff-to-a-new-chat), or switch the behaviour to **Stop and show an error** in the chat settings.
+The context window filled up and **Truncate middle** dropped older exchanges (your latest question and its tool calls always stay). Load the model with a larger context, use a [handoff](LLM-Suite-Chat#handoff-to-a-new-chat), or switch the behaviour to **Stop and show an error** in the chat settings.
 
 ### "The enabled MCP tools take about … tokens"
 

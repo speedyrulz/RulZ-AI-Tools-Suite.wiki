@@ -59,4 +59,5 @@ Things to know:
 - **Back up** by copying the folder while the app is closed.
 - The **API key** (Developer page) and any tokens in `mcp.json` (`env` and `headers`) are stored as **plain text**. Don't share these files or post them in an issue.
 - Deleting a chat moves its file to the Recycle Bin, so a mistaken delete can be undone from Windows.
+- A file that is **damaged** (no longer valid JSON) is kept as `<name>.corrupt-<date and time>` next to it, and the app uses defaults in its place. If a file is **locked** by another program when the app starts, the app starts on defaults but won't overwrite that file; restart the app once the other program lets go of it.
 - To **reset the app's settings**, close it and delete `settings.json`. Chats, presets and models are untouched.
