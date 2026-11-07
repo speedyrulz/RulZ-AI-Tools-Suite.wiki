@@ -25,6 +25,7 @@ At startup (if the update check is on) the launcher checks its own latest GitHub
 
 | Version | What changed |
 | --- | --- |
+| 1.9.1 | RulZ Image Grid's description covers its 1.1 update, and its Export screenshot no longer shows blank label bands |
 | 1.9.0 | Added [RulZ Image Grid](Image-Grid) |
 | 1.8.1 | The GPU check needs NVIDIA driver 580 or newer and an RTX 20-series card or newer (the apps' CUDA 13 builds); downloads resume after a break and are checked against the release's checksums; the window opens faster; closing during an install asks first; a failed update check keeps the versions it knew; RulzTrainer updates no longer download PyTorch again when it's already installed |
 | 1.7.2 | RulZ Image Preparer's description mentions its new [Shadow areas](Image-Preparer-Shadow-Areas) |
