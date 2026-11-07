@@ -68,9 +68,10 @@ python -m rulztrainer.train --config configs/example.yaml --set steps=1000 --set
 | **FLUX.2 Klein 9B** (Black Forest Labs) | 9B | Train on **Base**, use the LoRA on Base or the 4-step distilled Klein. Text-to-image only. Non-commercial license: accept it on Hugging Face once first. Not yet tried in a real training run. |
 | **Ideogram 4** | 9.3B | One 16 GB card (int8). Trained on structured JSON captions: a same-name `.json` caption trains it best, a plain caption is wrapped into JSON. Non-commercial license, which covers your LoRA too. |
 | **MiniMax H3** | 33B | Experimental. A video + audio model: your pictures train as one-frame videos, for use in H3 video generation. Needs two 16 GB cards (model split) or one with block swap and plenty of RAM. Users in the USA, EU, UK and South Korea must apply for MiniMax's license. |
+| **P-H3-Image** (PrunaAI) | 33B | Experimental. PrunaAI's image version of MiniMax H3: 8 steps, no guidance. Text-to-image LoRAs with ostris' training adapter (on by default). Same memory as MiniMax H3, and the same license terms. Not yet tried in a real training run. |
 
 Each model has its own sample defaults and turbo LoRA (`turbo_lora: auto` downloads it), so previews take 4 to 12
-steps (Qwen-Image 2.1, Ideogram 4 and MiniMax H3: 8). FLUX 3 Klein has no turbo LoRA: its previews take 50 steps
+steps (Qwen-Image 2.1, Ideogram 4, MiniMax H3 and P-H3-Image: 8; P-H3-Image needs no turbo LoRA). FLUX 3 Klein has no turbo LoRA: its previews take 50 steps
 unless you set the distilled Klein as the sampling model (16 steps). FLUX.2 Klein 9B previews take 4 steps with its turbo LoRA at
 strength 1; lower the strength if they come out as static, which its author reports above 0.5. Sample size is an aspect ratio plus a resolution in megapixels.
 

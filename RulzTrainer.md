@@ -1,7 +1,7 @@
 # RulzTrainer
 
-A LoRA / LoKr trainer with a WebUI for **Krea 2**, **MOSS-Image**, **Bria FIBO 2.0**, **Qwen-Image 2.1**, **FLUX 3 Klein**, **FLUX.2 Klein 9B**, **Ideogram 4** and
-**MiniMax H3** (experimental). The trained files load in ComfyUI.
+A LoRA / LoKr trainer with a WebUI for **Krea 2**, **MOSS-Image**, **Bria FIBO 2.0**, **Qwen-Image 2.1**, **FLUX 3 Klein**, **FLUX.2 Klein 9B**, **Ideogram 4**,
+**MiniMax H3** and **P-H3-Image** (both experimental). The trained files load in ComfyUI.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/apps/RulzTrainer/docs/screenshots/01-train-dark.png" width="46%">
@@ -26,6 +26,7 @@ A LoRA / LoKr trainer with a WebUI for **Krea 2**, **MOSS-Image**, **Bria FIBO 2
 
 | Version | What changed |
 | --- | --- |
+| 2.44.0 | **New model: P-H3-Image** (PrunaAI, 33B, experimental): text-to-image LoRAs for PrunaAI's 8-step, no-guidance image version of MiniMax H3, from PrunaAI's ComfyUI files (int8 21.2 GB), with ostris' P-H3-Image training adapter on by default (the one ai-toolkit uses). Two 16 GB cards (model split) or one with block swap. Text-to-image only, no edit training. Not yet tried in a real training run. See [Models and memory](RulzTrainer-Models-and-memory). |
 | 2.43.0 | **Wizard recommends OFT for a person on Krea 2:** you choose whether to use it, and the Wizard still starts on a LoRA, because OFT files load in ComfyUI but not diffusers. With OFT chosen on Krea 2 it no longer recommends LoRA Isolation. The identity preset does not change. OFT has not been tested with the identity recipe, so check the pictures and the copy score. See [Training options](RulzTrainer-Training-options). |
 | 2.42.2 | **Experimental settings tested:** the settings tips now say what each experimental setting did to face and body likeness on one small Krea 2 set. OFT is the one confirmed gain; direct identity loss, even noise coverage and band loss at 1e-4 looked worse, and most others tied a plain run. No defaults change. See the [results](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/blob/main/apps/RulzTrainer/docs/experimental-test-results.md). `scripts/vast/rulz_remote.py pull` also works again. |
 | 2.42.1 | **Coming back to the page no longer reloads it:** switching to another tab or app used to reload the WebUI almost every time. The page now stays as you left it for up to an hour away and catches up when you return. A tab your browser discards to save memory (Chrome's Memory Saver) can still reload. |

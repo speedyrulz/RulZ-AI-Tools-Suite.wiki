@@ -19,6 +19,7 @@ trains as fast, under 1% error).
 | FLUX.2 Klein 9B Base / distilled | black-forest-labs/FLUX.2-klein-base-9b-fp8, FLUX.2-klein-9b-fp8 (gated); text encoder from Comfy-Org/Flux-2-Klein-9B | fp8 8.9 GB, bf16 16.9 GB (no int8 release; *auto* quantizes on load: nvfp4 below 18 GB, int8 from 18 GB, bf16 from 30 GB) | Qwen3-8B fp8 or bf16 |
 | Ideogram 4 | Comfy-Org/Ideogram-4 | int8 9.6 GB, fp8 9.3 GB, nvfp4 5.5 GB (no bf16 release) | Qwen3-VL-8B (Qwen-Image 2.1's file) |
 | MiniMax H3 FL2VA | Comfy-Org/MiniMax-H3 | pruned int8 21.0 GB, pruned bf16 40.2 GB | Qwen3-VL-32B int8 27.1 GB, NVFP4 15.7 GB |
+| P-H3-Image | PrunaAI/P-H3-Image-Comfy | int8 21.2 GB, bf16 40.5 GB (both pruned; w4a8 not supported) | Qwen3-VL-4B with its text connector, int8 5.1 GB, bf16 9.1 GB |
 
 Already have the files? Point the optional file fields (`transformer_file`, `text_encoder_file`, `vae_file`) at them;
 only the empty ones are downloaded. The original diffusers repos work too (`model_source: hf`).
@@ -45,7 +46,7 @@ From the cheapest change to the most involved:
 | **Data parallel** | A model copy per GPU, each trains its own images, gradients are averaged. About 1.7 to 2x throughput. Each GPU must fit the whole model. |
 | **Model split** | The blocks are divided across GPUs: half the memory each, not faster. |
 
-MiniMax H3 does not fit one 16 GB card whole: use model split on two cards (about 10.5 GB of weights each), or block
+MiniMax H3 and P-H3-Image do not fit one 16 GB card whole: use model split on two cards (about 10.5 GB of weights each), or block
 swap on one card with about 25 of its 50 blocks in system RAM (64 GB of RAM advised). Both are estimates, not yet
 measured.
 
