@@ -65,6 +65,8 @@ Deleting asks for confirmation and can't be undone.
 
 **Stop** or **Esc** stops the task right away, even in the middle of a command, and kills the command's whole process tree. Whatever was done so far is kept, and **Undo last task** can remove it.
 
+**Esc** in an open dialog or menu only closes it; it stops the task only when nothing else is open (since 0.15.0).
+
 ## Undo and History
 
 - **Undo last task** puts the project back exactly as it was before the last task. Press it again to go further back.
@@ -72,7 +74,12 @@ Deleting asks for confirmation and can't be undone.
 
 The agent is told what was undone at the start of its next task.
 
-Your own Git repositories are never touched: restore points live in a private repository in the app's data folder, not in a `.git` inside your project. `node_modules`, `dist`, `.venv` and files over 50 MB are left out.
+Your own Git repositories are never touched: restore points live in a private repository in the app's data folder, not in a `.git` inside your project. `node_modules`, `dist`, `.venv`, `target` and files over 50 MB are left out.
+
+Since 0.15.0:
+- Your project's `.gitignore` doesn't decide what is kept, because it often lists files that matter, such as `.env` or a data folder. Only a whole ignored folder with more than 1,000 files or 100 MB (build output) stays out.
+- Files are put back byte for byte: `.gitattributes` can't change their line endings.
+- A folder inside the project that has a Git repository of its own (after `git init web` or `cargo new app`) is covered file by file, and its own `.git` is left alone.
 
 ## When the agent gets stuck
 

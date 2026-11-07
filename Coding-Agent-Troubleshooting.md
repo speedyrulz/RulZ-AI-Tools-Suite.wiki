@@ -51,6 +51,10 @@ Open [Model Settings → Thinking](Coding-Agent-Model-Settings#thinking) for the
 
 The model's chat template must support thinking. Coder models such as Qwen3-Coder don't think, so these settings have no effect on them.
 
+## My settings went back to the defaults
+
+The settings file couldn't be read (it was cut short or damaged). Since 0.15.0 it is kept as `settings.json.corrupt-<time>` in `%APPDATA%RulZ Coding Agent` instead of being overwritten, so you can copy your instructions or API key back out of it. Project history files are kept the same way.
+
 ## The phone can't connect
 
 See [Phone Access](Coding-Agent-Phone-Access). Make sure Tailscale is connected on both devices and that Windows was allowed to let the app use your networks.
