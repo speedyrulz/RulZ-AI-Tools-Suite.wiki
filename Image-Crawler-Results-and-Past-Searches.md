@@ -4,13 +4,14 @@
 
 **3. Progress** shows counters (pictures found, checked by the model, answered from memory, matches saved; pages
 too for websites), the page it's on, and **Pause**, **Resume** and **Cancel**. Pictures that couldn't be downloaded
-or read are listed under **Problems** (click it to open the list); they don't stop the search.
+or read are listed under **Problems** (click it to open the list); they don't stop the search
+([what they mean](Image-Crawler-Troubleshooting#messages-under-problems)).
 
 ## Matches
 
 ![Progress and matches in light mode](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/catalog/rulz-image-crawler/screenshots/03-light-mode.png)
 
-Each match shows the picture, **how confident** the model is, a short reason, its size, where it came from, and a
+Each match appears as soon as the model has checked it. It shows the picture, **how confident** the model is, a short reason, its size, where it came from, and a
 **Download** link.
 
 - Drag the **Show confidence** slider to the right to hide the less certain matches.

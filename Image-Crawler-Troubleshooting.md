@@ -15,7 +15,7 @@ Read the red lines. The common ones:
 | *No llama-server.exe found* | The program that runs the model is missing. Reinstall with **llama.cpp (CUDA 13 build)** ticked, or install LM Studio |
 | *Python is not on PATH* | Use **Repair** in the launcher, which sets up Python and the app's environment again |
 | *did not become ready within 180 s* | The graphics card is busy or out of memory. Close games, other AI apps or models loaded in LM Studio, then launch again |
-| *GPU 1 is not available … continuing without it* | Just a warning: that card was busy, so the app uses the others |
+| *GPU 1 is not available … continuing without it* | Just a warning: that card was busy, so the app uses the others and frees what it had loaded there |
 
 ## The install stopped while downloading the model
 
@@ -32,7 +32,21 @@ make REQUIRE less strict. Check **Save if confidence ≥** and **Min size** too.
 - **Respect robots.txt** skips pages the site asks robots not to visit.
 - Raise **Max pages** and **Max link depth** to go further into the site.
 - **Stay in this folder** keeps the app out of pages above or beside the start address; untick it to roam the whole site.
-- "Too many requests" under **Problems** means the site is slowing the app down; raise **Delay between pages**.
+- "Asked us to slow down" under **Problems** means the site is slowing the app down; raise **Delay between pages**.
+- With **Respect robots.txt** on, a site whose robots.txt gives a server error counts as closed to the app.
+
+## Messages under Problems
+
+They're about single pictures or pages; the search carries on.
+
+| Message | Meaning |
+| --- | --- |
+| *image too large to check* | Over about 179 megapixels (huge maps and scans): too big to open safely, so it's skipped |
+| *unsupported image type* | An SVG drawing, an icon, or not a picture at all |
+| *fetch failed: HTTP 404* (or another number) | The site wouldn't give that picture; if the page showed a smaller copy, the app tried that too |
+| *… asked us to slow down; waiting …* | The site said "too many requests": downloads from it pause for as long as it asked, then carry on |
+| *… asked us to slow down; using the page's copies …* | The site refused a full-size original, so the app saves the page's own copies for a while |
+| *robots.txt on … answered HTTP 5xx* | With **Respect robots.txt** on, the site counts as closed while its robots.txt is broken; untick it to search the site anyway |
 
 ## It's slow
 

@@ -27,7 +27,8 @@ adult and lists children and teenagers under EXCLUDE, unless your description it
 | Stay in this folder | Website only: only visit pages in the start address's folder and below. See below | Off |
 | Respect robots.txt | Website only: skip pages the site asks robots not to visit | Off |
 
-Tiny pictures (under 96 pixels on their short side, such as icons and buttons) are always skipped.
+Tiny pictures (under 96 pixels on their short side, such as icons and buttons) are always skipped. Pictures in
+the newer AVIF format, which many sites now use, are kept like JPEG, PNG and WebP ones.
 
 ## Full-size originals
 
@@ -36,8 +37,10 @@ original: the picture a thumbnail links to, or the address without the site's "m
 the ones used by Wikimedia, WordPress, Shopify, Google/Blogger and common image services). If that doesn't work, it
 saves the page's own copy.
 
-It downloads at most two pictures at a time from each site. If a site answers "too many requests", the app uses the
-page's copies for that site until the site says it's fine again, and notes this under **Problems**.
+It downloads at most two pictures at a time from each site. If a site answers "too many requests" when asked for an
+original, the app uses the page's copies for that site until the site says it's fine again. If it answers that for
+the page's own copy, the app waits as long as the site asks before downloading more from it, then tries once more.
+Either way it's noted under **Problems**.
 
 ## Stay in this folder
 

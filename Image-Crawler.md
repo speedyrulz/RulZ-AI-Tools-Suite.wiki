@@ -46,6 +46,7 @@ your own graphics card and keeps only the ones that match. Nothing is uploaded a
 
 | Version | What changed |
 | --- | --- |
+| 1.3.0 | Keeps AVIF pictures, which were thrown away before; one huge picture no longer stops the whole search; matches appear one at a time as they're checked; past searches with many matches open quickly; zip downloads no longer clash or leave copies on disk; waits when a site says "too many requests"; Pause pressed while starting now works; only pages from this PC can use the app |
 | 1.2.0 | New **Stay in this folder** option keeps a website search inside the folder you started in and below |
 | 1.1.1 | **Respect robots.txt** starts off; tick it to follow a site's robots.txt |
 | 1.1.0 | Uses about 1.8 GB less graphics memory per card (cards with 12 GB now qualify); pictures are shrunk while they load and ones already checked aren't decoded again; pages load faster |
