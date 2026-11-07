@@ -7,12 +7,18 @@
 | Left / Right | One frame back / forward |
 | Shift+Left / Shift+Right | Previous / next **keyframe** |
 | Home / End | First / last frame |
-| Space | Play / pause |
+| Space | Play / pause (on the last frame, plays from the start) |
 | Click or drag the timeline | Scrub |
 
 The readout shows the time, the frame number, and a red **● keyframe** tag whenever the current frame is a keyframe. Light ticks on the timeline are the keyframes.
 
-Stepping is frame-accurate. Stepping backwards re-decodes from the previous keyframe, which is fast for normal videos but can take a moment on footage with very long gaps between keyframes.
+A video shows as soon as it opens. Its keyframes are found in the background, which takes about a second per 400 MB; until then the status bar says **finding keyframes…**, and keyframe stepping and Lossless export wait for it.
+
+Stepping is frame-accurate, including in camcorder `.ts` files and HEVC video. Stepping backwards re-decodes from the previous keyframe, which is fast for normal videos but can take a moment on footage with very long gaps between keyframes.
+
+On video where jumping to an exact frame is slow (typically 4K), dragging along the timeline shows the nearest earlier keyframe while the mouse moves, and the exact frame as soon as you let go. Smaller videos stay exact while you drag.
+
+The preview converts colours the way video players do (using the video's own colour standard, and the HD standard for untagged HD video), so reds and skin tones look the same as in your player.
 
 ## Sound
 

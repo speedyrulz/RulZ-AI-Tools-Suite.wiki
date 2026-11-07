@@ -23,6 +23,8 @@ Only when **both** the In and Out points are on keyframes (or at the very start 
 - the picture is **flipped**
 - a **colour match** is applied
 
+Lossless cuts land exactly on In and Out in MP4, MOV, MKV, WebM, MPEG-TS, FLV and AVI. One exception: HEVC recorded with *open GOPs* (the default of the x265 encoder) can lose the last few frames before Out, because those frames depend on the keyframe at Out. Use NVENC if every frame matters.
+
 **Rotation** alone does not block Lossless: it is stored as a rotation flag in the file, which every mainstream player honours. If you need the pixels themselves rotated, choose NVENC.
 
 ## Re-encode options
@@ -64,7 +66,9 @@ Files go next to the source video, or into the folder you chose under *Preferenc
 | A marked or fixed-length clip | `<video>_clip_<in>-<out>.<ext>` |
 | The whole video (Quick export) | `<video>_clip_full.mp4` |
 | With a crop | the name gains `_crop` |
-| Name already taken | `_1`, `_2`, ... is added; nothing is overwritten |
+| Name already taken | `_1`, `_2`, ... is added, so earlier clips are kept |
+
+The Export dialog suggests a name that isn't taken yet. If you pick an existing file yourself, it asks before replacing it. It never writes over the source video, even when the name differs only in capital letters.
 
 Use **Open last export** (Ctrl+Shift+O) to jump straight to the file you just made.
 

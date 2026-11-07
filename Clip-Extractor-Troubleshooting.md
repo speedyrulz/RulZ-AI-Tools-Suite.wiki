@@ -26,6 +26,14 @@ The error window shows the exact ffmpeg command and its log. Common causes:
 
 The dialog says why. Lossless needs both marks on keyframes, and no crop, scale, flip or colour match. Move the marks with **Shift+Left / Shift+Right** to land on keyframes, or choose NVENC. See [Exporting](Clip-Extractor-Exporting).
 
+## Lossless is greyed out right after opening a video
+
+The keyframes are still being found. The status bar says **finding keyframes…** until they are, which takes about a second per 400 MB. If it says **keyframes unknown**, the scan failed; re-encode with NVENC instead.
+
+## A lossless HEVC clip is a few frames short at the end
+
+Some HEVC video (the x265 encoder's default) has frames just before a keyframe that depend on that keyframe. A lossless cut that ends there can't keep them. Choose NVENC for that clip.
+
 ## The keyboard shortcuts stopped working
 
 A box you clicked into (such as the clip length) is keeping the keyboard. Press **Enter** or **Esc**, or click the video, and the keys work again.
@@ -41,6 +49,10 @@ ffmpeg -i clip.mp4 -map 0 -c:v copy -c:a aac -b:a 192k -movflags +faststart clip
 ## Stepping backwards is slow
 
 Going back one frame re-decodes from the previous keyframe. Footage with very long gaps between keyframes (some screen recordings and security-camera files) is slower to step through. Clips exported by this app have a keyframe every second.
+
+## Dragging on a 4K video shows a slightly different frame
+
+While you drag, 4K video shows the nearest earlier keyframe so the picture keeps up with the mouse. The exact frame appears as soon as you let go.
 
 ## No sound during playback
 
