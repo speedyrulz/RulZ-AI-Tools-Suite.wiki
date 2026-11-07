@@ -297,8 +297,8 @@ race or a best checkpoint that won by a few points, measure that luck once per m
   onto the photo's DINOv2 body-window embedding (what the body probe scores). Only photos showing the neck to
   mid-thigh count.
 - Both are training-only (the LoRA file is the same). Neither showed a gain, on one seed of one small Krea 2 set.
-- **LoKr** instead of a LoRA is Fizgig's best measured likeness setting (factor 8). The Wizard recommends a LoRA for
-  every model: in RulzTrainer's tests so far a LoRA reached likeness much sooner, though LoKr showed some positives.
+- **LoKr** instead of a LoRA is Fizgig's best measured likeness setting (factor 8). The Wizard recommends OFT for a person on
+  Krea 2 and a LoRA otherwise: in RulzTrainer's tests so far a LoRA reached likeness much sooner, though LoKr showed some positives.
   LoKr 8 tied a plain LoRA on one seed of one small Krea 2 set. A FIBO 2.0 LoKr loads only back into RulzTrainer.
 - **Look warm-up** eases the dataset's look outliers in at a lower loss weight: see [Dataset tools](RulzTrainer-Dataset-tools).
 - **LoRA Isolation** stops the look leaking onto other people: see [Dataset tools](RulzTrainer-Dataset-tools). Its effect
