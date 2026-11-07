@@ -204,6 +204,23 @@
 </details>
 
 <details>
+<summary>RulZ Huggingface Manager</summary>
+
+- [[Overview|HF-Manager]]
+
+**Using the app**
+- [Getting Started](HF-Manager-Getting-Started)
+- [My Hub](HF-Manager-My-Hub)
+- [Working with Files](HF-Manager-Working-with-Files)
+
+**Help**
+- [Settings and Troubleshooting](HF-Manager-Settings-and-Troubleshooting)
+
+[README (full reference)](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/blob/main/apps/RulZ-Huggingface-Manager/README.md#readme)
+
+</details>
+
+<details>
 <summary>RulZ Simple Video Clip Extractor</summary>
 
 - [[Overview|Clip-Extractor]]

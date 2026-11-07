@@ -5,8 +5,9 @@ keep it updated, and launch it, all from one window.
 
 ![The launcher's home page](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/docs/screenshots/home-dark.png)
 
-**Latest version: 1.9.1.** RulZ Image Grid's card describes its 1.1 update (faster loading, sharp zoom, no blank
-label space) with a new Export screenshot. Since 1.9.0: [RulZ Image Grid](Image-Grid), which lays pictures out in a
+**Latest version: 1.10.0.** New: [RulZ Huggingface Manager](HF-Manager), which manages your Hugging Face models,
+datasets, spaces and buckets from one page. Since 1.9.1: RulZ Image Grid's card describes its 1.1 update with a new
+Export screenshot. Since 1.9.0: [RulZ Image Grid](Image-Grid), which lays pictures out in a
 labelled grid and saves it as one image. Since 1.8.1: every app got a round of memory, speed and bug fixes (see each app's page), and the
 launcher now checks that your NVIDIA driver and card can run the apps' CUDA 13 builds before downloading them.
 Since 1.7.2: RulZ Image Preparer 0.3.0 adds [Shadow areas](Image-Preparer-Shadow-Areas): paint over
@@ -36,6 +37,7 @@ launcher keeps itself up to date (see [Settings and Launcher Updates](Settings-a
 | [RulZ Image Crawler](Image-Crawler) | Photos | Crawls a website or folder and keeps the images that match your description |
 | [RulZ Image Preparer](Image-Preparer) | AI Training | Cleans up training images (color noise, JPEG damage, lost detail) and crops them to what you describe with AI |
 | [RulZ Image Grid](Image-Grid) | Photos | Arranges pictures into a labelled grid and saves it as one PNG or JPG |
+| [RulZ Huggingface Manager](HF-Manager) | AI Training | Manages your Hugging Face models, datasets, spaces and buckets: browse, upload, download, move, copy and rename files |
 
 Every app's source is in [apps/](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/tree/main/apps) in this repository, and its downloads are on the [Releases page](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/releases) (tagged with the app's name).
 
