@@ -5,8 +5,10 @@ keep it updated, and launch it, all from one window.
 
 ![The launcher's home page](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/docs/screenshots/home-dark.png)
 
-**Latest version: 1.10.0.** New: [RulZ Huggingface Manager](HF-Manager), which manages your Hugging Face models,
-datasets, spaces and buckets from one page. Since 1.9.1: RulZ Image Grid's card describes its 1.1 update with a new
+**Latest version: 1.10.1.** Launcher fixes: updating the launcher waits for app installs to finish, old installers
+no longer pile up in the temp folder, frozen downloads stop with a message and resume when retried, and a damaged list
+of installed apps is restored from its backup. Since 1.10.0: [RulZ Huggingface Manager](HF-Manager), which manages
+your Hugging Face models, datasets, spaces and buckets from one page. Since 1.9.1: RulZ Image Grid's card describes its 1.1 update with a new
 Export screenshot. Since 1.9.0: [RulZ Image Grid](Image-Grid), which lays pictures out in a
 labelled grid and saves it as one image. Since 1.8.1: every app got a round of memory, speed and bug fixes (see each app's page), and the
 launcher now checks that your NVIDIA driver and card can run the apps' CUDA 13 builds before downloading them.

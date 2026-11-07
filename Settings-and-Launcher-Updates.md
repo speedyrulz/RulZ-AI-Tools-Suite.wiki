@@ -10,14 +10,18 @@ Open Settings with the gear button in the top bar.
 | Close the launcher when an app is opened | Closes the launcher after **Launch** starts an app | Off |
 | Show the latest README from GitHub | Falls back to the copy shipped with the launcher when offline | On |
 
-Settings and the list of installed apps are stored in `%APPDATA%\RulZ AI Tools Suite`.
+Settings and the list of installed apps are stored in `%APPDATA%\RulZ AI Tools Suite`. The list
+(`installed.json`) keeps a backup copy, `installed.json.bak`. If the list is ever damaged (for example by a power cut
+while it was being saved), the launcher sets it aside as `installed.json.damaged` and carries on from the backup.
 
 ## Launcher updates
 
 At startup (if the update check is on) the launcher checks its own latest GitHub release and asks whether to update:
 
 - **Update now** downloads the new installer, closes the launcher, installs over the current copy and reopens it.
-  The update is logged in `self-update.log` in the settings folder.
+  The update is logged in `self-update.log` in the settings folder, and the downloaded installer is deleted
+  afterwards. While an app is installing or updating, **Update now** is greyed out (hover it to see which app): let
+  that finish, or cancel it, first.
 - **Skip this version** stops asking about that version. Clicking **Check for updates** in the top bar offers it
   again.
 
@@ -25,6 +29,7 @@ At startup (if the update check is on) the launcher checks its own latest GitHub
 
 | Version | What changed |
 | --- | --- |
+| 1.10.1 | Launcher fixes: updating the launcher waits for app installs to finish; old installers are cleared from the temp folder; downloads that freeze for 60 seconds stop and resume when retried; an install folder that is a file or a whole drive is refused, and a pasted path with quotes or a trailing `\` works; a damaged list of installed apps is restored from its backup; a failed uninstall keeps its shortcuts; shortcut switches are locked while the app installs; install logs keep accented letters and their last line; faster app pages and logs |
 | 1.10.0 | Added [RulZ Huggingface Manager](HF-Manager) |
 | 1.9.1 | RulZ Image Grid's description covers its 1.1 update, and its Export screenshot no longer shows blank label bands |
 | 1.9.0 | Added [RulZ Image Grid](Image-Grid) |

@@ -16,7 +16,9 @@ version details, requirements and shortcuts.
 **Install** asks:
 
 - **Where to put the app.** The default is `%LOCALAPPDATA%\Programs\RulZ AI Tools\<app>` (change the parent folder
-  in [Settings](Settings-and-Launcher-Updates)). A folder you pick has to be empty.
+  in [Settings](Settings-and-Launcher-Updates)). A folder you pick has to be empty, or not exist yet; a file or a
+  whole drive (such as `D:\`) isn't accepted. A path pasted from Explorer's *Copy as path*, with quotes or a trailing
+  `\`, is fine.
 - **Shortcuts.** Desktop and Start Menu (the Start Menu ones go in a *RulZ AI Tools Suite* folder).
 - **Optional parts**, for apps that have them.
 
@@ -24,6 +26,12 @@ version details, requirements and shortcuts.
 
 Progress, download speed and the setup log show on the card and the app's page; the **×** next to the progress bar
 cancels. Missing [prerequisites](Prerequisites) are installed first.
+
+If a download receives nothing for 60 seconds, it stops with *nothing arrived for 60 seconds*. Check the connection
+and install again: the download carries on from where it stopped. Leftover downloads in the launcher's temp folder
+are cleared at startup (unfinished ones after 7 days, so they can still be resumed).
+
+The Desktop and Start Menu shortcut switches on an app's page are locked while that app is installing or updating.
 
 Apps install in one of three ways:
 
@@ -82,6 +90,7 @@ Each app's page has a **⋯** menu with:
 
 ## Uninstalling
 
-Uninstall removes the shortcuts and moves the app's folder to the Recycle Bin. Apps with a setup program run their
-own uninstaller first. Installs the launcher found, or that you located, are only forgotten; their files are never
+Uninstall moves the app's folder to the Recycle Bin, then removes the shortcuts. Apps with a setup program run their
+own uninstaller first. If the files can't be removed (for example because the app is still open), the app and its
+shortcuts stay as they were. Installs the launcher found, or that you located, are only forgotten; their files are never
 touched.
