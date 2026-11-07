@@ -58,7 +58,8 @@ The app doesn't keep retrying the same settings after an error; move a slider or
 
 ## A card says "Can't read this file", or *Couldn't open: …*
 
-The file is damaged, isn't really the picture type its name says, or is in a format the app doesn't read (for
+The file is damaged or empty (the message then says *the file is empty*, often from a download or copy that
+didn't finish), isn't really the picture type its name says, or is in a format the app doesn't read (for
 example HEIC, AVIF, GIF or RAW camera files). Convert it to JPG, PNG or TIFF first. See
 [File formats](Image-Preparer-Comparing-and-Saving#file-formats).
 

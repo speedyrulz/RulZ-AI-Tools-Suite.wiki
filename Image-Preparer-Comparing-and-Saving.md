@@ -44,12 +44,16 @@ progress window lets you **Cancel** part-way. At the end, the app tells you how 
 failed and offers **Open folder**.
 
 - **Names are kept.** `beach.jpg` is saved as `beach.jpg` in the folder you picked.
-- **Your originals are never written over.** If you pick the folder the pictures came from, the copy gets
+- **No picture in the list is ever written over.** If you pick the folder the pictures came from, the copy gets
   `_prepared` added (`beach_prepared.jpg`). Two pictures with the same name from different folders become
-  `beach.jpg` and `beach_prepared.jpg` (then `_prepared_2` and so on).
+  `beach.jpg` and `beach_prepared.jpg` (then `_prepared_2` and so on), and if one of them lives in the folder you
+  picked, neither takes its place.
 - **Files already in the output folder:** the app asks *Replace files?* before writing over them.
 - **Every picture is saved**, including ones with no changes (*No changes* on the card), so the output folder holds
-  the whole set.
+  the whole set. Those are copied exactly as they are, so they don't lose any quality to being saved again. (A
+  photo marked as turned sideways is saved again the right way up, as is a CMYK JPG.)
+- On a PC with 16 GB of memory or more, two pictures are saved at the same time, which finishes a batch sooner.
+  With **Best quality (AI)** they're done one at a time.
 - If **Best quality (AI)** is on and any picture uses JPEG artifact removal, the app makes sure the AI is set up
   before it starts.
 
@@ -65,7 +69,7 @@ black-and-white. Photos the camera marked as turned sideways are shown and saved
 | JPG | Quality 97 (very high), 8-bit |
 | PNG | Lossless; 16-bit stays 16-bit; transparency kept |
 | WebP | Lossless, 8-bit; transparency kept |
-| TIFF | 16-bit stays 16-bit; transparency kept |
+| TIFF | 16-bit stays 16-bit; transparency kept (except on a black-and-white TIFF, which loses it when it's cleaned) |
 | BMP | 8-bit |
 
 Transparent areas are left exactly as they were; only the visible picture is cleaned.

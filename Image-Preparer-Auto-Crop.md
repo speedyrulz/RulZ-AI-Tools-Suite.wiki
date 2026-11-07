@@ -18,7 +18,8 @@ node, with all of its settings. Added in version **0.2.0**.
    - the line at the bottom shows how many matches there were, how sure the AI was, and the crop size
 
    Click the small pictures in the strip below to check each one. The first Preview after opening the app takes
-   up to half a minute while the AI loads; after that it's well under a second per picture.
+   up to half a minute while the AI loads (the line at the bottom says *Starting SAM 3.1…* until then); after
+   that it's well under a second per picture.
 5. **Adjust the crop settings.** The dashed box moves straight away. If you change the words or the
    **Finding it** settings, click **Preview** again.
 6. Click **Crop…**, pick a folder, and every picture is cropped and saved there with the same file name. Your
@@ -65,7 +66,8 @@ The first time you click **Auto crop…**, a window called **Set up Auto crop** 
 
 Click **Set up**. No Hugging Face account or sign-in is needed. When the download is done, the app checks the
 model file's size and checksum, so a broken download is never used. If something fails, click **Try again**; it
-only does the parts that are still missing. See [Troubleshooting](Image-Preparer-Troubleshooting#auto-crop-problems).
+only does the parts that are still missing. **Cancel**, Esc or closing the window stops the setup straight away,
+including a download in progress. See [Troubleshooting](Image-Preparer-Troubleshooting#auto-crop-problems).
 
 Auto crop works best on an NVIDIA graphics card (GeForce 20-series or newer) and uses about 2 GB of its memory.
 Without one it still works, but much more slowly.
