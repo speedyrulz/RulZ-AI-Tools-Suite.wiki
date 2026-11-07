@@ -37,7 +37,7 @@ Under **Output** in the same panel:
 - **Caption prefix**: text added before every generated caption, e.g. `ohwx person, ` (include the trailing comma and space yourself)
 - **Caption suffix**: text added after, e.g. `, high quality`
 
-They are added by the app, not the model, so they are always exact.
+They are added by the app, not the model, so they are always exact. They are only added to a real caption: if the model returns nothing, or stops while still thinking, the image fails instead of being saved as just the prefix.
 
 ## Writing good caption prompts
 

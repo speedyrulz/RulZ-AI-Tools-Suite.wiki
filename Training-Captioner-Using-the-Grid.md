@@ -13,6 +13,8 @@
 
 Supported formats: JPG, JPEG, PNG, WebP, BMP, GIF, TIF, TIFF. Images already in the list are not added twice, and the list is sorted in natural order (`img2` before `img10`).
 
+If images you add share a name with different extensions (`photo.png` and `photo.jpg`), the app warns you: they would share one caption file, `photo.txt`. Rename or remove one of each pair.
+
 Removing images from the list never deletes files on disk.
 
 ## Each card

@@ -2,7 +2,7 @@
 
 With the **managed backend** the app can use several GPUs in two different ways. Choose on **Settings ▸ GPUs**.
 
-The tab lists every NVIDIA GPU found by `nvidia-smi`. Tick the ones to use.
+The tab lists every NVIDIA GPU found by `nvidia-smi`. Tick the ones to use. The numbers are the ones `nvidia-smi` shows, so ticking GPU 1 uses the card `nvidia-smi` calls GPU 1, even with mixed cards (before 1.3.0, CUDA could number the fastest card first and pick the other one).
 
 ## Parallel: one copy of the model per GPU
 
@@ -12,6 +12,7 @@ Each ticked GPU gets its **own llama-server** with a full copy of the model. Ima
 - **Mixed cards are fine.** A faster card simply finishes more images. In testing, a 4060 Ti generated about 44 tokens/s and a 5060 Ti about 29 tokens/s on the same model, and the work balanced itself.
 - Ports used: *First port* (default 8090) for the first GPU, +1 for the next, and so on.
 - VRAM per card = model + context + vision projector.
+- **If one server stops responding** during a run (for example it ran out of VRAM and closed), the other servers take over its images and the log says which server stopped. If none respond, captioning stops with a message and the remaining images stay uncaptioned rather than being marked as failed.
 
 ## Split: one model across several GPUs
 
@@ -41,6 +42,10 @@ Total workers = (servers) × (concurrent requests).
 | One GPU only | Either; tick it and leave the mode alone |
 | Two different-size cards, small model | **Parallel** (or tick just the bigger card) |
 | Want the highest-quality large model | **Split** with a bigger model, then raise *Concurrent requests* |
+
+## When the servers close
+
+The servers stay loaded between runs and close when you choose **Server ▸ Stop Servers** or close the app. Since 1.3.0 they also close if the app crashes or is ended from Task Manager, so they never keep holding VRAM.
 
 ## Checking your VRAM
 

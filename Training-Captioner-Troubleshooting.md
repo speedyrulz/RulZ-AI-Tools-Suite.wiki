@@ -18,9 +18,12 @@ The error dialog ends with the last lines of the server's output. Common causes:
 | `failed to allocate` / `out of memory` / `cudaMalloc failed` | Not enough VRAM. Lower *Context per request*, *Concurrent requests*, *GPU layers*, or use a smaller quant. Close other GPU programs. Use **Split** if the model needs more than one card |
 | `unknown model architecture` | Your llama.cpp is older than the model. Update llama.cpp |
 | `mmproj` / `projector` mismatch errors | The mmproj file belongs to a different model. Download both from the same page |
-| `address already in use` / `bind` | Another program uses the port. Change **First port** in Settings |
+| `address already in use` / `bind` | Another program uses the port. Change **First port** in Settings (since 1.3.0 the app checks this before starting, see below) |
 | Nothing at all, exit code `0xC0000135` | A DLL is missing. Unzip the **cudart** zip into the same `llama.cpp` folder |
 | CUDA errors on a new RTX 50-series card | Use a **CUDA 13** build of llama.cpp |
+
+### "Port … is already in use by another program"
+Something already holds one of the ports the servers need (*First port*, and +1, +2 … in Parallel mode). It may be a `llama-server.exe` left over from an older version of the app, or another program such as a local web server. End it in Task Manager, or change **First port** in **Settings ▸ Backend**.
 
 ### "Timed out waiting for llama-server to load the model."
 Loading took over 15 minutes. Very large models on a slow disk can; otherwise check the log for what it is stuck on.
@@ -31,10 +34,13 @@ You chose the External backend with an empty URL list.
 ## Captioning problems
 
 ### Empty captions / "Ran out of tokens before answering"
-A thinking model spent its whole token budget reasoning. Tick **Disable thinking** (Settings ▸ Generation), or if you want thinking, raise **Max new tokens** and set a sensible **Thinking limit**. For an external server, turn thinking off in that program.
+A thinking model spent its whole token budget reasoning, or stopped in the middle of its thinking. The image is marked red and nothing is saved, so the `.txt` never ends up holding just your prefix or the model's half-finished notes (versions before 1.3.0 could save those; look for captions that are only your prefix, or that contain `<think>`). Tick **Disable thinking** (Settings ▸ Generation), or if you want thinking, raise **Max new tokens** and set a sensible **Thinking limit**. For an external server, turn thinking off in that program.
 
 ### "Model returned an empty caption"
-Usually the same cause as above, or the model refused. Try another prompt or model.
+Usually the same cause as above, or the model refused. Try another prompt or model. Nothing is saved for that image.
+
+### "Caption cut off at 'Max new tokens'" (warning)
+The caption reached **Max new tokens** before the model finished, so it ends mid-sentence. It is saved anyway and the job counts it as a warning, not a failure. Raise **Max new tokens** in **Settings ▸ Generation** and caption those images again.
 
 ### Captions describe nothing / ignore the image / say "I can't see an image"
 The model is not receiving the image:
@@ -46,7 +52,7 @@ The model is not receiving the image:
 Read the message after it. Typical: the prompt plus image does not fit the context (raise *Context per request* or lower *Resize longest image side*), or the model name is wrong (external servers).
 
 ### "Could not read image"
-The file is corrupt or in an unsupported format. The image is marked red and skipped; the rest continue.
+The file is corrupt or in an unsupported format. The image is marked red and skipped; the rest continue. Since 1.3.0, very large PNG, TIFF, WebP and BMP pictures (up to about 16,000 × 16,000 pixels) load too; before, anything over about 8,000 × 8,000 failed with this message and its thumbnail stayed blank.
 
 ### Very slow captions
 - Thinking is on: disable it.
@@ -58,7 +64,19 @@ The file is corrupt or in an unsupported format. The image is marked red and ski
 ### Some images failed
 They are marked red. Fix the cause, then select them and press **Caption Selected**.
 
+### "… stopped responding; the other server(s) take over its images"
+In Parallel mode one llama-server stopped answering, usually because it ran out of VRAM and closed. Its images go to the other servers, so the job still finishes. Check the log for that server's last output, and lower *Context per request* or *Concurrent requests* for the next run.
+
+### "Captioning stopped: no server responding"
+Every server stopped answering, so the app stopped the job instead of failing each remaining image one by one. The remaining images keep their old state. Check the log for the servers' last output, fix the cause (often VRAM), and caption again; *Skip images that already have a caption* carries on where it stopped.
+
+### "Captioning is using the servers: stop it first"
+**Server ▸ Start Servers** does nothing while a job runs on the app's own servers, because restarting them would end the job. **Server ▸ Stop Servers** during a job asks first, then stops the job and the servers; the interrupted images go back to uncaptioned, not failed.
+
 ## Files and captions
+
+### "Images share a caption file"
+Two or more images have the same name with different extensions, such as `photo.png` and `photo.jpg`. They both use `photo.txt`, so captioning or editing one overwrites the other's caption, and a trainer can't tell which image it belongs to. Rename or remove one image of each pair; the full list is in **View ▸ Log**.
 
 ### "Could not write … .txt"
 The folder is read-only or protected, or the file is open in another program. Check permissions and try again. Dataset folders on cloud-synced or network drives sometimes lock files.
@@ -81,7 +99,7 @@ Python 3.10+ must be installed and on `PATH`. Open a terminal and run `python --
 Toggle **View ▸ Light mode**. If that does not help, delete `%APPDATA%\RulzCaptioner\settings.json` to reset settings.
 
 ### The app was closed or crashed and the GPU is still full
-`llama-server.exe` is still running in the background. End it in Task Manager (Details tab), or run:
+Since 1.3.0 the servers close with the app, even after a crash. If the log says *couldn't tie llama-server to the app*, or you use an older version, `llama-server.exe` can keep running in the background. End it in Task Manager (Details tab), or run:
 
 ```
 taskkill /F /IM llama-server.exe

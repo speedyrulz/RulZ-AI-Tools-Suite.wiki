@@ -14,7 +14,7 @@ Open with **Server ▸ Settings…** or `Ctrl+,`. Settings are saved to `%APPDAT
 | **Vision projector (mmproj)** | – | The matching mmproj file. Leave empty only for text-only models (they cannot see images) |
 | **Context per request** | 4096 | Tokens per request. Multiplied by *Concurrent requests* for the server's total context |
 | **GPU layers (-ngl)** | 99 | Layers placed on the GPU. 99 = all |
-| **First port** | 8090 | First local port. Parallel mode uses this +1, +2 … for further GPUs |
+| **First port** | 8090 | First local port. Parallel mode uses this +1, +2 … for further GPUs. If one of them is already in use, the servers don't start and the app says which port |
 | **Extra llama-server args** | – | Passed through unchanged, e.g. `--flash-attn on` |
 | **Endpoint URLs** (external) | `http://127.0.0.1:1234/v1` | One base URL per line. Several URLs = captioned in parallel |
 | **Model name** (external) | – | Needed by LM Studio and Ollama |
@@ -34,11 +34,11 @@ Open with **Server ▸ Settings…** or `Ctrl+,`. Settings are saved to `%APPDAT
 | Setting | Default | Notes |
 | --- | --- | --- |
 | **Temperature** | 0.4 | Lower = more consistent, higher = more varied |
-| **Max new tokens** | 400 | Upper limit on caption length. Roughly 0.75 words per token |
+| **Max new tokens** | 400 | Upper limit on caption length. Roughly 0.75 words per token. A caption cut off at this limit is saved with a warning in the log |
 | **Resize longest image side to (px)** | 1024 | Images are scaled down to this before sending. Smaller = faster and less VRAM; larger = more detail. Images are sent as JPEG; originals are never modified |
 | **Collapse captions to a single line** | on | Joins line breaks and extra spaces in generated captions |
 | **Disable thinking / reasoning** | on | Recommended. See [Thinking models](Training-Captioner-Models-and-Backends#thinking-models) |
-| **Thinking limit** | 1024 tokens | Only active when thinking is enabled. `-1` = Unlimited. Managed backend only |
+| **Thinking limit** | 1024 tokens | Only active when thinking is enabled. Added on top of *Max new tokens*. `-1` = Unlimited: no token cap at all, only the context size limits the reply. The limit itself is enforced by the managed backend only |
 
 ## Main window options
 
