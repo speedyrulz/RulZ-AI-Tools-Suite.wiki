@@ -43,7 +43,8 @@ from the neck to mid-thigh or lower (three-quarter and full-length shots; vary t
   girths and limb lengths over the height, and waist / hip. It needs pictures down to the knees and NLF's model,
   downloaded by hand because of its noncommercial license: put `nlf_l_multi_0.3.2.patch6.torchscript` (550 MB, from
   the v0.3.2 release) in `models/nlf/`. Both compare against the references' own spread: a measurement that varies
-  between your photos counts for little.
+  between your photos counts for little. Your photos' own level (each scored against the others) uses that same
+  spread; before 2.44.1, with only three body references, it read far too high (about 90% instead of about 60%).
   Tested on one woman's photos and 32 runs: the 2D `proportions` scored a stranger *above* her own photos, the 3D
   skeleton put a stranger at her level (adults' bone ratios differ less than the estimates' noise), and SMPL-X
   separated them (a stranger 32, her photos 68) and rose about 16 points with training, mostly from the waist, bust,
@@ -107,7 +108,8 @@ a dashed **face (FaceNet)** line next to ArcFace's face line: ArcFace pulling aw
 **Export spreadsheet** (Monitor, *Likeness probes & controller*, during or after a run) downloads the run's probe
 scores as an Excel file: every probe's smoothed and per-probe face, body and combined score, the best one, the raw
 similarities, and the run's scale on its own sheet. The scores are formulas, so changing a span, curve or weight there
-rescores the run. In a race each configuration gets its own sheets.
+rescores the run. In a race each configuration gets its own sheets. Since 2.44.1 the smoothed columns start at the first
+probe that has a score; before, a first probe without one started them at 0.
 
 Every run's scores are kept after it ends: overlay any number of runs on the **Previous Runs** tab (see
 [Previous runs](RulzTrainer-Previous-runs)).
@@ -274,7 +276,8 @@ race or a best checkpoint that won by a few points, measure that luck once per m
 
 ## 5. Make the identity stick
 
-- **Region-weighted loss** puts more weight on the face, then the person, than the background.
+- **Region-weighted loss** puts more weight on the face, then the person, than the background. Since 2.44.1, changing
+  a weight rebuilds the cached region maps on the next run; before, they kept the weights they were first built with.
 - **Automatic face and bust crops** add close-ups of every image with a face.
 - **Weight average (`lora_ema`)** makes checkpoints and probes use a smoothed copy of the LoRA.
 - **Keel optimizer** (`optimizer: keel`, v2.22.0) is Automagic 4 with identity mechanisms built in: a LoRA gauge

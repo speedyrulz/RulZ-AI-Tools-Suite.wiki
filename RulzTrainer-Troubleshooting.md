@@ -21,6 +21,18 @@ That step held broken numbers, so it was skipped and the LoRA is unchanged. An o
 run, because it is diverging: try a lower learning rate or another quantized backward. An undecided race goes on, because
 its probes drop that configuration; a race's winner training on alone stops like any run.
 
+## A model download stopped partway
+
+Start the run again: the download picks up where it stopped. Since 2.44.1 a model folder counts as downloaded only when every
+file its index lists is there. Before, a download that stopped after its first files could be loaded with parts missing and
+fail with missing weights. An InsightFace pack that stopped unpacking is unpacked again the same way.
+
+## The run refuses a setting at start
+
+Since 2.44.1 the trainer checks these before it loads the model, and the message names the setting: the learning-rate
+scheduler, timestep sampling and loss weighting must be ones it knows, batch size and gradient accumulation must be 1 or
+more, and caption dropout must be between 0 and 1. Fix it in the config file, or pick it again on the Train tab.
+
 ## Samples look like noise or ignore the prompt
 
 - A MOSS-Image run from before v1.2.0 may have read prompts with the wrong tokenizer. Update, and the affected text caches

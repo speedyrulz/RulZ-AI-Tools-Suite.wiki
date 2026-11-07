@@ -80,7 +80,8 @@ can't outweigh the face; reward prompts like the body references, or body weight
   slide, train at the higher share, with every Nth epoch at the lower one, at half the learning rate (those epochs reset
   the picture's structure without costing likeness). A full fine-tune counts rotations instead of epochs; its *Slide FT*
   is `11:4:30:8:2`. The *Slide* and *Slide FT* buttons fill them in. Since 2.24.0, an older 5-number value follows
-  these rules too.
+  these rules too. Keel and Automagic set their own learning rate for each weight, so with them the half learning rate
+  has no effect; since 2.44.1 the log says so at start.
 - **Timestep buckets** (`timestep_buckets`, from musubi-tuner, since 2.26.0; 0 = off): with N buckets the noise levels
   are cut into N equal slices, and every N steps draw one level from each slice in shuffled order, so no slice is
   skipped by chance (10 free draws cover about 6.5 of 10 slices; bucketed, at least 9). The mix of noise levels is the
@@ -120,6 +121,8 @@ several blends without training again. The section is on the Train tab, after *S
   so the default here is 0.5. **End decay** slides the decay to another value over the files.
 - **Average now** saves `<job>_posthoc_ema_<settings>.safetensors` in the job folder and says each file's weight and
   about which step the average sits at. **Rank** sets the result's rank (empty: the checkpoints'; 0: exact).
+  Since 2.44.1 it is saved in the checkpoints' own file layout with its own strength; before, it was always saved in the
+  default layout, and an average of *peft* or *folded* checkpoints could load at the wrong strength.
 - `scripts/posthoc_ema.py` does the same from the command line (its `--beta` defaults to musubi-tuner's 0.95).
 
 ## The Wizard's recommendations
