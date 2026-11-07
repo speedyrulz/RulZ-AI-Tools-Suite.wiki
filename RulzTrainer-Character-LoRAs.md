@@ -279,27 +279,31 @@ race or a best checkpoint that won by a few points, measure that luck once per m
 - **Weight average (`lora_ema`)** makes checkpoints and probes use a smoothed copy of the LoRA.
 - **Keel optimizer** (`optimizer: keel`, v2.22.0) is Automagic 4 with identity mechanisms built in: a LoRA gauge
   preconditioner, a cautious mask, noise bands, a cross-photo consensus gate, a probe-gated lookahead and a face-token
-  gain; see [Training options](RulzTrainer-Training-options). Not yet measured for likeness: race it.
+  gain; see [Training options](RulzTrainer-Training-options). On one small Krea 2 set it repeated a face gain on two seeds, but not a body gain.
 - **Keel (face + body)** (`optimizer: keel_fb`, v2.23.0) is the same optimizer with the body treated as the face's
   equal: the photos' consensus vote counts each gradient by its size, so a full-body photo outweighs a face close-up
   on the body's weights, and the token gain adds a body share next to the face's (it needs person masks). With the
-  gain off, the default, it differs from Keel by the vote alone. Unmeasured: race it against `keel`.
-- **OFT** and **DoRA** are adapters to race against LoKr 8; see [Training options](RulzTrainer-Training-options).
+  gain off, the default, it differs from Keel by the vote alone. It tied `keel` on one seed of one set.
+- **OFT** is the one confirmed likeness gain in RulzTrainer's tests so far: 14 to 15 points over its own base rows on
+  two seeds of one small Krea 2 set, on face and body. Check its copy score. **DoRA** showed a small gap on one seed. See
+  [Training options](RulzTrainer-Training-options) and the [results](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/blob/main/apps/RulzTrainer/docs/experimental-test-results.md).
 - **Trigger attention on the subject** (`attn_localize`) reads where the trigger word's attention lands inside the
   model and pulls it onto the person's silhouette and face box, binding the identity to the trigger rather than to
   the background or other people. In LoRA Isolation's side-by-side pictures it is pulled onto your subject's panel
-  and off the stranger beside them.
+  and off the stranger beside them. On one small Krea 2 set it sped up the start on two seeds, with little late gain.
 - **Identity alignment** (`id_align`) teaches the face's tokens after one block to carry that photo's identity (its
   ArcFace embedding), through a small helper network that is thrown away. Feedback at every noise level.
 - **Body alignment** (`body_align`) does the same for the build: the person's tokens outside the face are mapped
   onto the photo's DINOv2 body-window embedding (what the body probe scores). Only photos showing the neck to
   mid-thigh count.
-- Both are training-only (the LoRA file is the same) and not yet measured for likeness: race them.
+- Both are training-only (the LoRA file is the same). Neither showed a gain, on one seed of one small Krea 2 set.
 - **LoKr** instead of a LoRA is Fizgig's best measured likeness setting (factor 8). The Wizard recommends a LoRA for
   every model: in RulzTrainer's tests so far a LoRA reached likeness much sooner, though LoKr showed some positives.
-  A FIBO 2.0 LoKr loads only back into RulzTrainer.
+  LoKr 8 tied a plain LoRA on one seed of one small Krea 2 set. A FIBO 2.0 LoKr loads only back into RulzTrainer.
 - **Look warm-up** eases the dataset's look outliers in at a lower loss weight: see [Dataset tools](RulzTrainer-Dataset-tools).
-- **LoRA Isolation** stops the look leaking onto other people: see [Dataset tools](RulzTrainer-Dataset-tools).
+- **LoRA Isolation** stops the look leaking onto other people: see [Dataset tools](RulzTrainer-Dataset-tools). Its effect
+  on the subject's own likeness was unsettled on one small Krea 2 set (54.5 then 32.0 combined, about 31 plain), and it
+  memorised a training photo's room on both seeds.
 
 The README sections *Identity similarity*, *Likeness probes and controller* and *Configuration race* hold every option
 and the measurements.
