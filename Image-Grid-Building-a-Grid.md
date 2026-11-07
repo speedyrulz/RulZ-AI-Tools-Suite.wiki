@@ -5,8 +5,10 @@
 ## Adding pictures
 
 - **Add Images…** (Ctrl+O) picks files.
-- **Drag and drop** files or folders onto the window. Dropped onto the grid, they go in at that spot; anywhere
-  else, they go at the end.
+- **Drag and drop** files or folders onto the window. Over the grid, a red outline shows the spot they'll go in;
+  dropped anywhere else, they go at the end.
+- A folder's pictures are added in file-name order, the way people count: `img2` comes before `img10`.
+- Big batches load several pictures at once, and the bar at the bottom counts them in ("Loading images… 37 of 500").
 - Supported: JPG, PNG, BMP, GIF, TIFF, WebP, ICO and JFIF. HEIC/HEIF work when the Windows HEIF extension is
   installed. Photos taken sideways are turned the right way up automatically.
 
@@ -27,6 +29,9 @@ Removing a picture only takes it out of the grid. Your files are never changed o
 
 The **Zoom** slider in the toolbar changes how big the grid looks on screen; it doesn't change the exported image.
 **Fit** shows the whole grid, **100%** shows it at full size, and **Ctrl + mouse wheel** zooms too.
+
+To stay quick with hundreds of pictures, the app keeps a small copy of each one. When you zoom in, the pictures on
+screen load a sharper copy in the background, so they may look soft for a moment before the full detail appears.
 
 ## The side panel
 
@@ -51,6 +56,8 @@ The **Zoom** slider in the toolbar changes how big the grid looks on screen; it 
 - Type them in the boxes, **one per line**: column labels go left to right, row labels top to bottom.
 - Or **double-click a header** on the grid to type its label there.
 - **Label size (px)** sets the text size.
+- Labels you leave empty take **no space in the saved image**. Until you type some, the grid shows faint
+  *Column 1* / *Row 1* placeholders that are only there to click on; they aren't saved.
 
 ### Auto-size text & padding
 
@@ -59,7 +66,7 @@ small and the defaults look wrong.
 
 ### Output
 
-Shows the tile size and the full-size output in pixels.
+Shows the tile size and the size of the saved image at 100%, in pixels.
 
 > Sizes (padding and text) are in pixels of the **exported** image at 100%. On screen you usually see the grid
 > scaled down, so the text may look smaller than it will be in the file.

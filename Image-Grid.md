@@ -8,8 +8,8 @@ it, and you can label the rows and columns ("Step 500", "Step 1000", "CFG 4"…)
 
 ## What it does
 
-- **Drag and drop:** drop pictures or whole folders onto the window. Drop them onto the grid to put them at that
-  spot.
+- **Drag and drop:** drop pictures or whole folders onto the window. Drop them onto the grid to put them at the
+  spot marked in red.
 - **Rearrange:** drag a picture to a new place in the grid, or sort them all by file name.
 - **File names and labels:** show each picture's file name under it, and add your own row and column labels.
 - **Layout:** choose the number of columns, the spacing, the text sizes, the background (including transparent)
@@ -43,4 +43,5 @@ it, and you can label the rows and columns ("Step 500", "Step 1000", "CFG 4"…)
 
 | Version | Highlights |
 | --- | --- |
+| **1.1.0** | Faster and lighter: big batches load about 4× faster with progress in the status bar, the export preview updates almost instantly, each picture takes less than half the memory, and **100%** zoom now shows the real, sharp detail. Fixes: row and column labels you leave empty no longer leave blank space in the saved image; pictures dropped onto the grid go where the red marker shows instead of at the end; folders are added in name order (`img2` before `img10`); closing the Export window while saving no longer shows a false error; a failed save no longer leaves a `.tmp` file or loses the old file; and the app no longer slowly leaks memory while you change the export size. |
 | **1.0.0** | First version in the RulZ AI Tools Suite: drag-and-drop grid, file names, row and column labels, layout options, PNG/JPG export from 1% to 200% with a live preview, and dark or light look. |

@@ -26,6 +26,13 @@ the free *HEIF Image Extensions* from the Microsoft Store.
 **The text looks tiny on screen.** Sizes are in pixels of the full-size export, and the grid is shown scaled down
 to fit. Click **100%** next to the Zoom slider to see the real size, or try **Auto-size text & padding**.
 
+**Pictures look soft when zoomed in.** Wait a moment: the pictures on screen load a sharper copy in the
+background. If a picture's file was moved or deleted after you added it, it stays at the small copy.
+
+**There's empty space where the labels go.** In the editor that's where the faint *Column 1* / *Row 1*
+placeholders sit; it isn't saved unless you type at least one label in that set. To hide the space in the editor
+too, untick **Show column labels** or **Show row labels**.
+
 **The background turned white.** JPG can't be transparent. Export as PNG to keep a transparent background.
 
 **Export says the image is too large, or saving fails.** Lower the **Scale** in the Export window, or use fewer

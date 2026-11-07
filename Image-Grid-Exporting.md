@@ -11,6 +11,7 @@ Click **Export Image…** (Ctrl+E) to save the grid as one picture.
 - **Scale (% of original)** goes from 1% to 200%. The **Output resolution** box shows the exact width and height in
   pixels of the file you'll get.
 - Above 100% the pictures are enlarged, so they'll look softer.
+- Under the size, the box shows roughly how much memory saving will need, about twice the size of the image itself.
 
 ## Format
 
@@ -24,8 +25,12 @@ Click **Export Image…** (Ctrl+E) to save the grid as one picture.
 The preview on the right shows the result. For a large grid it's shrunk to fit, and the note under it says the real
 size of the saved file.
 
-Click **Save…** and choose where to save it. While it saves, the window shows its progress. When it's done, the bar
-at the bottom of the main window says where the file went.
+Click **Save…** and choose where to save it. While it saves, the window shows its progress, and the size, format
+and quality controls are locked. The window can't be closed until the save finishes. When it's done, the bar at the
+bottom of the main window says where the file went.
+
+Saving over an existing file only replaces it once the new one is complete, so if a save fails, the old file is
+still there.
 
 ## Warnings
 
