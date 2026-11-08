@@ -154,7 +154,7 @@ sampling LoRA or training adapter whose file name names another model, and **Sta
 
 ## Learning rate and optimizers
 
-AdamW, AdamW 8-bit, Adafactor, Automagic 3, Automagic 4, Keel and Keel (face + body). The two Automagics set their own rate from the weights'
+AdamW, AdamW 8-bit, Adafactor, Muon, Automagic 3, Automagic 4, Keel and Keel (face + body). The two Automagics set their own rate from the weights'
 update directions (the rate you enter is the start; **Automagic lr groups** `by_type` gives the text-side, attention,
 feed-forward and other layers their own rate). Automagic 4 also takes a smaller step for the most sensitive weights
 (**Sensitivity quantile**) and holds its rate on a noisy loss instead of drifting up: ai-toolkit's v4 raised the rate
@@ -164,6 +164,16 @@ slower at rank 64; Automagic 3's is about 10x slower than Automagic 4's), its st
 needs gigabytes of scratch memory. LoRA+ trains the up matrices faster (AdamW-style optimizers only). The likeness controller
 can hill-climb a rate multiplier for you. See also the **per-image loss watch**, which flags images that stop teaching
 the model and can throttle or exclude them. Which optimizer reaches likeness first is not measured yet: race them.
+
+**Muon** (`optimizer: muon`, v2.45.0) steps each weight matrix as a whole: its momentum is replaced by the nearest
+orthogonal matrix, so every direction of the update gets about the same step and fine detail does not wait behind
+the broad shapes. It is PyTorch's own Muon update (momentum 0.95, Nesterov, five Newton-Schulz steps, weight decay)
+with its step size matched to AdamW's, so **AdamW's learning rates apply as they are** (1e-4 for a LoRA), and the
+schedule, warm-up, LoRA+ and the per-image rate work as with AdamW. It works with LoRA, LoKr, OFT and DoRA and keeps
+one full-precision number of state per weight (less than AdamW, a little more than AdamW 8-bit). Fizgig trains every
+picture model's LoRAs on it since November 2026: level with AdamW on likeness in its one measured test, sharper
+detail by eye. A study of Muon on LoRAs for language models found no gain over Adam. Not raced here yet, so the
+Wizard still recommends AdamW 8-bit: race `optimizer: muon` against it on your own photos.
 
 **Keel** (`optimizer: keel`, v2.22.0) is Automagic 4 built for character LoRAs: the same rate, groups and state, plus
 mechanisms aimed at keeping the identity. A *gauge preconditioner* scales each LoRA pair's two matrices so that neither

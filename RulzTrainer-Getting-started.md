@@ -16,11 +16,16 @@ launcher.
 
 Or by hand: `pip install -r requirements.txt`, then `python webui.py --port 7870` and open http://127.0.0.1:7870.
 
+**No telemetry** (v2.45.0): RulzTrainer switches off onnxruntime's and Hugging Face's usage reporting
+(`ORT_DISABLE_TELEMETRY=1`, `HF_HUB_DISABLE_TELEMETRY=1`) before either library loads. onnxruntime's Linux builds from
+1.29, used for face scoring, otherwise send a device ID and machine details to Microsoft. A value you set yourself wins.
+
 ## Your first LoRA
 
 1. **Make a dataset.** On the **Dataset** tab click *Create dataset*, name it, open it and upload your images. A caption
    is a `.txt` file with the same name as the image; you can also type captions in the grid. 20 to 60 varied images is
-   a normal range for a person.
+   a normal range for a person. Pictures with a transparent background (cut-out PNGs) are trained and scored on
+   white, as a viewer shows them (v2.45.0).
 2. **Open the Wizard.** It sets up a character / person LoRA in six pages: Start (name, trigger word and whether the
    face, the body or both should count, see [Character LoRAs](RulzTrainer-Character-LoRAs)), Model, Photos, Training,
    Samples & probes, and Extras & start. It starts from rank/alpha 32, AdamW 8-bit and a learning rate of 1e-4, and
