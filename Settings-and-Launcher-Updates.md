@@ -29,6 +29,7 @@ At startup (if the update check is on) the launcher checks its own latest GitHub
 
 | Version | What changed |
 | --- | --- |
+| 1.10.2 | RulZ Simple Video Clip Extractor's card describes its 1.4 update (Distortion repair) with a new screenshot |
 | 1.10.1 | Launcher fixes: updating the launcher waits for app installs to finish; old installers are cleared from the temp folder; downloads that freeze for 60 seconds stop and resume when retried; an install folder that is a file or a whole drive is refused, and a pasted path with quotes or a trailing `\` works; a damaged list of installed apps is restored from its backup; a failed uninstall keeps its shortcuts; shortcut switches are locked while the app installs; install logs keep accented letters and their last line; faster app pages and logs |
 | 1.10.0 | Added [RulZ Huggingface Manager](HF-Manager) |
 | 1.9.1 | RulZ Image Grid's description covers its 1.1 update, and its Export screenshot no longer shows blank label bands |
