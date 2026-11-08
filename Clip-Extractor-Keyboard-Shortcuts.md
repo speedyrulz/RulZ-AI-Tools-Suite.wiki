@@ -34,6 +34,9 @@ Every action also has an on-screen button; hover over a button to see its key.
 | Flip horizontally | F |
 | Toggle crop box | C |
 | Match colour to reference photo | B |
+| Distortion repair window | D |
+
+Inside the Distortion repair window: **Enter** keeps a drawing tool's change and **Esc** drops it (Esc with no tool active closes the window), Ctrl+Z / Ctrl+Y undo and redo, Ctrl+0 fits the picture and Ctrl+1 shows it at 100%. See [Distortion Repair](Clip-Extractor-Distortion-Repair).
 
 ## Fixed-length clips
 

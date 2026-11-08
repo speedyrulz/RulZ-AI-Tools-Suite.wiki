@@ -10,7 +10,7 @@ cd rulz-simple-video-clip-extractor
 run.bat
 ```
 
-`run.bat` creates a `.venv` on first run, installs the dependencies, and starts the app. You can pass a video: `run.bat "C:\path\to\video.mp4"`.
+`run.bat` creates a `.venv` on first run, installs the dependencies, and starts the app. When `requirements.txt` changes (an update added a package), the next start installs it. You can pass a video: `run.bat "C:\path\to\video.mp4"`.
 
 Manually:
 
@@ -20,7 +20,7 @@ python -m venv .venv
 .venv\Scripts\python main.py
 ```
 
-Dependencies: **PySide6** (Qt user interface and audio), **PyAV** (frame-accurate decoding) and **numpy** (colour matching). Exports run through the **ffmpeg** command-line tool.
+Dependencies: **PySide6** (Qt user interface and audio), **PyAV** (frame-accurate decoding), **numpy** (colour matching) and **OpenCV** (distortion repair). Without OpenCV the app still runs, with only the Distortion repair button disabled. Exports run through the **ffmpeg** command-line tool.
 
 ## Build the Windows zip
 
@@ -29,7 +29,7 @@ Dependencies: **PySide6** (Qt user interface and audio), **PyAV** (frame-accurat
 .venv\Scripts\python packaging\build.py
 ```
 
-This produces `dist\RulZ-Simple-Video-Clip-Extractor-v<version>-win64.zip` containing the app, its assets, the MIT license, the logo notice and the third-party notices. The version number comes from `simplecut/__init__.py`.
+This produces `dist\RulZ-Simple-Video-Clip-Extractor-v<version>-win64.zip` containing the app, its assets, the MIT license, the logo notice and the third-party notices. The script leaves out OpenCV's video plugin (about 30 MB), which the app never uses. The version number comes from `simplecut/__init__.py`.
 
 ## Project layout
 
@@ -42,6 +42,7 @@ This produces `dist\RulZ-Simple-Video-Clip-Extractor-v<version>-win64.zip` conta
 | `simplecut/cropview.py` | Video preview with the interactive crop box |
 | `simplecut/export.py` | ffmpeg command builder and background job |
 | `simplecut/colormatch.py` | Skin-tone matching maths and dialog |
+| `simplecut/repair/` | Distortion repair: `core/` and `ui/` are copies of RulZ Image Distortion Repair's engine and editor; `window.py` is the adjustments window, `pipeline.py` applies saved adjustments, `export.py` runs the decode, correct, encode export |
 | `simplecut/defaults.py` | Stored preferences and the Preferences window |
 | `simplecut/theme.py` | Dark and light themes, name and logo assets |
 | `simplecut/assets/` | Logo, icon and theme images |

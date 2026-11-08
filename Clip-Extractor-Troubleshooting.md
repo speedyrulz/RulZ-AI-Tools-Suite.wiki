@@ -24,7 +24,7 @@ The error window shows the exact ffmpeg command and its log. Common causes:
 
 ## Lossless is greyed out
 
-The dialog says why. Lossless needs both marks on keyframes, and no crop, scale, flip or colour match. Move the marks with **Shift+Left / Shift+Right** to land on keyframes, or choose NVENC. See [Exporting](Clip-Extractor-Exporting).
+The dialog says why. Lossless needs both marks on keyframes, and no crop, scale, flip, colour match or distortion repair. Move the marks with **Shift+Left / Shift+Right** to land on keyframes, or choose NVENC. See [Exporting](Clip-Extractor-Exporting).
 
 ## Lossless is greyed out right after opening a video
 
@@ -71,6 +71,20 @@ Rotate it with **R**. Phone videos with their own rotation flag normally show up
 - Lower **Strength**, or untick **Match contrast**.
 
 See [Colour Matching](Clip-Extractor-Colour-Matching).
+
+## The Distortion repair button is greyed out
+
+No video is open, or (when running from source) OpenCV is missing. Hover over the button to see which. To install OpenCV, run this in the app folder:
+
+```
+.venv\Scripts\python -m pip install -r requirements.txt
+```
+
+`run.bat` does this by itself when `requirements.txt` has changed. The zip download already includes OpenCV.
+
+## Exports with distortion repair are slow
+
+Every frame is corrected on the CPU before it is encoded, so these exports take longer than plain ones: about 10 frames a second for 4K on a fast PC, and quicker for smaller video. Exporting a shorter range or scaling down doesn't speed up the correction itself, because it runs on the full frame first. See [Distortion Repair](Clip-Extractor-Distortion-Repair).
 
 ## Reset everything
 

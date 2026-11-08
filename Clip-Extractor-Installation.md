@@ -4,7 +4,7 @@
 
 - **Windows 10 or 11, 64-bit.**
 - **ffmpeg and ffprobe on your PATH.** The app uses them to read videos and for every export.
-- **An NVIDIA GPU with current drivers** for NVENC (re-encoded) exports. Lossless cuts and frame PNGs work without one.
+- **An NVIDIA GPU with current drivers** for NVENC (re-encoded) exports, including exports with distortion repair. Lossless cuts and frame PNGs work without one.
 
 ## Option 1: the zip (recommended)
 

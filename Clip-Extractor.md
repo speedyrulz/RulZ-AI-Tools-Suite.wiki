@@ -1,6 +1,6 @@
 # RulZ Simple Video Clip Extractor
 
-A small Windows app for cutting **frame-accurate clips** out of videos. Step frame by frame or keyframe by keyframe, mark a start and an end (or pick a fixed length), and export either a **lossless** copy or a re-encode with **NVIDIA NVENC**.
+A small Windows app for cutting **frame-accurate clips** out of videos. Step frame by frame or keyframe by keyframe, mark a start and an end (or pick a fixed length), and export either a **lossless** copy or a re-encode with **NVIDIA NVENC**. Lens, perspective and horizon fixes from RulZ Image Distortion Repair can be applied to every clip and frame you export.
 
 <img src="https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/apps/rulz-simple-video-clip-extractor/docs/screenshots/main-dark.png" alt="RulZ Simple Video Clip Extractor, dark theme" width="800">
 
@@ -19,6 +19,7 @@ A small Windows app for cutting **frame-accurate clips** out of videos. Step fra
 - [Exporting](Clip-Extractor-Exporting): lossless vs NVENC, Quick export, frame rate, file names
 - [Crop, Rotate and Flip](Clip-Extractor-Crop-Rotate-and-Flip)
 - [Colour Matching](Clip-Extractor-Colour-Matching): match a person's skin tone to a reference photo
+- [Distortion Repair](Clip-Extractor-Distortion-Repair): straighten lens distortion, leaning lines and tilted horizons in every export
 - [Preferences and Themes](Clip-Extractor-Preferences-and-Themes)
 
 ## Help
@@ -30,6 +31,7 @@ A small Windows app for cutting **frame-accurate clips** out of videos. Step fra
 
 | Version | What changed |
 | --- | --- |
+| 1.4.0 | New [Distortion Repair](Clip-Extractor-Distortion-Repair) window (**D**): the lens, volume, perspective, reshape, horizon, crop and miniature adjustments of RulZ Image Distortion Repair, saved once and applied to the preview, frame PNGs and every export. Adjustments can be saved to a file or reused from the last video. |
 | 1.3.0 | Lands on the exact frame in camcorder `.ts` files and HEVC video; lossless MKV, FLV and AVI cuts start where you marked them; AVI keyframes show up; preview colours match video players; videos open at once while keyframes are found in the background; dragging on 4K is much smoother; colour-matched 4K exports are faster; the Export dialog no longer replaces an earlier clip without asking. |
 | 1.2.0 | Stepping back a frame is nearly instant; NVENC exports decode on the GPU; cancelling an export deletes the half-written file without an error; if FFmpeg can't start you're told instead of the window locking up. |
 

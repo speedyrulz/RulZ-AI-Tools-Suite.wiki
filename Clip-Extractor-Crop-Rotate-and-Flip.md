@@ -27,7 +27,8 @@ Use **Reset box** to return to the full frame.
 - Frame PNGs are cropped and scaled too.
 - Rotating the video rotates the box with it, and the aspect flips (16:9 becomes 9:16).
 - Crop works together with fixed-length clips.
-- The order applied on export is: rotate, flip, colour match, crop, scale, then frame rate.
+- The order applied on export is: rotate, flip, colour match, crop, scale, then frame rate. With [distortion repair](Clip-Extractor-Distortion-Repair) on, each frame is corrected before the colour match, crop and scale.
+- With distortion repair on, the crop box works on the corrected picture. If the repair crops away empty corners, the frame gets a little smaller and the box is fitted inside it.
 
 ## Rotate
 
@@ -39,7 +40,7 @@ Phone videos that carry their own rotation flag are shown upright automatically.
 
 **F** (or the Flip button) mirrors the picture left to right.
 
-Rotate and flip always act on **what you see on screen**, in any order: Rotate always turns the current view clockwise, and Flip always mirrors the current view.
+Rotate and flip always act on **what you see on screen**, in any order: Rotate always turns the current view clockwise, and Flip always mirrors the current view. With distortion repair on, they turn the corrected picture as a whole; the adjustments stay on the picture they were drawn on.
 
 ## How exports treat them
 

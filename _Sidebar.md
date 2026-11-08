@@ -236,6 +236,7 @@
 - [Exporting](Clip-Extractor-Exporting)
 - [Crop, Rotate and Flip](Clip-Extractor-Crop-Rotate-and-Flip)
 - [Colour Matching](Clip-Extractor-Colour-Matching)
+- [Distortion Repair](Clip-Extractor-Distortion-Repair)
 - [Preferences and Themes](Clip-Extractor-Preferences-and-Themes)
 
 **Help**

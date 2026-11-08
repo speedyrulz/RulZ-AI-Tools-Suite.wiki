@@ -22,6 +22,7 @@ Only when **both** the In and Out points are on keyframes (or at the very start 
 - a **crop** or **scale** is set
 - the picture is **flipped**
 - a **colour match** is applied
+- **distortion repair** is on
 
 Lossless cuts land exactly on In and Out in MP4, MOV, MKV, WebM, MPEG-TS, FLV and AVI. One exception: HEVC recorded with *open GOPs* (the default of the x265 encoder) can lose the last few frames before Out, because those frames depend on the keyframe at Out. Use NVENC if every frame matters.
 
@@ -45,6 +46,10 @@ Pick a preset or type a rate such as `48`, `23.976` or `24000/1001`. The clip is
 
 NVENC exports write a keyframe every second, so the clips are easy to step through and to cut again later.
 
+### With distortion repair
+
+When [Distortion Repair](Clip-Extractor-Distortion-Repair) is on, ffmpeg decodes the clip, each frame is corrected on the CPU, and a second ffmpeg encodes it with NVENC. All the options above work the same way. It is slower than a plain NVENC export: about 10 frames a second for 4K on a fast PC. Video with a variable frame rate comes out at a constant rate.
+
 ## Quick export
 
 **Ctrl+Shift+E**, or the red **Quick export** button.
@@ -52,7 +57,7 @@ NVENC exports write a keyframe every second, so the clips are easy to step throu
 - Exports the current selection, or the **whole video** when nothing is selected.
 - Saves straight to the output folder, no dialog.
 - Uses the codec, CQ, preset, audio and frame rate from *Preferences*. Out of the box that is H.264, CQ 18, preset p5, 24 fps, audio copied when possible.
-- Applies the current rotation, flip, crop, scale and colour match.
+- Applies the current rotation, flip, crop, scale, colour match and distortion repair.
 - Shows progress and a **Cancel** button in the status bar. Cancelling removes the partial file.
 
 Quick export can have its own settings, separate from the Export dialog, and can be told to cut losslessly when the clip qualifies. See [Preferences and Themes](Clip-Extractor-Preferences-and-Themes).
@@ -66,6 +71,7 @@ Files go next to the source video, or into the folder you chose under *Preferenc
 | A marked or fixed-length clip | `<video>_clip_<in>-<out>.<ext>` |
 | The whole video (Quick export) | `<video>_clip_full.mp4` |
 | With a crop | the name gains `_crop` |
+| With distortion repair | the name gains `_repair` (frame PNGs too) |
 | Name already taken | `_1`, `_2`, ... is added, so earlier clips are kept |
 
 The Export dialog suggests a name that isn't taken yet. If you pick an existing file yourself, it asks before replacing it. It never writes over the source video, even when the name differs only in capital letters.
@@ -80,4 +86,5 @@ Audio packets do not line up exactly with video keyframes, so a lossless clip ma
 
 - [Crop, Rotate and Flip](Clip-Extractor-Crop-Rotate-and-Flip)
 - [Colour Matching](Clip-Extractor-Colour-Matching)
+- [Distortion Repair](Clip-Extractor-Distortion-Repair)
 - [Troubleshooting](Clip-Extractor-Troubleshooting) if an export fails or a player shows the wrong length

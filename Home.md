@@ -35,7 +35,7 @@ launcher keeps itself up to date (see [Settings and Launcher Updates](Settings-a
 | [RulZ Coding Agent](Coding-Agent) | LLM | Describe an app in plain English and a local model builds it |
 | [RulZ Image Organizer](Image-Organizer) | Photos | Offline face grouping and search for your photo library |
 | [RulZ Image Tournament](Image-Tournament) | Photos | Finds your favorite image, two at a time |
-| [RulZ Simple Video Clip Extractor](Clip-Extractor) | Video | Frame-accurate clips with lossless cuts and NVENC export |
+| [RulZ Simple Video Clip Extractor](Clip-Extractor) | Video | Frame-accurate clips with lossless cuts, NVENC export and distortion repair |
 | [RulZ Image Crawler](Image-Crawler) | Photos | Crawls a website or folder and keeps the images that match your description |
 | [RulZ Image Preparer](Image-Preparer) | AI Training | Cleans up training images (color noise, JPEG damage, lost detail) and crops them to what you describe with AI |
 | [RulZ Image Grid](Image-Grid) | Photos | Arranges pictures into a labelled grid and saves it as one PNG or JPG |
