@@ -32,11 +32,18 @@ From the cheapest change to the most involved:
    cards. `transformer_quant: auto` keeps a quantized file's format where it fits.
 2. **Gradient checkpointing** (on by default) recomputes activations instead of storing them. `checkpoint_keep_blocks: -1`
    measures your card and keeps as many of the last blocks' activations as fit, which makes steps faster.
+   **Activation offloading** (`activation_offload`, v2.46.0, experimental, never run in a real training here) moves
+   each checkpointed block's saved inputs to system RAM during the forward and streams them back just before the
+   backward needs them: an estimated 0.8 GB less on MiniMax H3 at 1 MP, for more kept blocks or less block swap, at
+   the cost of extra PCIe traffic. Compare the step time and peak memory with a run without it.
 3. **Batch size 1** with gradient accumulation for a bigger effective batch.
 4. **Block swap** keeps the frozen weights of some blocks in system RAM and streams them to the GPU as they run. On
    Krea 2 int8, swapping 14 of 28 blocks cut the training step's peak from 10.8 to 7.7 GB at about the same speed.
    It needs gradient checkpointing and a single GPU, and not a fine-tune. The Wizard's Training page (Advanced) recommends a
-   block count when the model plus about 4.5 GB for a step does not fit your card.
+   block count when the model plus about 4.5 GB for a step does not fit your card. Block swap turns torch.compile off
+   unless *Compile with block swap* (`block_swap_compile`, v2.46.0, experimental, never run in a real training here)
+   is on: then the swapped blocks compile their own work and the swapping runs outside it. Check the compile report
+   for recompiles and compare the step time with a run without it.
 5. **Lower the training resolution** (0.25 to 1 megapixel).
 
 ## Two GPUs
@@ -67,6 +74,11 @@ gives the faster one more batches per step.
   (Qwen-Image 2.1 to step 5 on Linux: 52-58 -> 30-37 s; on Windows 82 -> 32 s). A file from a Windows PC does not help
   on Linux.
 - **Native FP4 / W8A8 int8** matmuls are used where the card supports them.
+
+**Peak RAM and memory snapshots** (v2.46.0): every run logs its peak system RAM at the end, and `status.json` carries it
+as `peak_ram`, so the RAM advice for block swap can be checked against your own runs. `RULZ_MEMORY_SNAPSHOT_STEP=N`
+records every graphics memory allocation of step N and writes `memory_snapshot_step_N.pickle` to the job folder, to
+open on https://pytorch.org/memory_viz.
 
 Details and measurements for every item: the README sections *Model sources and quantization*, *Using two GPUs*,
 *VRAM guidance* and *Block swap*.

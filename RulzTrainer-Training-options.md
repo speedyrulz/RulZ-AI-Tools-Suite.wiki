@@ -13,6 +13,11 @@ the YAML config; the
   adding to the weights, which keeps the base model's structure. The OFT paper found it held a subject's identity
   better than LoRA and stayed stable in long runs (on Stable Diffusion; not yet measured here). `oft_constraint` > 0
   caps how far a layer rotates.
+- **Scaled OFT learning rate** (`oft_scaled_lr`, v2.46.0, experimental): at one learning rate a bigger OFT block moves
+  further per step (a block of 64 about twice as far as a block of 16), so a race of block sizes also races step
+  sizes. This gives each block size its own rate, `learning rate x sqrt(31 / (size - 1))`, so every size moves about
+  as far as a block of 32 (block 32 unchanged). After OneTrainer's Scaled OFT. Ignored by the self-tuning optimizers
+  and Hull. Never run in a real training here.
 - **DoRA** (`dora: true`, on a LoRA or a LoKr): splits each layer's weight into a direction, which the adapter
   changes, and a magnitude per input channel that trains on its own.
 - Measured on Krea 2 (0.25 MP, 16 GB card): a step took 3.5 s with LoKr 8, 2.6 s with OFT block 32 (a third of the
@@ -154,7 +159,7 @@ sampling LoRA or training adapter whose file name names another model, and **Sta
 
 ## Learning rate and optimizers
 
-AdamW, AdamW 8-bit, Adafactor, Muon, Automagic 3, Automagic 4, Keel and Keel (face + body). The two Automagics set their own rate from the weights'
+AdamW, AdamW 8-bit, Adafactor, Muon, NorMuon, Automagic 3, Automagic 4, Keel and Keel (face + body). The two Automagics set their own rate from the weights'
 update directions (the rate you enter is the start; **Automagic lr groups** `by_type` gives the text-side, attention,
 feed-forward and other layers their own rate). Automagic 4 also takes a smaller step for the most sensitive weights
 (**Sensitivity quantile**) and holds its rate on a noisy loss instead of drifting up: ai-toolkit's v4 raised the rate
@@ -173,7 +178,14 @@ schedule, warm-up, LoRA+ and the per-image rate work as with AdamW. It works wit
 one full-precision number of state per weight (less than AdamW, a little more than AdamW 8-bit). Fizgig trains every
 picture model's LoRAs on it since November 2026: level with AdamW on likeness in its one measured test, sharper
 detail by eye. A study of Muon on LoRAs for language models found no gain over Adam. Not raced here yet, so the
-Wizard still recommends AdamW 8-bit: race `optimizer: muon` against it on your own photos.
+Wizard still recommends AdamW 8-bit: race `optimizer: muon` against it on your own photos. Muon's authors and
+OneTrainer keep the layers outside the blocks (embedders, timestep modulation, text projection) on AdamW; RulzTrainer
+only trains them when `lora_targets` names `embed`, `modulation` or `text_in`, and then warns in the log (v2.46.0).
+
+**NorMuon** (`optimizer: normuon`, v2.46.0, experimental, **never run in a real training here**): Muon's update still
+gives some rows of a matrix much bigger steps than others. NorMuon keeps a running average of each row's step size,
+evens the rows out with it and scales the whole matrix back to Muon's step size. OneTrainer's Muon has it on by default.
+It costs one more number per row. Race it against `muon` and AdamW 8-bit before relying on it.
 
 **Keel** (`optimizer: keel`, v2.22.0) is Automagic 4 built for character LoRAs: the same rate, groups and state, plus
 mechanisms aimed at keeping the identity. A *gauge preconditioner* scales each LoRA pair's two matrices so that neither

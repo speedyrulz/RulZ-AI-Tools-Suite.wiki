@@ -12,6 +12,9 @@ on the machine running RulzTrainer; *Add a folder* lists one you already have. O
 Several datasets can train in one run, each with its own resolutions and repeats (how often each image comes up per
 epoch), and each can have its own trigger word (needed for LoRA Isolation).
 
+Hidden files and folders inside a dataset never train (v2.46.0): any name starting with ".", such as a NAS's
+`.thumbnails` or `.@__thumb` folders, macOS's `._` copies or a tool's cache.
+
 ## Look consistency filter (face and body outliers)
 
 Finds the pictures that do not look like the rest, after Fizgig's tool.

@@ -8,6 +8,10 @@ You need an NVIDIA GPU, Python and a CUDA build of PyTorch (the installers handl
 double-click `install.bat`, then `run_webui.bat`. It opens the WebUI in your browser. (A different CUDA build: pass its
 PyTorch index URL to `install.bat`, for example `install.bat https://download.pytorch.org/whl/cu128`.)
 
+**Older NVIDIA drivers** (v2.46.0): a PyTorch build newer than your driver supports installs without error and then
+sees no GPU. Without an index URL, both installers read the CUDA version your driver supports from `nvidia-smi` and
+install the newest of the cu130, cu128 and cu126 builds it runs, with a warning to update the driver.
+
 **Linux:** `./install.sh`, then `./run_webui.sh [port] [host]`. On a machine with no display there are no native Browse
 dialogs: type paths, or upload your dataset on the Dataset tab.
 
@@ -19,6 +23,10 @@ Or by hand: `pip install -r requirements.txt`, then `python webui.py --port 7870
 **No telemetry** (v2.45.0): RulzTrainer switches off onnxruntime's and Hugging Face's usage reporting
 (`ORT_DISABLE_TELEMETRY=1`, `HF_HUB_DISABLE_TELEMETRY=1`) before either library loads. onnxruntime's Linux builds from
 1.29, used for face scoring, otherwise send a device ID and machine details to Microsoft. A value you set yourself wins.
+
+**Downloads** (v2.46.0): Hugging Face's downloader opens up to 64 connections per model file, which can saturate a home
+connection. RulzTrainer caps it at 8 (`HF_XET_FIXED_DOWNLOAD_CONCURRENCY=8`), which still fills a fast link. Set the
+variable yourself for another number.
 
 ## Your first LoRA
 

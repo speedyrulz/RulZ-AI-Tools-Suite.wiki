@@ -38,6 +38,9 @@ python scripts/vast/rulz_remote.py wait test1               # blocks until the r
 - `start` puts the run in the WebUI's queue, so it shows on the **Monitor** like one you queued yourself, waits its turn
   behind a running job, and *Stop* on the page stops it. `--dry-run` shows what would change and queues nothing. With or without it, the settings get the trainer's full check first, so what training would refuse is refused here. `--config FILE` starts from a local config of any size.
 - `sync` copies your own checkout's code to the instance, to test a change before a release.
+- `push PATH datasets` copies a dataset up. Its hidden files and folders stay behind (v2.46.0), including its
+  `.rulz_cache` of prepared latents, which can be gigabytes and which the instance makes for itself; `--with-cache`
+  sends them too.
 - `connect --wait 600` waits for an instance that is still installing. `connect --attach-key` adds your ssh key to an
   instance you rented before you added the key to your account.
 
