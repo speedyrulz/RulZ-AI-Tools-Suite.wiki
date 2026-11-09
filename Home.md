@@ -31,7 +31,7 @@ launcher keeps itself up to date (see [Settings and Launcher Updates](Settings-a
 | --- | --- | --- |
 | [RulzTrainer](RulzTrainer) | AI Training | LoRA trainer for MOSS-Image, FIBO 2.0, Krea 2, Qwen-Image 2.1, FLUX 3 Klein, FLUX.2 Klein 9B, Ideogram 4, MiniMax H3 and P-H3-Image, with a guided WebUI |
 | [Rulz Training Captioner](Training-Captioner) | AI Training | Captions image datasets with a local vision LLM |
-| [RulZ LLM Suite](LLM-Suite) | LLM | Local LLMs with llama.cpp: models, chat, MCP tools, API server |
+| [RulZ LLM Suite](LLM-Suite) | LLM | Local LLMs with llama.cpp: models, chat, MCP tools, API server, reverse engineering |
 | [RulZ Coding Agent](Coding-Agent) | LLM | Describe an app in plain English and a local model builds it |
 | [RulZ Image Organizer](Image-Organizer) | Photos | Offline face grouping and search for your photo library |
 | [RulZ Image Tournament](Image-Tournament) | Photos | Finds your favorite image, two at a time |

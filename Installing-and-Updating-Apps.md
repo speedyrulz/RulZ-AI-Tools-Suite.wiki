@@ -59,7 +59,8 @@ The launcher checks GitHub for newer versions when it starts (if that setting is
 often doesn't use up GitHub's request limit; the button always asks GitHub again.
 
 When an app has a newer release (or newer commits, for apps installed from source), its card shows **Update**.
-Apps installed from source update with `git pull` when Git is installed.
+Apps installed from source update with `git pull` when Git is installed; without Git, the launcher downloads the
+latest source as a zip instead.
 
 ### Update all
 
@@ -78,19 +79,22 @@ Apps that still show **Finish setup** aren't included; finish their setup first.
 
 ## The ⋯ menu
 
-Each app's page has a **⋯** menu with:
+Each app's page has a **⋯** menu. What it shows depends on whether the app is installed:
 
-- **Open install folder**
-- **Repair (run setup again)** for apps installed from source, or **Reinstall** for the others
-- **Locate an existing install…**: registers a copy you already have (for example a dev checkout) by picking its
-  program file
+- **Open install folder** (installed apps)
+- **Repair (run setup again)** for apps installed from source, or **Reinstall** for the others (apps the launcher
+  installed itself)
+- **Locate an existing install…** (apps that aren't installed): registers a copy you already have (for example a dev
+  checkout) by picking its program file
+- **Check for updates**: asks GitHub again for this app's latest version
 - **View on GitHub**
-- The **install log**
-- **Uninstall**
+- **Show last install log**
+- **Uninstall…** for apps the launcher installed, or **Remove from launcher…** for installs it found or that you
+  located
 
 ## Uninstalling
 
 Uninstall moves the app's folder to the Recycle Bin, then removes the shortcuts. Apps with a setup program run their
 own uninstaller first. If the files can't be removed (for example because the app is still open), the app and its
-shortcuts stay as they were. Installs the launcher found, or that you located, are only forgotten; their files are never
-touched.
+shortcuts stay as they were. Installs the launcher found, or that you located, show **Remove from launcher…** instead: they are only forgotten, and
+their files are never touched.
