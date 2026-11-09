@@ -9,6 +9,7 @@
 | **Ctrl+3** | MCP Tools |
 | **Ctrl+4** | Developer (local API server) |
 | **Ctrl+5** | Settings |
+| **Ctrl+6** | Reverse Engineering |
 | **Ctrl+E** | Eject all models |
 | **Ctrl+B** | Show or hide the chat settings panel |
 | **Enter** | Send the message; while a reply is being written, stop it and send your note now |

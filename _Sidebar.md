@@ -63,6 +63,7 @@
 - [Loading Models](LLM-Suite-Loading-Models)
 - [Chat](LLM-Suite-Chat)
 - [MCP Tools](LLM-Suite-MCP-Tools)
+- [Reverse Engineering](LLM-Suite-Reverse-Engineering)
 - [Local API Server](LLM-Suite-Local-API-Server)
 
 **Reference**
