@@ -29,6 +29,7 @@ At startup (if the update check is on) the launcher checks its own latest GitHub
 
 | Version | What changed |
 | --- | --- |
+| 1.11.0 | The home page and the RulZ Coding Agent page show a QR code for [RulZ Coding Agent for Android](Coding-Agent-Phone-Access#setup): scan it with the phone to download the newest APK. It follows new Android releases by itself (checked at start, every 30 minutes and on **Check for updates**) |
 | 1.10.3 | RulzTrainer's card names all nine models and realistic download sizes; RulZ Image Crawler's card asks for about 12 GB of graphics memory (it said 16 GB); the READMEs bundled for offline use are up to date again |
 | 1.10.2 | RulZ Simple Video Clip Extractor's card describes its 1.4 update (Distortion repair) with a new screenshot |
 | 1.10.1 | Launcher fixes: updating the launcher waits for app installs to finish; old installers are cleared from the temp folder; downloads that freeze for 60 seconds stop and resume when retried; an install folder that is a file or a whole drive is refused, and a pasted path with quotes or a trailing `\` works; a damaged list of installed apps is restored from its backup; a failed uninstall keeps its shortcuts; shortcut switches are locked while the app installs; install logs keep accented letters and their last line; faster app pages and logs |

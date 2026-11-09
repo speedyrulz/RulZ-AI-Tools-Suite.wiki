@@ -18,6 +18,7 @@ Everything runs on your computer. [RulZ LLM Suite](https://github.com/speedyrulz
 
 | Version | Highlights |
 | --- | --- |
+| Android 0.5.0 (suite) | The Android app moved into the RulZ AI Tools Suite repository and is released there as `coding-agent-android-v<version>`. Install it by scanning the QR code in the launcher (1.11.0 or later); see [Phone Access](Coding-Agent-Phone-Access#setup). Same APK as before. |
 | Android 0.5.0 | [RulZ Coding Agent for Android](Coding-Agent-Phone-Access#on-the-phone) gets **Reverse engineering** in the ⋮ menu: start analyse, clone and practice tasks on the computer, and see every RE session with its grade. Needs this app's 0.18.0 and RulZ LLM Suite 0.15.0. |
 | **0.18.2** | [Phone access](Coding-Agent-Phone-Access#security) fix: a paired phone can no longer change the RulZ LLM Suite address. Before, a changed address would have made this computer send its LLM Suite API key to that server. The Android app's settings never offered the address, so nothing changes on the phone. |
 | **0.18.1** | Fixes tasks that kept failing with "Failed to parse tool call arguments as JSON" after the model's reply was cut off in the middle of a tool call. Tasks already stuck this way carry on after updating. |

@@ -1,9 +1,10 @@
 # Phone Access
 
-With [RulZ Coding Agent for Android](https://github.com/speedyrulz/rulz-coding-agent-android), you can watch and control your projects from your phone: give it tasks, answer approvals, follow the steps and changed files, run your app, and undo. Since 0.3.0 it can also switch models and change [Model Settings](Coding-Agent-Model-Settings), since 0.3.1 pick the draft model, and since 0.4.0 show the model's thinking and the Drafts readout. Everything still runs on the computer.
+With [RulZ Coding Agent for Android](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/tree/main/apps/rulz-coding-agent-android), you can watch and control your projects from your phone: give it tasks, answer approvals, follow the steps and changed files, run your app, and undo. Since 0.3.0 it can also switch models and change [Model Settings](Coding-Agent-Model-Settings), since 0.3.1 pick the draft model, and since 0.4.0 show the model's thinking and the Drafts readout. Everything still runs on the computer.
 
 ## Setup
 
+0. Install the app on the phone: on the RulZ AI Tools Suite launcher's home page (1.11.0 or later), or in the **Phone app** card on the RulZ Coding Agent page there, scan the QR code with the phone's camera, open the link to download the APK, then open the APK to install it (allow installing from that source when Android asks). The code always points at the newest release; **Copy link** copies the same download link. The APKs are also on the suite's [Releases](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/releases) page, tagged `coding-agent-android-v<version>` (versions before 0.5.0 are in the archived [old repository](https://github.com/speedyrulz/rulz-coding-agent-android/releases)).
 1. Install [Tailscale](https://tailscale.com) on the computer and the phone, signed in to the same account.
 2. In **Settings → Phone access**, turn on **Let my phone connect**. The first time, Windows may ask whether RulZ Coding Agent may use your networks. Allow it, or the phone can't connect.
 3. Scan the QR code with the phone's camera. Or, in the app, tap **Add computer** and type the address, port and pairing code shown next to the QR code (the eye button shows the code).
@@ -19,7 +20,7 @@ Since RulZ Coding Agent for Android [0.4.0](https://github.com/speedyrulz/rulz-c
 - **Thinking**: the model's thoughts show live in a **Thinking…** box above its reply, as [on the computer](Coding-Agent-Projects-and-Tasks#thinking), and fold away into **Thought process** when it answers. Tap to open or close. When thinking is off or its budget is 0, the status says "Working… (thinking is off in Model settings)". Needs RulZ Coding Agent 0.10.0 on the computer.
 - **Keep thinking open after the answer** (phone **Settings**): the same setting as on the computer, so changing it on either side changes both. Needs RulZ Coding Agent 0.11.0.
 - **Model settings** warns that a thinking budget of 0 skips thinking, so no thoughts will show.
-- **Reverse engineering** (since [0.5.0](https://github.com/speedyrulz/rulz-coding-agent-android/releases/tag/v0.5.0)), in the **⋮** menu and on a card on a new project's first screen: the same **Start**, **Practice** and **Done** tabs as [on the computer](Coding-Agent-Extra-Tools-MCP#reverse-engineering-tasks). Type the target's path or browse the computer's folders. Needs RulZ Coding Agent 0.18.0 and RulZ LLM Suite 0.15.0.
+- **Reverse engineering** (since [0.5.0](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/releases/tag/coding-agent-android-v0.5.0)), in the **⋮** menu and on a card on a new project's first screen: the same **Start**, **Practice** and **Done** tabs as [on the computer](Coding-Agent-Extra-Tools-MCP#reverse-engineering-tasks). Type the target's path or browse the computer's folders. Needs RulZ Coding Agent 0.18.0 and RulZ LLM Suite 0.15.0.
 - **Drafts** on the **Steps** tab: when a task used a draft model (MTP), the share of drafted tokens the model accepted and about how much time that saved, as in the [Drafts](Coding-Agent-Projects-and-Tasks#drafts) readout. Tap it for the counts. Needs RulZ Coding Agent 0.10.0.
 
 ## Security
