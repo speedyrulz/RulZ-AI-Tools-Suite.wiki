@@ -12,8 +12,10 @@ The repo is public, so a vast.ai template only has to point at it. Everything is
    *RulzTrainer* link.
 4. Upload your dataset on the **Dataset** tab (uploads go to the instance), train, and download the LoRA.
 
-Models download from Hugging Face on the first run; none of the default single-file repos needs a token. A token
-(`HF_TOKEN`) is only needed for gated repos such as SAM 3 or the original MOSS-Image repos.
+Models download from Hugging Face on the first run; none of Comfy-Org's single-file repos needs a token. A token
+(`HF_TOKEN`, in your vast.ai account's environment variables) is needed for gated repos: FLUX 3 Klein's and FLUX.2
+Klein 9B's diffusion models (Black Forest Labs' own repos; accept the license on the model page first), SAM 3, or the
+original MOSS-Image repos.
 
 ## Work on an instance from your own computer
 
@@ -62,5 +64,6 @@ or use the in-page file browser and the dataset upload.
 
 Training is its own process. Closing the tab, opening the WebUI from another device or restarting the WebUI does not stop
 it; the page reconnects to the running job and opens on the Monitor. Its *Log and saved files* section downloads any
-LoRA the run has saved (pick it in the dropdown), all of them as one zip, or the logs and settings as a zip, so the files
+LoRA the run has saved (pick it in the dropdown), all of them as one zip, the logs and settings as a zip, or every
+probe or sample image as a zip, so the files
 come straight to the computer you are browsing from. **Previous Runs** offers the same downloads for earlier runs.

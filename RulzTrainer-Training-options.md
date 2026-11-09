@@ -6,7 +6,7 @@ the YAML config; the
 
 ## Adapter
 
-- **LoRA** (rank and alpha; rank 16 by default).
+- **LoRA** (rank and alpha; rank 16 by default on the Train tab, 32 when the Wizard sets up a character).
 - **LoKr** (`network_type: lokr`): a Kronecker adapter with one dial, `lokr_factor` (8 is Fizgig's measured default: its
   best likeness and more natural skin, about 20% slower steps). Files load in ComfyUI.
 - **OFT** (`network_type: oft`): rotates each layer's output channels in blocks (`oft_block_size`, 32) instead of
@@ -43,7 +43,9 @@ photos, and trains on them at `selftrain_weight` (0.5) in place of the last roun
 `copy_check` (`auto`: on with self-training; `on`: also logged on every probe; `off`) compares pictures with the
 training photos using the SSCD copy detector. Self-training leaves out a picture above `copy_max` (0.5, or the photos'
 own typical match among themselves + 0.1 when higher) as "copies a photo"; each probe logs its closest photo and
-`likeness.jsonl` keeps `copy`, `copy_of` and `copy_baseline`.
+`likeness.jsonl` keeps `copy`, `copy_of` and `copy_baseline`. Unless it is `off`, it also names any two training photos
+that are nearly the same picture before training starts (v2.42.0; see
+[Character LoRAs](RulzTrainer-Character-LoRAs)).
 
 `probe_async` (off by default; WebUI: *Render probes on the second GPU*) renders the likeness probes on the idle second GPU (`probe_device`, default the first of `devices` that is not the training GPU) in a separate process with its own copy of the model, while training goes on; each probe's decisions land when it is scored, up to `probe_every` steps later, and a best checkpoint still saves exactly the weights that were scored. The final probe renders on the training GPU. Measured on Qwen 2.1 (training on a 5060 Ti, probes on a 4060 Ti): 10% faster with small probes every 20 steps, 24% faster with 3 seeds at 1024 px every 80 steps; slower when a probe takes longer on the second GPU than `probe_every` steps take. Needs `multi_gpu: off`; not used in a race or a fine-tune.
 
@@ -159,7 +161,7 @@ sampling LoRA or training adapter whose file name names another model, and **Sta
 
 ## Learning rate and optimizers
 
-AdamW, AdamW 8-bit, Adafactor, Muon, NorMuon, Automagic 3, Automagic 4, Keel and Keel (face + body). The two Automagics set their own rate from the weights'
+AdamW, AdamW 8-bit, Adafactor, Muon, NorMuon, Automagic 3, Automagic 4, Keel, Keel (face + body) and Hull (all below). The two Automagics set their own rate from the weights'
 update directions (the rate you enter is the start; **Automagic lr groups** `by_type` gives the text-side, attention,
 feed-forward and other layers their own rate). Automagic 4 also takes a smaller step for the most sensitive weights
 (**Sensitivity quantile**) and holds its rate on a noisy loss instead of drifting up: ai-toolkit's v4 raised the rate

@@ -10,7 +10,8 @@ PyTorch index URL to `install.bat`, for example `install.bat https://download.py
 
 **Older NVIDIA drivers** (v2.46.0): a PyTorch build newer than your driver supports installs without error and then
 sees no GPU. Without an index URL, both installers read the CUDA version your driver supports from `nvidia-smi` and
-install the newest of the cu130, cu128 and cu126 builds it runs, with a warning to update the driver.
+install the newest build it runs (Windows: cu130, cu128 or cu126; Linux: cu128 or cu126), with a warning to update the
+driver when it is older than the default.
 
 **Linux:** `./install.sh`, then `./run_webui.sh [port] [host]`. On a machine with no display there are no native Browse
 dialogs: type paths, or upload your dataset on the Dataset tab.
@@ -44,7 +45,8 @@ variable yourself for another number.
    [Character LoRAs](RulzTrainer-Character-LoRAs#4-race-setups-against-each-other)). Styles and concepts are set up on
    the Train tab.
 3. **Pick the model.** The default is single safetensors files from Comfy-Org, downloaded on the first run (about
-   10 to 20 GB depending on the model and the quantization). *Download now* fetches them ahead of time.
+   10 to 20 GB depending on the model and the quantization; about 32 GB for P-H3-Image and over 50 GB for MiniMax H3).
+   *Download now* fetches them ahead of time.
 4. **Start training.** First it lists the usual mistakes, with **Start anyway** (it never blocks a run): images with
    no caption, captions that already contain the trigger word (it is added to every caption, so they would have it
    twice), and a learning rate far outside the usual range. The wizard's review shows the same list. The **Monitor** tab shows progress, the loss curve, the gradient norm, sample images and, for a character, the
@@ -56,7 +58,7 @@ variable yourself for another number.
    waiting pauses the queue until you resume it).
 5. **Collect the result.** `output/<job>/<job>.safetensors` is the final LoRA, and `output/<job>/<job>_<step>.safetensors`
    are the checkpoints saved along the way. The Monitor's *Log and saved files* section downloads any of them (pick one in
-   the dropdown), all of them as one zip, or the run's logs and settings as a zip.
+   the dropdown), all of them as one zip, the run's logs and settings as a zip, or every probe or sample image as a zip.
 
 The **Train** tab holds every option, one section at a time: pick it in the list on the left (Job, Model, Dataset, LoRA
 and so on). Each setting's explanation sits beside it, and rarely changed ones are folded under *Advanced*. *Save* and
@@ -84,13 +86,14 @@ python -m rulztrainer.train --config configs/example.yaml --set steps=1000 --set
 | **P-H3-Image** (PrunaAI) | 33B | Experimental. PrunaAI's image version of MiniMax H3: 8 steps, no guidance. Text-to-image LoRAs with ostris' training adapter (on by default). Same memory as MiniMax H3, and the same license terms. Not yet tried in a real training run. |
 
 Each model has its own sample defaults and turbo LoRA (`turbo_lora: auto` downloads it), so previews take 4 to 12
-steps (Qwen-Image 2.1, Ideogram 4, MiniMax H3 and P-H3-Image: 8; P-H3-Image needs no turbo LoRA). FLUX 3 Klein has no turbo LoRA: its previews take 50 steps
+steps (Krea 2, Qwen-Image 2.1, Ideogram 4, MiniMax H3 and P-H3-Image: 8; P-H3-Image needs no turbo LoRA). FLUX 3 Klein has no turbo LoRA: its previews take 50 steps
 unless you set the distilled Klein as the sampling model (16 steps). FLUX.2 Klein 9B previews take 4 steps with its turbo LoRA at
 strength 1; lower the strength if they come out as static, which its author reports above 0.5. Sample size is an aspect ratio plus a resolution in megapixels.
 
 ## Look and feel
 
-The WebUI has a dark and a light look; the sun / moon button at the top right switches. *Stop* saves the LoRA and
+The WebUI has a dark and a light look. The first time you open it in a browser it asks which one you want (*Choose
+your look*); the sun / moon button at the top right switches at any time. *Stop* saves the LoRA and
 ends the run, *Kill* ends it at once without a save.
 
 Next: [Models and memory](RulzTrainer-Models-and-memory) if the card is small, or [Character LoRAs](RulzTrainer-Character-LoRAs) if you are

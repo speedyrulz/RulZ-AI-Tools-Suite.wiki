@@ -1,7 +1,8 @@
 # Dataset tools
 
 The **Dataset** tab lists every dataset as a card with a few thumbnails. *Create dataset* makes a folder in `datasets/`
-on the machine running RulzTrainer; *Add a folder* lists one you already have. Open a dataset to:
+on the machine running RulzTrainer; *Add a folder* lists one you already have, and *Remove from list* (in the opened
+dataset) takes it off the list again without touching its files. Open a dataset to:
 
 - **Upload** images and `.txt` / `.json` captions from the computer your browser runs on to the machine running
   RulzTrainer (a plain copy when it is the same machine, and the way in on a rented GPU).

@@ -31,8 +31,8 @@ or any time with **Import old runs**.
    the raw probe scores the history keeps, so it works even after a new run has reused the job folder. Runs saved
    before v2.9.0 have those scores only while their job folder still holds the run (opening the tab or **Import old
    runs** adds them then).
-5. **Saved files** downloads a ticked run's LoRAs (one picked in a dropdown, or all of them as a zip) and its logs and
-   settings as a zip, while its job folder still holds that run. When a later run of the same job name has reused the
+5. **Saved files** downloads a ticked run's LoRAs (one picked in a dropdown, or all of them as a zip), its logs and
+   settings as a zip, and every probe or sample image as a zip, while its job folder still holds that run. When a later run of the same job name has reused the
    folder, the section says so instead.
 
 A run that is still training updates on the page by itself.
@@ -68,8 +68,10 @@ face lines apart and keeps the body (which rarely differs between runs) from swi
 before v2.9.0 need their raw probe scores for this; a note names any that stay on their own scale.
 
 **Comparing probe images.** Below the charts, *Probe images* shows the ticked runs' probes side by side: choose Face or
-Body and a probe step, and each run (or each racer of a race) shows its images from that step in one row, with their
-scores. Tick the box under any two images, from any run and any step, to open them side by side, large. A note warns
+Body and a probe step (the arrows step to the previous or next probe). The images are grouped by test picture (*Face
+probe 1*, *Face probe 2*...), with every ticked run (or each racer of a race) side by side in a square grid under each,
+scored face / body / combined; a run with no probe at that step shows its latest one before it. Tick the box in the
+corner of any two images, from any run and any step, to open them side by side, large. A note warns
 when the runs used different probe settings, since their probes are then not the same test. The images are kept with
 each run, so reusing a job name does not lose them; runs from before v2.4.0 get theirs with **Import old runs** while
 their job folder still holds that run.

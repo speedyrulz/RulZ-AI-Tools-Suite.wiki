@@ -17,7 +17,8 @@ the probes and the references:
 | **Body focus** | 1.5 / 3 | 30% / 70% | face + bust | both |
 | **Body only** | 1 / 3 | 0 / 100% | none | body only, no face prompt or references |
 
-The face/body curriculum is on for the three in the middle. Switching to Face only or Body only empties the references
+Face focus (marked *Recommended*), Face and body and Face only are always offered; **Body focus** and **Body only**
+show when the **Advanced** switch is on. The face/body curriculum is on for the three in the middle. Switching to Face only or Body only empties the references
 and prompt it does not use, and switching back restores yours. A loaded config opens on the focus its weights describe.
 Face only is also the quickest: each probe renders one picture instead of two.
 
@@ -62,7 +63,7 @@ from the neck to mid-thigh or lower (three-quarter and full-length shots; vary t
   memory. Tested on one character so far, so `appearance` stays the default.
 
 Raw, the two live on different scales, so the likeness scale is **normalized**: **0 = what a stranger scores** (the
-step-0 probe of the base model without your LoRA) and **100 = what a typical reference scores against the others**,
+step-0 probe of the base model without your LoRA, rendered on at least 4 seeds, *Step-0 seeds*) and **100 = what a typical reference scores against the others**,
 capped at 100. Everything the controller does, and everything the Monitor shows, uses that scale.
 
 **The face scale is stretched.** A face score saturates: a decent likeness already matches your references, so on the
@@ -300,6 +301,11 @@ race or a best checkpoint that won by a few points, measure that luck once per m
   onto the photo's DINOv2 body-window embedding (what the body probe scores). Only photos showing the neck to
   mid-thigh count.
 - Both are training-only (the LoRA file is the same). Neither showed a gain, on one seed of one small Krea 2 set.
+- **Direct identity loss** (*Identity loss weight*, `id_loss_weight`, 0 = off; in the Region-weighted loss section's
+  folded *Experimental: identity loss* panel, with **Advanced** on) decodes the face of the model's predicted picture on low-noise steps
+  and pulls it toward a face reference. It needs face references. Its *Backend* is ArcFace, the probes' own face
+  recognizer, so the face score can rise without a real gain, or FaceNet, which keeps the probe independent. At weight
+  0.2 it scored below a plain run, on one seed of one small Krea 2 set.
 - **LoKr** instead of a LoRA is Fizgig's best measured likeness setting (factor 8). The Wizard recommends OFT for a person on
   Krea 2 and a LoRA otherwise: in RulzTrainer's tests so far a LoRA reached likeness much sooner, though LoKr showed some positives.
   LoKr 8 tied a plain LoRA on one seed of one small Krea 2 set. A FIBO 2.0 LoKr loads only back into RulzTrainer.
