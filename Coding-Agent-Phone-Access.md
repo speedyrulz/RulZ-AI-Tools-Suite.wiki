@@ -27,4 +27,4 @@ Since RulZ Coding Agent for Android [0.4.0](https://github.com/speedyrulz/rulz-c
 - The app listens only on this computer's Tailscale address (port 7420), so only your own devices can reach it.
 - Each connection needs the pairing code. After 10 wrong codes, that device is locked out for 10 minutes.
 - **Make a new code** disconnects every phone using the old one.
-- The phone can do what this window does, except change phone access, the RulZ LLM Suite address and API key, or open dialogs, the browser or Explorer on the computer.
+- The phone can do what this window does, except change phone access, the RulZ LLM Suite address and API key, or open dialogs, the browser or Explorer on the computer. Before 0.18.2 the computer still accepted an address sent from the phone (the Android app never offered it), so update if you use phone access.
