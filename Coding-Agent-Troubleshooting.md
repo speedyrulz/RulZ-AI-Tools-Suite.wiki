@@ -30,6 +30,10 @@ Update RulZ LLM Suite to 0.3.5 or later, or change the settings on its Models pa
 
 Saving restarts the model, which would cut off its answer. Wait for the task to finish, or press **Stop**, then save.
 
+## "Failed to parse tool call arguments as JSON"
+
+The model's reply was cut off in the middle of a tool call, and the server rejected every request after that because the broken call was still in the conversation. Update to 0.18.1 or later, which sends such calls repaired. The stuck task then carries on: send another message or click **Redo**.
+
 ## The agent keeps repeating itself or stops early
 
 - Check the Memory meter. If it's nearly full, raise the context length.
