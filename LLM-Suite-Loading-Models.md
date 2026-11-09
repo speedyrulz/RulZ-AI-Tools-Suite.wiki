@@ -12,6 +12,7 @@ The same settings appear in **My Models** (as that model's saved defaults) and i
 | --- | --- |
 | **Context length** | How many tokens the model can see at once. The slider goes up to the model's trained maximum. **Auto (fit)** lets llama.cpp choose what fits in memory. Default: 8K. Longer contexts need more memory for the KV cache. |
 | **GPU offload** | **Auto** fits as many layers as possible into free VRAM; **All layers on GPU** forces everything onto the GPU; **Custom** sets an exact layer count. Layers that don't fit run on the CPU, which is slower. |
+| **MoE expert offload** | Shown for mixture-of-experts models (the model library lists them as "*n* of *m* experts active"). **All experts on CPU** keeps the expert weights in system RAM while attention and the shared weights stay on the GPU; **Experts of first N layers** does that for the first N layers only. A big MoE model runs much faster this way than with fewer GPU layers, because each token only uses a few experts. Set **GPU offload** to **All layers on GPU** so the freed VRAM is used. See [MoE expert offload](#moe-expert-offload). (0.14.0+) |
 | **GPUs** | **Split across all GPUs (by free memory)**, **Only GPU *n*** (to keep a model on one card), or **Custom split**, which gives each GPU a slider. See [Splitting a model across GPUs](#splitting-a-model-across-gpus). |
 | **Flash attention** | Auto, On or Off. Auto is right for almost everyone. |
 | **K cache / V cache** | The numeric type of the KV cache. `Q8_0` is the default for new models and roughly halves its memory with little quality loss (`F16` is full precision); the **Save VRAM (Q8_0)** and **Full precision (F16)** buttons set both at once; lower types save more at a cost. A quantized V cache needs flash attention. |
@@ -29,7 +30,8 @@ The same settings appear in **My Models** (as that model's saved defaults) and i
 | **Memory-map the model file (mmap)** | On by default; loads weights lazily from disk. |
 | **Keep model in RAM (mlock)** | Prevents Windows from paging the model out. |
 | **Chat template override** | Path to a Jinja chat template, for models whose built-in one is missing or wrong. |
-| **Extra llama-server arguments** | Anything else, appended last, such as `--override-tensor exps=CPU` to keep MoE experts on the CPU. |
+| **Tensor overrides** | Custom tensor placement for llama-server's `--override-tensor`: one `pattern=buffer` rule per line, such as `blk\.(3[0-9])\.ffn_.*_exps=CPU` to keep the experts of layers 30–39 on the CPU. (0.14.0+) |
+| **Extra llama-server arguments** | Anything else, appended last, such as `--no-warmup`. |
 
 RulZ always starts `llama-server` with `--jinja` (use the model's own chat template), `--reasoning-format deepseek` (so reasoning arrives separately from the answer), `--no-webui` and a localhost-only host.
 
@@ -53,7 +55,17 @@ Below the settings, an estimate shows what the load is expected to need: the **w
 
 Under the totals, each GPU the model would use gets its own line: its share of the model, the estimated VRAM it needs against the VRAM it has free, and a bar that turns red when that GPU would overflow. **Fits in VRAM** only appears when *every* GPU fits on its own, so a split that overloads a smaller card is flagged even if the cards have enough room in total.
 
+With [MoE expert offload](#moe-expert-offload) on, the experts kept in system RAM are left out of the GPU total and shown under **Weights**.
+
 The estimate errs on the high side and is a guide, not a guarantee; it never blocks a load. If other programs are using your GPUs, free VRAM is lower than the card's total, and the estimate accounts for that. When loading a model unloads the previous one, the memory that model is using on each GPU counts as free.
+
+## MoE expert offload
+
+Mixture-of-experts models (Qwen3 / Qwen3.5 MoE, Gemma 4 26B-A4B, gpt-oss and others) hold many "experts" per layer but use only a few for each token. The experts are most of the file (about 85–90% for the models tried), yet each one is read only now and then. **MoE expert offload** keeps them in system RAM and puts everything else on the GPU: llama-server's `--cpu-moe` for all experts, or `--n-cpu-moe N` for the experts of the first N layers.
+
+- Start with **All experts on CPU** and **GPU offload: All layers on GPU**. If VRAM is left over, switch to **Experts of first N layers** and lower N until the estimate says the model no longer fits, then go back up one or two.
+- The [memory estimate](#memory-estimate) reads each layer's expert size from the model file, takes it off the GPU total and shows "*x* GB experts in RAM" under **Weights**. If the experts don't fit in free RAM, it says **Likely out of memory**.
+- Older model-library entries are read again once after updating to 0.14.0, so the sizes are known.
 
 ## Splitting a model across GPUs
 

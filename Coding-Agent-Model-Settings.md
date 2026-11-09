@@ -47,6 +47,7 @@ These settings decide how RulZ LLM Suite loads the model. They're **saved in Rul
 | --- | --- |
 | **Context length** | How much the agent can keep in mind at once. Empty means as much as fits in memory. The hint shows the model's maximum. Bigger projects need more. |
 | **GPU layers** | How much of the model goes on the graphics card: **Auto**, **All**, or a number. |
+| **Expert offload (MoE)** | Shown only for mixture-of-experts models, with RulZ LLM Suite 0.14.0 or later. **All experts on CPU** keeps the model's expert weights in system RAM and the rest on the graphics card; **First N layers…** does that for the first N layers. A big MoE model runs much faster this way than with fewer GPU layers. Pair it with **GPU layers: All**. The memory estimate counts the experts as RAM. |
 | **Flash attention** | Faster and uses less memory on most GPUs. Auto, On or Off. |
 | **Memory cache type (K / V)** | `q8_0` roughly halves the cache's memory with little quality loss. A quantized V cache needs flash attention. |
 | **Speed up with a draft model** | Uses the model's draft sidecar (MTP) for speculative decoding, if it has one. The hint says so when the model has none. |
@@ -89,7 +90,7 @@ Changes wait until you press **Save** (or **Save and restart model** when the mo
 
 The line next to the button shows whether the model is loaded and with how much context. "Using RulZ LLM Suite defaults" means this model has no saved settings of its own yet.
 
-**Requirement:** load settings need **RulZ LLM Suite 0.3.5 or later**, and the GPU split, draft tuning and memory estimate need **0.3.7 or later**. With 0.3.5 or 0.3.6 those controls are hidden, and only the settings you change are sent. With an older version, this section says to update it. You can still change these settings on RulZ LLM Suite's Models page. (Technical details: [load-config endpoint](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/wiki/LLM-Suite-Local-API-Server#load-settings-from-other-apps).)
+**Requirement:** load settings need **RulZ LLM Suite 0.3.5 or later**, the GPU split, draft tuning and memory estimate need **0.3.7 or later**, and expert offload needs **0.14.0 or later**. With 0.3.5 or 0.3.6 those controls are hidden, and only the settings you change are sent. With an older version, this section says to update it. You can still change these settings on RulZ LLM Suite's Models page. (Technical details: [load-config endpoint](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/wiki/LLM-Suite-Local-API-Server#load-settings-from-other-apps).)
 
 ## From the phone
 
