@@ -31,4 +31,4 @@ Add `$env:RULZ_REAL_REA = '1'` to also run the REA check, which needs REA set up
 
 ## Releases
 
-Pushing a version tag such as `v0.7.0` builds the installer on GitHub Actions and attaches it to a GitHub Release.
+The app lives in `apps/rulz-coding-agent` of the suite repository. Pushing a tag named `coding-agent-v<version>` (for example `coding-agent-v0.18.1`) runs the suite's **Apps** workflow (`.github/workflows/apps.yml`): it type-checks, runs the unit tests, builds the installer and attaches it to a GitHub Release in the suite repository, which is where the launcher downloads it from. The tag's version must match `version` in `package.json`, or the release stops.

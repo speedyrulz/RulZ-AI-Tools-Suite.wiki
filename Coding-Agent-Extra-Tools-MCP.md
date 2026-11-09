@@ -12,7 +12,7 @@ Ask for them by name: "use REA to study the app in C:\Apps\Viewer".
 
 - Each model turn carries an `x-rulz-re-session: agent-<task id>` header. The task's title, project folder and request are sent once.
 - The agent's note-tidying summaries are not recorded.
-- Needs RulZ LLM Suite 0.13.0 or later; older versions ignore it. Leave it off for normal coding.
+- Needs RulZ LLM Suite 0.13.0 or later; older versions ignore it. The Suite also records them only while **Record sessions from other apps** is on in its Reverse Engineering settings (it is by default). Leave it off for normal coding.
 - The Suite's built-in **calc** tool and RE instructions are only in the Suite's own Reverse Engineering mode. To give the agent calc, add it to `mcp.json`.
 
 ## Reverse engineering tasks
@@ -25,7 +25,7 @@ Since 0.18.0, the **Reverse engineering** button in the top bar (and a card on a
 - **Practice**: the RE training kit's tasks, with how often each was tried and solved. Filter by family or by **Not solved yet**. **Start** has the Suite copy the task's program into a fresh work folder. When the agent finishes, its `ANSWER:` line is checked, and ✅ or ❌ (with the right answer) shows in the chat.
 - **Done**: every RE session the Suite knows, both its own chats and other apps' tasks, with kind, grade, source and tool rounds. Filter by grade.
 
-**Record for training** (on by default) records these tasks in the Suite even when **Record tasks for reverse-engineering training** is off, and practice tasks are graded there automatically. Analyse and clone tasks are graded by you on the Suite's page.
+**Record for training** (on by default) records these tasks in the Suite even when **Record tasks for reverse-engineering training** is off, and practice tasks are graded there automatically. Analyse and clone tasks are graded by you on the Suite's page. The top of the window shows how many sessions are solved and whether recording is on in RulZ LLM Suite (its **Record sessions from other apps** option, which both kinds of recording need); the refresh button reloads the lists.
 
 ## How tools are offered
 
@@ -38,5 +38,5 @@ Loaded tools may use 15% of the context. When they'd go over that, the oldest ar
 ## Approvals
 
 - A server's ordinary tools ask **once per task**, with an **Allow for this task** option.
-- Tools the server marks as **destructive** (running or instrumenting programs, installing to a phone, and so on) ask separately, every time.
+- Tools the server marks as **destructive** (running or instrumenting programs, installing to a phone, and so on) ask separately, one tool at a time. **Allow for this task** on one of them covers only that tool; **Allow** asks again next time.
 - **Hands-off** skips the question only for ordinary tools.

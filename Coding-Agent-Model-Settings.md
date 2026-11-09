@@ -6,7 +6,7 @@
 
 Click the **model name in the top bar** to open a menu of the models in RulZ LLM Suite. Models that are already loaded ("ready") are listed first and start right away. A model that isn't loaded is loaded by RulZ on the first request.
 
-You can't switch while a task is running, so a task never changes models halfway through. The same choice is also in **Settings → AI model**.
+The menu's models are greyed out while a task is running, and a task always finishes with the model it started with. The same choice is also in **Settings → AI model**; a model picked there during a task is used from the next task.
 
 **Model settings…** at the bottom of the menu opens Settings. Under the model picker, click **Model settings** to expand it. It has two parts.
 

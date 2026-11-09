@@ -6,7 +6,9 @@ With [RulZ Coding Agent for Android](https://github.com/speedyrulz/rulz-coding-a
 
 1. Install [Tailscale](https://tailscale.com) on the computer and the phone, signed in to the same account.
 2. In **Settings → Phone access**, turn on **Let my phone connect**. The first time, Windows may ask whether RulZ Coding Agent may use your networks. Allow it, or the phone can't connect.
-3. Scan the QR code with the phone's camera. Or, in the app, tap **Add computer** and type the address, port and pairing code.
+3. Scan the QR code with the phone's camera. Or, in the app, tap **Add computer** and type the address, port and pairing code shown next to the QR code (the eye button shows the code).
+
+If Tailscale isn't connected on the computer, Settings says so instead of showing the QR code, and keeps checking until it is.
 
 Settings lists the phones connected now. This window follows what the phone opens, closes or undoes.
 

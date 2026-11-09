@@ -2,6 +2,15 @@
 
 A **project** is a folder on your computer. Each request you send is a **task**: the agent works on it step by step until it's done, needs your answer, or you stop it.
 
+## Your projects
+
+The start screen has two parts:
+
+- **New project**: type a name and click **Create**. The folder goes in your projects folder (see [Getting Started](Coding-Agent-Getting-Started#3-the-first-run-wizard)), or click **Choose folder** to put it somewhere else. A folder of that name that already has files in it isn't reused: pick another name, or open it as an existing folder.
+- **Your projects**: the projects you opened recently. Click one to open it. **Open existing folder** works on any folder, such as an app you already have. The **×** next to a project only removes it from the list; its folder is kept.
+
+The arrow at the top left of a project goes back to this screen (not while a task is running).
+
 ## The workspace
 
 ![Workspace](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/apps/rulz-coding-agent/docs/screenshots/conversation-light.png)
@@ -9,6 +18,7 @@ A **project** is a folder on your computer. Each request you send is a **task**:
 | Area | What it shows |
 | --- | --- |
 | **Conversation** (left) | What you asked and what the agent says, in plain words. |
+| **Task** (top right) | Which task the Steps and Files changed show: the latest one, or pick an earlier one from the list. |
 | **Steps** (right) | Each action, such as "Installing the pieces your app needs", with a status icon. Click a step to see the exact command and its output. |
 | **Files changed** | Every file the task created, changed or deleted. Click one to see the changes. |
 | **Memory** (under the message box) | How full the model's context is, for example "23% of 100K", using the exact token counts RulZ reports. |
@@ -69,8 +79,8 @@ Deleting asks for confirmation and can't be undone.
 
 ## Undo and History
 
-- **Undo last task** puts the project back exactly as it was before the last task. Press it again to go further back.
-- **History** lists every task in the project, newest first, with when it ran and how many files it changed. **Go back to before this** on any task puts the project back to how it was then. It undoes that task and every later one in a single step, after a confirmation that lists them.
+- **Undo last task** puts the project back exactly as it was before the last task, after you confirm. Press it again to go further back. If **Run my app** is running, it is stopped first.
+- **History** lists the project's tasks (the latest 60), newest first, with when it ran, how many files it changed, and whether it was stopped, didn't finish or was undone. Click a task to see its steps and changed files. **Go back to before this** on any task puts the project back to how it was then. It undoes that task and every later one in a single step, after a confirmation that lists them.
 
 The agent is told what was undone at the start of its next task.
 
@@ -87,6 +97,8 @@ The agent pauses and asks whether to keep going, try another way, or stop when i
 - makes the same call three times in a row,
 - fails five times in a row, or
 - reaches the step limit (40 by default; change it in **Settings → Show details → Most steps per task**).
+
+Choose **Keep going**, **Try another way** (you can type what to try instead) or **Stop**. At the step limit the choice is only **Keep going**, which allows the same number of steps again, or **Stop**.
 
 ## Long conversations
 

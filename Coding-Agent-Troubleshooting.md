@@ -1,10 +1,10 @@
 # Troubleshooting
 
-## "Looking for RulZ LLM Suite…" never finishes
+## "I can't find RulZ LLM Suite"
 
-- Open RulZ LLM Suite, go to the **Developer** page and click **Start server**.
+- Open RulZ LLM Suite, go to the **Developer** page and click **Start server**. Then click **Try again**.
 - If LM Studio is running, it holds port 1234. Set RulZ to **1235** and start the server again. The Coding Agent checks both ports.
-- If RulZ runs on another port or computer, enter its address in **Settings → Show details → RulZ LLM Suite address**.
+- If RulZ runs on another port or computer, click **Use a different address** (or open **Settings → Show details**) and enter its address in **RulZ LLM Suite address**.
 
 ## It found LM Studio instead
 
@@ -32,7 +32,7 @@ Saving restarts the model, which would cut off its answer. Wait for the task to 
 
 ## "Failed to parse tool call arguments as JSON"
 
-The model's reply was cut off in the middle of a tool call, and the server rejected every request after that because the broken call was still in the conversation. Update to 0.18.1 or later, which sends such calls repaired. The stuck task then carries on: send another message or click **Redo**.
+The model's reply was cut off in the middle of a tool call, and the server rejected every request after that because the broken call was still in the conversation. Update to 0.18.1 or later, which sends such calls repaired. The stuck task then carries on: send another message, or use **Run again** on your latest request ([Working with messages](Coding-Agent-Projects-and-Tasks#working-with-messages)).
 
 ## The agent keeps repeating itself or stops early
 
@@ -57,8 +57,15 @@ The model's chat template must support thinking. Coder models such as Qwen3-Code
 
 ## My settings went back to the defaults
 
-The settings file couldn't be read (it was cut short or damaged). Since 0.15.0 it is kept as `settings.json.corrupt-<time>` in `%APPDATA%RulZ Coding Agent` instead of being overwritten, so you can copy your instructions or API key back out of it. Project history files are kept the same way.
+The settings file couldn't be read (it was cut short or damaged). Since 0.15.0 it is kept as `settings.json.corrupt-<time>` in `%APPDATA%\RulZ Coding Agent` instead of being overwritten, so you can copy your instructions or API key back out of it. Project history files are kept the same way.
 
 ## The phone can't connect
 
 See [Phone Access](Coding-Agent-Phone-Access). Make sure Tailscale is connected on both devices and that Windows was allowed to let the app use your networks.
+
+- If **Settings → Phone access** says *Tailscale isn't connected on this computer*, start Tailscale and sign in. The app checks again every 15 seconds, so you don't need to switch phone access off and on.
+- After 10 wrong pairing codes, that device is locked out for 10 minutes. Check the code (the eye button in Settings shows it), wait, and try again.
+
+## "This needs RulZ LLM Suite 0.15.0 or later"
+
+The **Reverse engineering** window gets its tasks and sessions from RulZ LLM Suite. Update RulZ LLM Suite to 0.15.0 or later, then click the refresh button in the window.

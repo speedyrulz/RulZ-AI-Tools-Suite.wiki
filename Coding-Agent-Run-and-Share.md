@@ -5,15 +5,17 @@
 ![Run my app panel](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/apps/rulz-coding-agent/docs/screenshots/run-my-app.png)
 
 **Run my app** starts the project and shows its output in a panel:
-- Node projects run `npm start` or `npm run dev`.
-- Python projects run `main.py`.
-- Websites open `index.html`.
+- Node projects run `npm start` or `npm run dev` (with `npm install` first if the packages aren't installed yet).
+- Python projects run `main.py` (or `app.py`, `gui.py` or `run.py`), with the project's `.venv` if it has one.
+- Websites open `index.html` in your web browser.
 
-Web servers get an **Open in browser** button. If the app can't tell how to run the project, it asks the agent and remembers the answer.
+Web servers get an **Open in browser** button. **Stop my app** in the top bar (or **Stop app** in the panel) closes it.
+
+If the app can't tell how to run the project, the panel says so and offers **Ask the AI to work it out**, which has the agent find the command and remembers it, or **I know the command**, where you type a PowerShell command and click **Save and run**. **Show details** in the panel shows the command in use, and **Reset how to run** forgets a saved one.
 
 ## Fix this
 
-When the running app crashes or prints an error, **Fix this** stops it and hands the error to the agent to find and fix.
+When the running app stops with an error, or prints one while it runs, **Fix this** appears in the panel. It stops the app and hands the error to the agent to find and fix. It's greyed out while a task is running.
 
 ## Share my app
 
@@ -25,4 +27,4 @@ When the running app crashes or prints an error, **Fix this** stops it and hands
 | Python app | a single `.exe` (PyInstaller, one file) |
 | Website | a `.zip` |
 
-When it's done, the conversation names the file and shows a **Show in folder** button. Packaging runs commands, so it asks first at your approval level, as usual.
+Click **Package it** to confirm. A running app is stopped first. The file goes in the project's `dist` folder, and the first time the agent may need to download packaging tools. When it's done, the conversation names the file and shows a **Show in folder** button. Packaging runs commands, so it asks first at your approval level, as usual.
