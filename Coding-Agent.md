@@ -18,6 +18,8 @@ Everything runs on your computer. [RulZ LLM Suite](https://github.com/speedyrulz
 
 | Version | Highlights |
 | --- | --- |
+| Android 0.5.0 | [RulZ Coding Agent for Android](Coding-Agent-Phone-Access#on-the-phone) gets **Reverse engineering** in the ⋮ menu: start analyse, clone and practice tasks on the computer, and see every RE session with its grade. Needs this app's 0.18.0 and RulZ LLM Suite 0.15.0. |
+| **0.18.0** | New **[Reverse engineering](Coding-Agent-Extra-Tools-MCP#reverse-engineering-tasks)** button: analyse or clone a program, start the RE training kit's practice tasks (checked automatically when the agent finishes), and see every RE session RulZ LLM Suite knows with its grade. A new project's first screen shows a summary card too. Needs RulZ LLM Suite 0.15.0. |
 | Android 0.4.0 | [RulZ Coding Agent for Android](Coding-Agent-Phone-Access#on-the-phone) shows the thinking box, the Drafts readout and the thinking-budget warning, and has **Keep thinking open after the answer**. Needs this app's 0.10.0 (0.11.0 for keeping thinking open) on the computer. |
 | **0.17.0** | [Expert offload (MoE)](Coding-Agent-Model-Settings#how-it-loads) under **How it loads**: keep a mixture-of-experts model's experts in system RAM and the rest on the graphics card. Needs RulZ LLM Suite 0.14.0. |
 | **0.16.0** | New **Settings → [Record tasks for reverse-engineering training](Coding-Agent-Extra-Tools-MCP#recording-tasks-for-reverse-engineering-training)** (off by default): RulZ LLM Suite 0.13.0 records each task as a reverse-engineering session, to grade and export for fine-tuning. |

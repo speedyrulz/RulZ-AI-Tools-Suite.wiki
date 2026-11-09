@@ -15,6 +15,18 @@ Ask for them by name: "use REA to study the app in C:\Apps\Viewer".
 - Needs RulZ LLM Suite 0.13.0 or later; older versions ignore it. Leave it off for normal coding.
 - The Suite's built-in **calc** tool and RE instructions are only in the Suite's own Reverse Engineering mode. To give the agent calc, add it to `mcp.json`.
 
+## Reverse engineering tasks
+
+Since 0.18.0, the **Reverse engineering** button in the top bar (and a card on a new project's first screen) starts the same tasks as RulZ LLM Suite's [Reverse Engineering](LLM-Suite-Reverse-Engineering) page, run by the agent in the open project. It needs RulZ LLM Suite 0.15.0 and the REA tools set up there.
+
+- **Start a task**:
+  - **Analyse** a program or folder (**File…** or **Folder…**) with the Suite's question templates, such as Overview, License check or Network, or your own question.
+  - **Clone** it: specific pieces (with the Suite's presets) or the whole program, as new code in the language you pick. The code is written into the project, with a `NOTES.md` and a `README.md`.
+- **Practice**: the RE training kit's tasks, with how often each was tried and solved. Filter by family or by **Not solved yet**. **Start** has the Suite copy the task's program into a fresh work folder. When the agent finishes, its `ANSWER:` line is checked, and ✅ or ❌ (with the right answer) shows in the chat.
+- **Done**: every RE session the Suite knows, both its own chats and other apps' tasks, with kind, grade, source and tool rounds. Filter by grade.
+
+**Record for training** (on by default) records these tasks in the Suite even when **Record tasks for reverse-engineering training** is off, and practice tasks are graded there automatically. Analyse and clone tasks are graded by you on the Suite's page.
+
 ## How tools are offered
 
 Some servers have hundreds of tools (REA alone has 207, about 240K tokens of descriptions), so none are sent up front. Instead, the model gets two tools:

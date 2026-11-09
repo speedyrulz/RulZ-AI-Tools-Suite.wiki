@@ -17,6 +17,7 @@ Since RulZ Coding Agent for Android [0.4.0](https://github.com/speedyrulz/rulz-c
 - **Thinking**: the model's thoughts show live in a **Thinking…** box above its reply, as [on the computer](Coding-Agent-Projects-and-Tasks#thinking), and fold away into **Thought process** when it answers. Tap to open or close. When thinking is off or its budget is 0, the status says "Working… (thinking is off in Model settings)". Needs RulZ Coding Agent 0.10.0 on the computer.
 - **Keep thinking open after the answer** (phone **Settings**): the same setting as on the computer, so changing it on either side changes both. Needs RulZ Coding Agent 0.11.0.
 - **Model settings** warns that a thinking budget of 0 skips thinking, so no thoughts will show.
+- **Reverse engineering** (since [0.5.0](https://github.com/speedyrulz/rulz-coding-agent-android/releases/tag/v0.5.0)), in the **⋮** menu and on a card on a new project's first screen: the same **Start**, **Practice** and **Done** tabs as [on the computer](Coding-Agent-Extra-Tools-MCP#reverse-engineering-tasks). Type the target's path or browse the computer's folders. Needs RulZ Coding Agent 0.18.0 and RulZ LLM Suite 0.15.0.
 - **Drafts** on the **Steps** tab: when a task used a draft model (MTP), the share of drafted tokens the model accepted and about how much time that saved, as in the [Drafts](Coding-Agent-Projects-and-Tasks#drafts) readout. Tap it for the counts. Needs RulZ Coding Agent 0.10.0.
 
 ## Security

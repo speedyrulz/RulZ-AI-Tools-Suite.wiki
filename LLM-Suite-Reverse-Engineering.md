@@ -33,6 +33,29 @@ The session opens as an ordinary chat with these settings:
 
 Read-only analysis tools run **without asking**: decompiling, listing, searching, cross-references and annotations, plus calc and the built-in file tools. Anything that **runs the target**, attaches a debugger (Frida, GDB, rizin debug), talks to a device (adb) or sends raw rizin/Cutter commands **still asks**. You can turn off auto-approval in the page's **Options**.
 
+## Cloning a program
+
+Switch the **New session** card from **Analyse** to **Clone** to have the model rebuild a program as new source code instead of explaining it.
+
+1. Pick the **target** as above.
+2. Under **What to clone**, choose:
+   - **Specific pieces**: click a preset (File format, Network protocol, Algorithm, License logic, Config & CLI, One function) and edit its text, or describe the pieces yourself.
+   - **The whole program**: optionally add notes, such as "command-line only, no auto-updater".
+3. Pick a **Language**, or leave it on **Same as the original**.
+4. Pick an **Output folder**. It can't be the target's own folder.
+5. Click **Start cloning**.
+
+The session is titled *Clone: <name>*. The model studies the target first, using REA's reconstruction checklist, then writes readable new code rather than decompiler output. In the output folder it keeps a `NOTES.md` of what it found and what's left, so it can carry on after older messages are cut, and writes a `README.md` on how to build the clone and what is and isn't reproduced. It ends with a summary instead of an `ANSWER:` line.
+
+Two built-in tools exist only in clone sessions:
+
+- **write_file** writes only inside the output folder. It refuses paths outside it, links that lead elsewhere, and the target itself.
+- **read_file** reads text files in the output folder and the target's folder.
+
+Clone sessions can run up to 400 tool rounds (**Most tool rounds in a clone session** in the page's **Options**). The RE strip shows **Clone → folder**, which opens the output folder. Exported samples are tagged `clone-pieces` or `clone-full`.
+
+The model can't compile or run what it writes, so check the result yourself. Specific pieces come out far better than whole programs on a local model. Only clone software you have the right to.
+
 ## The RE strip
 
 An RE chat shows a strip under its title with:
@@ -70,6 +93,12 @@ For your own tools, this works through the [API server](LLM-Suite-Local-API-Serv
 
 - Send `x-rulz-re-session: <id>` (letters, digits, `_` and `-`, up to 56) with a `/v1/chat/completions` request to record it and its reply as part of that session.
 - `POST /v1/re/sessions/{id}` with `client`, `title`, `target` and `goal` describes the session. With `outcome` (`unrated`, `solved`, `partial` or `failed`) it grades it. `GET` reads it back, and `recording` in the reply says whether recording is on.
+
+- `POST /v1/re/sessions/{id}` also takes `kind` (`analyse`, `practice`, `clone-pieces` or `clone-full`) and `practice` (`taskId`, `family`, `tier`, and once graded `answer` and `expected`).
+- `GET /v1/re/overview` lists every RE session (chats here and other apps' sessions, newest first, with kind, grade and tool rounds), the practice tasks with how often each was tried and solved (never their answers), and the question, clone-piece and language templates.
+- `POST /v1/re/practice/{task}/prepare` copies a practice task's program into a fresh work folder and returns its path and prompt. `POST /v1/re/practice/{task}/grade` with `target` and `text` checks the reply's `ANSWER:` line and returns `answer`, `passed` and `expected`.
+
+RulZ Coding Agent 0.18.0 and its phone app use these for their [Reverse engineering](Coding-Agent-Extra-Tools-MCP#reverse-engineering-tasks) panel.
 
 The data goes in `re-data\api-<id>\`, and exported samples carry `meta.source` with the app's name.
 
