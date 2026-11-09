@@ -71,6 +71,6 @@ For your own tools, this works through the [API server](LLM-Suite-Local-API-Serv
 - Send `x-rulz-re-session: <id>` (letters, digits, `_` and `-`, up to 56) with a `/v1/chat/completions` request to record it and its reply as part of that session.
 - `POST /v1/re/sessions/{id}` with `client`, `title`, `target` and `goal` describes the session. With `outcome` (`unrated`, `solved`, `partial` or `failed`) it grades it. `GET` reads it back, and `recording` in the reply says whether recording is on.
 
-The data goes in `re-datapi-<id>\`, and exported samples carry `meta.source` with the app's name.
+The data goes in `re-data\api-<id>\`, and exported samples carry `meta.source` with the app's name.
 
 > **Mixing with the kit's data:** the app names tools `rea__open_binary` and `calc__calc`, while samples recorded through Claude Code use `mcp__rea__open_binary`. Training on both teaches the model two naming conventions.
