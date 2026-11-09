@@ -9,8 +9,9 @@ missing.
 | --- | --- |
 | *Installing PyTorch failed - see the messages above* | Read the last lines of the messages in the window. The usual causes are listed below this table. |
 | *Download failed: …* | The model download was interrupted or blocked. Check your internet connection and click **Try again**; the download starts over (it's 288 MB). |
-| *The downloaded file didn't match the expected model (size/checksum)* | The download was damaged on the way. Click **Try again**. |
-| *PyTorch can't be added to the packaged app* | Only for a packaged `.exe` copy of the app: the AI mode needs the app installed from source (the launcher does this). |
+| *Download failed: fbcnn_color.pth didn't match the expected file (size/checksum)* | The download was damaged on the way. Click **Try again**. |
+| *PyTorch installed but can't be loaded* | Close the app, start it again and pick **Best quality (AI)** again. |
+| *These packages can't be added to the packaged app* | Only for a packaged `.exe` copy of the app: the AI mode needs the app installed from source (the launcher does this). |
 
 Common reasons PyTorch won't install:
 
@@ -59,8 +60,10 @@ The app doesn't keep retrying the same settings after an error; move a slider or
 ## A card says "Can't read this file", or *Couldn't open: …*
 
 The file is damaged or empty (the message then says *the file is empty*, often from a download or copy that
-didn't finish), isn't really the picture type its name says, or is in a format the app doesn't read (for
-example HEIC, AVIF, GIF or RAW camera files). Convert it to JPG, PNG or TIFF first. See
+didn't finish), or isn't really the picture type its name says (for example a HEIC photo renamed to `.jpg`).
+
+Files in formats the app doesn't read (for example HEIC, AVIF, GIF or RAW camera files) aren't added to the list
+at all. Convert them to JPG, PNG or TIFF first. See
 [File formats](Image-Preparer-Comparing-and-Saving#file-formats).
 
 ## "No new images in what you dropped"
@@ -75,8 +78,9 @@ ones that did save).
 
 ## The thumbnails don't change when I move the JPEG or Detail slider
 
-That's on purpose: thumbnails only show color noise removal. Open a picture to see the other two. See
-[Thumbnails only show color noise](Image-Preparer-Comparing-and-Saving#thumbnails-only-show-color-noise).
+That's on purpose: thumbnails only show color noise removal (and painted shadow areas). Open a picture to see the
+other two. See
+[Thumbnails only show color noise and shadows](Image-Preparer-Comparing-and-Saving#thumbnails-only-show-color-noise-and-shadows).
 
 ## Running from source: "Python 3.10 or newer is required"
 
@@ -92,7 +96,7 @@ That's on purpose: thumbnails only show color noise removal. Open a picture to s
 | **"Nothing found for …"** | Try simpler or different words (`face` instead of `the woman's face`), or lower **Confidence**. Pictures where nothing is found are skipped when cropping. |
 | **It finds the wrong thing too** | Raise **Confidence**, use more specific words, or pick **Best match only**. |
 | **The crop is too tight or too loose** | Change **Padding** or **Measured against**; lower **Mask threshold** to make the found area bigger. |
-| **The first Preview takes a long time** | Normal: the AI takes up to half a minute to load each time you start the app. If every Preview is slow, it's running on the processor instead of the graphics card; see [Best quality (AI) is very slow](#best-quality-ai-is-very-slow), which has the same causes. |
+| **The first Preview takes a long time** | Normal: the AI takes up to half a minute to load each time you open Auto crop (it's unloaded when you close it, to free graphics memory). If every Preview is slow, it's running on the processor instead of the graphics card; see [Best quality (AI) is very slow](#best-quality-ai-is-very-slow), which has the same causes. |
 | *Couldn't check this picture: …* mentioning *CUDA out of memory* | The graphics card is full. Close games, other AI apps and loaded models, then click **Preview** again. Auto crop needs about 2 GB. |
 
 To install the Auto crop parts yourself, open a command prompt in the app's folder and run these two commands, in

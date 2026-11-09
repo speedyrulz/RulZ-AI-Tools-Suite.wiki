@@ -31,7 +31,7 @@ your own graphics card and keeps only the ones that match. Nothing is uploaded a
 ## Requirements
 
 - Windows 10 or 11
-- An **NVIDIA graphics card with about 16 GB of memory** (the model uses about 13 GB)
+- An **NVIDIA graphics card with at least about 12 GB of memory** (the model uses about 11.5 GB)
 - About **11 GB of free disk space** (the model alone is 9.7 GB)
 - Python 3.11 or newer: the launcher installs it for you if it's missing
 

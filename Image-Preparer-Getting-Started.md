@@ -54,8 +54,9 @@ To install the AI parts by hand too, instead of from inside the app, also run
 
 1. Click **Add images** and pick some pictures, or **drag pictures or whole folders** onto the window. Folders are
    searched all the way down, including subfolders.
-2. Move the three sliders at the top. The thumbnails update as you go (they only show color noise removal; see
-   [why](Image-Preparer-Comparing-and-Saving#thumbnails-only-show-color-noise)).
+2. Move the three sliders at the top. The thumbnails update as you go (they only show color noise removal and
+   painted shadow areas; see
+   [why](Image-Preparer-Comparing-and-Saving#thumbnails-only-show-color-noise-and-shadows)).
 3. Click a picture to see it full size, before and after.
 4. Click **Save all…** and pick a folder.
 

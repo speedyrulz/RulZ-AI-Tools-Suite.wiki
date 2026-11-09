@@ -11,8 +11,9 @@ The app has no settings page. It simply remembers what you last used.
 | **Side by side** or **Slider** view | Yes |
 | The last folder you added pictures from, and the last folder you saved to | Yes |
 | Everything on the Auto crop screen (the words, settings, clean-up tick box and last folder) | Yes |
+| The shadow **Brush** size and the **Show areas** tick box | Yes |
 | The list of pictures | No: it starts empty each time |
-| Per-picture (**Custom**) values | No: they last until you close the app |
+| Per-picture (**Custom**) values, painted shadow areas and their **Shadow lift** / **Edge blend** | No: they last until you close the app |
 
 These are stored in the Windows registry, under `HKEY_CURRENT_USER\Software\RulZ\RulZ Image Preparer`. To go back
 to the default sliders, close the app and delete that key (for example with Registry Editor).

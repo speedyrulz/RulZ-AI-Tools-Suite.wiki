@@ -25,12 +25,15 @@ first** is ticked.
 | --- | --- |
 | **Paint** (`B`) | Left-drag to mark a shadow. Right-drag still moves the picture, and the mouse wheel still zooms. |
 | **Erase** (`E`) | Left-drag to rub out part of what you painted. |
-| **Brush** (`[` / `]`) | The brush size. It's remembered between sessions. |
-| **Show areas** | Keeps the red tint visible when you're not painting. |
+| **Brush** (`[` / `]`) | The brush size (1–100, default 40; each key press changes it by 5). It's remembered between sessions. |
+| **Show areas** | Keeps the red tint visible when you're not painting. It's remembered between sessions. |
 | **Undo** (`Ctrl+Z`) | Takes back the last stroke. |
 | **Clear** | Removes everything painted on this picture. |
 | **Shadow lift** (0–100, default 70) | How far the shadow is brightened. 100 matches the light around it; lower leaves some of the shadow, which often looks more natural. |
 | **Edge blend** (0–100, default 40) | How softly the brightened area fades into the rest of the picture. Raise it if you see an edge. |
+
+**Shadow lift** and **Edge blend** belong to the picture you're on, like the painted areas: every picture starts
+at 70 and 40. Setting **Shadow lift** to 0 turns the brightening off without losing what you painted.
 
 A picture with painted shadows shows **Shadows** on its card in the grid, and its thumbnail shows the change.
 

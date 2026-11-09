@@ -12,16 +12,17 @@ picture. Editing it is how you make a search stricter or looser:
 adult and lists children and teenagers under EXCLUDE, unless your description itself names a child.
 
 **Tag name** is a short name for the search, made from your description. It's used in the name of the results folder.
+If you change it, use only lowercase letters, digits and underscores (up to 64), such as `red_hair_women`.
 
 ## Settings
 
 | Setting | What it does | Default |
 | --- | --- | --- |
-| Save if confidence ≥ | Only matches the model is at least this sure of are saved (0 to 1). For small details such as hands or eyes, **0.8** works better | 0.7 |
+| Save if confidence ≥ | Only matches the model is at least this sure of are saved (0 to 1). For small details such as hands or eyes, **0.8** works better; **Generate checklist** sets 0.8 for you when your description mentions one | 0.7 |
 | Max pages | Website only: how many pages to visit at most | 10 |
 | Max link depth | Website only: how many clicks away from the first page it may go (0 = just that page) | 3 |
-| Max images | Stop after checking this many pictures | 300 |
-| Delay between pages (s) | Website only: a pause between pages, to be polite to the site | 1 |
+| Max images | Stop after finding this many pictures | 300 |
+| Delay between pages (s) | Website only: a pause between pages, to be polite to the site. With **Respect robots.txt** on, a longer wait the site asks for (up to 10 s) is used instead | 1 |
 | Min size (megapixels, 0 = any) | Skip pictures smaller than this. 1 megapixel is about 1000 × 1000 pixels | 0 |
 | Get full-size originals | Website only: see below | On |
 | Stay in this folder | Website only: only visit pages in the start address's folder and below. See below | Off |
@@ -29,6 +30,9 @@ adult and lists children and teenagers under EXCLUDE, unless your description it
 
 Tiny pictures (under 96 pixels on their short side, such as icons and buttons) are always skipped. Pictures in
 the newer AVIF format, which many sites now use, are kept like JPEG, PNG and WebP ones.
+
+Folder searches look at JPEG, PNG, GIF, WebP, BMP and AVIF files. TIFF and SVG files are left out, and HEIC photos
+are listed under **Problems** as an unsupported type. The app's own `output` folder is never scanned.
 
 ## Full-size originals
 

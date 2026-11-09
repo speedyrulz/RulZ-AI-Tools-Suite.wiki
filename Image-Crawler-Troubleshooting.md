@@ -5,6 +5,13 @@
 The AI model isn't loaded. Close the app's console window and launch it again from the launcher. If it happens
 again, read the console window and the log files (below).
 
+If the model stops during a search, the page says **The model stopped** and the search pauses; nothing it saved is
+lost. If the model doesn't come back so that **Resume** works, close the console window and launch again. The search
+then shows as **Interrupted** under Past searches with its matches kept.
+
+**Can't reach the app server** means the app itself has stopped, usually because its console window was closed.
+Launch it again.
+
 ## The console window shows red text
 
 Read the red lines. The common ones:
@@ -42,7 +49,9 @@ They're about single pictures or pages; the search carries on.
 | Message | Meaning |
 | --- | --- |
 | *image too large to check* | Over about 179 megapixels (huge maps and scans): too big to open safely, so it's skipped |
-| *unsupported image type* | An SVG drawing, an icon, or not a picture at all |
+| *image too large* | The file is over 40 MB, so it's skipped |
+| *unsupported image type* | An SVG drawing, an icon, a HEIC or TIFF file, or not a picture at all |
+| *blocked by robots.txt* | With **Respect robots.txt** on, the site asks robots not to visit that page, so it's skipped |
 | *fetch failed: HTTP 404* (or another number) | The site wouldn't give that picture; if the page showed a smaller copy, the app tried that too |
 | *… asked us to slow down; waiting …* | The site said "too many requests": downloads from it pause for as long as it asked, then carry on |
 | *… asked us to slow down; using the page's copies …* | The site refused a full-size original, so the app saves the page's own copies for a while |
@@ -50,7 +59,7 @@ They're about single pictures or pages; the search carries on.
 
 ## It's slow
 
-About 1 to 2 seconds per picture is normal. A second NVIDIA card with about 16 GB doubles the speed. **Min size**
+About 1 to 2 seconds per picture is normal. A second NVIDIA card with at least about 12 GB doubles the speed. **Min size**
 skips small pictures before they reach the model.
 
 ## Log files

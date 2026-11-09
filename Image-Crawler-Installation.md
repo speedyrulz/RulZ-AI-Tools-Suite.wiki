@@ -34,6 +34,7 @@ Everything lives in the app's folder (by default `%LOCALAPPDATA%\Programs\RulZ A
 | --- | --- |
 | `output\` | The pictures each search saved, one folder per search |
 | `image_detection\LLM\` | The AI model (9.7 GB) |
+| `image_detection\data\` | The model's remembered answers, which make pictures it checked before instant |
 | `llama.cpp\` | The program that runs the model |
 | `.venv\` | The app's own Python environment |
 | `logs\` | Log files, useful when something goes wrong |

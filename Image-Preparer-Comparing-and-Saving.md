@@ -6,8 +6,8 @@
 - **Drag** pictures or whole folders onto the window. Folders are searched all the way down, including subfolders.
 - A picture that's already in the list isn't added twice.
 - To remove pictures from the list, select them (hold **Ctrl** or **Shift** to select several) and press
-  **Delete**, or right-click and choose **Remove from list**. **Clear** empties the whole list. Neither touches the
-  files on your disk.
+  **Delete**, or right-click and choose **Remove from list**. **Clear** empties the whole list (it asks first).
+  Neither touches the files on your disk.
 
 ## Thumbnails only show color noise and shadows
 
@@ -24,7 +24,7 @@ Click a picture to open it full size. The original and the cleaned version appea
 
 | Do this | To |
 | --- | --- |
-| **Side by side** / **Slider** buttons, or press **V** | Switch between two panes and one picture with a divider you drag |
+| **Side by side** / **Slider** buttons, or press **V** | Switch between two panes and one picture with a divider you drag (double-click the divider to put it back in the middle) |
 | Scroll the mouse wheel | Zoom in and out |
 | Drag the picture | Move around when zoomed in |
 | Double-click the picture, or **Fit** / **100%** | Switch between the whole picture and actual pixels |
@@ -33,7 +33,8 @@ Click a picture to open it full size. The original and the cleaned version appea
 | **B** / **E**, **[** / **]**, **Ctrl+Z** | Paint or erase [shadow areas](Image-Preparer-Shadow-Areas), change the brush size, undo a stroke |
 
 Both sides zoom and move together. Judge noise and JPEG damage at **100%**: that's the only zoom where you see the
-real pixels. The app remembers whether you last used **Side by side** or **Slider**.
+real pixels. The app remembers whether you last used **Side by side** or **Slider**. While the cleaned version is
+being worked out, its label says **Processing…** instead of **Processed**.
 
 ![Slider view](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/catalog/image-preparer/screenshots/03-slider.png)
 
@@ -75,4 +76,5 @@ black-and-white. Photos the camera marked as turned sideways are shown and saved
 Transparent areas are left exactly as they were; only the visible picture is cleaned.
 
 Camera information stored inside the file (EXIF: camera model, date taken, location and so on) is **not** copied
-to the saved pictures. For training data that's usually what you want.
+to the pictures the app cleans or crops. For training data that's usually what you want. Pictures with *No
+changes* are copied exactly as they are, so theirs stays.

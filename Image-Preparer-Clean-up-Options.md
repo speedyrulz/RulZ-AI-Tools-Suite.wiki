@@ -5,7 +5,8 @@ type a value and press **Enter** (**Esc** throws away what you typed). Hover ove
 reminder of what it does.
 
 The app always applies them in this order: JPEG artifact removal first, then color noise removal, then detail
-recovery.
+recovery. [Painted shadow areas](Image-Preparer-Shadow-Areas) are brightened just after the JPEG step, so the
+other two also clean what the brightening brings out.
 
 ## Color noise removal
 
