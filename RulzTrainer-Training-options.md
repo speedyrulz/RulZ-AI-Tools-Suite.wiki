@@ -193,8 +193,15 @@ The captures only watch: no gradients, the model's random state is put back afte
 for samples, and compiled blocks run uncompiled while capturing. If a capture fails, the maps switch off for the rest
 of the run and training carries on. Maps are off in a configuration race.
 
-Not run in a real training yet: how long a capture takes, how much VRAM it needs, and the trigger-word map on FIBO 2.0,
-MiniMax H3 and Qwen-Image 2.1 are unmeasured.
+**Measured on one real run** (since 2.47.1): Krea 2 Raw int8, a rank-32 LoRA at 0.25 MP with `torch.compile` on, one
+RTX 5090, a set of 62 photos, 2000 steps and 35 captures of 3 pictures. A capture took about 2.2 s (4.5 s the first),
+about 6% of the training time at one capture per epoch; no extra memory showed beyond training's own peak; the compiled
+blocks recompiled 0 times; `maps.jsonl` reached 7.9 MB. Loss over the watched pictures fell about 20% by step 2000 while
+*Where the LoRA acts* grew from the face and hair outwards. On that set the *Trigger word* map sat on the clothing more
+than the face throughout, and the full-body probes' clothes moved towards the set's dark tops as training went on.
+Not yet run on FIBO 2.0, MiniMax H3, Qwen-Image 2.1 or a fine-tune.
+
+To fetch a cloud run's maps: `rulz_remote.py pull JOB --what maps` (since 2.47.1).
 
 ## Learning rate and optimizers
 
