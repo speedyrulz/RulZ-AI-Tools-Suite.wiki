@@ -159,6 +159,43 @@ another one (Kijai's full rank-512 version covers every block); **Sampling LoRA 
 Each model's sampling files belong to it: when you switch models, the WebUI clears a sampling model, turbo LoRA,
 sampling LoRA or training adapter whose file name names another model, and **Start** refuses a run that still has one.
 
+## Training maps
+
+**Training maps** (`training_maps`, since 2.47.0, experimental; off by default) show *where* on a picture the LoRA is
+learning, not just how the loss curve moves. It is a port of Fizgig's training maps (Apache-2.0). Turn it on in the
+**Likeness** section of the Train tab.
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `training_maps` | off | Capture maps during training |
+| `training_maps_images` | 3 | How many training pictures to watch (1-12). Each dataset gets at least one, plus one LoRA Isolation pair if the run has them; close-up crops are skipped |
+| `training_maps_every` | 0 | Steps between captures; 0 means once per epoch |
+
+A capture runs before the first step (the baseline), on the schedule, and at the last step. Each picture is checked at
+noise levels 0.25, 0.5 and 0.75 with the same noise every time, so between captures only the LoRA has changed. The
+captures go to `training_maps/` in the job folder (`maps.jsonl`, `probes.json` and one JPEG per picture), and a resumed run
+adds to them.
+
+The **Training maps** tab follows the current job, or opens any job folder. Pick a picture, a map and a noise level
+("All levels" is the mean of the three), then drag the slider or press Play to go through the captures:
+
+| Map | What it shows |
+| --- | --- |
+| Learned since the start | Where the loss has dropped since the baseline (green) or risen (magenta) |
+| Not learned yet | Where the prediction is still far from the target |
+| Where the LoRA acts | How much the prediction changes with the LoRA on versus off. Not drawn for a full fine-tune |
+| Trigger word | Where the trigger word gets the model's attention; with several trigger words each also has its own map |
+
+Green on the subject in *Learned since the start* is what you want. A *Trigger word* map that lights up a watermark,
+the background or a recurring object means the trigger is binding to that instead of the subject.
+
+The captures only watch: no gradients, the model's random state is put back afterwards, the weight average is used as
+for samples, and compiled blocks run uncompiled while capturing. If a capture fails, the maps switch off for the rest
+of the run and training carries on. Maps are off in a configuration race.
+
+Not run in a real training yet: how long a capture takes, how much VRAM it needs, and the trigger-word map on FIBO 2.0,
+MiniMax H3 and Qwen-Image 2.1 are unmeasured.
+
 ## Learning rate and optimizers
 
 AdamW, AdamW 8-bit, Adafactor, Muon, NorMuon, Automagic 3, Automagic 4, Keel, Keel (face + body) and Hull (all below). The two Automagics set their own rate from the weights'
