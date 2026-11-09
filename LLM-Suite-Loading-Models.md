@@ -15,7 +15,7 @@ The same settings appear in **My Models** (as that model's saved defaults) and i
 | **MoE expert offload** | Shown for mixture-of-experts models (the model library lists them as "*n* of *m* experts active"). **All experts on CPU** keeps the expert weights in system RAM while attention and the shared weights stay on the GPU; **Experts of first N layers** does that for the first N layers only. A big MoE model runs much faster this way than with fewer GPU layers, because each token only uses a few experts. Set **GPU offload** to **All layers on GPU** so the freed VRAM is used. See [MoE expert offload](#moe-expert-offload). (0.14.0+) |
 | **GPUs** | **Split across all GPUs (by free memory)**, **Only GPU *n*** (to keep a model on one card), or **Custom split**, which gives each GPU a slider. See [Splitting a model across GPUs](#splitting-a-model-across-gpus). |
 | **Flash attention** | Auto, On or Off. Auto is right for almost everyone. |
-| **K cache / V cache** | The numeric type of the KV cache. `Q8_0` is the default for new models and roughly halves its memory with little quality loss (`F16` is full precision); the **Save VRAM (Q8_0)** and **Full precision (F16)** buttons set both at once; lower types save more at a cost. A quantized V cache needs flash attention. |
+| **K cache / V cache** | The numeric type of the KV cache. `Q8_0` is the default for new models and roughly halves its memory with little quality loss (`F16` is full precision); the **Save VRAM (Q8_0)** and **Full precision (F16)** buttons set both at once; lower types save more at a cost. A quantized V cache needs flash attention: with **Flash attention** set to **Off**, the V cache uses `F16`. |
 | **Vision projector** | Shown when the model has an `mmproj` file. On by default; turn it off to save its memory when you don't need images. **Keep vision projector on CPU** keeps it loaded but in system memory, saving 0.5–1.5 GB of VRAM at the cost of slower image reading. |
 | **Speculative decoding** | Shown when the model has built-in MTP layers or a draft head, or when any draft file is in your models folder, with its own settings. See [Speculative decoding](#speculative-decoding). |
 
@@ -120,6 +120,8 @@ With speculative decoding on, a box of settings appears below the switch. Anythi
 ## Remember settings
 
 **Remember settings for this model** (bottom of the load panel) saves what you chose as that model's defaults. **Reset** next to it forgets them.
+
+If the model is already loaded, the panel opens with the settings it is running with, adds an **Eject** button, and **Load model** becomes **Reload with these settings**.
 
 Other apps can change these saved defaults through the [API server](LLM-Suite-Local-API-Server#load-settings-from-other-apps). RulZ Coding Agent's **Model settings** does this, for example. Changes made there show up here the next time you open the load panel.
 

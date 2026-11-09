@@ -35,7 +35,7 @@ Servers are configured in `mcp.json`, in the same `mcpServers` format LM Studio 
 
 Servers started with `npx`, `uvx` and similar need Node.js or uv installed. RulZ adds the usual locations (`C:\Program Files\nodejs`, `%APPDATA%\npm`, `~\.local\bin`, `~\.cargo\bin`) to the PATH it gives them, since an app started from Explorer doesn't always see them.
 
-Each server card shows its state (connecting, connected, error or disabled), the tools it offers and a **Log** with the server's own error output. Use the reconnect button after fixing a problem.
+Each server card shows its state (connecting, connected, error or disabled), the tools it offers and a **Log** with the server's own error output. Use the card's reconnect button after fixing a problem. **Reconnect all** (top of the page) reads `mcp.json` from disk again, so use it after editing the file in another editor. **Revert** throws away unsaved changes in the panel.
 
 ## Built-in file tools
 
@@ -46,9 +46,13 @@ Besides your own servers, the page always shows a built-in server called **rulz*
 | `list_directory` | Lists a folder's files and subfolders with sizes, up to three levels deep. |
 | `find_files` | Finds files or folders by name under a folder, using a wildcard such as `*.exe` or plain text. |
 
+The card also lists `write_file` and `read_file`. Those two are only offered in [clone sessions](LLM-Suite-Reverse-Engineering#cloning-a-program), where they work inside the session's output folder; ordinary chats never get them. The name `rulz` is reserved, so a server of that name in `mcp.json` shows an error.
+
 They let the model find exact paths before it uses other tools. For example, given only `C:\Program Files\Some App`, it can look inside and pass the program's `.exe` to [REA](https://github.com/morluto/rea) instead of guessing the name. They show names and sizes only: they can't read or change files.
 
 They work anywhere your Windows account can read, take absolute paths (`%VARIABLES%` such as `%ProgramData%` are expanded), and ask for approval like any other tool. Network paths (`\\server\share`) are refused, so a tool call can't make Windows send your sign-in to another computer. In on-demand mode they stay loaded, since they are small. Switch them off on their card if you don't want them.
+
+If Python 3.8 or later is installed, the page also shows a **calc** server: the calculator the [Reverse Engineering](LLM-Suite-Reverse-Engineering) mode uses for exact arithmetic. A server named `calc` in your `mcp.json` takes its place.
 
 ## Approving tool calls
 
@@ -90,8 +94,8 @@ Tool results can be large. With **Shorten older tool results** (on by default), 
 
 - A single tool result is capped at 24,000 characters.
 - A tool call times out after two minutes.
-- The model can make at most 12 rounds of tool calls in one reply before RulZ stops and tells you.
+- The model can make at most 12 rounds of tool calls in one reply before RulZ stops and tells you ([Reverse Engineering](LLM-Suite-Reverse-Engineering) sessions allow 80, clone sessions 400).
 
 ## Turning tools off
 
-The **Use MCP tools in chats** switch on the MCP Tools page (and the **Tools (MCP)** section in each chat's settings) stops all tools from being offered, without removing your servers.
+The **Use MCP tools in chats** switch on the MCP Tools page stops all tools from being offered, without removing your servers. **Let the model use tools** in the chat settings panel is the same switch, so it applies to every chat. [Reverse Engineering](LLM-Suite-Reverse-Engineering) sessions use tools even while it is off.

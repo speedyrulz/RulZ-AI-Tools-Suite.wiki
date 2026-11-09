@@ -3,7 +3,8 @@
 | Shortcut | Action |
 | --- | --- |
 | **Ctrl+L** | Open (or close) the model picker |
-| **Ctrl+N** | New chat |
+| **↑ / ↓**, **Enter** | In the model picker's search box: move through the models; Enter loads the selected one |
+| **Ctrl+N** | New chat (switches to the Chat page) |
 | **Ctrl+1** | Chat |
 | **Ctrl+2** | My Models |
 | **Ctrl+3** | MCP Tools |
@@ -15,8 +16,8 @@
 | **Enter** | Send the message; while a reply is being written, stop it and send your note now |
 | **Ctrl+Enter** | While a reply is being written, send your note after the reply finishes |
 | **Shift+Enter** | New line in the message box |
-| **Esc** | Stop the reply in the chat on screen (also cancels a running tool call and skips pending ones). An open dialog or menu, or a field you are editing, takes Esc first. |
+| **Esc** | Stop the reply in the chat on screen (also cancels a running tool call and skips pending ones). An open dialog or menu, or a field you are editing, takes Esc first; in the tool approval question, Esc denies that call. |
 | **Ctrl+S** | Save, while editing `mcp.json` on the MCP Tools page |
-| **F12** | Open the developer tools (for debugging the app itself) |
+| **F12** or **Ctrl+Shift+I** | Open or close the developer tools (for debugging the app itself) |
 
-The same list is shown under **Settings → Keyboard shortcuts**.
+A shorter version of this list is shown under **Settings → Keyboard shortcuts**.

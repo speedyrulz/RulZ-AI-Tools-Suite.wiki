@@ -14,6 +14,8 @@ The **My Models** page (Ctrl+2) lists every GGUF model in your models folder.
 
 Each row shows the model's name (its file name without `.gguf`), architecture, parameter count, quantization, trained context length and size. A small eye icon marks models that have a vision projector.
 
+Type in **Filter models** to narrow the list, and use **Sort** to order it by name, size or date modified. **Open folder** opens the models folder in Explorer.
+
 ## Sidecar files
 
 Some models come with extra files. RulZ pairs them with the model automatically **when they are in the same folder**:

@@ -8,7 +8,7 @@ The Chat page (Ctrl+1) has your chats on the left, the conversation in the middl
 
 - **New chat** (Ctrl+N) starts an empty chat with your default system prompt and sampling settings. A chat is saved as you go.
 - Each chat has a **⋯** button with rename (double-clicking the chat also renames it), pin, move to a folder, duplicate and delete. **Delete moves the chat to the Recycle Bin.**
-- Use **New folder** to group chats, and the search box to filter by title. Pinned chats stay at the top.
+- Use **New folder** to group chats, and the search box to filter by title. Pinned chats stay at the top. A folder's **⋯** menu has **Delete folder (keeps chats)**.
 - Click the chat's title above the conversation to rename it.
 
 ## Sending messages
@@ -87,11 +87,11 @@ To leave room for the summary, the model's reasoning is switched off while it wr
 | **System prompt** | Instructions the model sees at the start of the chat. |
 | **Sampling** | Temperature, Top K, Top P, Min P, repeat, presence and frequency penalties, max response tokens, seed and stop strings. The reset button restores the defaults from **Settings → New chats**. |
 | **Thinking** | Thinking on or off, reasoning effort, thinking budget and budget message. See [Thinking mode](#thinking-mode). |
-| **Tools (MCP)** | Switch tool use on or off for chats and see what is loaded. See [MCP Tools](LLM-Suite-MCP-Tools). |
+| **Tools (MCP)** | **Let the model use tools** switches tool use on or off, and in on-demand mode it lists the tools loaded in this chat (click one to unload it, or **Clear**). See [MCP Tools](LLM-Suite-MCP-Tools). |
 | **Structured output** | Constrain replies to a JSON schema. The schema must be valid JSON. |
 | **Context** | The overflow behaviour described above. |
 
-Settings belong to each chat, so changing them doesn't affect your other chats.
+The preset, system prompt, sampling, thinking and structured output settings belong to each chat, so changing them doesn't affect your other chats. The **Let the model use tools** switch and the **Context** choice are app-wide: they apply to every chat.
 
 ## Markdown and code
 

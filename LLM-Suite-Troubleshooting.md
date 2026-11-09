@@ -82,7 +82,7 @@ Fix it and press the reconnect button. A syntax error in `mcp.json` is reported 
 
 ### The model keeps calling tools
 
-RulZ stops after 12 rounds of tool calls in one reply. Tighten your request, disable tools the model doesn't need, or deny the calls.
+RulZ stops after 12 rounds of tool calls in one reply (80 in a Reverse Engineering session and 400 in a clone session; change those in the Reverse Engineering page's [Options](LLM-Suite-Reverse-Engineering#options)). Tighten your request, disable tools the model doesn't need, or deny the calls.
 
 ## Local API server
 

@@ -7,8 +7,8 @@ RulZ LLM Suite is an Electron app written in TypeScript with a React interface. 
 You need Windows, [Node.js](https://nodejs.org) 22.12 or newer (the project is developed on Node 24) and git.
 
 ```
-git clone https://github.com/speedyrulz/RulZ-AI-Tools-Suite/tree/main/apps/rulz-llm-suite
-cd rulz-llm-suite
+git clone https://github.com/speedyrulz/RulZ-AI-Tools-Suite
+cd RulZ-AI-Tools-Suite\apps\rulz-llm-suite
 npm install
 node node_modules/electron/install.js   # first time only: Electron downloads its binary lazily
 npm run dev                              # run with hot reload
@@ -23,7 +23,7 @@ npm run dev                              # run with hot reload
 | `npm test` | Run the unit tests (Vitest) |
 | `npm run build:win` | Build the NSIS installer into `dist/` |
 
-`install.bat` and `run.bat` in the repository root wrap the common steps for people who don't use a terminal. `run.bat dev` starts hot reload; `run.bat build` rebuilds first.
+`install.bat` and `run.bat` in the app's folder wrap the common steps for people who don't use a terminal. `run.bat dev` starts hot reload; `run.bat build` rebuilds first.
 
 You also need a `llama-server.exe` to run models; see [Building the Engine](LLM-Suite-Building-the-Engine).
 
@@ -35,11 +35,15 @@ src/main       Electron main process
   models/        GGUF header reader, library scan and grouping, memory estimate
   chat/          streaming chat, context fitting, chat storage
   mcp/           MCP client: connections, tool calls
+  files/         the built-in file tools (list_directory, find_files, and write_file/read_file for clone sessions)
+  re/            Reverse Engineering: session recording and export, practice tasks, finding Python for calc
   server/        the local OpenAI/Anthropic-compatible API server
   settings/      settings, per-model defaults and presets (validated on load)
+  util/          safe JSON file reading and writing
 src/preload    the contextBridge API exposed to the UI
 src/renderer   the React UI: pages, components and zustand stores
 src/shared     types, the IPC contract, defaults and helpers used on both sides
+resources      calc_mcp.py, the calculator MCP server for Reverse Engineering sessions
 tests          unit tests
 docs           screenshots used by the README and this wiki
 ```
@@ -59,19 +63,19 @@ npm run typecheck
 npm test
 ```
 
-GitHub Actions runs the type-check, the tests and a build on every push to `master` and on every pull request (`.github/workflows/ci.yml`).
+In the suite repository, GitHub Actions (`.github/workflows/apps.yml`) runs the type-check, the tests and an installer build on every push to `main` and every pull request that changes `apps/rulz-llm-suite`.
 
 ## Releasing
 
 1. Update `version` in `package.json` (and the lock file) and commit.
-2. Tag and push:
+2. Tag and push, with the `llm-suite-v` prefix and the same version:
 
    ```
-   git tag v0.4.0
-   git push origin v0.4.0
+   git tag llm-suite-v0.15.0
+   git push origin llm-suite-v0.15.0
    ```
 
-3. The release workflow (`.github/workflows/release.yml`) type-checks, tests and builds the installer on a Windows runner, then attaches `RulZ-LLM-Suite-Setup-<version>.exe` to a new GitHub Release with generated notes.
+3. The same workflow type-checks, tests and builds the installer on a Windows runner, then attaches `RulZ-LLM-Suite-Setup-<version>.exe` to a new GitHub Release in the suite repository, with notes listing the app's commits since its previous tag. The RulZ AI Tools Suite launcher installs and updates the app from these releases.
 
 To build an installer locally, run `npm run build:win`. If it fails on symbolic links, see [Troubleshooting](LLM-Suite-Troubleshooting#npm-run-buildwin-fails-with-cannot-create-symbolic-link).
 

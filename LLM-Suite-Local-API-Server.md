@@ -58,11 +58,12 @@ The [request log](#request-log) shows "(asked for …)" next to the model when t
 | `POST /v1/embeddings` | Embeddings, if the loaded model supports them. |
 | `POST /v1/responses` | OpenAI Responses API. |
 | `POST /v1/messages`, `POST /v1/messages/count_tokens` | Anthropic Messages API. |
-| `POST /tokenize`, `/detokenize`, `/apply-template`, `/infill`, `/reranking` | llama.cpp's own helper endpoints. |
+| `POST /tokenize`, `/detokenize`, `/apply-template`, `/infill`, `/reranking` | llama.cpp's own helper endpoints. `/completion`, `/completions`, `/embedding`, `/embeddings`, `/rerank`, `/v1/chat/completions/input_tokens` and `/v1/responses/input_tokens` are passed on to llama-server too. |
 | `POST /v1/models/{id}/unload` | Unloads every running copy of that model, including one you loaded from the app, and replies with the model's entry plus `unloaded` (how many it stopped). (0.8.0+) |
 | `GET /v1/models/{id}/load-config`, `POST` the same | Read or change a model's saved load settings. See [below](#load-settings-from-other-apps). (0.3.5+) |
-| `GET /props`, `/slots`, `/metrics` | llama.cpp status endpoints; pass `?model=` to say which model. |
-| `GET /health` | Returns `{"status":"ok"}`. |
+| `GET /props`, `/slots`, `/metrics`, `/lora-adapters` | llama.cpp status endpoints; pass `?model=` to say which model. |
+| `GET` / `POST /v1/re/sessions/{id}` (0.13.0+), `GET /v1/re/overview`, `POST /v1/re/practice/{task}/prepare` and `/grade` (0.15.0+) | Reverse Engineering sessions and practice tasks for other apps. See [Sessions from other apps](LLM-Suite-Reverse-Engineering#sessions-from-other-apps). |
+| `GET /health` | Returns `{"status":"ok","app":"RulZ LLM Suite"}`. |
 
 Requests are forwarded to that model's `llama-server`, so behaviour, parameters and response formats are llama.cpp's. If a client disconnects mid-stream, generation stops.
 
@@ -98,6 +99,7 @@ curl http://127.0.0.1:1234/v1/models/YOUR-MODEL-NAME/load-config -H "Content-Typ
 | `cacheTypeK`, `cacheTypeV` | `f16`, `bf16`, `f32`, `q8_0`, `q5_1`, `q5_0`, `q4_1`, `q4_0`, `iq4_nl` |
 | `parallel` | 1 to 64 |
 | `cpuMoe` (0.14.0+) | `"off"`, `"all"` (every expert on the CPU), or a number N (the experts of the first N layers) |
+| `mmprojOnCpu` (0.10.0+) | `true` / `false`: **Keep vision projector on CPU** |
 | `useDraft` | `true` / `false` |
 | `splitMode` (0.3.7+) | `"auto"`, `"single"`, `"custom"` |
 | `mainGpu` (0.3.7+) | GPU index used with `"single"` |
@@ -152,11 +154,11 @@ Claude Code sends its own temperature with every request. To use the model's rec
 | --- | --- |
 | **Reachable from** | **This computer only** (default) binds to `127.0.0.1`. **Local network** binds to all interfaces so other devices can connect. Windows Firewall may ask to allow it. |
 | **API key** | Empty means no authentication. If set, requests must send it as `Authorization: Bearer <key>` or `x-api-key: <key>`, or they get `401`. **Generate** makes a random one. |
-| **Allow browser apps (CORS)** | Lets web pages on any origin call the API. |
+| **Allow browser apps (CORS)** | Lets web pages on any origin call the API. On by default. |
 | **Start the server when the app starts** | Off by default. |
 
-**If you choose Local network, set an API key.** Anyone who can reach the port could otherwise use your GPU and your models. Changing the port (**Apply port**) or **Reachable from** while the server runs restarts it, so the change applies at once.
+**If you choose Local network, set an API key.** Anyone who can reach the port could otherwise use your GPU and your models. With CORS on and no API key, a web page open in your browser could also call the server; set a key, or turn CORS off if no browser app needs it. Changing the port (**Apply port**) or **Reachable from** while the server runs restarts it, so the change applies at once.
 
 ## Request log
 
-The right-hand panel lists each request with its time, status, endpoint, model, generated tokens, tokens per second and duration; click one for details. The log keeps the last 300 requests, lives in memory only, and is cleared when the app closes.
+The right-hand panel lists each request with its time, status, endpoint, model, generated tokens, tokens per second and duration; click one for details. The log keeps the last 300 requests, lives in memory only, and is cleared when the app closes; the eraser button clears it now.

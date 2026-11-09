@@ -6,7 +6,7 @@ Open it with **Ctrl+5**.
 
 | Section | What it holds |
 | --- | --- |
-| **Engine** | The folder with `llama-server.exe`, a **Test** button, and the detected version and GPUs. See [Building the Engine](LLM-Suite-Building-the-Engine). |
+| **Engine** | **llama.cpp folder**: the folder with `llama-server.exe` (empty = look in the usual places), with **Browse** and **Test** buttons, and the detected version and GPUs. See [Building the Engine](LLM-Suite-Building-the-Engine). |
 | **Models** | The models folder, and whether loading a model **unloads the previous one** (on by default). See [Model Library](LLM-Suite-Model-Library). |
 | **Default load settings** | Load settings used for models that have none of their own. Press **Save load defaults** to apply. See [Loading Models](LLM-Suite-Loading-Models). |
 | **New chats** | The default system prompt, sampling values (temperature, top P, top K, min P, repeat penalty) and [thinking settings](LLM-Suite-Chat#thinking-mode) for new chats, whether reasoning blocks start expanded, and whether they stay open after the answer starts (**Keep reasoning open after the answer**, since 0.4.0). Existing chats keep their own settings. |
@@ -17,8 +17,9 @@ Open it with **Ctrl+5**.
 Some settings live on the page they belong to rather than here:
 
 - **MCP Tools page** — tool use on or off, tool approval, tool loading mode and budget, shortening old tool results. See [MCP Tools](LLM-Suite-MCP-Tools).
-- **Developer page** — port, access, API key, idle unload. See [Local API Server](LLM-Suite-Local-API-Server).
-- **Chat settings panel** — system prompt, sampling, presets, structured output and what to do when the context fills up, for the current chat. See [Chat](LLM-Suite-Chat).
+- **Developer page** — starting the server with the app, port, who can reach it, API key, CORS, idle unload, **Answer any model name** and the default model. See [Local API Server](LLM-Suite-Local-API-Server).
+- **Reverse Engineering page** — the model and kit folder for RE sessions, recording, which tools run without asking, tool rounds and the tool budget. See [Reverse Engineering](LLM-Suite-Reverse-Engineering#options).
+- **Chat settings panel** — system prompt, sampling, thinking, presets and structured output for the current chat, plus two app-wide choices: tool use on or off, and what to do when the context fills up. See [Chat](LLM-Suite-Chat).
 - **Load panel and My Models** — per-model load settings. See [Loading Models](LLM-Suite-Loading-Models).
 
 ## Running in the system tray
@@ -43,10 +44,11 @@ Everything the app saves is in `%APPDATA%\RulZ LLM Suite` (usually `C:\Users\<yo
 
 | File or folder | Contents |
 | --- | --- |
-| `settings.json` | App settings, including the Developer page's API server settings |
+| `settings.json` | App settings, including the Developer page's API server settings and the Reverse Engineering page's options |
 | `model-defaults.json` | Saved load settings for individual models |
 | `presets.json` | Chat presets |
 | `conversations\` | One JSON file per chat |
+| `conversations-index.json` | A summary of each chat, so the chat list opens quickly; safe to delete, it is rebuilt |
 | `folders.json` | The names of your chat folders |
 | `mcp.json` | MCP server configuration |
 | `re-data\` | Recorded [Reverse Engineering](LLM-Suite-Reverse-Engineering) sessions, one folder per chat (`api-<id>` for sessions from other apps) |

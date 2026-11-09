@@ -13,14 +13,16 @@ This page takes you from nothing to a model answering in the chat.
 
 ### Option 1: the installer
 
-1. Open the [latest release](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/releases) and download `RulZ-LLM-Suite-Setup-<version>.exe`.
+1. Open the [Releases page](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/releases), find the newest **RulZ LLM Suite** release (its tag starts with `llm-suite-v`), and download `RulZ-LLM-Suite-Setup-<version>.exe`.
 2. Run it. It installs for your user account and lets you pick the install folder.
+
+The RulZ AI Tools Suite launcher can also install and update it for you; see [Installing and Updating Apps](Installing-and-Updating-Apps).
 
 The installer is **not code-signed**, so Windows SmartScreen shows an "unrecognized app" warning the first time. Choose **More info → Run anyway**.
 
 ### Option 2: from source
 
-Install [Node.js](https://nodejs.org) 22.12 or newer, then in the project folder:
+Install [Node.js](https://nodejs.org) 22.12 or newer, then in the app's folder (`apps\rulz-llm-suite` in a clone of the suite repository):
 
 ```
 install.bat     # installs dependencies, downloads Electron and builds the app
