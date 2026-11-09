@@ -49,7 +49,7 @@ Everything the app saves is in `%APPDATA%\RulZ LLM Suite` (usually `C:\Users\<yo
 | `conversations\` | One JSON file per chat |
 | `folders.json` | The names of your chat folders |
 | `mcp.json` | MCP server configuration |
-| `re-data\` | Recorded [Reverse Engineering](LLM-Suite-Reverse-Engineering) sessions, one folder per chat |
+| `re-data\` | Recorded [Reverse Engineering](LLM-Suite-Reverse-Engineering) sessions, one folder per chat (`api-<id>` for sessions from other apps) |
 | `re-practice\` | Work copies of practice-task programs |
 | `gguf-cache.json` | Cached model metadata; safe to delete, it is rebuilt on the next scan |
 | `running-pids.json` | Which `llama-server` processes the app started, so it can clean up after a crash |

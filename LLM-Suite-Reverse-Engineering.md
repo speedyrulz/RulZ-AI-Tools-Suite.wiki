@@ -60,4 +60,17 @@ While **Record** is on, every finished reply is saved exactly as the model recei
 
 By default only **Solved** sessions go in, at most **2 per practice task** (fewest tool rounds first), and sessions whose context was trimmed are left out. Email addresses are replaced.
 
+## Sessions from other apps
+
+[RulZ Coding Agent](Coding-Agent-Extra-Tools-MCP#recording-tasks-for-reverse-engineering-training) 0.16.0 and later can have its tasks recorded here too. Turn on **Settings → Record tasks for reverse-engineering training** in the agent, and each task shows up under **Sessions** labelled *RulZ Coding Agent*. Grade, delete and export it like a chat. It has no chat here, so there is no **Open in chat** button. The option **Record sessions from other apps** on this page turns this off. Grading still works while it's off.
+
+Since the other app shortens its own context when it fills up, a request with fewer messages than the one before marks the session **trimmed**.
+
+For your own tools, this works through the [API server](LLM-Suite-Local-API-Server):
+
+- Send `x-rulz-re-session: <id>` (letters, digits, `_` and `-`, up to 56) with a `/v1/chat/completions` request to record it and its reply as part of that session.
+- `POST /v1/re/sessions/{id}` with `client`, `title`, `target` and `goal` describes the session. With `outcome` (`unrated`, `solved`, `partial` or `failed`) it grades it. `GET` reads it back, and `recording` in the reply says whether recording is on.
+
+The data goes in `re-datapi-<id>\`, and exported samples carry `meta.source` with the app's name.
+
 > **Mixing with the kit's data:** the app names tools `rea__open_binary` and `calc__calc`, while samples recorded through Claude Code use `mcp__rea__open_binary`. Training on both teaches the model two naming conventions.
