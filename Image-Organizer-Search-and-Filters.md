@@ -4,11 +4,18 @@ The search box on the **Photos** page understands people, expressions, head dire
 
 ![Search box and filters](images/image-organizer/search-filters.jpg)
 
+## The Photos page
+- Every photo, newest first, grouped by month (by the camera's date taken, or the file date if there is none).
+- `Ctrl` + mouse wheel makes the tiles bigger or smaller.
+- Click a photo to open it in the [[Photo Viewer|Image-Organizer-Photo-Viewer]]. Right-click it for **Open**, **Show in folder**, **Open with default app** and **Copy path**.
+- Select several (tick the circle on a tile, `Ctrl`+click, `Shift`+click for a range, or `Ctrl+A`) and a bar offers **Show in folder** and **Copy paths** (one file path per line). `Esc` clears the selection.
+
 ## How the search box works
 - **Words in the same group describe one person.** `Peggy Whitson smiling` means *Peggy, and she is smiling*.
-- **Separate groups with a comma** (or `and`, `+`, `&`). `Mom, Dad` means photos with both.
-- Names can be partial: `pegg` finds Peggy Whitson.
+- **Separate groups with a comma** (or `and`, `+`, `&`, `;`). `Mom, Dad` means photos with both.
+- Names can be partial: `pegg` finds Peggy Whitson. As you type, matching names are suggested.
 - Leave out the name to mean anyone: `smiling` finds photos where anybody smiles.
+- Only names you gave on the People page are searched (hidden people included). If no one has that name, the page says so.
 
 | You type | You get |
 | --- | --- |
@@ -36,12 +43,20 @@ The search box on the **Photos** page understands people, expressions, head dire
 ## Filters
 Click **Filters** to show a row of chips for each group. Click a chip to turn it on, click it again to turn it off. One chip per row is active at a time, and the button shows how many filters are on. Chips apply to the people in your search box, or to **anyone** if the box is empty. **Clear filters** resets them.
 
+| Row | Chips |
+| --- | --- |
+| Expression | Smiling, Neutral, Surprised, Sad, Angry, Scared |
+| Direction | Facing camera, Facing left, Facing right, Looking up, Looking down, Side profile, Head tilted |
+| Pose | Standing, Sitting, Lying down, Arms raised |
+
+`disgusted`, `smirking` and `not smiling` have no chip; type them in the search box.
+
 ## How accurate is it?
 Expression, direction and pose are **estimated by the computer** and will not always be right.
 
 - A smirk may be read as a smile, and some faces read "neutral" when you'd call them a slight smile.
 - Left and right are fairly reliable; up and down are less so.
-- **Pose needs the person's legs in the photo.** Head-and-shoulders and waist-up shots get no pose, and a person is only covered if their face was found. People floating in weightlessness or leaning on furniture can confuse it.
+- **Standing and sitting need the person's legs (an ankle) in the photo.** Head-and-shoulders and waist-up shots get no standing or sitting; **lying down** and **arms raised** only need the upper body (shoulders and hips). A person is only covered if their face was found, and in photos with many faces only the 12 largest get a pose. People floating in weightlessness or leaning on furniture can confuse it.
 - In crowded group photos where bodies overlap, a pose can be wrong.
 
 If a search misses something, try fewer words or a chip. You can always see what RulZ decided for a face in the [[Photo Viewer|Image-Organizer-Photo-Viewer]].

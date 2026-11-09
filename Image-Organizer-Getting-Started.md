@@ -5,7 +5,13 @@
 - About 400 MB of free disk space for the app and a few hundred MB more for thumbnails of a large library
 - Nothing else to install. Python is not needed.
 
-## Install
+## Install with the launcher (recommended)
+1. Open the **RulZ AI Tools Suite** launcher and click **RulZ Image Organizer** (under **Photos**).
+2. Click **Install**, then **Launch**.
+
+Updates show up as an **Update** button on the app's card. The app is installed in `%LOCALAPPDATA%\Programs\RulZ AI Tools\RulZ Image Organizer` unless you changed the launcher's install folder.
+
+## Install without the launcher
 1. Open the [latest release](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/releases) and download **RulZ-Image-Organizer-...-win64.zip**.
 2. Unzip it anywhere (Documents, a USB drive, ...). Keep the whole `RulZ Image Organizer` folder together.
 3. Run **RulZ Image Organizer.exe**. You can pin it to the Start menu or taskbar.
@@ -16,7 +22,7 @@ The first time it starts, RulZ asks how it should look.
 
 ![Choose your look](images/image-organizer/choose-your-look.png)
 
-Pick **Dark** or **Light**. You can change it any time, see [[Appearance|Image-Organizer-Appearance]].
+Pick **Dark** or **Light** and click **Continue**. You can change it any time, see [[Appearance|Image-Organizer-Appearance]].
 
 ## Add your photos
 1. Open **Library** in the sidebar.
@@ -35,7 +41,7 @@ The first scan of a big library takes a while, roughly 5 to 10 photos per second
 Next: [[People and Corrections|Image-Organizer-People-and-Corrections]] and [[Search and Filters|Image-Organizer-Search-and-Filters]].
 
 ## Upgrading
-Unzip the new version over the old folder (or next to it). Your library, names and corrections live separately in `%LOCALAPPDATA%\RulZ Image Organizer`, so they carry over. After an upgrade the next scan may add new information (for example poses) to photos it already knows; that runs once in the background and never changes your people groups.
+With the launcher, click **Update** on the app's card. Without it, unzip the new version over the old folder (or next to it). Your library, names and corrections live separately in `%LOCALAPPDATA%\RulZ Image Organizer`, so they carry over. After an upgrade the next scan may add new information (for example poses) to photos it already knows; that runs once in the background and never changes your people groups.
 
 ## Keyboard shortcuts
 
@@ -47,4 +53,6 @@ Unzip the new version over the old folder (or next to it). Your library, names a
 | `Ctrl` + mouse wheel | Zoom the photo grid |
 | `Ctrl+A`, `Esc` | Select all, clear selection |
 | `Shift` + click | Select a range |
-| In the viewer: `←` `→` `Space`, `F`, `I`, `Esc` | Browse, toggle face boxes, toggle info, close |
+| In the viewer: `←` / `→` (also `Page Up` / `Page Down`; `Space` goes forward) | Previous / next photo |
+| In the viewer: `F`, `I` | Show or hide face boxes, show or hide the info panel |
+| In the viewer: `Esc` | Close the viewer (or cancel **Tag a face**) |

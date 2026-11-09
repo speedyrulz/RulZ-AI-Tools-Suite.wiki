@@ -33,6 +33,7 @@ Everything runs on your own PC. Your photos and face data never leave your compu
 | Version | What changed |
 | --- | --- |
 | 1.3.0 | Scanning no longer locks the library (no more "database is locked"); faces are found on several threads; the photo viewer loads in the background; thumbnails load the ones you're looking at first; 16-bit images no longer turn white; closing during a scan finishes cleanly. |
+| 1.2.0 | Light mode. Switch with the button at the bottom of the sidebar, in **Library ▸ Appearance** or with `Ctrl+Shift+L`; the first launch asks **Choose your look**. Your preferences (look and window size) moved into `settings.ini` in the data folder. |
 
 ## Links
 

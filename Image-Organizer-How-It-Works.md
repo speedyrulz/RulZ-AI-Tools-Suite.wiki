@@ -11,7 +11,7 @@ For every photo, in the background:
 3. **Fingerprint each face** with SFace: a list of 128 numbers that is similar for the same person and different for different people.
 4. **Expression:** the aligned face is classified by the FER+ model.
 5. **Head direction** is calculated from the five landmarks (no extra model): how far the nose sits to one side of the eyes gives left/right, its height between the eyes and mouth gives up/down, and the tilt of the eye line gives head tilt.
-6. **Body pose:** around each face, MediaPipe BlazePose finds the person and 33 body points. Sitting, standing and lying down are decided from the angles at the hips and knees plus where the knees sit relative to the hips. A pose is only given when an ankle is clearly visible.
+6. **Body pose:** around each face, MediaPipe BlazePose finds the person and 33 body points. Lying down is decided mainly from how far the torso leans. Sitting and standing are decided from the angles at the hips and knees plus where the knees sit relative to the hips, and only when an ankle is clearly visible. Arms raised means a wrist is well above its shoulder. In a photo with many faces, only the 12 largest get a pose.
 7. Everything is stored in a local SQLite database.
 
 ## Grouping faces into people
@@ -49,8 +49,8 @@ Details and sources are in [models/README.md](https://github.com/speedyrulz/RulZ
 You need Windows and Python 3.10 or newer.
 
 ```powershell
-git clone https://github.com/speedyrulz/RulZ-AI-Tools-Suite/tree/main/apps/RulZ-Image-Organizer
-cd RulZ-Image-Organizer
+git clone https://github.com/speedyrulz/RulZ-AI-Tools-Suite.git
+cd RulZ-AI-Tools-Suite\apps\RulZ-Image-Organizer
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe run.py

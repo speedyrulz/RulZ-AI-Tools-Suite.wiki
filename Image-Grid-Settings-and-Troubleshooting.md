@@ -14,9 +14,12 @@ variable to a folder before starting the app; it then uses `RULZ_IMAGEGRID_DATA\
 | --- | --- |
 | Ctrl+O | Add images |
 | Ctrl+E | Export |
-| Delete | Remove the selected picture from the grid |
+| Delete | Remove the selected picture from the grid (not while you're typing in a box) |
 | Esc | Cancel a drag |
 | Ctrl + mouse wheel | Zoom |
+| Double-click a header | Edit that row or column label |
+| Enter / Esc in the Export window | Save… / Cancel |
+| ← / → in the *Choose your look* window | Pick Dark / Light |
 
 ## Problems
 

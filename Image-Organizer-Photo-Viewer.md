@@ -5,12 +5,14 @@ Click any photo to open it full size.
 ![Viewer with a named face](images/image-organizer/viewer-face.jpg)
 
 ## Navigating
-- `←` / `→` (or `Space`) move through the photos you opened it from, such as one month, a search result or a person's photos.
+- `←` / `→`, `Page Up` / `Page Down`, or the round arrow buttons at the sides move through the photos you opened it from, such as one month, a search result or a person's photos. `Space` also goes to the next photo. The top bar shows where you are (for example **12 of 340**).
 - `Esc` or the back arrow returns to where you were.
 - Toolbar buttons: show/hide face boxes (`F`), tag a missed face, show the photo in its folder, open it in your default app, and show/hide the info panel (`I`).
 
+Each face box has a label: the person's name, **Unnamed** for a group that has no name yet, or **Who's this?** for a face that isn't in any group.
+
 ## The info panel
-It shows the date taken, size, file name and folder, then **People**: one row for every face found. Each row lists what RulZ worked out:
+It shows the date taken, the size in pixels and megapixels, the file size, file name and folder, then **People**: one row for every face found. Under the name, each row says **Confirmed by you**, **Grouped automatically** or **Click to say who this is**, and then lists what RulZ worked out:
 
 ![Expression, direction and pose tags](images/image-organizer/viewer-pose.jpg)
 
@@ -23,7 +25,7 @@ Click a face box (or its row in the panel) to open a menu:
 | --- | --- |
 | **Who is this? / This is someone else...** | Pick a person or type a new name. |
 | **Name this person...** | Give an unnamed group a name. |
-| **Confirm it's {name}** | Lock the automatic guess so it's never moved. |
+| **Confirm it's {name}** | Lock the automatic guess so it's never moved. Only shown for faces that were grouped automatically. |
 | **Not {name}** | Remove it from that person. |
 | **Go to {name}** | Open their page. |
 | **Not a face / ignore** | Hide a false detection. |
@@ -32,7 +34,7 @@ Click a face box (or its row in the panel) to open a menu:
 Faces that are tiny, turned away, blurred or covered can be missed.
 
 1. Click the **Tag a face** button (person with a plus).
-2. Drag a box around the face.
-3. Choose who it is.
+2. Drag a box around the face. Press `Esc` to cancel instead.
+3. Choose who it is. If you cancel this step, the box is thrown away.
 
 RulZ measures the expression, direction and pose for your box too, and the face is treated like any other from then on. A face you tagged can be removed again from its menu (**Remove this face tag**).

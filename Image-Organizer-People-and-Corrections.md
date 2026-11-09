@@ -7,44 +7,46 @@ The **People** page shows everyone RulZ found, as circles. **Named** people come
 A group needs the same face in at least two photos before it appears. People who show up only once stay unassigned (you can still tag them by hand, see [[Photo Viewer|Image-Organizer-Photo-Viewer]]).
 
 ## Name someone
-Click a circle to open the person, then click their name (or **Rename**) and type a name. If you type a name you've already used, RulZ asks whether they are the same person and offers to **merge** the two.
+Click a circle to open the person, then click their name (or **Rename**) and type a name. If you type a name you've already used, RulZ asks whether they are the same person and offers to **merge** the two. Clear the name and save to make them unnamed again.
 
 ## Work with several people at once
-Tick the small circle on any tile (or `Ctrl`+click, or `Shift`+click for a range) to select several. A bar appears with:
+Tick the small circle on any tile (or `Ctrl`+click, or `Shift`+click for a range) to select several. While something is selected, a plain click adds or removes a tile. `Ctrl+A` selects all and `Esc` clears the selection. A bar appears with:
 
 | Button | What it does |
 | --- | --- |
-| **Merge** | These groups are all the same person; combine them. If names differ, you pick which to keep. |
-| **Hide / Unhide** | Remove people you don't care about from the page (tick **Show hidden people** to see them). |
-| **Ungroup** | Dissolve wrong groups. Their faces become unassigned and won't be regrouped together automatically. |
+| **Merge** | These groups are all the same person; combine them (select at least two). If names differ, you pick which to keep. |
+| **Hide / Unhide** | Remove people you don't care about from the page (tick **Show hidden people** to see them). Their photos still show on **Photos**, and you can still search for them. |
+| **Ungroup** | Dissolve wrong groups. Their faces become unassigned, their names are removed, and they won't be regrouped together automatically. |
 
-Right-click a person for the same actions plus **Show photos in timeline**.
+Right-click a person for **Open**, **Rename...** (or **Add a name...**), **Merge with...** (pick the other person from a list), **Show photos in timeline** (named people only), **Hide / Unhide** and **Ungroup...**.
 
 ## A person's page
 ![A person's photos](images/image-organizer/person-photos.jpg)
 
+The buttons at the top are **Rename**, **Merge with...**, **Hide / Unhide** and a **More** menu with **Show in timeline** and **Ungroup this person...**. The back arrow (or clicking **People** in the sidebar again) returns to all people.
+
 It has three tabs:
 
 - **Photos**: every photo they're in, by month.
-- **Faces**: one tile per face. Use this to fix mistakes.
-- **Review suggestions**: unassigned faces that look like this person, with a match percentage.
+- **Faces**: one tile per face. Use this to fix mistakes. Click a face to open its photo with that face highlighted.
+- **Review suggestions**: unassigned faces that look like this person, with a match percentage. The tab shows how many there are once you've opened it.
 
 ### Fixing wrong faces
-Open the **Faces** tab, select the faces that don't belong, and choose:
+Open the **Faces** tab, select the faces that don't belong, and choose (right-clicking a face offers the same choices plus **Open photo**):
 
 ![Faces tab with a face selected](images/image-organizer/person-faces.jpg)
 
 | Button | Use it when |
 | --- | --- |
-| **Not {name}** | This is a different person or a stranger. The face becomes unassigned and will **never** be put back with this person automatically. |
+| **Not {name}** (**Not this person** for an unnamed group) | This is a different person or a stranger. The face becomes unassigned and will **never** be put back with this person automatically. |
 | **Move to...** | You know who it really is. Pick them, or type a new name. |
-| **Use as profile photo** | Choose the picture shown on the circle. |
+| **Use as profile photo** | Choose the picture shown on the circle (select exactly one face). |
 | **Not a face** | It's a poster, a statue or a false detection. It's hidden everywhere. |
 
 ### Reviewing suggestions
 ![Review suggestions](images/image-organizer/person-suggestions.jpg)
 
-Select the right faces and click **Yes, it's {name}**, or select wrong ones and click **No, not them**. A "No" is remembered so the same face isn't suggested again.
+Select the right faces and click **Yes, it's {name}** (**Yes, same person** for an unnamed group), or select wrong ones and click **No, not them**. A "No" is remembered so the same face isn't suggested again.
 
 ## Your corrections are permanent
 - Faces you assign by hand are **never moved** by automatic grouping.

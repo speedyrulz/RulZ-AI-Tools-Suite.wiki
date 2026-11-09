@@ -9,7 +9,7 @@ No. Everything is analyzed on your PC and stored in a local folder. The app does
 No. It only reads them. It never moves, renames, edits or deletes your files, not even when you remove a folder from the Library.
 
 **Where is my data, and how do I reset it?**
-In `%LOCALAPPDATA%\RulZ Image Organizer` (Library page, **Open**). Close the app and delete that folder to start fresh. Your photos are untouched.
+In `%LOCALAPPDATA%\RulZ Image Organizer` (Library page, **About** box, **Open**). Close the app and delete that folder to start fresh. Your photos are untouched.
 
 ## Installing
 
@@ -31,7 +31,13 @@ Click **Scan now** (`F5`) on the Library page. Also check the folder is listed t
 It couldn't be read (corrupt, or an unsupported format). Other photos are not affected.
 
 **I moved or renamed photos; did I lose my tags?**
-No. RulZ recognizes moved and renamed files and keeps their faces and names.
+No, as long as they stay inside the same library folder: RulZ recognizes moved and renamed files and keeps their faces and names. A photo moved into a different library folder is treated as a new photo. A photo you edited is analyzed again from scratch, so corrections made to its faces are lost.
+
+**It says "Library is busy".**
+RulZ was saving scan results at the moment you made a change, so your change wasn't saved. Try again in a moment.
+
+**The window says "Finishing…" when I close it.**
+A scan was running. RulZ waits for the current step to be saved, usually a second or two, and then closes by itself. The scan carries on next time.
 
 ## People
 
@@ -53,10 +59,10 @@ No. It only rebuilds unnamed groups. Names and manual corrections are kept.
 ## Search
 
 **Searching a name finds nothing.**
-Searches use the names you gave on the People page. Name the group first. See [[Search and Filters|Image-Organizer-Search-and-Filters]].
+Searches use the names you gave on the People page, and the page says "No one named ..." when there's no match. Name the group first. See [[Search and Filters|Image-Organizer-Search-and-Filters]].
 
 **A pose search misses people.**
-Pose is only decided when the person's legs are visible, so close-ups and waist-up shots have none.
+Standing and sitting are only decided when the person's legs are visible, so close-ups and waist-up shots have none. In photos with many faces, only the 12 largest get a pose.
 
 **An expression looks wrong.**
 Expressions are estimates. You can see what RulZ decided for each face in the viewer.
