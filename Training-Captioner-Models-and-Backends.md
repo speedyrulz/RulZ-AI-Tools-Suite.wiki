@@ -46,9 +46,9 @@ llama-server.exe -m <model> --mmproj <mmproj> -ngl 99 -c <context x slots> -np <
                  --host 127.0.0.1 --port <port> --reasoning off
 ```
 
-Servers only listen on `127.0.0.1` (your own machine). The exact command line for each server is printed at the top of **View ▸ Log**.
+With **Disable thinking** unticked, `--reasoning off` becomes `--reasoning-budget <Thinking limit>`. Servers only listen on `127.0.0.1` (your own machine). The exact command line for each server is printed at the top of **View ▸ Log**.
 
-The servers start the first time you caption, then **stay loaded** so later batches start instantly. They are restarted automatically if you change any model/GPU setting, and stopped when you choose **Server ▸ Stop Servers** or close the app. **Server ▸ Start Servers** loads them in advance. While a job is running on them, *Start Servers* is unavailable and *Stop Servers* asks before stopping the job and the servers. They also close if the app crashes.
+The servers start the first time you caption, then **stay loaded** so later batches start instantly. They are restarted automatically if you change any model, GPU or thinking setting, and stopped when you choose **Server ▸ Stop Servers** or close the app. **Server ▸ Start Servers** loads them in advance. While a job is running on them, *Start Servers* is unavailable and *Stop Servers* asks before stopping the job and the servers. They also close if the app crashes.
 
 ### Thinking models
 

@@ -17,7 +17,7 @@ The drop-down at the top lists your saved prompts. Four are included:
 | --- | --- |
 | **Natural language** | One detailed descriptive paragraph, no preamble |
 | **Short caption** | One sentence under 30 words |
-| **Booru tags** | Comma-separated lowercase tags (subject, attributes, clothing, pose, setting, style) |
+| **Booru tags** | Comma-separated lowercase tags (subject, attributes, clothing, pose, setting, style, composition) |
 | **Character / person LoRA** | Describes clothing, expression, pose, background and lighting but *not* permanent features such as hair colour or face shape, so the trigger word learns the identity |
 
 Buttons under the editor:

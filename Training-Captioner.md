@@ -29,7 +29,7 @@ A Windows desktop app for captioning image datasets (LoRA / fine-tune training d
 
 ## Requirements
 
-- Windows 10/11 and Python 3.10+ (used by `run.bat`)
+- Windows 10/11 and Python 3.10+ (the launcher installs it if it's missing)
 - An NVIDIA GPU is recommended (CUDA builds of llama.cpp are what the app is tested with)
 - A vision-capable GGUF model **and its mmproj file**, or a running OpenAI-compatible server
 
@@ -40,6 +40,7 @@ A Windows desktop app for captioning image datasets (LoRA / fine-tune training d
 | 1.4.0 | Big folders are added in the background, so the window stays usable, and new datasets (no captions yet) load about three times faster; images in subfolders stay grouped by folder; the blue "being captioned" dot now shows; a caption that can't be saved counts as failed; the GPUs tab shows *no GPU ticked* when none is saved instead of showing every GPU ticked; Stop Servers frees the GPU almost instantly; a reply that takes the full 15 minutes is no longer retried three times; smoother scrolling with long captions and less memory for thumbnails |
 | 1.3.0 | A caption is never saved as just your prefix: an empty reply or unfinished thinking now counts as a failure, and a caption cut off by *Max new tokens* is saved with a warning; GPU numbers now match `nvidia-smi` on mixed cards; if one server stops responding the others finish its images; the servers close with the app even if it crashes; a port that's already in use is reported before starting; Start/Stop Servers can't break a running job; very large PNG, TIFF and WebP pictures load; a warning when two images would share one caption file (`photo.png` + `photo.jpg`); smoother thumbnails; *Thinking limit: Unlimited* really has no token cap |
 | 1.2.0 | Faster captioning (pictures are shrunk while they load and the next one is prepared while the model works); busy-server errors are retried; a caption you type during Caption All is no longer overwritten; Start Servers with the same settings doesn't reload the model. |
+| 1.1.0 | Light mode (white and red) next to the dark look, switched with **View ▸ Light mode**; the first start asks which look you want; the `RULZ_CAPTIONER_DIR` environment variable keeps settings and prompts in another folder. |
 
 ## Links
 

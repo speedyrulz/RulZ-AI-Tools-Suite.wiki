@@ -93,7 +93,7 @@ The folder is read-only or protected, or the file is open in another program. Ch
 Edits are saved when you **click out of the box**. If the app is closed while the box is still active, press `Tab` or click another card first.
 
 ### Captions loaded with strange characters
-Captions are read and written as UTF-8. Files saved by other tools in a different encoding may show odd characters; re-save them as UTF-8.
+Captions are written as UTF-8. Files that aren't UTF-8 are read as Windows-1252 (the usual Windows encoding for Western languages), so captions from older Windows tools load correctly. Other encodings (for example a Chinese or Japanese Windows code page) can still show odd characters; re-save those files as UTF-8.
 
 ### I captioned the wrong images
 **Caption Selected** always overwrites. There is no undo, so keep a backup of your `.txt` files if the old captions matter.
@@ -102,6 +102,8 @@ Captions are read and written as UTF-8. Files saved by other tools in a differen
 
 ### `run.bat` closes immediately or says setup failed
 Python 3.10+ must be installed and on `PATH`. Open a terminal and run `python --version`. Then run the manual steps in [Installation](Training-Captioner-Installation#2-run-it) to see the error.
+
+If the window never appears after a first run that was interrupted, the `.venv` folder exists but its packages are missing, and `run.bat` doesn't install them again. Delete `.venv` and run `run.bat` again.
 
 ### Window is blank or the theme looks wrong
 Toggle **View ▸ Light mode**. If that does not help, delete `%APPDATA%\RulzCaptioner\settings.json` to reset settings.

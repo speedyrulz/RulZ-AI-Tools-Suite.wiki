@@ -13,14 +13,17 @@ Open a repo or bucket from [My Hub](HF-Manager-My-Hub) (or type its name in the 
 - The `hf://` path at the right copies the folder's address for the `hf` command line or Python.
 - At the top: the type, the name (with a copy button), public or private, size and other details. Repos have a
   **Branch** picker; the star adds it to your favorites; **Open on HF** opens it on huggingface.co; the gear has
-  Rename, Change visibility, Create branch, Duplicate and Delete.
+  Rename / transfer, Change visibility, Create branch, Duplicate and Delete (Create branch and Duplicate only for
+  repos).
 
 ## Uploading
 
 **Upload** offers three ways:
 
 - **Files or folders from this computer:** pick them in the app's own file browser. Best for big files: they're
-  read straight from disk. Folders keep their structure.
+  read straight from disk. Folders keep their structure. Jump to a place on the left (Home, Desktop, Downloads,
+  your drives) or paste a path in the box at the top, tick files and folders, then click **Select**. `.git`,
+  `__pycache__`, `.ipynb_checkpoints` and `.cache\huggingface` folders are left out.
 - **Drag & drop files:** through the browser. Fine for small files.
 - **Push a whole folder** (repos) or **Sync a folder** (buckets): see below.
 
@@ -29,13 +32,15 @@ Before anything is uploaded you see the list, with files that already exist (and
 
 ## Downloading
 
-Tick files or folders (or none, for everything in the current folder) and click **Download**:
+Tick files or folders and click **Download (2)** (the number you ticked), or tick nothing and click
+**Download all here** for everything in the current folder:
 
 - **To my download folder** keeps the repo's folder structure there (`<folder>\models\<owner>\<name>\…`). When it's
   done, the Activity panel has an **Open folder** button.
 - **Through the browser** saves one file, or a zip for several.
 
-Each row also has its own download button.
+Each row also has its own buttons: preview (text and image files), rename, download to your download folder, and
+delete.
 
 ## Rename, move, copy, delete
 
@@ -43,16 +48,20 @@ Each row also has its own download button.
 | --- | --- |
 | Rename | One item. Type `subfolder/new-name` to move it at the same time. |
 | Move / Copy | Pick the destination folder in a folder picker (you can make a new folder there). Folders go with everything inside. |
-| Copy to… | Into another repo or bucket. Runs on the Hub whenever it can; bucket-to-repo copies pass through your computer. |
+| Copy to… | Into another repo or bucket: pick one of yours from the list or type its `owner/name`, then the destination folder (and branch, for a repo). Runs on the Hub whenever it can; bucket-to-repo copies pass through your computer. |
 | Delete | Asks first. In a repo old versions stay in its history; in a bucket deleted files are gone. |
 
-In a **repo**, every action is **one commit**. You can write the commit message, or tick **Open as a pull request**
-to propose the change instead. In a **bucket** changes apply at once.
+In a **repo**, every action is **one commit**. You can write the commit message, or tick **Open as a pull request
+instead of committing directly** to propose the change instead. In a **bucket** changes apply at once.
 
 ## Preview and edit
 
 Click a file name (or the eye button) to preview it: text files with colors for code, Markdown as a formatted page,
 images as pictures. **Edit** changes a text file in place; **Save** asks for a commit message (or a pull request).
+In a bucket, **Save** writes the file at once.
+
+Files over 5 MB can't be previewed: download them instead. Other file types (model weights, archives…) show their
+size and a **Download** button.
 
 ![Previewing a README](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/catalog/hf-manager/screenshots/03-preview.png)
 
@@ -65,8 +74,9 @@ on. The **History** tab lists the commits; click an id to open it on huggingface
 
 **Upload ▸ Sync a folder…** (or **Download ▸ Sync bucket folder to this computer…**) works like rsync:
 
-1. Choose the direction, the local folder and the bucket folder. Optional: include or exclude patterns such as
-   `*.safetensors` or `logs/*`, and **Delete files at the destination that are not in the source** to mirror.
+1. Choose the direction, the local folder and the bucket folder. Optional: include or exclude patterns, separated
+   by commas, such as `*.safetensors, *.json` or `logs/*`, and **Delete files at the destination that are not in
+   the source** to mirror.
 2. Click **Preview changes** to see exactly what will be uploaded, downloaded or deleted, and how much.
 3. Click **Run sync**.
 
@@ -77,4 +87,5 @@ that are no longer in the folder.
 
 Uploads, downloads, moves and syncs run in the background, so you can keep working. The **Activity** button at the
 top right opens the panel (it opens by itself when something starts) with progress, time taken, any error in plain
-words, and **Open folder** for finished downloads. **Clear finished** tidies it up.
+words, and **Open folder** for finished downloads. **Clear finished** tidies it up. Up to three jobs run at once;
+the rest wait as *queued*. The number on the Activity button counts the running and queued ones.

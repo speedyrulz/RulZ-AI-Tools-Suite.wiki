@@ -47,8 +47,9 @@ Rules:
 - Removing text **updates** the file. If you delete everything, an empty `.txt` is left in place (some trainers need the file to exist).
 - Clicking into an empty box and leaving without typing does **not** create a file.
 - `Esc` while editing cancels the change.
+- If you edit a caption while its image is waiting for or being captioned, your edit wins: the model's caption is not saved, and the log shows it (*Kept your edit of …*).
 - `Enter` starts a new line inside the caption. The *single line* option in Settings only applies to captions the model generates.
-- Files are saved as UTF-8.
+- Files are saved as UTF-8. Existing captions that aren't UTF-8 are read as Windows-1252 (the usual Windows encoding for Western languages), so older files load without odd characters.
 
 Edits are made directly in your dataset folder, so there is no separate "save" step and nothing is lost if the app closes.
 

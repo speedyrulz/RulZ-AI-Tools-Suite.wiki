@@ -32,7 +32,7 @@ Press **Caption All** (`Ctrl+Enter`). The first run loads the model onto your GP
 
 - By default images that **already have a caption are skipped**. Untick *Skip images that already have a caption* to redo them.
 - Select some images and press **Caption Selected** to caption (and overwrite) just those.
-- **Stop** (`Esc`) lets the requests already in flight finish, then stops.
+- **Stop** (`Esc`) lets the requests already in flight finish, then stops. Pressed while the model is still loading, it cancels the loading.
 
 ## 5. Review and fix
 
@@ -44,4 +44,4 @@ Point your trainer at the same folder. Every `image.png` now has an `image.txt`.
 
 ## Freeing VRAM
 
-The model stays loaded between runs so the next batch starts instantly. Use **Server ▸ Stop Servers**, or close the app, to release VRAM.
+The model stays loaded between runs so the next batch starts instantly. Use **Server ▸ Stop Servers**, or close the app (it asks first if captioning is still running), to release VRAM.

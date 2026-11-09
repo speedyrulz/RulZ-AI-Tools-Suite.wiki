@@ -1,6 +1,6 @@
 # Settings Reference
 
-Open with **Server ▸ Settings…** or `Ctrl+,`. Settings are saved to `%APPDATA%\RulzCaptioner\settings.json` (see [Installation](Training-Captioner-Installation#where-settings-are-stored)). Changing a model or GPU setting restarts the managed servers on the next caption run.
+Open with **Server ▸ Settings…** or `Ctrl+,`. Settings are saved to `%APPDATA%\RulzCaptioner\settings.json` (see [Installation](Training-Captioner-Installation#where-settings-are-stored)). Changing a managed-server setting (the llama.cpp part of the Backend tab, anything on the GPUs tab, or **Disable thinking** / **Thinking limit**) restarts the managed servers on the next caption run.
 
 ![Settings dialog](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/apps/Rulz-Training-Captioner/docs/screenshots/05-settings-light.png)
 
@@ -35,7 +35,7 @@ Open with **Server ▸ Settings…** or `Ctrl+,`. Settings are saved to `%APPDAT
 | --- | --- | --- |
 | **Temperature** | 0.4 | Lower = more consistent, higher = more varied |
 | **Max new tokens** | 400 | Upper limit on caption length. Roughly 0.75 words per token. A caption cut off at this limit is saved with a warning in the log |
-| **Resize longest image side to (px)** | 1024 | Images are scaled down to this before sending. Smaller = faster and less VRAM; larger = more detail. Images are sent as JPEG; originals are never modified |
+| **Resize longest image side to (px)** | 1024 | Images are scaled down to this before sending. Smaller = faster and less VRAM; larger = more detail. Images are sent as JPEG, with see-through (transparent) parts filled in white; originals are never modified |
 | **Collapse captions to a single line** | on | Joins line breaks and extra spaces in generated captions |
 | **Disable thinking / reasoning** | on | Recommended. See [Thinking models](Training-Captioner-Models-and-Backends#thinking-models) |
 | **Thinking limit** | 1024 tokens | Only active when thinking is enabled. Added on top of *Max new tokens*. `-1` = Unlimited: no token cap at all, only the context size limits the reply. The limit itself is enforced by the managed backend only |

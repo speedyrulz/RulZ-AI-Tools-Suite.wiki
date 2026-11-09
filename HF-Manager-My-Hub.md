@@ -28,16 +28,17 @@ The arrow button opens it on huggingface.co instead.
 ## Managing repos
 
 **New** (top right) creates a model, dataset, space or bucket: pick the type, the owner (you or an organization),
-type a name and choose **Private** or not. Spaces also ask for their SDK (Gradio, Docker or static).
+type a name and choose **Private** or not (it starts switched on). Spaces also ask for their SDK (Gradio, Docker or
+static). The new repo opens straight away. **New** is greyed out until you add a token.
 
 The **⋮** menu on each row has:
 
 | Item | What it does |
 | --- | --- |
 | Add to / Remove from favorites | Pins it to the favorites row |
-| Rename / transfer | A new `owner/name`. A different owner moves it to that organization. |
+| Rename / transfer | A new `owner/name`. A different owner moves it to that organization. For repos the Hub keeps a redirect from the old address. |
 | Make private / Make public | Asks first |
-| Duplicate | Makes a copy under a new `owner/name` (repos only, not buckets) |
+| Duplicate | Makes a private copy on the Hub under a new `owner/name` (`<name>-copy` in your account is suggested), then opens it. Repos only, not buckets. |
 | Delete… | Deletes it forever. You must type its full name to confirm. |
 
 Buckets are Hugging Face's S3-like storage: no git history, so changes apply at once, and moves and copies inside a

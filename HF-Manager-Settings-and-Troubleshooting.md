@@ -6,10 +6,10 @@ Click **Settings** at the top.
 
 | Section | What's there |
 | --- | --- |
-| Hugging Face access token | Paste a token and **Save & test**, **Test current token**, **Import** from `hf auth login` or `HF_TOKEN`, **Remove saved token**. Shows who you're signed in as, the token's permission and your organizations. |
-| Downloads | The folder **Download to my download folder** saves into, with buttons to pick it and to open it. |
-| Appearance & behaviour | **Look**: Dark or Light (same as the sun / moon button). Show hidden files (names starting with `.`). Show "last modified" for repo files (slower on big folders). Rows per page. |
-| Server | The port (8765) and who can reach the app. Changes apply the next time you start it. |
+| Hugging Face access token | Paste a token and **Save & test**, **Test current token**, **Import from "hf auth login" / HF_TOKEN** (shown when such a token is found), **Remove saved token**. Shows where the token in use comes from, who you're signed in as, the token's permission and your organizations. |
+| Downloads | The folder **To my download folder** saves into (default `Downloads\HuggingFace`), with buttons to pick it and to open it. Files go in `<folder>\<type>s\<owner>\<name>\…`. |
+| Appearance & behaviour | **Look**: Dark or Light (same as the sun / moon button). **Show hidden files** (names starting with `.`; on by default). **Show "last modified" for repo files** (off by default; slower on big folders). **Rows per page** in the file list: 50, 100 (default), 250 or 0 for all. |
+| Server | **Port** (8765) and **Listen on** (who can reach the app), then **Save**. Changes apply the next time you start it. Below are the app version and the settings file's location. |
 
 **Keep "Listen on" at "This computer only".** "Whole network" lets anyone on your network use the app, and with it
 your token.
@@ -33,6 +33,8 @@ small `.cache\huggingface` folder that lets the next download skip unchanged fil
 | "Permission denied (403)" | The token is read-only, or has no access to that organization. Use a **Write** token. |
 | Signed in, but it stopped working after a few weeks | You were using the temporary login from `hf auth login`. Save a regular access token in Settings. |
 | "This repository is gated" | Accept the repo's terms on huggingface.co first. |
+| "Repository not found, or your token cannot access it" | Check the `owner/name`. For a private repo, the token must belong to an account that can see it. |
+| "… is too large to preview" | Previews stop at 5 MB. Download the file instead. |
 | "Rate limited by the Hub (429)" | Wait a minute and try again. |
 | A private repo isn't in My Hub | Check **Namespace** (your account or the organization), and that the token can see it. |
 | The browser didn't open | Open <http://localhost:8765> yourself. If port 8765 was busy, the console window shows the port it used instead. |

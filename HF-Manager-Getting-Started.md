@@ -26,6 +26,14 @@ and double-click **`start-windows.bat`**. The first run makes a Python environme
 app needs; after that it starts straight away. You need Python 3.10 or newer from
 <https://www.python.org/downloads/> (tick **Add python.exe to PATH** when you install it).
 
+Options go after the file name, for example `start-windows.bat --port 9000`:
+
+| Option | What it does |
+| --- | --- |
+| `--port 9000` | Use another port (the default comes from **Settings ▸ Server**, normally 8765) |
+| `--no-browser` | Start without opening the browser |
+| `--host 0.0.0.0` | Listen on your whole network. Not recommended: anyone who can reach it can use your token |
+
 ### WSL / Ubuntu
 
 In the app's folder run `./start-linux.sh`. It keeps its own Python environment (`.venv-linux`), so the same folder
@@ -42,15 +50,18 @@ top right, or under **Settings ▸ Appearance & behaviour**.
 
 ## Add your Hugging Face token
 
-Without a token you can only browse public repos. To see your own private repos and change anything:
+Without a token you can only browse public repos. My Hub then shows a welcome box with an **Add my token** button,
+and the top right shows **Add token**; both open Settings. To see your own private repos and change anything:
 
 1. Create a token at <https://huggingface.co/settings/tokens>. Choose **Write** (or a fine-grained token with write
    permission on your repos). A **Read** token can browse and download, but uploads, moves, renames and deletes fail.
-2. In the app click **Settings**, paste the token and click **Save & test**. It shows who you are signed in as.
+2. In the app click **Settings**, paste the token and click **Save & test**. It shows who you are signed in as,
+   the token's name and its permission.
 
 If you already signed in with `hf auth login` (or set `HF_TOKEN`), the app uses that automatically, and
-**Import** saves it in the app. Logins made through the browser with recent `hf` versions are *temporary* and
-expire after a few weeks; Settings shows the date. For something that keeps working, save a regular access token.
+**Import from "hf auth login" / HF_TOKEN** (only shown when such a token is found) saves it in the app. Logins made
+through the browser with recent `hf` versions are *temporary* and expire after a few weeks; Settings shows the date.
+For something that keeps working, save a regular access token.
 
 3. Check the **Download folder** under Settings (the default is `Downloads\HuggingFace`).
 
@@ -61,3 +72,5 @@ expire after a few weeks; Settings shows the date. For something that keeps work
 - The box at the top (**Open repo / bucket / URL…**) opens anything directly: type `user/name`, paste a
   huggingface.co link, or an `hf://` path, and press Enter.
 - The **Activity** button (next to the sun / moon) shows running and finished uploads, downloads and moves.
+- Once you're signed in, your picture at the far right opens a menu with your token's name, **Settings** and
+  **Open my profile on huggingface.co**.

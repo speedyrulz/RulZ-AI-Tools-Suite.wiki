@@ -2,17 +2,26 @@
 
 ## 1. Get the app
 
-Clone or download the repository:
+### With the launcher (easiest)
+
+In the [RulZ AI Tools Suite](https://github.com/speedyrulz/RulZ-AI-Tools-Suite) launcher, click **Rulz Training Captioner** (under **AI Training**) and **Install**. The launcher installs Python if it's missing, makes the app's Python environment and installs **PySide6** and **requests**. Under **Optional components**, **llama.cpp (CUDA 13 build)** (about 700 MB, ticked by default) is downloaded into the app's `llama.cpp` folder, so step 4 below is done for you. Untick it if you only use LM Studio, Ollama or vLLM.
+
+Then click **Launch** and go on with step 3. The app is installed in `%LOCALAPPDATA%\Programs\RulZ AI Tools\Rulz Training Captioner` unless you chose another folder.
+
+### Without the launcher
+
+The app's folder is `apps\Rulz-Training-Captioner` inside the suite repository. Clone the repository:
 
 ```bash
-git clone https://github.com/speedyrulz/RulZ-AI-Tools-Suite/tree/main/apps/Rulz-Training-Captioner
+git clone https://github.com/speedyrulz/RulZ-AI-Tools-Suite
+cd RulZ-AI-Tools-Suite\apps\Rulz-Training-Captioner
 ```
 
-(or use **Code ▸ Download ZIP** on the GitHub page and unzip it anywhere).
-
-> Installing through the [RulZ AI Tools Suite](https://github.com/speedyrulz/RulZ-AI-Tools-Suite) launcher also downloads llama.cpp for you.
+(or use **Code ▸ Download ZIP** on the suite's GitHub page, unzip it anywhere and open `apps\Rulz-Training-Captioner`).
 
 ## 2. Run it
+
+(Installed with the launcher? Use its **Launch** button instead.)
 
 Double-click **`run.bat`**. On the first run it:
 
@@ -20,7 +29,7 @@ Double-click **`run.bat`**. On the first run it:
 2. installs **PySide6** and **requests** from `requirements.txt`,
 3. starts the app.
 
-After that, `run.bat` just starts the app. You need Python 3.10 or newer on your `PATH` (<https://www.python.org/downloads/>, tick *Add python.exe to PATH*).
+After that, `run.bat` just starts the app. If the first run was interrupted, delete the `.venv` folder and run it again: the packages are only installed when `.venv` doesn't exist yet. You need Python 3.10 or newer on your `PATH` (<https://www.python.org/downloads/>, tick *Add python.exe to PATH*).
 
 Prefer a terminal?
 
@@ -38,7 +47,7 @@ The first time the app opens it asks whether you want the **dark** (black and re
 
 ## 4. Get llama.cpp (for the built-in "managed" backend)
 
-The app can start `llama-server.exe` for you. You supply the binaries:
+The app can start `llama-server.exe` for you. The launcher's **llama.cpp** component puts it in place; otherwise you supply the binaries:
 
 1. Open the [llama.cpp releases](https://github.com/ggml-org/llama.cpp/releases) and download **both**:
    - `llama-bXXXX-bin-win-cuda-13.x-x64.zip`
@@ -65,4 +74,4 @@ Set the environment variable **`RULZ_CAPTIONER_DIR`** to use a different folder 
 
 ## Uninstalling
 
-Delete the app folder and `%APPDATA%\RulzCaptioner`. Nothing else is installed system-wide.
+Uninstall it in the launcher (or delete the app folder), then delete `%APPDATA%\RulzCaptioner` if you don't want to keep your settings and prompts. Nothing else is installed system-wide.
