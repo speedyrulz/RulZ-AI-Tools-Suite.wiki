@@ -33,20 +33,20 @@ Playback has sound. The speaker button mutes (**M**) and the slider sets the vol
 
 The In and Out labels say `● K` when a mark sits on a keyframe. When both marks are on keyframes (or at the very start or end of the file) the clip can be exported **losslessly**. See [Exporting](Clip-Extractor-Exporting).
 
-The marked range is shaded dark red on the timeline, with a white IN marker and a red OUT marker.
+The marked range is shaded red on the timeline, with a white IN marker (black in the Light look) and a red OUT marker.
 
 > Exclusive Out is deliberate. A keyframe starts a new group of pictures, so ending a clip *before* it gives a clean lossless cut with no leftover frames.
 
 ## Saving a single frame
 
-Press **S** (or the **Save frame PNG** button). The current frame is written at full resolution straight to your output folder, with no dialog. The name is `<video>_<timecode>_f<frame>.png`, and an existing name gets `_1`, `_2`... rather than being overwritten. The status bar shows where it went.
+Press **S** (or the **Save frame PNG** button). The current frame is written at full resolution straight to your output folder, with no dialog. The name is `<video>_<timecode>_f<frame>.png` (plus `_repair` with distortion repair on and `_crop` with a crop), and an existing name gets `_1`, `_2`... rather than being overwritten. The status bar shows where it went.
 
-Rotation, flip, crop and colour matching are all applied to the PNG, so it matches what you see.
+Rotation, flip, crop, scale, colour matching and distortion repair are all applied to the PNG, so it matches what you see.
 
 ## Opening and closing
 
 - **Ctrl+O** or drag-and-drop opens a video.
-- **File > Close video** (Ctrl+W) unloads it and clears marks, crop, selection, rotation and flip.
+- **File > Close video** (Ctrl+W) unloads it and clears marks, crop, selection, rotation, flip, colour match and distortion repair.
 - **File > Open last export** (Ctrl+Shift+O) closes the current video and opens the most recent file you exported. It is remembered between runs.
 
 ## See also

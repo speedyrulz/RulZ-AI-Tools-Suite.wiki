@@ -31,9 +31,11 @@
 | Version | What changed |
 | --- | --- |
 | 1.1.1 | Arrow and number keys no longer pick a winner while a drop-down is open; mouse-wheel zoom keeps working after clicking a checkbox; adding big folders doesn't freeze the window; images load faster. |
+| 1.1.0 | A Light look next to the Dark one, and a *Choose your look* window on first launch. |
 
 ## Links
 
-- [Source code and releases](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/tree/main/apps/RulZ-Image-Tournament)
+- [Latest release](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/releases) (Windows zip)
+- [Source code](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/tree/main/apps/RulZ-Image-Tournament)
 - [Report a problem or suggest a feature](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/issues)
 - The source is under the MIT License. The RulZ name and logo are excluded; see [LOGO-NOTICE.md](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/blob/main/apps/RulZ-Image-Tournament/LOGO-NOTICE.md).

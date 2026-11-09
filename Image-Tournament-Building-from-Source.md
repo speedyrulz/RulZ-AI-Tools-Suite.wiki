@@ -2,6 +2,8 @@
 
 ## Build
 
+Run these from PowerShell in the `apps\RulZ-Image-Tournament` folder of the [suite repository](https://github.com/speedyrulz/RulZ-AI-Tools-Suite):
+
 ```powershell
 .\build.ps1          # builds bin\RulZ Image Tournament.exe
 .\build.ps1 -Test    # also builds and runs the bracket logic tests first
@@ -19,6 +21,7 @@ The build uses the C# compiler that ships with Windows (.NET Framework 4.8), so 
 | `src\LoadedImage.cs` | Decodes an image fully into memory (GDI+ first, then Windows Imaging Component for WebP/HEIC), applies camera rotation, and builds smaller copies for fast drawing. |
 | `src\CompareView.cs` | The custom-drawn view: side-by-side and split modes, synced zoom and pan, the divider. |
 | `src\MainForm.cs` | The main window: toolbar, picking, Losers handling, undo, drag and drop, resume. |
+| `src\KeyRouting.cs` | Decides when a key press belongs to a text box or dropdown instead of the app's shortcuts. |
 | `src\ChooseLook.cs` | The first-run "Choose your look" window. |
 | `src\Support.cs` | Color palettes (dark and light), settings storage, and small Windows helpers such as the folder picker. |
 | `src\Program.cs` | Entry point and version number. |
@@ -28,9 +31,9 @@ The build uses the C# compiler that ships with Windows (.NET Framework 4.8), so 
 
 ## Tests
 
-`.\build.ps1 -Test` covers the bracket: pairing order, byes, every image count from 0 to 70 (each image loses exactly once, and there are *n − 1* matches), saving and loading mid-tournament, undo, and adding or removing images mid-round.
+`.\build.ps1 -Test` covers the bracket: pairing order, byes, every image count from 0 to 70 (each image loses exactly once, and there are *n − 1* matches), saving and loading mid-tournament, undo, adding or removing images mid-round, and that file paths match regardless of capital letters. It also checks that adding 20,000 images stays fast, and which controls keep the arrow keys for themselves.
 
-The interface itself isn't covered by automated tests; it's checked by running the app.
+Apart from that key check, the interface isn't covered by automated tests; it's checked by running the app.
 
 ## Changing the logo
 

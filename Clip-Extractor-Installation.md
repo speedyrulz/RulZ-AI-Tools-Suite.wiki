@@ -6,7 +6,15 @@
 - **ffmpeg and ffprobe on your PATH.** The app uses them to read videos and for every export.
 - **An NVIDIA GPU with current drivers** for NVENC (re-encoded) exports, including exports with distortion repair. Lossless cuts and frame PNGs work without one.
 
-## Option 1: the zip (recommended)
+## Option 1: the launcher (recommended)
+
+1. Open the **RulZ AI Tools Suite** launcher and click **RulZ Simple Video Clip Extractor** (under **Video**).
+2. Click **Install**. If ffmpeg isn't on your PATH yet, the launcher installs it first (see [Prerequisites](Prerequisites)).
+3. Click **Launch**.
+
+**Updates** show up as an **Update** button on the app's card. The app is installed in `%LOCALAPPDATA%\Programs\RulZ AI Tools\RulZ Clip Extractor` unless you changed the launcher's install folder.
+
+## Option 2: the zip
 
 No Python needed.
 
@@ -35,10 +43,10 @@ ffprobe -version
 
 If the app starts and shows an "ffmpeg not found" warning, ffmpeg is not on the PATH yet.
 
-## Option 2: run from source
+## Option 3: run from source
 
 Needs Python 3.10 or newer on your PATH. See [Building from Source](Clip-Extractor-Building-from-Source).
 
 ## Updating
 
-Download the new zip and unzip it over (or next to) the old one. Your preferences are stored in the Windows registry, not in the app folder, so they carry over. See [Preferences and Themes](Clip-Extractor-Preferences-and-Themes#where-settings-are-stored).
+With the launcher, click **Update** on the app's card. With the zip, download the new zip and unzip it over (or next to) the old one. Your preferences are stored in the Windows registry, not in the app folder, so they carry over. See [Preferences and Themes](Clip-Extractor-Preferences-and-Themes#where-settings-are-stored).

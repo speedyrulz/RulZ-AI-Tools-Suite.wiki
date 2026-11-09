@@ -10,7 +10,7 @@ What the Export dialog (Ctrl+E) opens with: codec, CQ, preset, audio handling an
 ### Quick export
 By default Quick export uses the same settings as Export. Untick **Use the same settings as Export** to give it its own codec, CQ, preset, audio and frame rate.
 
-**Cut losslessly instead of re-encoding when the clip allows it** makes Quick export stream-copy when the selection is on keyframes and no crop, flip or colour match is active. Otherwise it still re-encodes.
+**Cut losslessly instead of re-encoding when the clip allows it** makes Quick export stream-copy when the selection is on keyframes and no crop, flip, colour match or distortion repair is active. Otherwise it still re-encodes.
 
 ### Crop & clip
 - The **aspect ratio** the crop box starts locked to.
@@ -18,6 +18,8 @@ By default Quick export uses the same settings as Export. Untick **Use the same 
 
 ### Output
 Save files **next to the source video**, or into a **folder you choose**. This applies to exports and to frame PNGs.
+
+The **Settings** menu has shortcuts for the same choice: **Output folder: …** picks a folder, **Save next to source video** goes back to the default, and **Open output folder** opens the current one in Explorer.
 
 ### Appearance
 Dark or Light.
@@ -33,7 +35,9 @@ Dark or Light.
 | Preset | p5 |
 | Audio | Copy when possible |
 | Frame rate | 24 |
+| Pre-select Lossless (Export dialog) | On |
 | Quick export | Same as Export |
+| Quick export cuts losslessly | Off |
 | Crop aspect | Free |
 | Fixed length | 2.00 s |
 

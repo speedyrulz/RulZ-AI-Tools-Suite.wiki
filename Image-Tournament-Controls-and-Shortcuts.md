@@ -5,7 +5,7 @@
 | Keep left image | **Keep Left** | `←`, `A`, `1` |
 | Keep right image | **Keep Right** | `→`, `D`, `2` |
 | Undo last pick | **Undo** | `Ctrl+Z`, `Backspace` |
-| Zoom both images | Mouse wheel (zooms toward the cursor) | `+` / `-` |
+| Zoom both images | Mouse wheel (zooms toward the cursor) | `+` / `-` (zoom toward the middle) |
 | Pan both images | Click and drag | |
 | Reset zoom and position | Double-click, or **Fit** | `F`, `0`, `Home` |
 | Switch side by side / split | **Side by Side**, **Split** | `V` or `S` |
@@ -13,7 +13,9 @@
 | Add images | **Add Images…**, or drag and drop | `Ctrl+O` |
 | Add a folder | **Add Folder…**, or drag and drop | `Ctrl+Shift+O` |
 
-Keyboard shortcuts are ignored while you're typing in the Losers folder box.
+`1`, `2`, `+` and `-` work on the number pad too. On the main keyboard, press `+` and `-` without Shift (on a US keyboard, `+` is the `=` key). `0` works only on the main keyboard.
+
+Keyboard shortcuts are ignored while the Losers folder box or the **Loser** dropdown has the keyboard focus. Click the images to get them back.
 
 ## Toolbar
 
@@ -30,7 +32,7 @@ From left to right:
 | **Fit** | Reset zoom and position |
 | **Keep zoom** | Keep zoom and position from one match to the next |
 | **Undo** | Undo the last pick |
-| **New Tournament** | Throw away the current tournament and start over |
+| **New Tournament** | Throw away the current tournament and start over. It asks first while matches are left; images that already lost stay where they were moved. |
 | **Light mode** | Switch between the dark and light looks |
 
 Hover over any button for a tooltip.

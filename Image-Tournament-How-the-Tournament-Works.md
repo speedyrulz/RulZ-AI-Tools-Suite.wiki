@@ -4,7 +4,7 @@ It's a single-elimination bracket: every image that loses a match is out, and th
 
 ## Pairing
 
-Images are paired in order: 1 v 2, 3 v 4, 5 v 6, and so on. Newly added folders are sorted in natural order, so `photo 2` comes before `photo 10`. When every match in a round is done, the winners meet in the same order in the next round.
+Images are paired in order: 1 v 2, 3 v 4, 5 v 6, and so on. Images you add are sorted by folder and file name in natural order, so `photo 2` comes before `photo 10` (unless **Shuffle** is on). When every match in a round is done, the winners meet in the same order in the next round.
 
 ## Odd numbers and byes
 
@@ -40,6 +40,8 @@ The status line at the bottom of the window always shows the round, which match 
 ## Undo
 
 **Undo** (`Ctrl+Z` or `Backspace`) steps back one match at a time, up to 500 picks. With *Move to Losers folder* or *Leave in place*, it also puts the image back where it was. After *Send to Recycle Bin* or *Delete permanently*, Undo is unavailable, because the app can't bring those files back. See [Options and Settings](Image-Tournament-Options-and-Settings).
+
+The undo history lasts until you close the app. After you resume a saved tournament, picks made before closing can't be undone (with *Move to Losers folder*, move the file back yourself).
 
 ## Saving and resuming
 

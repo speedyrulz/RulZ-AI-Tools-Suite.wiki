@@ -2,7 +2,7 @@
 
 Use this when every clip should be the same length, for example a series of 5-second segments. Instead of marking In and Out, you set a length and slide a box along the timeline.
 
-Press **L** (or the **Fixed length** button) to turn it on.
+Press **L** (or the **Fixed length** button) to turn it on. The clip starts at the frame you are on.
 
 ## Setting the length
 
@@ -54,7 +54,7 @@ Mark In moves the clip to start at the current frame; Mark Out moves it to end j
 
 ## Exporting and lossless
 
-Export and Quick export use the selection. Lossless is still offered when both ends happen to land on keyframes and no crop, flip or colour match is active; otherwise the clip is re-encoded. Crop works at the same time. See [Exporting](Clip-Extractor-Exporting).
+Export and Quick export use the selection. Lossless is still offered when both ends happen to land on keyframes and no crop, flip, colour match or distortion repair is active; otherwise the clip is re-encoded. Crop works at the same time. See [Exporting](Clip-Extractor-Exporting).
 
 Turning fixed length off restores your In/Out marks.
 

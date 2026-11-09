@@ -6,7 +6,7 @@
 No. It never edits an image. It only moves, recycles or deletes the loser, depending on the **Loser** setting. With *Leave in place*, nothing on disk changes at all.
 
 ### I picked the wrong image. Can I undo?
-Yes, press `Ctrl+Z`. With *Move to Losers folder* or *Leave in place*, the image is put back where it was. After *Send to Recycle Bin* or *Delete permanently*, undo isn't available. Restore recycled files from the Recycle Bin yourself. See [Options and Settings](Image-Tournament-Options-and-Settings).
+Yes, press `Ctrl+Z`. With *Move to Losers folder* or *Leave in place*, the image is put back where it was. After *Send to Recycle Bin* or *Delete permanently*, undo isn't available. Restore recycled files from the Recycle Bin yourself. Undo also can't reach picks made before you last closed the app. See [Options and Settings](Image-Tournament-Options-and-Settings).
 
 ### What if I close the app halfway?
 Your progress is saved after every pick. The next time you start the app, it offers to resume.

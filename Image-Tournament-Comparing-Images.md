@@ -7,7 +7,7 @@
 | ![Side by side](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/apps/RulZ-Image-Tournament/docs/screenshots/01-dark.png) | ![Split view](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/apps/RulZ-Image-Tournament/docs/screenshots/03-split-view.png) |
 | The two images next to each other. | The images are laid over each other, with a divider between them. |
 
-Switch with the **Side by Side** / **Split** buttons, or press `V`.
+Switch with the **Side by Side** / **Split** buttons, or press `V` (or `S`). The app remembers which one you used last.
 
 ### Split view
 
@@ -15,9 +15,10 @@ The left image shows on the left of the divider, and the right image on the righ
 
 ## Zoom and pan
 
-- **Mouse wheel** zooms in and out. It zooms toward the cursor, so the spot you're pointing at stays put.
+- **Mouse wheel** zooms in and out. It zooms toward the cursor, so the spot you're pointing at stays put. `+` and `-` zoom toward the middle of the window.
+- Zoom goes from the fitted view (you can't zoom out further) up to 400 times that.
 - **Click and drag** pans.
-- **Double-click**, the **Fit** button, or `F` resets the view.
+- **Double-click**, the **Fit** button, or `F` (also `0` or `Home`) resets the view.
 - Past 300% zoom, the true pixels are shown without smoothing, so you can judge fine detail honestly.
 
 ![Both images zoomed to the same spot](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/apps/RulZ-Image-Tournament/docs/screenshots/04-synced-zoom.png)

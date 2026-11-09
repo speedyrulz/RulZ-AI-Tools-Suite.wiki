@@ -4,16 +4,31 @@
 
 Windows 10 or 11. Nothing else: the app uses .NET Framework 4.8, which is built into Windows, and it's built with the C# compiler that ships with Windows.
 
-## Get the app
+## Install with the launcher (recommended)
 
-1. Download or clone the [repository](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/tree/main/apps/RulZ-Image-Tournament) (green **Code** button, then **Download ZIP**, and unzip it).
+1. Open the **RulZ AI Tools Suite** launcher and click **RulZ Image Tournament** (under **Photos**).
+2. Click **Install**. It's one small program, so this takes a few seconds.
+3. Click **Launch**.
+
+**Updates** show up as an **Update** button on the app's card. The app is installed in `%LOCALAPPDATA%\Programs\RulZ AI Tools\RulZ Image Tournament` unless you changed the launcher's install folder.
+
+## Without the launcher
+
+1. Download `RulZ-Image-Tournament-v<version>-win64.zip` from the [Releases page](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/releases) (look for a release named *RulZ Image Tournament*).
+2. Unzip it anywhere and double-click **`RulZ Image Tournament.exe`**. It's a single file.
+
+You can also drag images or folders onto the `.exe` to start a tournament with them.
+
+## Run it from the source
+
+1. Download or clone the [suite repository](https://github.com/speedyrulz/RulZ-AI-Tools-Suite) (green **Code** button, then **Download ZIP**, and unzip it), and open its `apps\RulZ-Image-Tournament` folder.
 2. Double-click **`launch.bat`**. The first time, it builds the app, which takes a few seconds. After that it starts right away.
 
 You can also drop images or folders onto `launch.bat` to start a tournament with them.
 
-## Install it (optional)
+### Install it from the source (optional)
 
-Double-click **`install.bat`**. It doesn't need admin rights. It:
+Double-click **`install.bat`** in the same folder. It doesn't need admin rights. It:
 
 - builds the app and copies it to `%LOCALAPPDATA%\Programs\RulZ Image Tournament`
 - adds Start Menu and Desktop shortcuts

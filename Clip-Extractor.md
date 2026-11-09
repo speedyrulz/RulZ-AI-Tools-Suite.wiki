@@ -34,6 +34,7 @@ A small Windows app for cutting **frame-accurate clips** out of videos. Step fra
 | 1.4.0 | New [Distortion Repair](Clip-Extractor-Distortion-Repair) window (**D**): the lens, volume, perspective, reshape, horizon, crop and miniature adjustments of RulZ Image Distortion Repair, saved once and applied to the preview, frame PNGs and every export. Adjustments can be saved to a file or reused from the last video. |
 | 1.3.0 | Lands on the exact frame in camcorder `.ts` files and HEVC video; lossless MKV, FLV and AVI cuts start where you marked them; AVI keyframes show up; preview colours match video players; videos open at once while keyframes are found in the background; dragging on 4K is much smoother; colour-matched 4K exports are faster; the Export dialog no longer replaces an earlier clip without asking. |
 | 1.2.0 | Stepping back a frame is nearly instant; NVENC exports decode on the GPU; cancelling an export deletes the half-written file without an error; if FFmpeg can't start you're told instead of the window locking up. |
+| 1.1.0 | A Light look next to the Dark one, and a *Choose your look* window on first launch. |
 
 ## Links
 

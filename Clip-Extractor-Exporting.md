@@ -13,6 +13,7 @@ There are two ways to export a clip: the **Export dialog** (Ctrl+E) where you ch
 | Speed | Near instant | Fast |
 | Cut points | **Both ends must be on keyframes** | Any frame |
 | Output | Same container as the source | MP4 |
+| Tracks | Every track is copied (all audio tracks, subtitles) | The first video and first audio track |
 
 ### When is Lossless available?
 
@@ -46,6 +47,10 @@ Pick a preset or type a rate such as `48`, `23.976` or `24000/1001`. The clip is
 
 NVENC exports write a keyframe every second, so the clips are easy to step through and to cut again later.
 
+### GPU decoding
+
+NVENC exports also decode the source on the GPU, which is 2 to 4 times faster on 4K. If that fails (for example a format the GPU decoder can't read), the app runs the same export again with CPU decoding by itself. If that fails too, the error log says the GPU attempt failed and shows the log of the CPU retry.
+
 ### With distortion repair
 
 When [Distortion Repair](Clip-Extractor-Distortion-Repair) is on, ffmpeg decodes the clip, each frame is corrected on the CPU, and a second ffmpeg encodes it with NVENC. All the options above work the same way. It is slower than a plain NVENC export: about 10 frames a second for 4K on a fast PC. Video with a variable frame rate comes out at a constant rate.
@@ -69,12 +74,12 @@ Files go next to the source video, or into the folder you chose under *Preferenc
 | Export | File name |
 | --- | --- |
 | A marked or fixed-length clip | `<video>_clip_<in>-<out>.<ext>` |
-| The whole video (Quick export) | `<video>_clip_full.mp4` |
-| With a crop | the name gains `_crop` |
+| The whole video (Quick export) | `<video>_clip_full.mp4` (with the source's own extension when cut losslessly) |
+| With a crop | the name gains `_crop` (frame PNGs too) |
 | With distortion repair | the name gains `_repair` (frame PNGs too) |
 | Name already taken | `_1`, `_2`, ... is added, so earlier clips are kept |
 
-The Export dialog suggests a name that isn't taken yet. If you pick an existing file yourself, it asks before replacing it. It never writes over the source video, even when the name differs only in capital letters.
+The Export dialog suggests a name that isn't taken yet. If you pick an existing file yourself, it asks before replacing it. It never writes over the source video, even when the name differs only in capital letters. **Cancel** (or Esc) while an export is running stops it and deletes the half-written file.
 
 Use **Open last export** (Ctrl+Shift+O) to jump straight to the file you just made.
 

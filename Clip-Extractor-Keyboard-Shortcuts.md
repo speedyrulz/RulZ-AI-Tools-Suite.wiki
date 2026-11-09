@@ -1,6 +1,6 @@
 # Keyboard Shortcuts
 
-Every action also has an on-screen button; hover over a button to see its key.
+Every action also has an on-screen button or a menu item; hover over a button to see its key.
 
 ## Playback
 
@@ -36,7 +36,7 @@ Every action also has an on-screen button; hover over a button to see its key.
 | Match colour to reference photo | B |
 | Distortion repair window | D |
 
-Inside the Distortion repair window: **Enter** keeps a drawing tool's change and **Esc** drops it (Esc with no tool active closes the window), Ctrl+Z / Ctrl+Y undo and redo, Ctrl+0 fits the picture and Ctrl+1 shows it at 100%. See [Distortion Repair](Clip-Extractor-Distortion-Repair).
+Inside the Distortion repair window: **Enter** keeps a drawing tool's change and **Esc** drops it (Esc with no tool active closes the window), Ctrl+Z / Ctrl+Y (or Ctrl+Shift+Z) undo and redo, Ctrl+0 fits the picture and Ctrl+1 shows it at 100%. See [Distortion Repair](Clip-Extractor-Distortion-Repair).
 
 ## Fixed-length clips
 

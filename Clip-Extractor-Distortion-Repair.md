@@ -38,8 +38,10 @@ The perspective lines, horizon line, reshape grid, crop and miniature band are d
 | Action | Key or button |
 | --- | --- |
 | Keep the change | **Enter**, or Apply |
-| Drop the change | **Esc**, or Reset |
-| Undo / redo | Ctrl+Z / Ctrl+Y |
+| Drop the change | **Esc** |
+| Start the drawing over | Reset |
+| See the result while drawing perspective or horizon lines | Preview (click **Edit** to go back to the lines); for perspective, tick **Automatic preview** to see it each time you finish a line |
+| Undo / redo | Ctrl+Z / Ctrl+Y (or Ctrl+Shift+Z), or Undo / Redo |
 | Fit the picture / view at 100% | Ctrl+0 / Ctrl+1, or Fit / 1:1 |
 | Compare with the original | **Show original** (click again to go back) |
 | Grid overlay | Grid |
