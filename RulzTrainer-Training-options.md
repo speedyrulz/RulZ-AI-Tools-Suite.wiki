@@ -236,6 +236,38 @@ It needs MediaPipe (as body likeness does) and turns itself off with a log line 
 configuration race. Very small regions (a face on a small full-body shot) are not read. A resumed run picks its
 numbers up where they were.
 
+## Region class weights and region steering
+
+Both are **experimental and have never been run in a real training here** (v2.50.0). Their defaults are a first guess
+and no benefit is claimed. They are off by default, sit on the Train tab next to the region watch, and use the same
+split of each picture into face, hair, skin, clothes and background.
+
+**Region class weights** (`region_class_weights`) is the simple one: you give each part a fixed importance for the
+whole run, for example `face=3, hair=1.5, skin=1.5, clothes=0.5, background=0.3`. A part you leave out stays at 1, and
+0 ignores it altogether. It cannot be combined with the identity recipe's own region-weighted loss.
+
+**Region steering** (`region_steer`) adjusts those importances by itself, once an epoch, from what the region watch
+reads. Each rule has its own setting, and 0 switches that rule off:
+
+| Rule | Setting | What it does |
+| --- | --- | --- |
+| Cap | `region_steer_cap` (0.6) | Looks at all pictures together. The background and clothes may be learned at most this share of what the person has been learned. Past that, they are turned down in every picture. |
+| Ahead | `region_steer_ahead` (0.7) | Looks at one picture at a time. If its background (or clothes) is learned well ahead of the other pictures', it is turned down in that picture only. |
+| Boost | `region_steer_boost` (0 = never) | Raises a face, hair or skin that lags the rest of the person, up to this value (1.5, say). Off by default: a part that stays hard is often a bad picture, and raising it trains harder on that. |
+| Background prior | `region_steer_prior` (0) | While the background is past its cap, also pulls the background back towards what the untrained model would draw. Costs one more model call per step while it acts. |
+
+Shared limits: which parts may be turned down (`region_steer_regions`: background, clothes or both), the lowest
+importance (`region_steer_min`, 0.3; 0 lets a part be ignored completely), how far a value moves per epoch
+(`region_steer_step`, 0.2) and how hard a rule pulls (`region_steer_strength`).
+
+What is taken from one part goes to the rest of that picture, so turning the background down makes the person count
+for more. Steering only ever turns the background and clothes down by itself; nothing is raised unless you set the
+boost. It waits until the person has been learned a little, is off in a configuration race, and works with every
+optimizer, Keel included. The Monitor's Region watch table shows each picture's current values.
+
+To judge it, compare a run with steering, a run with fixed class weights, and a run with neither, more than once each:
+two runs with identical settings have differed by up to 15 points here.
+
 ## Learning rate and optimizers
 
 AdamW, AdamW 8-bit, Adafactor, Muon, NorMuon, Automagic 3, Automagic 4, Keel, Keel (face + body) and Hull (all below). The two Automagics set their own rate from the weights'
