@@ -213,6 +213,29 @@ caption lengths or models. Not yet run on FIBO 2.0, MiniMax H3, FLUX or a fine-t
 
 To fetch a cloud run's maps: `rulz_remote.py pull JOB --what maps` (since 2.47.1).
 
+## Run report
+
+**New in v3.5.0.** A report of a training run: one **summary picture** to look at or pass on, and a longer **PDF**.
+
+- **When a run ends:** switch on **Run report when training ends** (Train tab, Saving & samples; `run_report`). Both
+  files are written into the run's folder, under `report/`. It takes about half a minute and cannot fail a run.
+- **For an earlier run:** on the **Previous Runs** tab, tick the runs and press **Make report**. This works while the
+  run's job folder still holds its files; a later run with the same job name replaces them.
+- **From a terminal:** `python -m rulztrainer.runreport output/<job>`.
+
+The **summary picture** shows the settings, the time and the best score, the likeness scores over the run, and the
+**probe pictures at up to six points of the run** with the same seeds in every row. The best checkpoint's row is framed
+in gold, and the top-scoring picture of each row is outlined, each with its own score under it. Below that are
+examples of the dataset, the training maps, and a short list of results: the best checkpoint, lost framing, a rising
+copy score, near-duplicate photos and a race's winner.
+
+The **PDF** adds every setting that differs from the defaults, a table of every probe, the loss, every probe step's
+pictures with their scores, the region sweeps, a race's configurations, 24 dataset photos with three captions, the
+maps at three points of the run, the saved files, and the warnings and errors from the log.
+
+A part whose files are missing is left out. The report holds your dataset photos and probe pictures; it is written
+next to the run and sent nowhere. An install from before v3.5.0 needs `pip install matplotlib` once.
+
 ## Probe prompt presets and the prompt check
 
 **New in v3.2.0.** A LoRA that trains too long on its photos stops following the prompt's framing: a full-body prompt
