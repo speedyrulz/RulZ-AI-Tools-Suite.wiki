@@ -213,6 +213,23 @@ caption lengths or models. Not yet run on FIBO 2.0, MiniMax H3, FLUX or a fine-t
 
 To fetch a cloud run's maps: `rulz_remote.py pull JOB --what maps` (since 2.47.1).
 
+## Trigger-off pass and probe framing
+
+Two readings added in v2.52.0. Neither has been run in a real training here.
+
+**Trigger-off pass** (`training_maps_trigger_off`, with Training maps on). Each map picture is also run with the
+trigger word taken out of its caption. A new map, *Where the LoRA acts without the trigger word*, shows what the LoRA
+changes when it was not asked for, and the log gives one number per capture, the **bleed**: how much the LoRA acts
+without the trigger word compared with when it is there. Near 0 means the LoRA is tied to its trigger word. Near 1
+means it acts the same whatever the caption says, which is how a LoRA ends up changing every person the model draws.
+It makes each capture take roughly twice as long.
+
+**Probe framing.** When the full-body test picture comes out as a head-and-shoulders shot, the body score used to
+show only as missing. The log now says how many of a probe's pictures that happened to (for example `5 of 8 renders
+show no measurable body`). The optional setting `likeness_curriculum_framing` (0 = off, next to the face/body
+curriculum) lets the curriculum react: pictures without a body count against the body, so training leans towards the
+full-body photos instead of carrying on with an out-of-date body score.
+
 ## Region watch
 
 **Region watch** (`region_watch: true`, Train tab next to the loss watch, v2.49.0) reports how far each part of your
