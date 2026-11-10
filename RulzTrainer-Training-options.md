@@ -425,13 +425,19 @@ picture is then compared with its own first sweep.
 model never trained on getting better shows it has learned the person. The difference between the two is memorising.
 The log gives both, per part, after every sweep.
 
-**The sweep chart (v3.6.0).** The Monitor's **Details** view draws every sweep of the run in the **Region watch**
-section: for each part, how much of its starting error is gone, in percent, against the training step. Each part has
-its own colour. Solid lines are the training pictures, dashed lines the held-out photos; the thicker white lines are
-the person as a whole (face, hair and skin together), and a pin marks the held-out photos' best sweep. When the solid
-lines keep rising while the dashed ones go flat or fall, the model has started memorising the photos. Click a name in
-the legend to hide or show its line. There is nothing to switch on: the chart appears once a run has made its second
-sweep.
+**The sweep charts (v3.6.0, split up in v3.6.1).** The Monitor's **Details** view draws every sweep of the run in the
+**Region watch** section, against the training step.
+
+- **The gap chart**, on top: for each part, how many points further it has been learned on the training pictures than
+  on the held-out photos. One line per part, each in its own colour; the thicker white line is the person as a whole
+  (face, hair and skin together). A line that keeps rising means that part is being memorised rather than learned.
+  This chart needs held-out photos and sweeps of the training pictures.
+- **One chart per part**, under it (face, hair, skin, clothes, background, and the person as a whole): how much of
+  that part's starting error is gone, in percent. The coloured line is the training pictures, the grey dashed line
+  the held-out photos, and a pin marks the held-out photos' best sweep on the last chart.
+
+Click a name in a legend to hide or show its line. There is nothing to switch on: the charts appear once a run has
+made its second sweep.
 
 **Cost.** Each swept picture is three extra model calls. Sweeping every training picture every epoch about doubles
 the training time; every fourth epoch adds about a quarter; a few pictures in turn, or the held-out photos alone, add
