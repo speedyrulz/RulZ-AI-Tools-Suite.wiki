@@ -1,7 +1,7 @@
 # RulzTrainer
 
 A LoRA / LoKr trainer with a WebUI for **Krea 2**, **MOSS-Image**, **Bria FIBO 2.0**, **Qwen-Image 2.1**, **FLUX 3 Klein**, **FLUX.2 Klein 9B**, **Ideogram 4**,
-**MiniMax H3** and **P-H3-Image** (both experimental). The trained files load in ComfyUI.
+**MiniMax H3**, **P-H3-Image** and **MiniMax-H3-Image** (all three experimental). The trained files load in ComfyUI.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/apps/RulzTrainer/docs/screenshots/01-train-dark.png" width="46%">
@@ -26,6 +26,7 @@ A LoRA / LoKr trainer with a WebUI for **Krea 2**, **MOSS-Image**, **Bria FIBO 2
 
 | Version | What changed |
 | --- | --- |
+| 3.3.0 | **New model: MiniMax-H3-Image** (MiniMax, 33B, experimental): text-to-image LoRAs for MiniMax's own image model, which renders in 6 steps with no guidance and is made for 4 to 20 megapixel pictures. It trains from Comfy-Org's files (int8 21.0 GB; the 12.5 GB 4-bit `w4a8` file loads too, at int8's memory) with MiniMax H3's text encoder, so an H3 download is used again. Two 16 GB cards (model split), one with block swap, or one 24 to 32 GB card. No training adapter exists for it yet, so a LoRA trains on the distilled model as it is. Text-to-image only, no edit training. Not yet run on the real model: no sample and no training run so far. See [Models and memory](RulzTrainer-Models-and-memory). |
 | 3.2.0 | **Probe prompt presets and the prompt check.** Preset probe prompts for character LoRAs with your trigger word filled in, and a check that counts how many probe pictures still show what their prompt asks for (full body, waist-up, headshot) compared with the untrained model. Optional and experimental: hold back a best checkpoint from a probe that has drifted (`likeness_best_min_kept`) and drop a racer that leaves the prompt (`race_drop_drift`). See [Training options](RulzTrainer-Training-options#probe-prompt-presets-and-the-prompt-check). |
 | 3.1.1 | **First real measurements of the region settings** (text only: README, wizard cards and tooltips now say what was measured). On a Qwen-Image 2.1 fine-tune, sweeps with held-out photos showed where learning the person stopped (step 950 of 2000) and proved a steadier reading than the likeness probes; fixed class weights with the face at 3 memorised the training faces faster and did worse on unseen photos; region steering made no measurable difference; the bleed number told nothing with long captions. See [Training options](RulzTrainer-Training-options#region-sweeps-and-held-out-photos). |
 | 3.1.0 | **The fleet: several vast.ai instances from your own computer.** A new **Fleet** tab (and `scripts/vast/rulz_fleet.py` on the command line) shows every instance's run on one page, keeps a queue whose next run goes to the first idle instance, can split a race over the instances, keeps every run on record after its instance is gone, downloads each kind of file by its own rule (logs, probes, samples, maps, best LoRA, every LoRA), and raises an event when a number goes above or below a value you set. See [Cloud and remote](RulzTrainer-Cloud-and-remote#several-instances-at-once-the-fleet-310) |
