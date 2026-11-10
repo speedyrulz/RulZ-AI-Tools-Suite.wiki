@@ -57,7 +57,7 @@ variable yourself for another number.
    the next one right away. Keep the WebUI running: it is what starts the next run (a WebUI restarted with runs
    waiting pauses the queue until you resume it).
 5. **Collect the result.** `output/<job>/<job>.safetensors` is the final LoRA, and `output/<job>/<job>_<step>.safetensors`
-   are the checkpoints saved along the way. The Monitor's *Log and saved files* section downloads any of them (pick one in
+   are the checkpoints saved along the way. The Monitor's *Log & files* view (*Saved files*) downloads any of them (pick one in
    the dropdown), all of them as one zip, the run's logs and settings as a zip, or every probe or sample image as a zip.
 
 The **Train** tab holds every option, one section at a time: pick it in the list on the left (Job, Model, Dataset, LoRA

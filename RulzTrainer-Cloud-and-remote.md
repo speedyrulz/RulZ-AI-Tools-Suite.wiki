@@ -17,6 +17,35 @@ Models download from Hugging Face on the first run; none of Comfy-Org's single-f
 Klein 9B's diffusion models (Black Forest Labs' own repos; accept the license on the model page first), SAM 3, or the
 original MOSS-Image repos.
 
+### The page on an instance (3.0.0)
+
+- **Disk.** A rental's disk has a fixed size, and a save that does not fit ends the run. The chip at the top right
+  shows the free space (amber under 15 GB, red under 5 GB), the Monitor's *Overview* has a *Disk* tile, and a banner
+  on the Monitor warns when space is low. Download what you want to keep and remove old runs on **Previous Runs**.
+- **Model download.** While the first-boot download of your model bucket is still going, the Monitor says so and how
+  much has arrived. A run that needs a file that is not there yet fails at loading.
+- **Progress without looking.** The run strip under the tabs and the browser tab's title show how far the run is.
+
+### Stop the instance when the runs are done (3.0.0)
+
+An instance bills while it sits idle. On an instance, open the Monitor's *Queue* section and switch on **Stop this
+vast.ai instance when the runs are done**. Three minutes after the last run ends (finished, stopped or failed) with
+nothing left in the queue, the instance stops itself.
+
+- Stopping ends the GPU's billing. The disk stays and its storage charge goes on; *Start* on vast.ai brings the
+  instance back with every file. Nothing is destroyed.
+- The run strip counts the three minutes down. Switching it off, or starting a run, cancels. **Kill** switches it off.
+- Runs waiting in a paused queue keep the instance running. So does an instance where no run has run since you
+  switched it on: it never stops one you have only just opened.
+- It works with the browser closed, and the switch is switched off before the stop is sent, so a restarted instance
+  does not stop again.
+- **Stop the instance now** beside the switch does the same at once, after a confirmation. A running job ends without
+  a final save.
+
+Both use the key vast.ai gives every instance for itself (`CONTAINER_API_KEY`: start, stop and destroy of that one
+instance). The page only ever sends "stop". The stop request has not been run on a real instance yet: the first time,
+check on vast.ai that the instance did stop.
+
 ## Work on an instance from your own computer
 
 `scripts/vast/rulz_remote.py` reaches the RulzTrainer on an instance over ssh: its runs, logs and likeness probes,
@@ -63,7 +92,7 @@ or use the in-page file browser and the dataset upload.
 ## A job keeps running without the page
 
 Training is its own process. Closing the tab, opening the WebUI from another device or restarting the WebUI does not stop
-it; the page reconnects to the running job and opens on the Monitor. Its *Log and saved files* section downloads any
+it; the page reconnects to the running job and opens on the Monitor. Its *Log & files* view (*Saved files*) downloads any
 LoRA the run has saved (pick it in the dropdown), all of them as one zip, the logs and settings as a zip, or every
 probe or sample image as a zip, so the files
 come straight to the computer you are browsing from. **Previous Runs** offers the same downloads for earlier runs.
