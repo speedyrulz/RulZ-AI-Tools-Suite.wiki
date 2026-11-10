@@ -303,7 +303,8 @@ picture is then compared with its own first sweep.
 | `holdout_track_best` | Saves `<job>_holdout_best.safetensors` whenever the held-out photos' score for the person reaches a new best. |
 | `holdout_patience` | Stops training after this many sweeps without a better held-out score (0 = never). |
 | `region_steer_signal` | With region steering: `sweep` makes its per-picture rules use the sweeps instead of the training steps. |
-| `region_steer_holdout` | With region steering and held-out photos: a part that keeps improving on the training pictures but has stopped improving on the held-out ones is turned down in every picture. This is the one rule that may turn the face, hair or skin down. |
+| `region_steer_holdout` | With region steering and held-out photos: a part that keeps improving on the training pictures but has stopped improving on the held-out ones is turned down in every picture. It may turn the face, hair or skin down. |
+| `region_steer_subject_ahead` | With region steering and sweeps of the training pictures (v2.53.0): if one picture's face, hair or skin is learned far ahead of the other pictures', it is turned down in that picture only. A value of 0.7 means "when it has less than 70% of the typical picture's error left". |
 
 **Why hold photos out.** A training picture getting better only shows that the model fits that picture. A photo the
 model never trained on getting better shows it has learned the person. The difference between the two is memorising.
