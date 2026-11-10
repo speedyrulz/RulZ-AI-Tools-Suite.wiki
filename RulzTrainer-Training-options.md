@@ -213,6 +213,34 @@ caption lengths or models. Not yet run on FIBO 2.0, MiniMax H3, FLUX or a fine-t
 
 To fetch a cloud run's maps: `rulz_remote.py pull JOB --what maps` (since 2.47.1).
 
+## Probe prompt presets and the prompt check
+
+**New in v3.2.0.** A LoRA that trains too long on its photos stops following the prompt's framing: a full-body prompt
+comes back as a portrait, and the likeness scores do not notice. The **prompt check** reads the framing of every probe
+picture (a close face, waist-up, or the body at least down to the hips) and compares it with the same picture before
+training. The log and the Monitor then say how many pictures are still on-prompt.
+
+- **Presets.** Under the probe prompts on the Train tab, pick a ready-made prompt from a list. It is written with your
+  trigger word and the **Subject** you type (for example "a young woman with long dark brown hair"). There are eight:
+  the two short ones the trainer always used, two headshots, three full-body prompts and one waist-up prompt. Your own
+  prompts still work; the check guesses what they ask for from words such as "full-body" or "headshot", or you choose.
+- **Extra prompts to check.** More presets can be rendered and checked at every probe without changing the likeness
+  score. Each one adds render time to every probe.
+- **Compared with the untrained model.** A picture counts as drifted only if the base model drew the framing right
+  before training and the LoRA no longer does, so a prompt the base model ignores cannot count against the LoRA.
+- **No new best under this share on-prompt** (`likeness_best_min_kept`, experimental). A probe that has lost its
+  framing cannot set the best checkpoint. Without it, a best can rest on a body score from the last two pictures that
+  still show a body.
+- **Drop one that leaves the prompt** (`race_drop_drift`, experimental, in a race). A configuration whose pictures
+  stay off-prompt for two probes in a row is dropped; the last one never is. For racing seeds, turn "Drop the lowest"
+  off and set it to 0.5.
+
+**Measured** on three runs of a Qwen-Image 2.1 fine-tune that differed only in their seed: one lost every full-body
+picture by step 1600, one by step 2000, and one kept all eight to the end, while the face probes stayed headshots in
+all three. Replayed as a race, the two that drifted would have been dropped and the third would have won. The
+thresholds were set on those same pictures. The two experimental settings are tested in code only and have not yet
+decided a real run. The check sees framing and the number of faces, not clothing or setting.
+
 ## Trigger-off pass and probe framing
 
 Two readings added in v2.52.0, first run on a real model in November 2026 (a Qwen-Image 2.1 fine-tune):
