@@ -268,6 +268,39 @@ optimizer, Keel included. The Monitor's Region watch table shows each picture's 
 To judge it, compare a run with steering, a run with fixed class weights, and a run with neither, more than once each:
 two runs with identical settings have differed by up to 15 points here.
 
+## Region sweeps and held-out photos
+
+**Experimental, and never run in a real training here** (v2.51.0). Off by default, on the Train tab below region
+steering.
+
+The region watch reads each picture once per epoch, at whatever noise level that training step happened to use. That
+costs nothing but is a noisy reading. A **region sweep** runs the model again on a picture at three fixed noise levels
+with the same noise every time, so the only thing that changes between two sweeps is what the model has learned. Each
+picture is then compared with its own first sweep.
+
+| Setting | What it does |
+| --- | --- |
+| `region_sweep_every` | Epochs between sweeps of the training pictures (0 = off). |
+| `region_sweep_pictures` | How many training pictures each sweep takes: 0 = all, a number = that many in turn, -1 = none (only the held-out photos). |
+| `holdout_images` | Keeps this many photos out of training and sweeps them every time. |
+| `holdout_track_best` | Saves `<job>_holdout_best.safetensors` whenever the held-out photos' score for the person reaches a new best. |
+| `holdout_patience` | Stops training after this many sweeps without a better held-out score (0 = never). |
+| `region_steer_signal` | With region steering: `sweep` makes its per-picture rules use the sweeps instead of the training steps. |
+| `region_steer_holdout` | With region steering and held-out photos: a part that keeps improving on the training pictures but has stopped improving on the held-out ones is turned down in every picture. This is the one rule that may turn the face, hair or skin down. |
+
+**Why hold photos out.** A training picture getting better only shows that the model fits that picture. A photo the
+model never trained on getting better shows it has learned the person. The difference between the two is memorising.
+The log gives both, per part, after every sweep.
+
+**Cost.** Each swept picture is three extra model calls. Sweeping every training picture every epoch about doubles
+the training time; every fourth epoch adds about a quarter; a few pictures in turn, or the held-out photos alone, add
+little.
+
+**Limits.** A set needs at least 10 photos, and at most a fifth can be held out. The photos are chosen by file name,
+evenly through the set, so the same set always holds out the same ones. With two or three held-out photos the score
+rests on very few pictures. A held-out photo that nearly matches a training photo is not really unseen. Not in a
+configuration race, and not with the resolution step-up.
+
 ## Learning rate and optimizers
 
 AdamW, AdamW 8-bit, Adafactor, Muon, NorMuon, Automagic 3, Automagic 4, Keel, Keel (face + body) and Hull (all below). The two Automagics set their own rate from the weights'
