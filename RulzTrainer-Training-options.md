@@ -213,6 +213,29 @@ caption lengths or models. Not yet run on FIBO 2.0, MiniMax H3, FLUX or a fine-t
 
 To fetch a cloud run's maps: `rulz_remote.py pull JOB --what maps` (since 2.47.1).
 
+## Region watch
+
+**Region watch** (`region_watch: true`, Train tab next to the loss watch, v2.49.0) reports how far each part of your
+training pictures has been learned: **face, hair, body skin, clothes and background**. It is new and has **not yet
+been run in a real training here**: its arithmetic is tested, its readings on a real model are not.
+
+Every training step already knows how wrong the model was in each small square of the picture. The watch splits that
+by what is in the square (it finds the parts of each picture once, before training), so it adds no training time and
+changes nothing about training. Once an epoch the log and the Monitor show:
+
+- **Learned per region:** for example `face 37%, background 15%`, the share of each region's starting error that is
+  gone. A face well ahead of the background is the healthy pattern. The background catching up means the photos
+  themselves are being memorised. The numbers read a few points low, because the model already learns during the first
+  epoch, which is used as the starting point.
+- **Contrast per picture** (a table, lowest first): how a picture's background (or clothes) is doing against the person
+  in the same picture, compared with that picture's own start. `1.00` is as at the start; under 1 means this picture's
+  background is being learned faster than its subject. Each picture is read once per epoch at a random noise level, so
+  this is a smoothed trend, not a measurement.
+
+It needs MediaPipe (as body likeness does) and turns itself off with a log line without it. It is off in a
+configuration race. Very small regions (a face on a small full-body shot) are not read. A resumed run picks its
+numbers up where they were.
+
 ## Learning rate and optimizers
 
 AdamW, AdamW 8-bit, Adafactor, Muon, NorMuon, Automagic 3, Automagic 4, Keel, Keel (face + body) and Hull (all below). The two Automagics set their own rate from the weights'
