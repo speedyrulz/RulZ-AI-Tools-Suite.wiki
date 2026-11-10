@@ -134,7 +134,7 @@ several blends without training again. The section is on the Train tab, after *S
 
 ## The Wizard's recommendations
 
-For a person on Krea 2 the Wizard recommends **OFT**, the one confirmed gain in RulzTrainer's tests (one small set, two seeds). It is a recommendation, not a starting value: the Wizard starts on a LoRA, because OFT files load in ComfyUI but not diffusers. OFT has not been tested together with the identity recipe the Wizard turns on, so check the pictures and the copy score. With OFT chosen on Krea 2 the Wizard stops recommending LoRA Isolation, which added no likeness there and went over the copy limit on one seed; turn it on if other people pick up the subject's face.
+For a person on Krea 2 the Wizard recommends **OFT**, the one confirmed gain in RulzTrainer's tests (one small set, two seeds). It is a recommendation, not a starting value: the Wizard starts on a LoRA, because OFT files load in ComfyUI but not diffusers. OFT has not been tested together with the identity recipe the Wizard turns on, so check the pictures and the copy score. On Qwen-Image 2.1 OFT at the same lr 1e-4 overtrained (v2.47.3, one run each with AdamW 8-bit and Muon): fast early gains, then the face drifted away from the subject, training-photo backgrounds showed up in the test pictures and the copy score passed 0.6 by step 200. On that model start OFT at a lower rate or with `oft_constraint`. With OFT chosen on Krea 2 the Wizard stops recommending LoRA Isolation, which added no likeness there and went over the copy limit on one seed; turn it on if other people pick up the subject's face.
 
 Besides memory and speed settings, the Wizard starts a character from rank/alpha 32, AdamW 8-bit and a learning rate of 1e-4, and recommends: a learning rate of 1e-5 with adafactor for a full fine-tune
 (and no rate for automagic3, automagic4, keel or keel_fb, which set their own); LoRA for a character (it reached likeness sooner than
@@ -233,8 +233,11 @@ with its step size matched to AdamW's, so **AdamW's learning rates apply as they
 schedule, warm-up, LoRA+ and the per-image rate work as with AdamW. It works with LoRA, LoKr, OFT and DoRA and keeps
 one full-precision number of state per weight (less than AdamW, a little more than AdamW 8-bit). Fizgig trains every
 picture model's LoRAs on it since November 2026: level with AdamW on likeness in its one measured test, sharper
-detail by eye. A study of Muon on LoRAs for language models found no gain over Adam. Not raced here yet, so the
-Wizard still recommends AdamW 8-bit: race `optimizer: muon` against it on your own photos. Muon's authors and
+detail by eye. A study of Muon on LoRAs for language models found no gain over Adam. Measured here once (v2.47.3,
+Qwen-Image 2.1, rank-32 LoRA): level with AdamW 8-bit on every likeness score at about twice the time per step, so the
+Wizard still recommends AdamW 8-bit. In the same test **Keel** led both by 12-15 points, with the best FaceNet face
+score (one run; its copy score was the highest of the three, 0.61). Fizgig chose Muon for its fine detail by eye,
+so try it on your own photos if that is what you are after. Muon's authors and
 OneTrainer keep the layers outside the blocks (embedders, timestep modulation, text projection) on AdamW; RulzTrainer
 only trains them when `lora_targets` names `embed`, `modulation` or `text_in`, and then warns in the log (v2.46.0).
 
