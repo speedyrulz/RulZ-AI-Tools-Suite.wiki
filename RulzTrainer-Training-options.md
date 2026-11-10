@@ -425,6 +425,14 @@ picture is then compared with its own first sweep.
 model never trained on getting better shows it has learned the person. The difference between the two is memorising.
 The log gives both, per part, after every sweep.
 
+**The sweep chart (v3.6.0).** The Monitor's **Details** view draws every sweep of the run in the **Region watch**
+section: for each part, how much of its starting error is gone, in percent, against the training step. Each part has
+its own colour. Solid lines are the training pictures, dashed lines the held-out photos; the thicker white lines are
+the person as a whole (face, hair and skin together), and a pin marks the held-out photos' best sweep. When the solid
+lines keep rising while the dashed ones go flat or fall, the model has started memorising the photos. Click a name in
+the legend to hide or show its line. There is nothing to switch on: the chart appears once a run has made its second
+sweep.
+
 **Cost.** Each swept picture is three extra model calls. Sweeping every training picture every epoch about doubles
 the training time; every fourth epoch adds about a quarter; a few pictures in turn, or the held-out photos alone, add
 little.
