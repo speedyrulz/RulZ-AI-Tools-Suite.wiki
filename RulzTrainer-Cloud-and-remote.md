@@ -79,6 +79,54 @@ Reading changes nothing on the instance. The tool never rents, stops or destroys
 keeps billing, and its disk goes with it when you destroy it: `pull` what you want to keep first. The README's *Running
 on vast.ai* section lists every command.
 
+## Several instances at once: the fleet (3.1.0)
+
+The **Fleet** tab of the WebUI on your own computer, and `scripts/vast/rulz_fleet.py` on the command line, treat every
+vast.ai instance you have running as one fleet. Start the WebUI on your computer (`python webui.py`; this tab needs no
+GPU). It needs what `rulz_remote.py` needs: the `vastai` CLI with your API key, and your ssh key on your vast.ai
+account. The tab is not shown on an instance.
+
+| Part of the tab | What it does |
+|---|---|
+| Instance cards | One card per instance: its run, progress, loss, time left, cost so far, the last likeness probe, a small loss and likeness chart, disk and GPU. **Find instances** asks vast.ai which instances are running: new RulzTrainer ones join, stopped and destroyed ones are marked. **Stop run** is that instance's Stop. **Takes queued runs** keeps the queue off an instance when switched off |
+| Fleet queue | A run added here goes to the first instance with nothing running and nothing waiting in its own queue; when an instance finishes its run, it takes the next one. The settings come from the Train tab, a config file or a past run, with changes like `steps=300` on top. You can tie a run to one instance |
+| Dataset folder to send first | A local dataset folder is copied to the instance's `datasets` folder when it is not there yet, and the settings' paths into that folder are pointed at it. Model files left empty in the settings are downloaded on the instance |
+| Split a race over the instances | Deals a race's configurations over the instances, one part each (or the number of parts you give). A part with one configuration trains as a plain run with that row's settings, a part with several as a race among them. The parts are compared by best likeness in the run's details under Past runs. A relay (`race_follow`) cannot be split |
+| Automatic downloads | Logs and settings, probe images, sample images, training maps, the best LoRA and every LoRA / checkpoint each have their own rule: never, when the run ends, or while it runs (every 300 seconds by default). Files land in `~/.rulz_vast/runs/<instance>/<job>` |
+| Watches and events | A watch raises an event when a number goes above or below a value: the run's (loss, step, progress, cost, ...), its last probe's (face, body, combined, best, probes since the last improvement, ...) or the machine's (free disk, GPU temperature). Once per run, or with **Repeat** every time the number comes back to that side. Below it: what happened, newest first |
+| Past runs | Every run the fleet has seen on any instance, with settings, probe scores, loss, time and cost. It stays after the instance is destroyed. Tick a run for its details, to download its files now, or to drop it from the list |
+
+Defaults for the downloads: logs and probe images while a run goes; sample images, training maps and the best LoRA when
+it ends; every LoRA never (a LoRA is about 230 MB and a run keeps many).
+
+**Something has to keep looking.** The queue, the downloads and the watches work while the WebUI on your computer runs.
+With it closed, run `python scripts/vast/rulz_fleet.py daemon` instead; without either, nothing moves. Only one of them
+looks at a time, the other shows what it sees.
+
+The command line does the same and is made for an AI assistant with a shell as well:
+
+```bash
+python scripts/vast/rulz_fleet.py instances --refresh      # find the running instances
+python scripts/vast/rulz_fleet.py status                   # every instance, its run, the queue, the watches
+python scripts/vast/rulz_fleet.py queue add --job t1 --from my_lora --set steps=300
+python scripts/vast/rulz_fleet.py queue add --job race1 --config race.yaml --split
+python scripts/vast/rulz_fleet.py download probes=during loras=end --every 300
+python scripts/vast/rulz_fleet.py watch add avg_loss above 0.5 --note "diverging?"
+python scripts/vast/rulz_fleet.py wait                     # blocks until a watch fires or a run ends
+python scripts/vast/rulz_fleet.py runs --last 20           # past runs; run NAME for one, group NAME for a split race
+```
+
+`queue add` runs the trainer's own checks on an instance before it queues anything. `wait` prints the events and
+ends, so an assistant sets watches, starts `wait` in the background and is woken when a number crosses its line or a
+run ends. The README's *Several instances at once: the fleet* section lists every command.
+
+The fleet never rents, stops or destroys an instance. A run it starts goes through that instance's own queue, so it
+shows on that instance's Monitor. An instance's disk goes with the instance: what the download rules have not fetched
+by then is gone.
+
+Not yet run on real instances as of 3.1.0: sending a queued run, a split race, sending a dataset from the queue, and
+two or more instances at once. Reading an instance, the run history and the downloads were run on one real instance.
+
 ## From your phone or another computer (Tailscale)
 
 Start the WebUI with Tailscale: double-click `run_webui_tailscale.bat` on Windows, or `./run_webui.sh 7870 127.0.0.1
