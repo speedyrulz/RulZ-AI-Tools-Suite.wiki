@@ -215,7 +215,15 @@ To fetch a cloud run's maps: `rulz_remote.py pull JOB --what maps` (since 2.47.1
 
 ## Trigger-off pass and probe framing
 
-Two readings added in v2.52.0. Neither has been run in a real training here.
+Two readings added in v2.52.0, first run on a real model in November 2026 (a Qwen-Image 2.1 fine-tune):
+
+- **The framing count worked.** It read 2 of 8 full-body test pictures without a body at step 600, 4 at step 1000 and
+  all 8 from step 1600, a thousand steps before the body score itself went missing. When only a few pictures still
+  show a body, their score can lift the combined likeness, so look at the count before trusting a late best.
+- **The bleed number told nothing with long captions.** It stayed at 0.98-0.99 for the whole run, because captions
+  that describe the person read almost the same with or without the trigger word. Expect it to mean something only
+  with short captions.
+- `likeness_curriculum_framing` has still not been run.
 
 **Trigger-off pass** (`training_maps_trigger_off`, with Training maps on). Each map picture is also run with the
 trigger word taken out of its caption. A new map, *Where the LoRA acts without the trigger word*, shows what the LoRA
@@ -233,8 +241,10 @@ full-body photos instead of carrying on with an out-of-date body score.
 ## Region watch
 
 **Region watch** (`region_watch: true`, Train tab next to the loss watch, v2.49.0) reports how far each part of your
-training pictures has been learned: **face, hair, body skin, clothes and background**. It is new and has **not yet
-been run in a real training here**: its arithmetic is tested, its readings on a real model are not.
+training pictures has been learned: **face, hair, body skin, clothes and background**. On its first real runs
+(November 2026, a Qwen-Image 2.1 fine-tune) it **added no time to a step** and ranked the parts the same way the
+sweeps did, face first and background last. Its numbers jump from epoch to epoch, though, so use it as a free first
+look and read the [sweeps](#region-sweeps-and-held-out-photos) before acting on anything.
 
 Every training step already knows how wrong the model was in each small square of the picture. The watch splits that
 by what is in the square (it finds the parts of each picture once, before training), so it adds no training time and
@@ -255,9 +265,20 @@ numbers up where they were.
 
 ## Region class weights and region steering
 
-Both are **experimental and have never been run in a real training here** (v2.50.0). Their defaults are a first guess
-and no benefit is claimed. They are off by default, sit on the Train tab next to the region watch, and use the same
-split of each picture into face, hair, skin, clothes and background.
+Both are **experimental** (v2.50.0), off by default, on the Train tab next to the region watch, and use the same split
+of each picture into face, hair, skin, clothes and background.
+
+**First measured in November 2026, one run each, and neither helped** (a Qwen-Image 2.1 fine-tune, 59 training
+pictures and 3 kept out of training, 2000 steps, compared with the same run without them):
+
+- **Class weights** with the face at 3 and the background at 0.3 made the model fit the training faces much faster
+  (47% of their error gone against 30%), but it did **worse on the photos it had not seen** (7% against 12%), lost
+  the full-body framing 200 steps sooner, and scored the same on likeness. It memorised faster.
+- **Region steering** at its defaults made **no measurable difference**. Its adjustments were mild (clothes turned
+  down to about 0.82 on most pictures), and no single picture ran far enough ahead for the per-picture rules to act.
+  Reading the training steps, it switched on and off for its first few epochs; reading the sweeps steadied it.
+
+No benefit is claimed for either, and the defaults are still a first guess.
 
 **Region class weights** (`region_class_weights`) is the simple one: you give each part a fixed importance for the
 whole run, for example `face=3, hair=1.5, skin=1.5, clothes=0.5, background=0.3`. A part you leave out stays at 1, and
@@ -287,8 +308,20 @@ two runs with identical settings have differed by up to 15 points here.
 
 ## Region sweeps and held-out photos
 
-**Experimental, and never run in a real training here** (v2.51.0). Off by default, on the Train tab below region
-steering.
+**Experimental** (v2.51.0). Off by default, on the Train tab below region steering.
+
+**First measured in November 2026** on four runs of a Qwen-Image 2.1 fine-tune with 3 photos held out:
+
+- **This is the most useful of the region settings.** A sweep of 62 pictures took 24 seconds, and runs that trained
+  alike read within half a point of each other, where their likeness probes differed by 10 points.
+- **The held-out photos showed when learning the person stopped.** What carried over to unseen photos was mostly
+  learned in the first 250 steps, peaked near step 950 and then got worse, while the training pictures kept improving
+  to step 2000. The face score on the probes peaked in the same stretch. The combined likeness score picked step 1400
+  instead, so the checkpoint kept by `holdout_track_best` is the earlier one: compare the two by eye.
+- **The steering rule for the gap (`region_steer_holdout`) changed nothing.** Every part of the picture was memorised
+  together, so it turned all of them down alike, which leaves their balance where it was.
+- **Check the held-out photos against the near-duplicate list** printed at the start of a run. A held-out photo with a
+  near-twin still in training reads better than it should.
 
 The region watch reads each picture once per epoch, at whatever noise level that training step happened to use. That
 costs nothing but is a noisy reading. A **region sweep** runs the model again on a picture at three fixed noise levels
