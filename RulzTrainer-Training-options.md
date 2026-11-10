@@ -253,6 +253,15 @@ Two readings added in v2.52.0, first run on a real model in November 2026 (a Qwe
   that describe the person read almost the same with or without the trigger word. Expect it to mean something only
   with short captions.
 - `likeness_curriculum_framing` has still not been run.
+- **Since v3.4.0 a lost picture counts against the body score** (`likeness_framing`, "Lost body renders count as
+  zero" next to the best-checkpoint settings, on by default). A full-body test picture that no longer shows a body
+  counts as zero, compared with how many showed one at the first probe, and one picture's score stops at the top of
+  the scale. Before, the body score was the average of the pictures that still showed a body, so the last few of
+  them could set the best checkpoint: that happened in 8 of 9 test runs. Fed through the new rule, the same test
+  pictures put those best checkpoints at steps 400 to 1200, not 1400 to 2000, and left the one run that kept its
+  framing unchanged. Early stop, the learning-rate control, race scores and the face / body curriculum read the same
+  body score, so they follow. Turn the switch off for the old score. The rule was replayed on recorded pictures; it
+  has not yet decided a real run.
 
 **Trigger-off pass** (`training_maps_trigger_off`, with Training maps on). Each map picture is also run with the
 trigger word taken out of its caption. A new map, *Where the LoRA acts without the trigger word*, shows what the LoRA
@@ -370,6 +379,8 @@ two runs with identical settings have differed by up to 15 points here.
 - **Check where the best checkpoint was taken.** In 8 of 9 runs the likeness best was set at a probe where at least
   half the full-body test pictures no longer showed a body. `likeness_best_min_kept` (see
   [the prompt check](#probe-prompt-presets-and-the-prompt-check)) guards against that; it is off by default.
+  Since v3.4.0 the body score itself counts lost pictures as zero (`likeness_framing`, on by default), which moves
+  those best checkpoints back to where most pictures still showed a body.
 
 The region watch reads each picture once per epoch, at whatever noise level that training step happened to use. That
 costs nothing but is a noisy reading. A **region sweep** runs the model again on a picture at three fixed noise levels
