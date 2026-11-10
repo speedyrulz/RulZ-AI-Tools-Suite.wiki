@@ -237,7 +237,8 @@ training. The log and the Monitor then say how many pictures are still on-prompt
 
 **Measured** on three runs of a Qwen-Image 2.1 fine-tune that differed only in their seed: one lost every full-body
 picture by step 1600, one by step 2000, and one kept all eight to the end, while the face probes stayed headshots in
-all three. Replayed as a race, the two that drifted would have been dropped and the third would have won. The
+all three. A fourth seed, run later, also lost all of them by step 1600, so one seed of four kept its framing; and
+half the learning rate on the first seed lost them at the same step, all at once. Replayed as a race, the two that drifted would have been dropped and the third would have won. The
 thresholds were set on those same pictures. The two experimental settings are tested in code only and have not yet
 decided a real run. The check sees framing and the number of faces, not clothing or setting.
 
@@ -306,6 +307,14 @@ pictures and 3 kept out of training, 2000 steps, compared with the same run with
   down to about 0.82 on most pictures), and no single picture ran far enough ahead for the per-picture rules to act.
   Reading the training steps, it switched on and off for its first few epochs; reading the sweeps steadied it.
 
+**Five more runs the same day** put numbers on how much two runs differ by chance. Four runs of plain training that
+differed only in their seed agreed within about half a point on these readings. Against that:
+
+- **Both fixed weightings ended clearly worse** than every seed, including one that only turned the background down
+  to 0.3 and left the face alone. What is taken from the background goes to the person, so the training faces are
+  still fitted harder.
+- **Both steering runs sat inside the spread of the seeds**, so steering had no effect.
+
 No benefit is claimed for either, and the defaults are still a first guess.
 
 **Region class weights** (`region_class_weights`) is the simple one: you give each part a fixed importance for the
@@ -350,6 +359,17 @@ two runs with identical settings have differed by up to 15 points here.
   together, so it turned all of them down alike, which leaves their balance where it was.
 - **Check the held-out photos against the near-duplicate list** printed at the start of a run. A held-out photo with a
   near-twin still in training reads better than it should.
+
+**Five more runs the same day:**
+
+- **The readings repeat.** Four seeds of plain training agreed within about half a point at every sweep, and all four
+  peaked on the unseen photos between steps 700 and 950. Their likeness scores at step 1000 ranged from 48 to 64.
+- **Half the learning rate held the level.** At 5e-5 the unseen-photo reading peaked at the same height and stayed
+  there to step 2000, the gap to the training pictures was halved, and the face scores on the probes were no lower.
+  It is one run, on one seed.
+- **Check where the best checkpoint was taken.** In 8 of 9 runs the likeness best was set at a probe where at least
+  half the full-body test pictures no longer showed a body. `likeness_best_min_kept` (see
+  [the prompt check](#probe-prompt-presets-and-the-prompt-check)) guards against that; it is off by default.
 
 The region watch reads each picture once per epoch, at whatever noise level that training step happened to use. That
 costs nothing but is a noisy reading. A **region sweep** runs the model again on a picture at three fixed noise levels
