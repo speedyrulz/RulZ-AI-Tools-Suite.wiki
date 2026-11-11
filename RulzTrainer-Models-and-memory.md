@@ -69,6 +69,8 @@ gives the faster one more batches per step.
   exactly the features it would get alone. If a batch runs out of graphics memory it is split and retried by itself.
 - **cuDNN attention** is picked automatically on RTX 40 (Ada) and Blackwell cards (5-9% faster per step on the RTX
   4060 Ti, 15-22% on the RTX 5060 Ti).
+  If cuDNN's kernel fails during a step (v3.6.2), the trainer switches it off for the rest of the run and
+  trains that step again with PyTorch's own kernel; `attention_backend: torch` turns cuDNN off from the start.
 - **Compile cache** (`compile_cache: auto`): compiled kernels are saved to `models/.rulz_compile`, one file per
   torch, triton, GPU model, Python and operating system. Put a file a vast.ai rental made (it ends in `-linux.bin`) in
   your model bucket's `.rulz_compile` folder and a new rental of the same GPU skips most of the first compile
