@@ -24,7 +24,7 @@ the YAML config; the
   weights) and 4.9 s with LoKr 8 + DoRA.
 - OFT and DoRA files load in ComfyUI exactly as trained (checked against ComfyUI's own adapter code); diffusers cannot
   read them. Race them against LoKr 8 to see which gives your subject the best likeness.
-- **Training adapter** (`training_adapter`, LoRA tab): a LoRA that stays on while your LoRA trains and off for samples and probes, and is never saved into your file. Qwen-Image 2.1 uses Fizgig's by default (`auto`, downloaded): Fizgig measured that Qwen-Image 2.1 LoRAs trained without one collapse into texture or wobble part-way, with nothing in the loss to show it (likeness 77 with it, 56 without). MiniMax H3 uses circlestone-labs' image training adapter by default: musubi-tuner saw one-frame H3 LoRAs trained without one break up within about 50 steps. P-H3-Image uses ostris' P-H3-Image training adapter by default (what ai-toolkit trains it with), because the model is step- and guidance-distilled. MiniMax-H3-Image is distilled the same way but has no training adapter yet (circlestone-labs' adapter of that name is for MiniMax H3 itself, and is refused for it): it trains without one until you set a file. The other models have none of their own; any LoRA file can be used, at `training_adapter_strength`.
+- **Training adapter** (`training_adapter`, LoRA tab): a LoRA that stays on while your LoRA trains and off for samples and probes, and is never saved into your file. Qwen-Image 2.1 uses Fizgig's by default (`auto`, downloaded): Fizgig measured that Qwen-Image 2.1 LoRAs trained without one collapse into texture or wobble part-way, with nothing in the loss to show it (likeness 77 with it, 56 without). MiniMax H3 uses circlestone-labs' image training adapter by default: musubi-tuner saw one-frame H3 LoRAs trained without one break up within about 50 steps. P-H3-Image uses ostris' P-H3-Image training adapter by default (what ai-toolkit trains it with), because the model is step- and guidance-distilled. MiniMax-H3-Image is distilled the same way and, since 3.7.0, uses ostris' MiniMax-H3-Image training adapter by default (`minimax_h3_image_training_adapter_v1.safetensors`, 0.16 GB, what ai-toolkit trains it with; not yet run here). circlestone-labs' adapter with nearly the same name (no version in the file name) is for MiniMax H3 itself, and is refused for it. The other models have none of their own; any LoRA file can be used, at `training_adapter_strength`.
 - **Full fine-tune, then extract a LoRA** (`finetune`): trains the model's own weights one window of layers at a time
   and saves LoRAs extracted from the result (rank 64 by default). It needs a much lower learning rate (1e-5) and long
   runs, and has no race, data parallel or weight average. Fizgig found an extracted LoRA beats one trained at the same
@@ -79,6 +79,10 @@ can't outweigh the face; reward prompts like the body references, or body weight
 ## Noise levels (timestep sampling)
 
 - **logit_normal** (the default), **sigmoid**, **uniform**, and the model families' own **reference** recipe.
+  On MiniMax-H3-Image, *reference* trains only at the 6 noise levels the model samples at (1, 0.968, 0.888, 0.75,
+  0.533, 0.232), picked evenly, each through the output head made for it, as ai-toolkit trains the model (since
+  3.7.0). Timestep shift, the sigma range, clean share and timestep buckets do not move them. The other choices
+  train that model at noise levels in between, which its sampling never uses; the log warns about it.
 - **identity**, **content**: more low-noise steps, where faces and detail form. **style** and **logsnr**: more very noisy
   steps, where an art style is learned (`logsnr` is the style-friendly sampler from a paper; for style LoRAs).
 - **Clean-end share** (`clean_share`): sets what share of steps land in the clean half, and can change by epoch. Fizgig's
