@@ -244,6 +244,20 @@ settings (learning rate, LoRA+, timesteps...), but not in the LoRA's shape (rank
 the relay does not run with one racer per GPU. Probe scores are a little noisy, so part of each round's pick is luck;
 more seeds per probe make it steadier. The Monitor's race table shows which racer led the last round.
 
+#### Picking the leader yourself (v3.12.0)
+
+The highest score is not always the picture you like best. Turn on **Pick the leader yourself after each round**
+(`race_pick`, under the relay switch) and the run waits at the end of every round instead:
+
+1. Look at the round's probe images (Monitor > Images; each racer's images carry its name).
+2. In the Monitor's race table, press **Continue from** on the racer you want. Everyone continues from that one's LoRA,
+   as in step 3 above. The racer that scored highest is marked, and the log says which you picked.
+3. In the last round your pick is the run's LoRA.
+
+**Wait for the pick** (`race_pick_minutes`, default 30, `0` = no limit) bounds the wait. With no pick by then, or if
+you press Stop while it waits, the highest score leads as usual. The GPUs sit idle while the run waits, and a rented
+instance bills for that time, so keep the limit on for unattended runs.
+
 ## 4b. Seed soup
 
 Two or three trainings of the same person each learn the likeness plus some quirks of their own. The **Seed soup**
