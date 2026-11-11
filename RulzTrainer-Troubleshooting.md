@@ -7,6 +7,13 @@ batch size 1; lower the training resolution; set **Block swap** to stream part o
 use model split. The trainer already retries a step that runs out of memory with fewer blocks kept uncheckpointed. See
 [Models and memory](RulzTrainer-Models-and-memory).
 
+Since 3.9.0 a run that still ends because memory ran out is started again by the WebUI (*Out-of-memory retries*,
+default 3): from its newest training state on the same settings, then one step lighter if it runs out again at about
+the same point. Each try is written at the top of the new `train.log`, and the failed try's logs are kept as
+`train_oom1.log` and `console_oom1.log`. When it gives up, the end of `train.log` says why and what to change. It does
+not retry a run you killed or stopped, a race or full fine-tune past its first steps (they keep no training state),
+or system memory more than once (more block swap would take more RAM).
+
 ## Training is suddenly several times slower (Windows, NVIDIA)
 
 The NVIDIA driver can let a run that no longer fits the card spill into system RAM instead of failing (Task Manager
