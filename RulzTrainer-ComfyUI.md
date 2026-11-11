@@ -15,7 +15,7 @@ builds, so no plugin is needed. LoKr files
 - **Ideogram 4**: use *LoraLoaderModelOnly* on the conditional model (`ideogram4_*`, not `ideogram4_unconditional_*`). The file keeps the checkpoint's names (fused `attention.qkv`), as ai-toolkit's Ideogram LoRAs do.
 - **MiniMax H3**: a standard Load LoRA on the FL2VA model; the file uses the `lora_A` / `lora_B` layout (alpha = rank) that ComfyUI, musubi-tuner and diffusers read. It was trained on stills; how well it carries into motion is not known yet.
 - **P-H3-Image**: a standard Load LoRA on PrunaAI's P-H3-Image files, at 8 steps, CFG 1. The file uses H3's `lora_A` / `lora_B` layout (alpha = rank). Loading one in ComfyUI has not been tried yet.
-- **MiniMax-H3-Image**: a standard Load LoRA on Comfy-Org's MiniMax-H3-Image files, at 6 steps, CFG 1, at 4 megapixels or more (the model is made for 4 to 20). The file uses H3's `lora_A` / `lora_B` layout (alpha = rank). Loading one in ComfyUI has not been tried yet.
+- **MiniMax-H3-Image**: a standard Load LoRA on Comfy-Org's MiniMax-H3-Image files, at 6 steps, CFG 1, at 4 megapixels or more (the model is made for 4 to 20). The file uses H3's `lora_A` / `lora_B` layout (alpha = rank). Loading one in ComfyUI has not been tried yet. Fizgig reports that ComfyUI's default loading (dynamic VRAM) applies a LoRA about 15% weaker on this model, so the same seed looks cleaner and a little less like the subject than in the trainer's samples ([ComfyUI issue 17690](https://github.com/Comfy-Org/ComfyUI/issues/17690)); starting ComfyUI with `--disable-dynamic-vram` applies it in full.
 - **LoRA Isolation**: prompt with the joined trigger (`gweltman`, not `gwelt, a man`).
 - **A fine-tune's extracted LoRA** is a normal LoRA at the rank you chose.
 

@@ -7,6 +7,18 @@ batch size 1; lower the training resolution; set **Block swap** to stream part o
 use model split. The trainer already retries a step that runs out of memory with fewer blocks kept uncheckpointed. See
 [Models and memory](RulzTrainer-Models-and-memory).
 
+## Training is suddenly several times slower (Windows, NVIDIA)
+
+The NVIDIA driver can let a run that no longer fits the card spill into system RAM instead of failing (Task Manager
+shows it as *Shared GPU memory* in use). Nothing crashes; each step just takes several times as long. It often starts
+after a driver or Windows update, which turn the setting back on.
+
+Open the NVIDIA Control Panel, *Manage 3D settings*, **Global Settings**, set *CUDA - Sysmem Fallback Policy* to
+**Prefer No Sysmem Fallback**, press Apply and restart the WebUI. Use Global Settings, not Program Settings: the
+`python.exe` inside `venv` only starts another Python, so a setting on it never reaches the training. With the
+fallback off, a run too large for the card stops with an out-of-memory error instead; see the section above.
+(From Fizgig's release notes of 11 November 2026; not measured with RulzTrainer.)
+
 ## A run stopped with an error
 
 The run saves its LoRA and a training state from its last finished step first, and the log names the folder to resume

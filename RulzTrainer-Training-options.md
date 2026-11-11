@@ -90,7 +90,11 @@ can't outweigh the face; reward prompts like the body references, or body weight
   Fizgig's test it held likeness about 5 points higher than the older `60:7:30:15:2`. The fifth number means: after the
   slide, train at the higher share, with every Nth epoch at the lower one, at half the learning rate (those epochs reset
   the picture's structure without costing likeness). A full fine-tune counts rotations instead of epochs; its *Slide FT*
-  is `11:4:30:8:2`. The *Slide* and *Slide FT* buttons fill them in. Since 2.24.0, an older 5-number value follows
+  is `11:4:30:8:2`. The *Slide* and *Slide FT* buttons fill them in. Fizgig has since changed its own default for
+  runs on the Muon optimizer to `11:7:40:8:3` (11% until epoch 7, 40% from epoch 8, every 3rd epoch at 11%): it
+  reports that this stopped hair getting darker late in a run. The *Slide Muon* button (3.7.1) fills that in. Fizgig
+  tuned it together with a face boost that RulzTrainer does not have, and it has not been measured here, so race
+  it before relying on it. Since 2.24.0, an older 5-number value follows
   these rules too. Keel and Automagic set their own learning rate for each weight, so with them the half learning rate
   has no effect; since 2.44.1 the log says so at start.
 - **Timestep buckets** (`timestep_buckets`, from musubi-tuner, since 2.26.0; 0 = off): with N buckets the noise levels
@@ -192,6 +196,18 @@ The **Training maps** tab follows the current job, or opens any job folder. Pick
 
 Green on the subject in *Learned since the start* is what you want. A *Trigger word* map that lights up a watermark,
 the background or a recurring object means the trigger is binding to that instead of the subject.
+
+With *Learned since the start*, the **Learned, measured as** list (3.7.1) picks how it is counted:
+
+| Choice | What it shows |
+| --- | --- |
+| Amount (the default) | How much error has gone. The part that learned most sets the colours, so a part with little to learn (a plain wall, a plain sweater) stays pale even when it is nearly done |
+| Share of its own start | How much of each part's own starting error has gone: how far along each part is, whatever it started at |
+| Share, same scale for every run | The same share on one fixed scale (full colour = half of the starting error gone), so two runs or two epochs compare by eye |
+
+The *Trigger word* map is coloured from its quietest area up (3.7.1). On some models, and with long captions, a new
+word's attention is spread almost evenly, and counted from zero the whole picture came out one colour. The map now
+shows where the word gets more attention than elsewhere, not how much it gets in all.
 
 The captures only watch: no gradients, the model's random state is put back afterwards, the weight average is used as
 for samples, and compiled blocks run uncompiled while capturing. If a capture fails, the maps switch off for the rest
@@ -463,7 +479,9 @@ fixes (**Vote** graded, **Max lr change** 5% a step). On a rank-16 LoRA its step
 slower at rank 64; Automagic 3's is about 10x slower than Automagic 4's), its state 1 byte per weight at the default **Polarity history** 8, and a full fine-tune's step no longer
 needs gigabytes of scratch memory. LoRA+ trains the up matrices faster (AdamW-style optimizers only). The likeness controller
 can hill-climb a rate multiplier for you. See also the **per-image loss watch**, which flags images that stop teaching
-the model and can throttle or exclude them. Which optimizer reaches likeness first is not measured yet: race them.
+the model and can throttle or exclude them. Since 3.7.1 a picture is only called *stuck* when it is an outlier of the
+dataset (`loss_watch_fence`, 1.5; 0 is the old rule) and the throttle stops at x0.25: late in a run few pictures
+still improve, and the old rule ended up throttling every hard picture. Which optimizer reaches likeness first is not measured yet: race them.
 
 **Muon** (`optimizer: muon`, v2.45.0) steps each weight matrix as a whole: its momentum is replaced by the nearest
 orthogonal matrix, so every direction of the update gets about the same step and fine detail does not wait behind
