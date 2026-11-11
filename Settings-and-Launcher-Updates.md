@@ -29,6 +29,7 @@ At startup (if the update check is on) the launcher checks its own latest GitHub
 
 | Version | What changed |
 | --- | --- |
+| 1.11.2 | The [RulzTrainer](RulzTrainer) card names the PAN 2 video model, new in RulzTrainer 3.8.0 |
 | 1.11.1 | The [RulzTrainer](RulzTrainer) card names all ten models it trains (MiniMax-H3-Image is new in RulzTrainer 3.3.0), and the README shown on its page when you're offline is up to date |
 | 1.11.0 | The home page and the RulZ Coding Agent page show a QR code for [RulZ Coding Agent for Android](Coding-Agent-Phone-Access#setup): scan it with the phone to download the newest APK. It follows new Android releases by itself (checked at start, every 30 minutes and on **Check for updates**) |
 | 1.10.3 | RulzTrainer's card names all nine models and realistic download sizes; RulZ Image Crawler's card asks for about 12 GB of graphics memory (it said 16 GB); the READMEs bundled for offline use are up to date again |

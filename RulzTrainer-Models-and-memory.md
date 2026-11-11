@@ -21,6 +21,7 @@ trains as fast, under 1% error).
 | MiniMax H3 FL2VA | Comfy-Org/MiniMax-H3 | pruned int8 21.0 GB, pruned bf16 40.2 GB | Qwen3-VL-32B int8 27.1 GB, NVFP4 15.7 GB |
 | P-H3-Image | PrunaAI/P-H3-Image-Comfy | int8 21.2 GB, bf16 40.5 GB (both pruned; the w4a8 file loads if you set it yourself, untried) | Qwen3-VL-4B with its text connector, int8 5.1 GB, bf16 9.1 GB |
 | MiniMax-H3-Image | Comfy-Org/MiniMax-H3-Image | int8 21.0 GB, bf16 40.2 GB, w4a8 12.5 GB (all pruned; the 4-bit w4a8 file is a smaller download that takes int8's memory once loaded) | MiniMax H3's Qwen3-VL-32B files, from Comfy-Org/MiniMax-H3 (the same files: an H3 download is used again) |
+| PAN 2 | IFM/PAN2 (the diffusers folder, 81 GB, `model_source: hf`). No single files are published: `scripts/pan2/convert_pan2.py` makes them | nvfp4 16.6 GB, int8 29.4 GB (39.8 GB as a file that keeps the norm layers in fp32), bf16 58 GB; the folder is quantized as it loads, one shard at a time | Qwen3.5-9B without its last two layers: int8 9.0 GB, nvfp4 4.9 GB, bf16 15 GB in the folder |
 
 Already have the files? Point the optional file fields (`transformer_file`, `text_encoder_file`, `vae_file`) at them;
 only the empty ones are downloaded. The original diffusers repos work too (`model_source: hf`).
@@ -57,6 +58,8 @@ From the cheapest change to the most involved:
 MiniMax H3, P-H3-Image and MiniMax-H3-Image do not fit one 16 GB card whole: use model split on two cards (about 10.5 GB of weights each), or block
 swap on one card with about 25 of its 50 blocks in system RAM (64 GB of RAM advised). Both are estimates, not yet
 measured.
+
+PAN 2 is measured (NVFP4, one RTX 5090, 640 x 928 pictures, batch 1, rank 16): with the whole model on the card 17.7 GB after loading, 20.5 GB while training and 27.0 GB while a 768 x 1152 sample renders, at 0.62 s per step; with `block_swap: 24` 9.0 GB after loading and 13.6 GB at most, samples included, at 1.5 s per step, with 8.6 GB of the weights in system RAM. So a 24 GB card trains it whole (turn samples down or use block swap for them), and a 16 GB card trains it with block swap. int8 and model split have not been run on it.
 
 Samples and probes are rendered on both GPUs at once (`parallel_jobs`). If the two cards differ in speed, `dp_balance`
 gives the faster one more batches per step.
