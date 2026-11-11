@@ -97,7 +97,8 @@ can't outweigh the face; reward prompts like the body references, or body weight
   tuned it together with a face boost that RulzTrainer does not have, and it has not been measured here, so race
   it before relying on it. Since 2.24.0, an older 5-number value follows
   these rules too. Keel and Automagic set their own learning rate for each weight, so with them the half learning rate
-  has no effect; since 2.44.1 the log says so at start.
+  has no effect; since 2.44.1 the log says so at start.
+  On MiniMax-H3-Image, which trains only at its 6 fixed noise levels, it is the share of steps at the last level (0.232); the *H3 Image 40* button gives Fizgig's 40% (since 3.11.0).
 - **Timestep buckets** (`timestep_buckets`, from musubi-tuner, since 2.26.0; 0 = off): with N buckets the noise levels
   are cut into N equal slices, and every N steps draw one level from each slice in shuffled order, so no slice is
   skipped by chance (10 free draws cover about 6.5 of 10 slices; bucketed, at least 9). The mix of noise levels is the
