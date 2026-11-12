@@ -1,7 +1,7 @@
 # RulzTrainer
 
 A LoRA / LoKr trainer with a WebUI for **Krea 2**, **MOSS-Image**, **Bria FIBO 2.0**, **Qwen-Image 2.1**, **FLUX 3 Klein**, **FLUX.2 Klein 9B**, **Ideogram 4**,
-**MiniMax H3**, **P-H3-Image**, **MiniMax-H3-Image** and the video model **PAN 2** (all four experimental). The trained files load in ComfyUI (PAN 2 needs a ComfyUI build with PAN 2 support).
+**MiniMax H3**, **P-H3-Image**, **MiniMax-H3-Image** and the video model **PAN 2** (all four experimental). The two video models, MiniMax H3 and PAN 2, also train on video clips. The trained files load in ComfyUI (PAN 2 needs a ComfyUI build with PAN 2 support).
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/apps/RulzTrainer/docs/screenshots/01-train-dark.png" width="46%">
@@ -26,6 +26,7 @@ A LoRA / LoKr trainer with a WebUI for **Krea 2**, **MOSS-Image**, **Bria FIBO 2
 
 | Version | What changed |
 | --- | --- |
+| 3.13.0 | **Train on video clips with PAN 2 and MiniMax H3.** Put video files (`.mp4`, `.mov`, `.webm`, ...) in your dataset with a caption file beside each one, and set *Frames per training clip* (`train_frames`) above 1. Each video then trains as a short clip at 24 frames per second, and pictures in the same folder still train as stills. This works on the original MiniMax H3 video model, not on MiniMax-H3-Image or P-H3-Image. **MiniMax H3 samples and probes can now be clips** too (*Frames per sample* / *Frames per probe*), as PAN 2's already could. **Run on the real models** on one RTX 5090: MiniMax H3 made clean text-to-video clips that followed the prompt's motion before any training, and learned a character from 16 clips plus 16 pictures by about step 200 while the motion held (about 1.5 s per step, 27.6 GB). PAN 2 trained the same set at about 1.8 s per step (28.1 GB). Clip probes scored and rose on both. See [Training options](RulzTrainer-Training-options) |
 | 3.11.2 | **Fix: MiniMax-H3-Image and MiniMax H3 from MiniMax's full download** (model source *hf*). The first sample failed with "BFloat16 and Float"; it now renders. The Comfy-Org files most people use were not affected. Also tested: training on the smaller *w4a8* file works like the int8 file, with the same likeness. It still uses 22 GB once loaded, so it only saves download size. |
 | 3.11.1 | Documentation: a MiniMax-H3-Image LoRA trained at 1 megapixel holds up at the model's own sizes. Rendered at 1, 2 and 4 MP it shows the same person, with sharper skin and eyes at 4 MP and a likeness at least as high. A 6-step picture takes about 1.6 s at 1 MP and 6 s at 4 MP on one RTX 5090. |
 | 3.11.0 | **Clean-end share for MiniMax-H3-Image** (after Fizgig 9.6). This model trains only at its 6 fixed noise levels, so the clean-end share (`clean_share`) used to do nothing on it. Now it sets the share of steps at the last level (0.232), where skin, eyes and fine detail are made, and spreads the rest evenly over the other five. The new *H3 Image 40* button fills in Fizgig's 40% (12% on each other level, against about 17% each without it). Off by default. Tested once against the even split on a character LoRA: a tie. **MiniMax-H3-Image has now run on the real model**: clean pictures from the first step, about 0.7 s per step on one RTX 5090 (28 of 31 GB), and ostris' training adapter loads. |
