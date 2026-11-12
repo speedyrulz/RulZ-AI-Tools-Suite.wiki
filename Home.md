@@ -39,7 +39,7 @@ launcher keeps itself up to date (see [Settings and Launcher Updates](Settings-a
 | [RulZ Image Crawler](Image-Crawler) | Photos | Crawls a website or folder and keeps the images that match your description |
 | [RulZ Image Preparer](Image-Preparer) | AI Training | Cleans up training images (color noise, JPEG damage, lost detail) and crops them to what you describe with AI |
 | [RulZ Image Grid](Image-Grid) | Photos | Arranges pictures into a labelled grid and saves it as one PNG or JPG |
-| [RulZ Huggingface Manager](HF-Manager) | AI Training | Manages your Hugging Face models, datasets, spaces and buckets: browse, upload, download, move, copy and rename files |
+| [RulZ Huggingface Manager](HF-Manager) | AI Training | Manages your Hugging Face models, datasets, spaces and buckets: browse, upload, download, move, copy and rename files, and send models straight to a vast.ai instance |
 
 Every app's source is in [apps/](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/tree/main/apps) in this repository, and its downloads are on the [Releases page](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/releases) (tagged with the app's name).
 

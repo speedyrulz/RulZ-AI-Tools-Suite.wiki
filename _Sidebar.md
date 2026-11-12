@@ -213,6 +213,7 @@
 - [Getting Started](HF-Manager-Getting-Started)
 - [My Hub](HF-Manager-My-Hub)
 - [Working with Files](HF-Manager-Working-with-Files)
+- [Sending to vast.ai](HF-Manager-Sending-to-vast.ai)
 
 **Help**
 - [Settings and Troubleshooting](HF-Manager-Settings-and-Troubleshooting)

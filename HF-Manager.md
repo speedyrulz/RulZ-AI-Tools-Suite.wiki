@@ -19,7 +19,10 @@ tick files in a table, click a button, done.
 - **Preview and edit** text files (README, JSON, YAML, Python…) and preview images. Saving makes a commit.
 - **Bucket sync:** copy only what changed between a folder on your computer and a bucket, in either direction,
   after a preview of exactly what will happen.
-- **Activity panel:** uploads, downloads and moves run in the background with progress.
+- **Send to vast.ai:** pick models, single files or whole repos (yours or anyone's) and send them straight from
+  Hugging Face to your vast.ai instance, into the folder you choose (ComfyUI model folders are one click). The
+  instance downloads them itself at datacenter speed; nothing passes through your computer.
+- **Activity panel:** uploads, downloads, moves and vast.ai transfers run in the background with progress.
 - **Dark or light:** black and red, or white and red, like the other RulZ apps.
 
 It runs on your own computer and only listens to your own computer by default. Your Hugging Face token is kept on
@@ -32,6 +35,7 @@ your computer too.
 | Install it, add your token and open your repos | [Getting Started](HF-Manager-Getting-Started) |
 | See all your repos, create, rename or delete them | [My Hub](HF-Manager-My-Hub) |
 | Upload, download, move, copy, rename or edit files | [Working with Files](HF-Manager-Working-with-Files) |
+| Send models and repos to a vast.ai instance | [Sending to vast.ai](HF-Manager-Sending-to-vast.ai) |
 | Change settings, or fix a problem | [Settings and Troubleshooting](HF-Manager-Settings-and-Troubleshooting) |
 
 ## Requirements
@@ -53,4 +57,5 @@ your computer too.
 
 | Version | Highlights |
 | --- | --- |
+| **1.2.0** | **Send to vast.ai:** attach a vast.ai instance (with your vastai CLI key, a pasted key, or an ssh command), tick repos on My Hub or files in any repo, paste links or search the Hub, and send them straight from Hugging Face to a folder you choose on the instance. Suggests the instance's ComfyUI model folders, can drop the folders or fill the Hugging Face cache, filters by pattern, checks free space; transfers run on the instance with progress, cancel and retry. |
 | **1.1.0** | First version in the RulZ AI Tools Suite. The RulZ look: black and red or white and red, the RulZ logo, a **Choose your look** question on first start and a sun / moon button to switch. Installs and updates from the launcher. |

@@ -9,6 +9,7 @@ Click **Settings** at the top.
 | Hugging Face access token | Paste a token and **Save & test**, **Test current token**, **Import from "hf auth login" / HF_TOKEN** (shown when such a token is found), **Remove saved token**. Shows where the token in use comes from, who you're signed in as, the token's permission and your organizations. |
 | Downloads | The folder **To my download folder** saves into (default `Downloads\HuggingFace`), with buttons to pick it and to open it. Files go in `<folder>\<type>s\<owner>\<name>\…`. |
 | Appearance & behaviour | **Look**: Dark or Light (same as the sun / moon button). **Show hidden files** (names starting with `.`; on by default). **Show "last modified" for repo files** (off by default; slower on big folders). **Rows per page** in the file list: 50, 100 (default), 250 or 0 for all. |
+| vast.ai | Not here: the vast.ai API key, your ssh key file and the attached instance are on the **vast.ai** page (see [Sending to vast.ai](HF-Manager-Sending-to-vast.ai)). They are saved in the same settings file. |
 | Server | **Port** (8765) and **Listen on** (who can reach the app), then **Save**. Changes apply the next time you start it. Below are the app version and the settings file's location. |
 
 **Keep "Listen on" at "This computer only".** "Whole network" lets anyone on your network use the app, and with it
@@ -20,6 +21,7 @@ your token.
 | --- | --- |
 | Settings and token (Windows) | `%APPDATA%\RulZ-HF-Manager\settings.json` |
 | Settings and token (WSL / Linux) | `~/.config/rulz-hf-manager/settings.json`, readable only by you |
+| ssh known-hosts files for vast.ai instances | `ssh` folder next to the settings file, one file per instance |
 | The program (launcher install) | `%LOCALAPPDATA%\Programs\RulZ AI Tools\RulZ Huggingface Manager` |
 
 Windows and WSL keep separate settings, so add the token once in each. Downloads into the download folder include a
@@ -37,6 +39,7 @@ small `.cache\huggingface` folder that lets the next download skip unchanged fil
 | "… is too large to preview" | Previews stop at 5 MB. Download the file instead. |
 | "Rate limited by the Hub (429)" | Wait a minute and try again. |
 | A private repo isn't in My Hub | Check **Namespace** (your account or the organization), and that the token can see it. |
+| A vast.ai problem | See [Sending to vast.ai ▸ Troubleshooting](HF-Manager-Sending-to-vast.ai#troubleshooting). |
 | The browser didn't open | Open <http://localhost:8765> yourself. If port 8765 was busy, the console window shows the port it used instead. |
 | Nothing happens in the page | The console window was closed, which stops the app. Launch it again. |
 | A huge upload through the browser is slow or fails | Use **Upload ▸ Files or folders from this computer**: it reads from disk instead. |
