@@ -29,6 +29,7 @@ At startup (if the update check is on) the launcher checks its own latest GitHub
 
 | Version | What changed |
 | --- | --- |
+| 1.11.3 | Update, Repair and Uninstall ask you to close an app that is still running from its folder, also one the launcher didn't start (or started before it closed itself), instead of failing half-way |
 | 1.11.2 | The [RulzTrainer](RulzTrainer) card names the PAN 2 video model, new in RulzTrainer 3.8.0 |
 | 1.11.1 | The [RulzTrainer](RulzTrainer) card names all ten models it trains (MiniMax-H3-Image is new in RulzTrainer 3.3.0), and the README shown on its page when you're offline is up to date |
 | 1.11.0 | The home page and the RulZ Coding Agent page show a QR code for [RulZ Coding Agent for Android](Coding-Agent-Phone-Access#setup): scan it with the phone to download the newest APK. It follows new Android releases by itself (checked at start, every 30 minutes and on **Check for updates**) |
