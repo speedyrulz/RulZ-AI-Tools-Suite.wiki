@@ -7,7 +7,7 @@ Model*. MOSS-Image, Krea 2, FIBO 2.0, Qwen-Image 2.1, FLUX 3 Klein, FLUX.2 Klein
 builds, so no plugin is needed. LoKr files
 (`lokr_w1` / `lokr_w2`) load too; diffusers has no LoKr loader, so a FIBO 2.0 LoKr loads only back into RulzTrainer.
 
-- **Krea 2**: train on Raw, use on Turbo (8 steps, no guidance) or on Raw.
+- **Krea 2**: train on Raw, use on Turbo (8 steps, no guidance) or on Raw. Since 3.18.0 the file carries alpha / rank in its weights (as for Qwen-Image 2.1 and FIBO 2.0), so any alpha loads at the trained strength; a file from an earlier version whose alpha differs from its rank loads in ComfyUI at rank / alpha times that strength (set the LoRA strength to alpha / rank to make up for it).
 - **FIBO 2.0**: train on dev, use on Edit Turbo (about 4 steps).
 - **Qwen-Image 2.1**: use on the base model (25 steps, CFG 1) or Turbo / the Turbo LoRA (8 steps, CFG 1). The file uses diffusers names; ComfyUI maps the feed-forward's gate and up halves onto its fused layer. The training adapter is not in your file and is not needed to use the LoRA.
 - **FLUX 3 Klein**: use on Base (50 steps, CFG 3.5) or on the distilled Klein (16 steps, CFG 1). The file uses BFL's own names with alpha folded in, which ComfyUI and diffusers both read.
