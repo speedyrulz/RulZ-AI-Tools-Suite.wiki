@@ -575,7 +575,7 @@ lower without copying less. Four more runs of each, on one fictional character, 
 *Max grad norm* are not what sets its step. Hull trains plain LoRAs only: LoKr, OFT, DoRA and fine-tuning are refused.
 So is anything that could raise its step or train on a judge: the likeness learning-rate controller, the curriculum,
 a *loss watch* multiplier above 1, a FaceNet identity loss, reward fine-tuning and self-training. In a race it needs the
-gold face scorer on FaceNet and the copy check on. A step costs about 100 to 150 ms more than fused AdamW, around 6% of
+gold face scorer set to AdaFace (or FaceNet) and the copy check on. A step costs about 100 to 150 ms more than fused AdamW, around 6% of
 a typical training step.
 
 `docs/hull-optimizer.md` describes the whole plan: the update rule, the body mechanisms, the judges, how it would be
