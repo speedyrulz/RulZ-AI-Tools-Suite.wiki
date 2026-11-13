@@ -22,6 +22,8 @@ tick files in a table, click a button, done.
 - **Send to vast.ai:** pick models, single files or whole repos (yours or anyone's) and send them straight from
   Hugging Face to your vast.ai instance, into the folder you choose (ComfyUI model folders are one click). The
   instance downloads them itself at datacenter speed; nothing passes through your computer.
+- **Command prompt for the instance:** run `nvidia-smi`, `ls`, `pip list` or any other command on the attached
+  vast.ai instance from the vast.ai page and watch the output, or open a real ssh terminal with one click.
 - **Activity panel:** uploads, downloads, moves and vast.ai transfers run in the background with progress.
 - **Dark or light:** black and red, or white and red, like the other RulZ apps.
 
@@ -57,5 +59,6 @@ your computer too.
 
 | Version | Highlights |
 | --- | --- |
+| **1.3.0** | **Command prompt** for the attached vast.ai instance: run commands and watch their output (folder carries over, history on ↑ / ↓, live progress line, answer questions, Stop sends Ctrl+C), plus **Open terminal** for a real ssh window and **Copy ssh command**. See [Sending to vast.ai](HF-Manager-Sending-to-vast.ai#command-prompt). |
 | **1.2.0** | **Send to vast.ai:** attach a vast.ai instance (with your vastai CLI key, a pasted key, or an ssh command), tick repos on My Hub or files in any repo, paste links or search the Hub, and send them straight from Hugging Face to a folder you choose on the instance. Suggests the instance's ComfyUI model folders, can drop the folders or fill the Hugging Face cache, filters by pattern, checks free space; transfers run on the instance with progress, cancel and retry. |
 | **1.1.0** | First version in the RulZ AI Tools Suite. The RulZ look: black and red or white and red, the RulZ logo, a **Choose your look** question on first start and a sun / moon button to switch. Installs and updates from the launcher. |

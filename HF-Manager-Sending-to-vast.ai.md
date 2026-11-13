@@ -80,6 +80,28 @@ instance** on the vast.ai page. There:
 Sending the same thing again only fetches what is missing: a file already at the destination with the same size is
 skipped.
 
+## Command prompt
+
+Since version 1.3.0 the vast.ai page has a **Command prompt** card for the attached instance. Type a command, press
+**Enter** (or **Run**), and its output streams into the box: check the GPU with `nvidia-smi`, the space with
+`df -h /workspace`, what arrived with `ls -la`, or what is installed with `pip list`. The small buttons under the
+input run those for you.
+
+- Commands run in bash on the instance with its `/venv/main` Python on PATH, so `python` and `pip` are the same ones
+  ComfyUI and vast.ai's templates use.
+- The folder carries over: after `cd /workspace/ComfyUI` the next command runs there (the prompt shows where you
+  are). Variables set with `export` do not carry over; put them on the same line (`export X=1; my-command`).
+- **↑ / ↓** bring back earlier commands. `clear` empties the box.
+- Progress bars (pip, downloads, tqdm) show as one live line under the box instead of hundreds of lines.
+- While a command runs, **Enter** types your answer into it, for a question like `Proceed (y/n)?`.
+- **Stop** presses Ctrl+C on the instance and closes the connection, so nothing is left running. Closing the app
+  stops the command too: start anything long (a training, a big download) with `nohup ... &` or in a terminal.
+- **Open terminal** opens a real ssh window on your computer, logged in to the instance. vast.ai runs that session
+  in `tmux`, so it keeps going when you close the window (press Ctrl+B then D to leave it running).
+- **Copy ssh command** copies the line to paste into a terminal of your own.
+
+Full-screen programs (`nano`, `htop`, `vim`) need **Open terminal**: the command prompt shows plain text only.
+
 ## Good to know
 
 - **Private and gated repos** work: the app hands your Hugging Face token to the transfer over ssh. It lives only in
