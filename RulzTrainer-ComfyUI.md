@@ -39,8 +39,8 @@ recommended. Then load `workflows/RulzTrainer Likeness Scoring.json` from that f
 
 | Node | What it does |
 |---|---|
-| **Likeness References** | The person to score against: shared references, or separate face and body references; files, folders or connected images. *gold_face* also loads the held-out gold face recognizer: AdaFace (the default since 3.14.0) or FaceNet. |
-| **Likeness Score** | Scores one image, a batch or folders. Gives overall, face, gold face and body averages and every image's own scores, on the normalized scale. |
+| **Likeness References** | The person to score against: shared references, or separate face and body references; files, folders or connected images. *gold_face* also loads the held-out gold face recognizer: AdaFace (the default since 3.14.0) or FaceNet. *face_model* (since 3.19.0) picks the face score's model as the trainer's `face_model` does: ArcFace R50 (`buffalo_l`) or R100 (`antelopev2`). |
+| **Likeness Score** | Scores one image, a batch or folders. Gives overall, face, gold face and body averages and every image's own scores, on the normalized scale. Since 3.19.0 a face is left unscored, as in the trainer's probes, when a second face is at least 60% the size of the largest or the largest is under 48 pixels. |
 | **Likeness Export** | A toggle that writes an .xlsx (Summary, Images and References sheets) or CSV files to ComfyUI's output folder. |
 
 The scale is the trainer's, including the stretched, curved face scale (see [Character LoRAs](RulzTrainer-Character-LoRAs)).

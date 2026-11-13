@@ -31,7 +31,13 @@ from the neck to mid-thigh or lower (three-quarter and full-length shots; vary t
 ## 2. Two scores
 
 - **Face**: the largest face in the image, embedded with InsightFace (ArcFace), compared with every reference face; the
-  best match counts. A same-person match is typically 50% or more.
+  best match counts. A same-person match is typically 50% or more. Since 3.19.0 a probe or sample picture is left
+  unscored (the log says why) when a second face is at least 60% the size of the largest one, which may then be the
+  wrong person, or when the largest face is under 48 pixels on its shorter side. *Face score model* (`face_model`)
+  picks the recognizer for the likeness score: ArcFace R50 (`buffalo_l`, the default) or ArcFace R100 (`antelopev2`,
+  about 360 MB, downloaded once), which showed training progress about 1.4 times as clearly on one test set. Its
+  numbers are on their own scale, so compare runs within one model. The dataset's face analysis, identity alignment
+  and the identity loss stay on `buffalo_l`.
 - **Body** (default `appearance`): the body from the neck to mid-thigh, turned upright and cut out from the background
   (no head), embedded with DINOv2 and compared with the references that show the same part of the body. Hair, build,
   skin and clothing count. A portrait with no hips in the frame gets no body score. The `proportions` option compares
@@ -50,6 +56,11 @@ from the neck to mid-thigh or lower (three-quarter and full-length shots; vary t
   skeleton put a stranger at her level (adults' bone ratios differ less than the estimates' noise), and SMPL-X
   separated them (a stranger 32, her photos 68) and rose about 16 points with training, mostly from the waist, bust,
   hip and thigh girths. For build, use SMPL-X with a few full-length photos among the body references.
+- **Body, SMPL-X proportions** (`smplx_ratio`, since 3.19.0): the same NLF fit as *SMPL-X body shape*, measured as
+  nine neck-to-knee measurements (shoulder width; torso, thigh, upper arm and forearm length; chest, waist, hip and
+  thigh girth) and compared with your references' median by log ratio instead of through their spread. On one woman's
+  photos and 26 runs it told her photos from the base model's woman about as clearly (8.4 against 10.8 seed-noise
+  units) and showed training progress about 1.5 times as clearly (4.9 against 3.2). Same model, same requirements.
 - **Body, anchored** (`anchored`, since v2.35.0): the `appearance` body window with its photographic look taken out
   (each colour channel evened out, then shrunk and enlarged so grain and sharpness drop out), embedded with SigLIP 2
   and DINOv2. Instead of matching your photos, it measures how far the picture has moved from the base model's people
@@ -96,6 +107,11 @@ final LoRA has its own score. The controller can, each on its own switch:
 - when the face lags the body (or the other way round), sample close-ups more often and shift the noise levels.
 
 The scores never enter the loss. Use the same references and prompts for a whole run so the numbers compare.
+
+**Past your references** (since 3.19.0, logged only). The normalized score stops at 100, so it cannot show a probe
+that matches your references better than they match each other, which can mean the LoRA is copying them. Each probe
+record in `likeness.jsonl` keeps `face_over` / `body_over` (and `gold_over` with the gold face scorer): 0 = the
+stranger, 1 = your references' own level, unclipped. A probe above 1 writes a line to the log; it decides nothing.
 
 **Gold face scorer.** The probes judge the face with ArcFace. The reward stage (3b), the identity loss on its
 *arcface* backend and identity alignment train against that same ArcFace, so they can raise its score without the face
