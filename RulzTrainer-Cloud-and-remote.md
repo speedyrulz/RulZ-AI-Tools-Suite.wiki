@@ -20,11 +20,17 @@ original MOSS-Image repos.
 ### The page on an instance (3.0.0)
 
 - **Disk.** A rental's disk has a fixed size, and a save that does not fit ends the run. The chip at the top right
-  shows the free space (amber under 15 GB, red under 5 GB), the Monitor's *Overview* has a *Disk* tile, and a banner
+  shows the free space (amber under 15 GB, red under 5 GB), the Monitor has a *Disk* tile on every view (since
+  3.16.0; before, on the *Overview* only), and a banner
   on the Monitor warns when space is low. Download what you want to keep and remove old runs on **Previous Runs**.
 - **Model download.** While the first-boot download of your model bucket is still going, the Monitor says so and how
   much has arrived. A run that needs a file that is not there yet fails at loading.
 - **Progress without looking.** The run strip under the tabs and the browser tab's title show how far the run is.
+  Since 3.16.0 a second line in the strip shows how long the current stage has run, how far it is, the trainer's
+  CPU use, how fresh its status and log are, and the newest log line, so a long setup step (loading a model,
+  scoring the face references) does not look hung.
+- **Uploads from a phone.** Dataset uploads go one file at a time in 8 MB pieces (3.16.0), so a dropped mobile
+  connection costs one piece, which is sent again, instead of the whole batch.
 
 ### Stop the instance when the runs are done (3.0.0)
 

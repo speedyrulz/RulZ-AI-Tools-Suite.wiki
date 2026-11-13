@@ -4,8 +4,14 @@ The **Dataset** tab lists every dataset as a card with a few thumbnails. *Create
 on the machine running RulzTrainer; *Add a folder* lists one you already have, and *Remove from list* (in the opened
 dataset) takes it off the list again without touching its files. Open a dataset to:
 
-- **Upload** images and `.txt` / `.json` captions from the computer your browser runs on to the machine running
-  RulzTrainer (a plain copy when it is the same machine, and the way in on a rented GPU).
+- **Upload** images, video clips and `.txt` / `.json` captions from the computer or phone your browser runs on to
+  the machine running RulzTrainer (a plain copy when it is the same machine, and the way in on a rented GPU): drop
+  them on the upload box or click it to pick them. Files go one at a time in 8 MB pieces (since 3.16.0). When the
+  connection drops, the piece is sent again after a pause and the files already sent stay, so a phone that loses
+  signal for a moment does not lose the batch. The box shows each file, the megabytes sent and the dataset they
+  go into; keep the page open until it says *Uploaded* (it asks before you leave, and keeps a phone's screen on
+  where the browser allows it, over https). A file with the same name is replaced; other kinds of files are
+  skipped and listed.
 - **Copy from a folder** on the machine itself.
 - **Edit captions** in the grid; they save to the `.txt` as you type.
 - **Tick Face ref / Body ref**, see the loss watch's verdict on each image, and tick **Train on this dataset**.

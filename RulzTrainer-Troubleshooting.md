@@ -88,6 +88,23 @@ not use SAM 3.
 MediaPipe 1.0.0 and 1.0.1 abort the whole program when reading a person mask of some image widths. RulzTrainer works
 around it on those versions; upgrading MediaPipe to 1.1 or newer removes the need.
 
+## A run looks stuck before its first step
+
+Loading a model, caching latents and scoring the face references can take minutes with the step still at 0. The
+run strip's second line (3.16.0) says how long the stage has run, how far it is when the stage reports it, the
+trainer's CPU use, how long since its status or log last changed, and the newest log line. A stage that is
+counting, a CPU above a few percent, or the GPU load on the Monitor (every view) mean it is working. When the line
+turns amber (no status update and no log line for 10 minutes) and the CPU and GPU sit near 0%, the run is likely
+hung: look at the end of the log (*Log & files*), then *Kill* it and start again.
+
+## Uploading many photos fails
+
+Before 3.16.0 the Dataset tab sent every file picked in one request, so a connection that dropped anywhere in a
+large batch (common on a phone) lost all of it, and the WebUI's log showed nothing because the request never
+arrived. Update to 3.16.0 or later: files go one at a time in 8 MB pieces and a dropped piece is sent again. If
+the box still ends with *not sent: the connection to the machine was lost*, drop those files again; the ones
+that arrived stay.
+
 ## The WebUI cannot find my files on a remote machine
 
 Browse dialogs only work on the machine whose screen you are looking at. Type the server's path, or upload on the Dataset
