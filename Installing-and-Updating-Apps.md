@@ -18,7 +18,9 @@ version details, requirements and shortcuts.
 - **Where to put the app.** The default is `%LOCALAPPDATA%\Programs\RulZ AI Tools\<app>` (change the parent folder
   in [Settings](Settings-and-Launcher-Updates)). A folder you pick has to be empty, or not exist yet; a file or a
   whole drive (such as `D:\`) isn't accepted. A path pasted from Explorer's *Copy as path*, with quotes or a trailing
-  `\`, is fine.
+  `\`, is fine. It also can't overlap another app's folder (the same folder, one inside it, or one around it): one
+  app's update or uninstall would take the other with it. A path with a `%name%` pair in it, or a folder ending in
+  `.rulz-new` or `.rulz-old` (the launcher's own working folders), isn't accepted either.
 - **Shortcuts.** Desktop and Start Menu (the Start Menu ones go in a *RulZ AI Tools Suite* folder).
 - **Optional parts**, for apps that have them.
 
@@ -44,6 +46,9 @@ Apps install in one of three ways:
 Some apps download more during setup: [RulZ Image Crawler](Image-Crawler-Installation), for example, fetches its
 9.7 GB AI model. If such a download is interrupted, **Repair** (in the ⋯ menu) picks it up where it stopped.
 
+If an app installed from source stops during its setup, its card shows **Finish setup**. That runs the setup again
+and then adds what the install still owed: the shortcuts and optional parts (such as llama.cpp) you picked.
+
 Others set up their optional extras from inside the app instead: [RulZ Image Preparer](Image-Preparer-Getting-Started#setting-up-best-quality-ai-mode)
 installs its AI parts (about 3 GB) only the first time you pick its AI mode.
 
@@ -60,7 +65,8 @@ often doesn't use up GitHub's request limit; the button always asks GitHub again
 
 When an app has a newer release (or newer commits, for apps installed from source), its card shows **Update**.
 Apps installed from source update with `git pull` when Git is installed; without Git, the launcher downloads the
-latest source as a zip instead.
+latest source as a zip instead. A portable or setup-program app's update replaces or empties its folder, so it stops
+while another app is installed inside that folder: uninstall or move that one first.
 
 ### Update all
 
@@ -96,5 +102,7 @@ Each app's page has a **⋯** menu. What it shows depends on whether the app is 
 
 Uninstall moves the app's folder to the Recycle Bin, then removes the shortcuts. Apps with a setup program run their
 own uninstaller first. If the files can't be removed (for example because the app is still open), the app and its
-shortcuts stay as they were. Installs the launcher found, or that you located, show **Remove from launcher…** instead: they are only forgotten, and
+shortcuts stay as they were. A folder Windows won't move to the Recycle Bin (one on a network drive, say) can be
+deleted by hand; **Uninstall** then only removes the shortcuts and forgets the app. Uninstall also stops while
+another app is installed inside the folder: uninstall or move that one first. Installs the launcher found, or that you located, show **Remove from launcher…** instead: they are only forgotten, and
 their files are never touched.

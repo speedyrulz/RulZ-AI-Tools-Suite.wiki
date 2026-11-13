@@ -5,7 +5,9 @@
 1. Open the **RulZ AI Tools Suite** launcher and click **RulZ Image Crawler**.
 2. Click **Install**. Keep **llama.cpp (CUDA 13 build)** ticked unless you already use LM Studio (see below).
 3. Wait for the setup to finish. It does these steps for you, and you can watch them in the progress area:
-   - installs **Python** first if your PC doesn't have it,
+   - installs **Python** first if your PC doesn't have it. It needs Python 3.11 or newer: if your PC only has an
+     older one, the launcher installs Python 3.12 as well (launcher 1.12.0 and newer). An old Python installed for
+     all users stays first, though; then the install stops and shows how to remove it,
    - makes a private Python environment for the app (a `.venv` folder inside the app's folder), so it doesn't
      interfere with anything else on your PC,
    - installs the app and the **Chromium** browser it uses to open websites (about 150 MB),
