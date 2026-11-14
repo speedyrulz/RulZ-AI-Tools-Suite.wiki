@@ -12,7 +12,7 @@
 
 The readout shows the time, the frame number, and a red **● keyframe** tag whenever the current frame is a keyframe. Light ticks on the timeline are the keyframes.
 
-A video shows as soon as it opens. Its keyframes are found in the background, which takes about a second per 400 MB; until then the status bar says **finding keyframes…**, and keyframe stepping and Lossless export wait for it.
+A video shows as soon as it opens. Its keyframes are found in the background, which takes about a second per 400 MB; until then the status bar says **finding keyframes…**, the keyframe buttons are greyed out, and keyframe stepping and Lossless export wait for it.
 
 Stepping is frame-accurate, including in camcorder `.ts` files and HEVC video. Stepping backwards re-decodes from the previous keyframe, which is fast for normal videos but can take a moment on footage with very long gaps between keyframes.
 
@@ -29,6 +29,7 @@ Playback has sound. The speaker button mutes (**M**) and the slider sets the vol
 - **Mark In (I)** is the **first frame** of the clip.
 - **Mark Out (O)** is **exclusive**: the clip ends just before the Out frame.
 - Pressing O on the very last frame includes it (Out becomes the end of the video).
+- **In or Out alone** exports what the timeline shades: In alone runs to the end of the video, Out alone from the start.
 - **Clear** removes both marks.
 
 The In and Out labels say `● K` when a mark sits on a keyframe. When both marks are on keyframes (or at the very start or end of the file) the clip can be exported **losslessly**. See [Exporting](Clip-Extractor-Exporting).
@@ -39,7 +40,7 @@ The marked range is shaded red on the timeline, with a white IN marker (black in
 
 ## Saving a single frame
 
-Press **S** (or the **Save frame PNG** button). The current frame is written at full resolution straight to your output folder, with no dialog. The name is `<video>_<timecode>_f<frame>.png` (plus `_repair` with distortion repair on and `_crop` with a crop), and an existing name gets `_1`, `_2`... rather than being overwritten. The status bar shows where it went.
+Press **S** (or the **Save frame PNG** button). The current frame is written at full resolution straight to your output folder, with no dialog. The name is `<video>_<timecode>_f<frame>.png` (plus `_repair` with distortion repair on and `_crop` with a crop), and an existing name gets `_1`, `_2`... rather than being overwritten. The PNG is written in the background, so the app stays responsive on 4K frames; the status bar shows where it went once it is saved.
 
 Rotation, flip, crop, scale, colour matching and distortion repair are all applied to the PNG, so it matches what you see.
 

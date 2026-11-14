@@ -11,7 +11,7 @@ Type the length in either box:
 - **Seconds**, down to hundredths (for example `4.46`).
 - **Frames** (for example `107`).
 
-The other box updates to match. **Whichever you typed last is the one that is exported exactly.** A length longer than the video is clamped to the video.
+The other box updates to match. **Whichever you typed last is the one that is exported exactly.** A length longer than the video is clamped to the video, for that video only: the next video you open gets your length back.
 
 ## The selection box
 

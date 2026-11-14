@@ -19,7 +19,9 @@ Fix a video with the wrong colour balance or lighting by matching a person's **s
 | --- | --- |
 | Use only skin-coloured pixels | Inside each box, only skin-coloured pixels count, shown with a green tint. Hair, eyes, teeth and background are ignored. Untick it to use every pixel in the box. |
 | Match contrast | Also matches how spread out the skin's brightness is. Untick to correct colour balance and exposure only. |
-| Strength | Blends between the original (0%) and the full correction (100%). |
+| Strength | Blends between the original (0%) and the full correction (100%). At 0% there is nothing to apply, so Apply leaves the video uncorrected (and Lossless stays available). |
+
+A reference photo with its own colour profile (Display P3 from an iPhone, Adobe RGB) is converted to sRGB first, so its skin is compared as it looks rather than as duller numbers.
 
 The line under the images shows the average skin colour in the video, in the photo, and in the video after correction. If a box has too few skin-coloured pixels the app says so and falls back to every pixel in it.
 

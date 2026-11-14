@@ -48,7 +48,7 @@ Rotate and flip always act on **what you see on screen**, in any order: Rotate a
 | --- | --- | --- |
 | Frame PNG | Pixels rotated | Pixels mirrored |
 | NVENC re-encode | Baked into the pixels | Baked into the pixels |
-| Lossless | Stored as a rotation flag in the file | Not possible; use NVENC |
+| Lossless | Stored as a rotation flag in the file (saved as MKV for `.ts`, AVI and FLV sources, which have no such flag; an AVI with B-frames needs NVENC) | Not possible; use NVENC |
 
 Rotation and flip reset when you open another video.
 

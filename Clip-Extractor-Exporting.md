@@ -13,7 +13,7 @@ There are two ways to export a clip: the **Export dialog** (Ctrl+E) where you ch
 | Speed | Near instant | Fast |
 | Cut points | **Both ends must be on keyframes** | Any frame |
 | Output | Same container as the source | MP4 |
-| Tracks | Every track is copied (all audio tracks, subtitles) | The first video and first audio track |
+| Tracks | Every track is copied (all audio tracks, subtitles); see below | The first video and first audio track |
 
 ### When is Lossless available?
 
@@ -27,7 +27,9 @@ Only when **both** the In and Out points are on keyframes (or at the very start 
 
 Lossless cuts land exactly on In and Out in MP4, MOV, MKV, WebM, MPEG-TS, FLV and AVI. One exception: HEVC recorded with *open GOPs* (the default of the x265 encoder) can lose the last few frames before Out, because those frames depend on the keyframe at Out. Use NVENC if every frame matters.
 
-**Rotation** alone does not block Lossless: it is stored as a rotation flag in the file, which every mainstream player honours. If you need the pixels themselves rotated, choose NVENC.
+**Rotation** alone does not block Lossless: it is stored as a rotation flag in the file, which every mainstream player honours. MPEG-TS (`.ts`, `.m2ts`, `.mts`), AVI and FLV files have no such flag, so a rotated lossless cut of them is saved as **MKV** (the dialog says so, and won't take a `.ts`/`.avi`/`.flv` name for it). An AVI with B-frames (many DivX/Xvid and H.264 AVIs) has no timestamps MKV can take, so rotating one needs NVENC. If you need the pixels themselves rotated, choose NVENC.
+
+If you save a lossless cut in a format that can't hold one of the source's tracks (an MKV with ASS subtitles saved as `.mp4`, an iPhone metadata track), the cut is done again with just the video and audio, and the *Saved* message tells you.
 
 ## Re-encode options
 
@@ -75,6 +77,7 @@ Files go next to the source video, or into the folder you chose under *Preferenc
 | --- | --- |
 | A marked or fixed-length clip | `<video>_clip_<in>-<out>.<ext>` |
 | The whole video (Quick export) | `<video>_clip_full.mp4` (with the source's own extension when cut losslessly) |
+| In and Out in the name | Counted from the video's first frame, as the app shows them (camcorder `.ts` clocks often start at 1.4 s) |
 | With a crop | the name gains `_crop` (frame PNGs too) |
 | With distortion repair | the name gains `_repair` (frame PNGs too) |
 | Name already taken | `_1`, `_2`, ... is added, so earlier clips are kept |

@@ -60,6 +60,16 @@ While you drag, 4K video shows the nearest earlier keyframe so the picture keeps
 - Files with no audio track are silent.
 - If the status bar says "Audio unavailable", the audio device or the file's audio format could not be opened. Playback continues silently.
 
+## A raw .h264 or .hevc file won't open
+
+A raw video stream has no index, so it can't be stepped through frame by frame. Put it in a container first, without re-encoding:
+
+```
+ffmpeg -i in.h264 -c copy out.mkv
+```
+
+Then open `out.mkv`. A file that fails to open leaves the video you had open as it was.
+
 ## The picture is sideways
 
 Rotate it with **R**. Phone videos with their own rotation flag normally show upright automatically.
