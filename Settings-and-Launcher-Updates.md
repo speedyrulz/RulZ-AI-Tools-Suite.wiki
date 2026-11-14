@@ -8,11 +8,16 @@ Open Settings with the gear button in the top bar.
 | Default install folder | Each app gets its own folder inside it. You can still pick another place when installing | `%LOCALAPPDATA%\Programs\RulZ AI Tools` |
 | Check for updates when the launcher starts | Checks for a newer launcher and newer app versions at startup | On |
 | Close the launcher when an app is opened | Closes the launcher after **Launch** starts an app | Off |
-| Show the latest README from GitHub | Falls back to the copy shipped with the launcher when offline | On |
+| Get the latest READMEs and screenshots from GitHub | Downloads READMEs, README pictures, screenshots and icons that changed on GitHub and keeps them, so they are current without a launcher update. Off: shows the copies that came with the launcher | On |
 
 Settings and the list of installed apps are stored in `%APPDATA%\RulZ AI Tools Suite`. The list
 (`installed.json`) keeps a backup copy, `installed.json.bak`. If the list is ever damaged (for example by a power cut
 while it was being saved), the launcher sets it aside as `installed.json.damaged` and carries on from the backup.
+
+READMEs and screenshots fetched from GitHub are kept in the `catalog-cache` folder there. The launcher checks for
+changed ones at startup and when you click **Check for updates**, at most every 30 minutes, and downloads only the
+files that changed. Offline it shows what it already has. A launcher update clears the folder, because the new
+version brings current copies with it.
 
 ## Launcher updates
 
@@ -29,6 +34,7 @@ At startup (if the update check is on) the launcher checks its own latest GitHub
 
 | Version | What changed |
 | --- | --- |
+| 1.15.0 | READMEs, their pictures, screenshots and app icons come from GitHub and are kept on this PC, so a new screenshot or README no longer needs a launcher update. Only changed files are downloaded, each checked against GitHub's copy. The setting is now called **Get the latest READMEs and screenshots from GitHub**, and it applies even when the startup update check is off. |
 | 1.14.4 | The README and pictures shown in the launcher describe RulZ Simple Video Clip Extractor 1.7.0 (a clip list: mark several clips, then export them all in one go). |
 | 1.14.3 | The README shown in the launcher describes RulZ Image Preparer 0.5.2 (a lit strip between painted shadows is no longer brightened). |
 | 1.14.2 | A new picture of RulZ Image Preparer's Shadow areas in the launcher's gallery, and the README shown in the launcher describes 0.5.1 (painting past a shadow's soft edge no longer leaves a bright ring). |
