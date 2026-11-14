@@ -23,17 +23,19 @@ The build uses the C# compiler that ships with Windows (.NET Framework 4.8), so 
 | `src\MainForm.cs` | The main window: toolbar, picking, Losers handling, undo, drag and drop, resume. |
 | `src\KeyRouting.cs` | Decides when a key press belongs to a text box or dropdown instead of the app's shortcuts. |
 | `src\ChooseLook.cs` | The first-run "Choose your look" window. |
-| `src\Support.cs` | Color palettes (dark and light), settings storage, and small Windows helpers such as the folder picker. |
-| `src\Program.cs` | Entry point and version number. |
+| `src\Support.cs` | Color palettes (dark and light), settings storage, and small Windows helpers such as the folder picker and the same-file check. |
+| `src\RecycleBin.cs` | Sends a loser to the Recycle Bin, and only there: a file Windows can't recycle is left alone instead of deleted for good. |
+| `src\SingleInstance.cs` | Keeps one copy running; a later launch hands its paths to it over a pipe that only your Windows account can open. |
+| `src\Program.cs` | Entry point, long-path support and version number. |
 | `tests\TournamentTests.cs` | Tests for the bracket logic. |
 | `tools\make_logo.py` | Builds the logo files and app icon from `assets\logo-source.webp` (needs Pillow). |
 | `launch.bat`, `install.bat`, `uninstall.bat` | Run, install and remove the app. |
 
 ## Tests
 
-`.\build.ps1 -Test` covers the bracket: pairing order, byes, every image count from 0 to 70 (each image loses exactly once, and there are *n − 1* matches), saving and loading mid-tournament, undo, adding or removing images mid-round, and that file paths match regardless of capital letters. It also checks that adding 20,000 images stays fast, and which controls keep the arrow keys for themselves.
+`.\build.ps1 -Test` covers the bracket: pairing order, byes, every image count from 0 to 70 (each image loses exactly once, and there are *n − 1* matches), saving and loading mid-tournament, undo, adding or removing images mid-round, and that file paths match regardless of capital letters. Undo snapshots are checked against full copies through random picks, adds, removes and nested undos, including that undo keeps images added after the pick. It also checks preloading across rounds, removing many images at once, refusing a damaged save file, that adding 20,000 images and taking 2,000 undo snapshots stay fast, which controls keep the arrow keys for themselves, and that a held-down key is recognised.
 
-Apart from that key check, the interface isn't covered by automated tests; it's checked by running the app.
+Apart from those key checks, the interface isn't covered by automated tests; it's checked by running the app.
 
 ## Changing the logo
 

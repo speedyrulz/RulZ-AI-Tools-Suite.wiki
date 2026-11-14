@@ -17,6 +17,8 @@
 
 Keyboard shortcuts are ignored while the Losers folder box or the **Loser** dropdown has the keyboard focus. Click the images to get them back.
 
+A pick needs a fresh key press or click. Holding a pick key down doesn't decide one match after another, and a click within a quarter of a second of a new pair appearing (the second half of a double-click) is ignored. The champion screen's buttons are guarded the same way.
+
 ## Toolbar
 
 From left to right:

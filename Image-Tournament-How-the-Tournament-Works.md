@@ -39,10 +39,12 @@ The status line at the bottom of the window always shows the round, which match 
 
 ## Undo
 
-**Undo** (`Ctrl+Z` or `Backspace`) steps back one match at a time, up to 500 picks. With *Move to Losers folder* or *Leave in place*, it also puts the image back where it was. After *Send to Recycle Bin* or *Delete permanently*, Undo is unavailable, because the app can't bring those files back. See [Options and Settings](Image-Tournament-Options-and-Settings).
+**Undo** (`Ctrl+Z` or `Backspace`) steps back one match at a time, up to 500 picks. With *Move to Losers folder* or *Leave in place*, it also puts the image back where it was. Images you added after the pick stay in the tournament. After *Send to Recycle Bin* or *Delete permanently*, Undo is unavailable, because the app can't bring those files back. See [Options and Settings](Image-Tournament-Options-and-Settings).
 
 The undo history lasts until you close the app. After you resume a saved tournament, picks made before closing can't be undone (with *Move to Losers folder*, move the file back yourself).
 
 ## Saving and resuming
 
-Progress is saved after every pick. If you close the app mid-tournament, it offers to resume the next time it starts. Images that were moved or deleted outside the app in the meantime are dropped from the bracket automatically.
+Progress is saved after every pick. If you close the app mid-tournament, it offers to resume the next time it starts.
+
+If some images can't be found when you resume (moved or deleted outside the app, or on a drive that isn't connected yet), the app says how many and asks whether to go on without them. **Yes** drops them from the bracket. **No** starts with an empty window but keeps the saved tournament until you start a new one, so you can connect the drive and start the app again. If you add images meanwhile, the app asks before they replace the kept tournament.

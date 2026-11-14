@@ -11,6 +11,12 @@ Yes, press `Ctrl+Z`. With *Move to Losers folder* or *Leave in place*, the image
 ### What if I close the app halfway?
 Your progress is saved after every pick. The next time you start the app, it offers to resume.
 
+### I used *Send to* while the app was open. Did a second copy start?
+No. Only one copy runs at a time. Starting it again (with *Send to*, a double-click, or files dropped on the `.exe`) brings the open window to the front and adds those images to its tournament.
+
+### Holding an arrow key or double-clicking doesn't pick again. Is that on purpose?
+Yes. A pick needs a fresh key press or click, so a held-down key can't decide match after match, and the second click of a double-click (within a quarter of a second of a new pair appearing) is ignored. That also protects the **New Tournament** button that appears in the same place after the final.
+
 ### Does the order of the images matter?
 Slightly. Images are paired in file-name order (or random order with **Shuffle**), so the first pairs are neighbors. After that, it's decided by who wins. See [How the Tournament Works](Image-Tournament-How-the-Tournament-Works).
 
@@ -31,14 +37,24 @@ Camera rotation is applied automatically. If it still looks wrong, the file's or
 ### "Couldn't handle the losing image" when I pick
 The loser couldn't be moved or deleted. Usually the file is open in another program, is read-only, or its folder isn't writable. **The pick isn't recorded**, so nothing is lost. Close whatever is using the file and pick again.
 
+If the message says Windows can't put the image in the Recycle Bin, the image is on a drive without one (a network drive or USB stick), too big for it, has a path longer than 260 characters, or is on a drive whose Recycle Bin is turned off. Nothing was deleted. Choose *Move to Losers folder* for those images. See [Options and Settings](Image-Tournament-Options-and-Settings).
+
+### "N of M images in your saved tournament can't be found"
+When you resume, some images aren't where they were. If they're on a drive that isn't connected yet, choose **No**, connect it and start the app again: the saved tournament is kept until you start a new one, and adding images asks before replacing it. Choose **Yes** to go on without them.
+
+### "Delete permanently is still selected from last time"
+You chose *Delete permanently* in an earlier session. The app checks once before it deletes anything in a new session. **No** switches to *Move to Losers folder*.
+
 ### "Couldn't move the image back" on undo
 Something else now uses the original location, for example a file with the same name. Rename or move that file and try undo again.
 
 ### An image won't appear when I add a folder
-- It may be hidden. Hidden files are skipped.
+- It may be hidden, or in a hidden folder. Hidden files and folders are skipped.
 - It may be in a subfolder. Turn on **Subfolders**.
 - It may already be in the tournament.
 - It may be inside the Losers folder, which is skipped when scanning subfolders.
+- Its path may be longer than 260 characters while Windows long paths are off. Turn on the `LongPathsEnabled` setting (for example with Python's installer, "Disable path length limit"), then restart the app.
+- Files whose names start with `._` are skipped. They're macOS resource files, not images.
 
 ### The window doesn't show the app's icon or the logo is missing
 Rebuild with `build.ps1`. The logos and icon are built into the `.exe` when it's built. See [Building from Source](Image-Tournament-Building-from-Source).

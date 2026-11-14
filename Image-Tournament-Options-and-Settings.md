@@ -7,9 +7,17 @@ The **Loser** dropdown sets what happens to the image you didn't pick:
 | Choice | What it does | Undo? |
 |---|---|---|
 | **Move to Losers folder** (default) | Moves the file to a Losers folder | Yes, the file is moved back |
-| **Send to Recycle Bin** | Sends the file to the Windows Recycle Bin | No (but you can restore it from the Recycle Bin yourself) |
-| **Delete permanently** | Deletes the file for good, without the Recycle Bin. The app asks you to confirm when you choose this option. | No |
+| **Send to Recycle Bin** | Sends the file to the Windows Recycle Bin. If Windows can't recycle it, the file is left alone (see below). | No (but you can restore it from the Recycle Bin yourself) |
+| **Delete permanently** | Deletes the file for good, without the Recycle Bin. The app asks you to confirm when you choose this option, and again at the first pick after it starts if this option is still selected from last time. | No |
 | **Leave in place** | Doesn't touch the file. Use it if you only want to find a favorite. | Yes |
+
+### When the Recycle Bin can't be used
+
+Windows can't recycle some files: images on a network drive or on most USB sticks, files too big for the Recycle Bin, files with a path longer than 260 characters, and files on a drive whose Recycle Bin is set to remove files immediately. Windows would delete those for good without asking. The app leaves such an image where it is instead, tells you, and doesn't record the pick. To handle images there, choose *Move to Losers folder* or, if you really mean it, *Delete permanently*.
+
+### The same file under two names
+
+A file can sometimes be added twice under different names, such as a mapped drive letter and its network path, or a hard link. If it meets itself in a match, the loser is only taken out of the tournament. The file isn't moved or deleted, because it is also the winner.
 
 ### Choosing the Losers folder
 
@@ -18,8 +26,9 @@ Type or **Browse…** to a folder in the box next to the dropdown. The box is on
 - **Empty (default):** a folder named `Losers` is created next to each image.
 - **A full path** such as `D:\Rejects`: every loser goes to that one folder.
 - **A relative name** such as `Rejects`: that folder is created next to each image.
+- **A name starting with `\`** such as `\Rejects`: that folder at the root of each image's own drive.
 
-Environment variables such as `%USERPROFILE%\Rejects` work, and quotes around the path are ignored.
+Environment variables such as `%USERPROFILE%\Rejects` work. Quotes around the path and a trailing `\` are ignored. `.` (the image's own folder) leaves losers where they are.
 
 A file is never overwritten. If a file with the same name is already in the Losers folder, the loser is saved as `name (2).jpg`.
 
@@ -27,7 +36,7 @@ A file is never overwritten. If a file with the same name is already in the Lose
 
 | Option | What it does |
 |---|---|
-| **Subfolders** | When adding a folder, also include the images in its subfolders. The Losers folder is skipped. |
+| **Subfolders** | When adding a folder, also include the images in its subfolders. The Losers folder and hidden folders (such as `$RECYCLE.BIN` at the root of a drive) are skipped, and each folder is scanned only once, even when a link or junction leads back to it. |
 | **Shuffle** | Randomize the order of newly added images instead of using file-name order. |
 | **Keep zoom** | Keep the zoom and position from one match to the next. |
 | **Light mode** | Switch between the dark look and a light look with a white background. It switches immediately and is remembered. |
