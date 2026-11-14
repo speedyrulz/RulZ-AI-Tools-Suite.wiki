@@ -12,14 +12,15 @@ Click **Export Image…** (Ctrl+E) to save the grid as one picture.
   (up to 200) in the box next to it. The **100%**, **75%**, **50%**, **25%** and **10%** buttons jump straight to
   those sizes. The **Output resolution** box shows the exact width and height in pixels of the file you'll get.
 - Above 100% the pictures are enlarged, so they'll look softer.
-- Under the size, the box shows roughly how much memory saving will need, about twice the size of the image itself.
+- Under the size, the box shows roughly how much memory saving will need: the finished image plus a few of your
+  pictures. The pictures are drawn in one at a time, so they're never all in memory at once.
 
 ## Format
 
 | Format | When to use it |
 | --- | --- |
 | **PNG (lossless)** | The default. Best quality, and the only one that keeps a transparent background. Bigger files. |
-| **JPG (smaller file)** | Much smaller files. Set **JPG quality** with its slider, from 10 to 100 (92 at the start). A transparent background turns white. JPG can't be more than 65,535 pixels wide or tall. |
+| **JPG (smaller file)** | Much smaller files. Set **JPG quality** with its slider, from 10 to 100 (92 at the start). A transparent background turns white. JPG can't be more than 65,500 pixels wide or tall. |
 
 ## Preview and saving
 
@@ -27,12 +28,20 @@ The preview on the right shows the result. For a large grid it's shrunk to fit, 
 size of the saved file.
 
 Click **Save…** (or press **Enter**) and choose where to save it; the suggested name is `RulZ Image Grid.png` (or
-`.jpg`). **Cancel** (or **Esc**) closes the window without saving. While it saves, the window shows its progress, and the size, format
+`.jpg`). The name you type decides the format: typing `grid.png` while **JPG** is picked saves a real PNG, and the
+**Format** choice switches to match (if that format can't be used at this size, nothing is saved and a message says
+why). Other endings, such as `.bmp` or `.webp`, aren't accepted: end the name with `.png` or `.jpg`. **Cancel** (or
+**Esc**) closes the window without saving. While it saves, the window shows its progress, and the size, format
 and quality controls are locked. The window can't be closed until the save finishes. When it's done, the bar at the
 bottom of the main window says where the file went.
 
 Saving over an existing file only replaces it once the new one is complete, so if a save fails, the old file is
-still there.
+still there. The new file is first written under a random temporary name, so no other file in the folder is ever
+overwritten or deleted.
+
+If a picture can't be found any more (moved, renamed or deleted after you added it, or on a drive that isn't
+connected), **Save…** lists it before anything is saved: put it back (or reconnect the drive) or remove it from the
+grid, and try again. The preview still shows it, from the small copy the app keeps.
 
 ## Warnings
 

@@ -23,8 +23,14 @@ variable to a folder before starting the app; it then uses `RULZ_IMAGEGRID_DATA\
 
 ## Problems
 
-**"These files could not be opened".** The file is damaged or isn't a supported format. HEIC/HEIF pictures need
-the free *HEIF Image Extensions* from the Microsoft Store.
+**"These could not be opened".** The file is damaged or isn't a supported format, or the file or folder is gone or
+you don't have permission to open it (the message says which). HEIC/HEIF pictures need the free *HEIF Image
+Extensions* from the Microsoft Store.
+
+**Export says images can't be found.** The grid remembers where each picture was when you added it. Put the listed
+files back (or reconnect the drive they're on), or remove them from the grid, and save again.
+
+**Export won't save a .bmp or .webp file.** It saves PNG and JPG only. End the file name with `.png` or `.jpg`.
 
 **The text looks tiny on screen.** Sizes are in pixels of the full-size export, and the grid is shown scaled down
 to fit. Click **100%** next to the Zoom slider to see the real size, or try **Auto-size text & padding**.

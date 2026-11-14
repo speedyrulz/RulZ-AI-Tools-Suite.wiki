@@ -10,10 +10,13 @@
 - A folder's pictures are added in file-name order, the way people count: `img2` comes before `img10`. Only the
   pictures directly inside the folder are added; its subfolders are skipped.
 - Big batches load several pictures at once, and the bar at the bottom counts them in ("Loading images… 37 of 500").
+  Folders are read in the background ("Looking for images…"), so the window keeps working even for a big folder or
+  a network drive.
 - Supported: JPG, PNG, BMP, GIF, TIFF, WebP, ICO and JFIF. HEIC/HEIF work when the Windows HEIF extension is
   installed. Photos taken sideways are turned the right way up automatically.
 
-If some files can't be opened, the app lists them and adds the rest.
+If some files or folders can't be opened (damaged, not a supported picture, gone, or no permission to open them),
+the app lists them and adds the rest. Other files in a folder, such as text files, are skipped without a message.
 
 ## Arranging them
 
@@ -21,8 +24,9 @@ If some files can't be opened, the app lists them and adds the rest.
 - **Sort A–Z** puts them in file-name order, the way people count: `img2` comes before `img10`.
 - Click a picture to select it. The bar at the bottom shows its name, size and where it is on your PC. Click an
   empty spot to deselect.
-- **Remove** (or **Delete**) takes the selected picture out of the grid. **Right-click** a picture for
-  *Remove from grid* and *Show in File Explorer*.
+- **Remove** (or **Delete**) takes the selected picture out of the grid. **Delete** does nothing while you're
+  holding a picture to drag it. **Right-click** a picture for *Remove from grid* and *Show in File Explorer*.
+- Adding pictures in front of the selected one keeps the same picture selected.
 - **Clear All** empties the grid (it asks first).
 
 Removing a picture only takes it out of the grid. Your files are never changed or deleted.
