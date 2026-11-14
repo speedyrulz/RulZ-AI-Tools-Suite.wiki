@@ -6,6 +6,8 @@ Press **L** (or the **Fixed length** button) to turn it on. The clip starts at t
 
 ## Two views
 
+<img src="https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/apps/rulz-simple-video-clip-extractor/docs/screenshots/main-dark.png" alt="Fixed length on: the frame at the playhead on the left, the last frame of the 2.5 second clip on the right, both with the same crop box" width="800">
+
 While fixed length is on, the video area shows two views side by side:
 
 - **Left: the normal view.** The frame at the playhead, with playback, stepping and the crop box as usual.
