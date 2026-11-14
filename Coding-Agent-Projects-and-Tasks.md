@@ -25,6 +25,8 @@ The arrow at the top left of a project goes back to this screen (not while a tas
 | **Drafts** (next to Memory) | *New in 0.10.0.* When the model drafts tokens ahead (a [draft model or MTP](Coding-Agent-Model-Settings#draft-model-mtp)): the share of drafted tokens it accepted and about how much writing time that saved. Hidden when the task didn't draft. |
 | **Model** (top bar) | The model in use and whether it's ready. Click it to switch ([Model Settings](Coding-Agent-Model-Settings)). |
 
+While the server reads a long request (more than about 4,000 tokens), the status line shows how far it has got, for example *Reading the project notes… 40%* (since 0.19.0).
+
 ### Drafts
 
 *New in 0.10.0.* With a draft model or built-in MTP layers, the model guesses a few tokens ahead and keeps the guesses that turn out right. The **Drafts** readout shows that for the selected task (or the latest one): the acceptance rate, for example "94% accepted", and the time saved. Hover over it for the drafted, accepted and generated token counts and the writing time. The numbers are saved with the task.
@@ -45,7 +47,7 @@ Models that reason before they answer (such as Qwen3, Gemma 4, gpt-oss or DeepSe
 - If thinking is turned off for the model, or its **Thinking budget** is 0, nothing is thought, and the status says *Working… (thinking is off in Model settings)* instead (since 0.10.0).
 - The thinking is **only shown to you**. It is never sent back to the model, so it doesn't use up the model's memory.
 
-Coder models usually don't think, so they show no box. To turn thinking on or off or limit how long it lasts, see [Model Settings → Thinking](Coding-Agent-Model-Settings#thinking). The [Android app](Coding-Agent-Phone-Access#on-the-phone) shows it too, since its 0.4.0.
+Coder models usually don't think, so they show no box. To turn thinking on or off or limit how long it lasts, see [Model Settings → Thinking](Coding-Agent-Model-Settings#thinking). The [Android app](Coding-Agent-Android-App) shows it too, since its 0.4.0.
 
 ## Adding a note while it works
 

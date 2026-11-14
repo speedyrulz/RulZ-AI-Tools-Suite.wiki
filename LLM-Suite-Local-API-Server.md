@@ -2,6 +2,8 @@
 
 The **Developer** page (Ctrl+4) runs an HTTP server that exposes your models to other programs through **OpenAI-compatible** and **Anthropic-compatible** APIs. Anything that can talk to those APIs (scripts, editors, other apps) can use the models in your library, with no cloud and no separate engine.
 
+![The Developer page: server settings, model loading and example requests](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/catalog/llm-suite/screenshots/06-developer-api.png)
+
 ## Quick start
 
 1. Open the Developer page and choose a **port**. The default is **1234**, which LM Studio also uses; if that is taken, the page tells you, and you can pick another one.
@@ -67,7 +69,7 @@ The [request log](#request-log) shows "(asked for …)" next to the model when t
 
 Requests are forwarded to that model's `llama-server`, so behaviour, parameters and response formats are llama.cpp's. If a client disconnects mid-stream, generation stops.
 
-A request body may be up to 64 MiB; a bigger one gets `413`. A malformed URL, or a body for the app's own endpoints (load settings, RE sessions, practice tasks) that isn't a JSON object, gets `400`. (0.15.1+; before, a malformed URL could leave the request hanging.)
+A request body may be up to 64 MiB; a bigger one gets `413`. A body that isn't a JSON object, or a malformed URL, gets `400`. (0.15.1+ for the URL and for the app's own endpoints, such as load settings, RE sessions and practice tasks; before, a malformed URL could leave the request hanging.)
 
 Anthropic example:
 

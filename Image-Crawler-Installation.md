@@ -19,8 +19,8 @@
 If the model download is interrupted (the internet drops, the PC goes to sleep), use **⋯ ▸ Repair (run setup
 again)**. It carries on from where it stopped instead of starting over.
 
-**Updates** show up as an **Update** button on the app's card. An update only fetches the changed app files; the
-model and llama.cpp are kept.
+**Updates** show up as an **Update** button on the app's card. An update only fetches the app's own files (just the
+changes when Git is installed); the model and llama.cpp are kept.
 
 ### Already have LM Studio?
 

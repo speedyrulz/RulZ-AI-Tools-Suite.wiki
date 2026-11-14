@@ -16,7 +16,7 @@
   installed. Photos taken sideways are turned the right way up automatically.
 
 If some files or folders can't be opened (damaged, not a supported picture, gone, or no permission to open them),
-the app lists them and adds the rest. Other files in a folder, such as text files, are skipped without a message.
+the app lists them and adds the rest. Files of other types, such as text files, are skipped without a pop-up, also when you drop them on their own (if nothing else was dropped, the status line says *No supported image files found.*).
 
 ## Arranging them
 
@@ -50,7 +50,7 @@ screen load a sharper copy in the background, so they may look soft for a moment
 | Padding (px) | The space between pictures and around the edge (0 to 5000). | Set by **Auto-size** (below) |
 | Background | White, Light gray, Dark gray, Black, or Transparent (PNG). Transparent shows as a checkerboard in the editor. | White |
 | Text color | **Auto** picks black or white to stand out on the background, or choose Black, White or Gray. | Auto |
-| Enlarge smaller images to fill tiles | Every tile is as big as the largest picture. On: smaller pictures are scaled up to fill it. Off: they stay at their own size, centered. | On |
+| Enlarge smaller images to fill tiles | Tiles are as wide as the widest picture and as tall as the tallest. On: smaller pictures are enlarged to fit the tile, keeping their shape. Off: they stay at their own size. Either way a picture sits centered at the bottom of its tile, on its label. | On |
 
 Type a number in a box, click its small arrows, or press the Up and Down arrow keys.
 

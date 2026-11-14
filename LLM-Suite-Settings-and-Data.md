@@ -4,6 +4,8 @@
 
 Open it with **Ctrl+5**.
 
+![The Settings page](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/catalog/llm-suite/screenshots/07-settings.png)
+
 | Section | What it holds |
 | --- | --- |
 | **Engine** | **llama.cpp folder**: the folder with `llama-server.exe` (empty = look in the usual places), with **Browse** and **Test** buttons, and the detected version and GPUs. See [Building the Engine](LLM-Suite-Building-the-Engine). |

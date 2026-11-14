@@ -1,7 +1,7 @@
 # RulzTrainer
 
 A LoRA / LoKr trainer with a WebUI for **Krea 2**, **MOSS-Image**, **Bria FIBO 2.0**, **Qwen-Image 2.1**, **FLUX 3 Klein**, **FLUX.2 Klein 9B**, **Ideogram 4**,
-**MiniMax H3**, **P-H3-Image**, **MiniMax-H3-Image** and the video model **PAN 2** (all four experimental). The two video models, MiniMax H3 and PAN 2, also train on video clips. The trained files load in ComfyUI (PAN 2 needs a ComfyUI build with PAN 2 support).
+**MiniMax H3**, **P-H3-Image**, **MiniMax-H3-Image** and the video model **PAN 2** (all four experimental). The two video models, MiniMax H3 and PAN 2, also train on video clips. The trained files load in ComfyUI, with two exceptions: FIBO 2.0 LoRAs load in diffusers, and PAN 2 needs a ComfyUI build with PAN 2 support (see [ComfyUI](RulzTrainer-ComfyUI)).
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/apps/RulzTrainer/docs/screenshots/01-train-dark.png" width="46%">
@@ -118,22 +118,25 @@ A LoRA / LoKr trainer with a WebUI for **Krea 2**, **MOSS-Image**, **Bria FIBO 2
 
 ## What it can do
 
-- **Nine models**, from ComfyUI's single safetensors files (int8 by default where one is published, downloaded on the first run), with each
-  model's turbo LoRA (where one exists) for fast sample previews.
+- **Eleven models**, from ComfyUI's single safetensors files (int8 by default where one is published, downloaded on the first run;
+  for PAN 2 you make them once with the included converter), with each model's turbo LoRA (where one exists) for fast
+  sample previews.
+- **Video clips**: PAN 2 and MiniMax H3 also train on clips, and render clip samples and probes.
 - **LoRA, LoKr, OFT and DoRA** adapters, or a **full fine-tune** that is then extracted into a LoRA.
 - **Self-tuning optimizers**: Automagic 3 and 4 (ported from ai-toolkit, with v4's runaway learning rate fixed) find
   the learning rate themselves, per layer type if you like.
 - **Likeness probes**: every few steps it renders a headshot and a full-body image and scores them against your
   reference photos, keeps the best checkpoint, can stop early and can steer the learning rate.
 - **Run history**: every run's likeness scores are kept, and any number of runs can be overlaid on the Previous Runs
-  tab to compare them.
+  tab to compare them. A **run report** (a summary picture and a PDF) sums up a finished run.
 - **Configuration races**: train several setups in one run and let the probes pick the winner, one contender per GPU
   if you have two, or run them as a relay where every racer continues from each round's winner (the best of
   several seeds at every probe).
 - **LoRA Isolation**: keeps your character's look off everyone else in a picture.
 - **A dataset page** to upload, caption, find face and body outliers and move them out without deleting anything.
 - **Small cards**: int8 / nvfp4 weights, block swap, selective checkpointing, two-GPU data parallel or model split.
-- **Remote**: a vast.ai template and Tailscale access.
+- **Remote**: a vast.ai template, a **Fleet** tab that runs several vast.ai instances from your own computer, and
+  Tailscale access from your phone.
 
 The full reference, with every option and the measurements behind the defaults, is the
 [README](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/blob/main/apps/RulzTrainer/README.md#readme). New releases are on the

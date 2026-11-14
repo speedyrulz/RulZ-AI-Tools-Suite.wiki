@@ -15,7 +15,7 @@ The Chat page (Ctrl+1) has your chats on the left, the conversation in the middl
 
 Type in the box at the bottom and press **Enter** (Shift+Enter for a new line). **Esc** or the stop button stops a reply. If a dialog or menu is open, or you are editing a message or a title, Esc closes or cancels that instead.
 
-If the model you picked isn't loaded yet, sending a message loads it first with its saved settings.
+If the model you picked isn't loaded yet, sending a message loads it first with its saved settings. If it is already loading, the message waits for that load instead of restarting it (since 0.15.1).
 
 ### Sending while it replies
 

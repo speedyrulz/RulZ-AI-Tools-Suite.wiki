@@ -39,5 +39,5 @@ At the bottom of the panel you can edit the model's **default load settings** an
 ## Other actions
 
 - **Load** opens the load panel with that model selected.
-- **Show in Explorer** reveals the file.
+- The row's **⋯** menu has **Show in Explorer**, which reveals the file, and **Move to Recycle Bin**.
 - **Move to Recycle Bin** removes the model's files after a confirmation, and they can be restored from the Recycle Bin. A model that is currently loaded must be ejected first.

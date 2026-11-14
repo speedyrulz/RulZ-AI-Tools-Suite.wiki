@@ -9,8 +9,10 @@ instance if you close the app or your internet drops.
 
 Open **vast.ai** in the top bar.
 
-- **With a vast.ai API key** (the easy way): if you once ran `vastai set api-key <key>`, the app already finds that
-  key. Otherwise open **vast.ai API key and ssh key**, paste a key from
+![The vast.ai page: an attached instance, the instance list and the command prompt](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/catalog/hf-manager/screenshots/06-vast.png)
+
+- **With a vast.ai API key** (the easy way): if you once ran `vastai set api-key <key>` (or set the `VAST_API_KEY`
+  environment variable), the app already finds that key. Otherwise open **vast.ai API key and ssh key**, paste a key from
   [cloud.vast.ai/manage-keys](https://cloud.vast.ai/manage-keys/) and click **Save**. (A saved key is never shown
   again: the box shows its first and last characters; the key-off button next to **Save** forgets it.) Your instances
   appear in a list; click **Attach** on a running one. The app tries the instance's direct ssh port first, then vast's ssh proxy.
@@ -44,8 +46,9 @@ vast.ai page sends them all in one go.
 The **Send to vast.ai** dialog shows how many files and how many GB you are about to send, and the free space at the
 destination.
 
-**Where on the instance**: type a path, click **Browse...** to pick a folder on the instance (**New folder** names
-one that is created when the files arrive), or click a suggestion. The app suggests the instance's ComfyUI model
+**Where on the instance**: type a path, click **Browse...** to pick a folder on the instance (it shows file sizes
+and when each item last changed; **New folder** names one that is created when the files arrive), or click a
+suggestion. The app suggests the instance's ComfyUI model
 folders (`checkpoints`, `diffusion_models`, `loras`, `text_encoders`, `vae`...), RulZ Trainer's `models` folder,
 `/workspace`, your home folder and the last places you sent to.
 
@@ -54,7 +57,7 @@ folders (`checkpoints`, `diffusion_models`, `loras`, `text_encoders`, `vae`...),
 | Layout | Result for `vae/diffusion_pytorch_model.safetensors` sent to `/workspace/models` |
 | --- | --- |
 | Keep the repo's folders | `/workspace/models/vae/diffusion_pytorch_model.safetensors` |
-| Files only, no folders | `/workspace/models/diffusion_pytorch_model.safetensors`. Best for ComfyUI model folders; chosen for you when you click one. The dialog warns when two files would get the same name. |
+| Files only, no folders | `/workspace/models/diffusion_pytorch_model.safetensors`. Best for ComfyUI model folders; chosen for you when you click one. When two files would get the same name the dialog says so and **Send** stays off until you pick another layout. |
 | In a new folder named after the repo | `/workspace/models/<repo name>/vae/diffusion_pytorch_model.safetensors` |
 | Into the Hugging Face cache | The `hub` cache under the instance's `HF_HOME` (the app fills it in, e.g. `/workspace/.hf_home`), where `from_pretrained()` and RulZ Trainer find the model without downloading it again. Not for buckets. |
 
@@ -68,6 +71,8 @@ weights in several formats.
 Click **Send**.
 
 ## 4. Watch it
+
+![Transfers on the instance: one running, one done](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/catalog/hf-manager/screenshots/07-vast-transfers.png)
 
 The transfer shows in the **Activity** panel with a progress bar, size and speed, and under **Transfers on the
 instance** on the vast.ai page. There:

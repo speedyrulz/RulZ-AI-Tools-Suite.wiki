@@ -5,7 +5,7 @@
 | Keep left image | **Keep Left** | `←`, `A`, `1` |
 | Keep right image | **Keep Right** | `→`, `D`, `2` |
 | Undo last pick | **Undo** | `Ctrl+Z`, `Backspace` |
-| Zoom both images | Mouse wheel (zooms toward the cursor) | `+` / `-` (zoom toward the middle) |
+| Zoom both images | Mouse wheel (zooms toward the cursor) | `+` / `-` (zoom toward the middle of each pane) |
 | Pan both images | Click and drag | |
 | Reset zoom and position | Double-click, or **Fit** | `F`, `0`, `Home` |
 | Switch side by side / split | **Side by Side**, **Split** | `V` or `S` |

@@ -2,7 +2,7 @@
 
 ## What you need
 
-Windows 10 or 11. Nothing else: the app uses .NET Framework 4.8, which is built into Windows, and it's built with the C# compiler that ships with Windows.
+Windows 10 or 11. Nothing else: the app uses .NET Framework 4.8, which is built into Windows 10 (version 1903 and later) and Windows 11, and it's built with the C# compiler that ships with Windows.
 
 ## Install with the launcher (recommended)
 

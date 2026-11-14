@@ -24,7 +24,7 @@ Each scan notices:
 | --- | --- |
 | New photo | Detects its faces, adds it to the timeline |
 | Edited photo (including a rating or tags another program writes into the file) | Finds its faces again. Your corrections move over to the same faces found in the same places: names, "not this person", "not a face" and profile photos. Faces you tagged by hand stay unless the picture was rotated, mirrored or cropped. |
-| Only the file date changed (a backup or copy tool, a clock change on a memory card) | Nothing: the picture is the same, so its faces and tags stay as they are |
+| Only the file date changed (a backup or copy tool, a clock change on a memory card) | Nothing: the picture is the same, so its faces and tags stay as they are. (BMP and TIFF files are analyzed again to be safe, keeping your corrections as for an edited photo.) |
 | Deleted photo | Removes it from the library |
 | Moved or renamed photo (inside the same library folder) | Recognizes it as the same photo and **keeps its face tags**, duplicate copies included. A photo moved to a different library folder counts as deleted and new. |
 | Folder missing (drive unplugged) | Leaves everything as it is until the folder is back |

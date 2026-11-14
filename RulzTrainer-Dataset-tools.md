@@ -1,5 +1,7 @@
 # Dataset tools
 
+![An open dataset: each picture with its Face ref / Body ref / Baseline ticks and its caption](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/apps/RulzTrainer/docs/screenshots/07-dataset.png)
+
 The **Dataset** tab lists every dataset as a card with a few thumbnails. *Create dataset* makes a folder in `datasets/`
 on the machine running RulzTrainer; *Add a folder* lists one you already have, and *Remove from list* (in the opened
 dataset) takes it off the list again without touching its files. Open a dataset to:

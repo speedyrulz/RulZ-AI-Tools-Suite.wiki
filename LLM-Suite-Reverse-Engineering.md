@@ -2,9 +2,11 @@
 
 The **Reverse Engineering** page (left rail, or **Ctrl+6**) has a local model take a program apart with the [REA](https://www.npmjs.com/package/rea-agents) MCP tools and explain what it does. It can also record each session so you can fine-tune the model on its own successful work later.
 
+![The Reverse Engineering page: a new session, practice tasks and recorded sessions](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/catalog/llm-suite/screenshots/04-reverse-engineering.png)
+
 It was tuned first for **Ornith 1.5 35B-A3B** (Qwen3.5 MoE), but any model that handles tool calls well can be used.
 
-> **New in 0.12.0 and not yet tried on a real model.** Treat the first sessions as a test, and [open an issue](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/issues) if something goes wrong.
+> **Not yet tried on a real model.** Reverse Engineering mode (since 0.12.0) and cloning (since 0.15.0) have so far only been tested without one. Treat the first sessions as a test, and [open an issue](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/issues) if something goes wrong.
 
 ## Before you start
 
@@ -14,7 +16,7 @@ It was tuned first for **Ornith 1.5 35B-A3B** (Qwen3.5 MoE), but any model that 
 
 ## Starting a session
 
-1. Pick a **target**: a program, library, package or folder. Use the file or folder button, or drop it onto the page.
+1. Pick a **target**: a program, library, package or folder. Use **File…** or **Folder…**, type the path, or drop a file onto the **Target** box.
 2. Under **What to find out**, click a goal (Overview, License check, Network, Config & switches, Crypto & encoding, Hidden strings) and edit its text, or write your own question. `{target}` in the text is replaced by the target's path.
 3. Choose the **Model**: one from your library (it is loaded when the session starts), or **The loaded model**. Turn **Record for training** on or off.
 4. Click **Start session**.
@@ -61,8 +63,10 @@ The model can't compile or run what it writes, so check the result yourself. Spe
 An RE chat shows a strip under its title with:
 
 - the target's path,
+- for a practice task, a **Practice** badge with the task's family and tier, and once checked, the answer (see [Practice tasks](#practice-tasks)),
+- for a clone, **Clone → folder** (see [Cloning a program](#cloning-a-program)),
 - **Recording / Not recording**, which you can click to switch,
-- the grade: **Solved**, **Partial** or **Failed**. Clicking the current grade clears it.
+- the grade: **Solved**, **Partial** or **Failed** (**Auto-graded** when a practice task was checked automatically). Clicking the current grade clears it.
 
 The chat list marks RE chats with an **RE** badge in the grade's color.
 
@@ -95,7 +99,6 @@ For your own tools, this works through the [API server](LLM-Suite-Local-API-Serv
 
 - Send `x-rulz-re-session: <id>` (letters, digits, `_` and `-`, up to 56) with a `/v1/chat/completions` request to record it and its reply as part of that session.
 - `POST /v1/re/sessions/{id}` with `client`, `title`, `target`, `goal` and `notes` describes the session. With `outcome` (`unrated`, `solved`, `partial` or `failed`) it grades it. `GET` reads it back, and `recording` in the reply says whether recording is on.
-
 - `POST /v1/re/sessions/{id}` also takes `kind` (`analyse`, `practice`, `clone-pieces` or `clone-full`) and `practice` (`taskId`, `family`, `tier`, and once graded `answer` and `expected`).
 - `GET /v1/re/overview` lists every RE session (chats here and other apps' sessions, newest first, with kind, grade and tool rounds), the practice tasks with how often each was tried and solved (never their answers), and the question, clone-piece and language templates.
 - `POST /v1/re/practice/{task}/prepare` copies a practice task's program into a fresh work folder and returns its path and prompt. `POST /v1/re/practice/{task}/grade` with `target` and `text` checks the reply's `ANSWER:` line and returns `answer`, `passed` and `expected`.

@@ -28,7 +28,9 @@ Open a repo or bucket from [My Hub](HF-Manager-My-Hub) (or type its name in the 
 - **Drag & drop files:** through the browser. Fine for small files.
 - **Push a whole folder** (repos) or **Sync a folder** (buckets): see below.
 
-Before anything is uploaded you see the list, with files that already exist (and would be replaced) marked.
+Before anything is uploaded you see the list, with files that already exist (and would be replaced) marked. Two
+picked files that would land on the same path (`a/model.bin` and `b/model.bin` picked on their own) are refused:
+pick their folders instead.
 **New folder** makes a folder to upload into; it appears on the Hub once something is in it.
 
 ## Downloading
@@ -69,7 +71,7 @@ size and a **Download** button.
 ## Branches and history (repos)
 
 Switch branches with the **Branch** picker. The gear menu's **Create branch** starts one from the branch you're
-on. The **History** tab lists the commits; click an id to open it on huggingface.co.
+on. The **History** tab lists the newest 200 commits; click an id to open it on huggingface.co.
 
 ## Sync a folder with a bucket
 

@@ -4,10 +4,12 @@
 
 By default (`model_source: files`) the model you pick is downloaded as ComfyUI's **single safetensors files** from
 Comfy-Org's Hugging Face repackages on the first run, and reused after that. None of those repos is gated; FLUX 3
-Klein's come from Black Forest Labs' own repo, which is (accept the license on the model page once). FLUX.2 Klein 9B's diffusion model is gated the same way, while its text
+Klein's come from Black Forest Labs' own repo, which is gated (accept the license on the model page once). FLUX.2 Klein 9B's diffusion model is gated the same way, while its text
 encoder and VAE are not. You choose the
 format of the diffusion model and the text encoder separately; **int8 ConvRot** is the default (about half of bf16,
 trains as fast, under 1% error).
+
+![The Train tab's Model section: single files or a diffusers folder, the download formats and the file fields](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/apps/RulzTrainer/docs/screenshots/01-train-dark.png)
 
 | Model | Repo | Diffusion model | Text encoder |
 |---|---|---|---|
@@ -21,7 +23,7 @@ trains as fast, under 1% error).
 | MiniMax H3 FL2VA | Comfy-Org/MiniMax-H3 | pruned int8 21.0 GB, pruned bf16 40.2 GB | Qwen3-VL-32B int8 27.1 GB, NVFP4 15.7 GB |
 | P-H3-Image | PrunaAI/P-H3-Image-Comfy | int8 21.2 GB, bf16 40.5 GB (both pruned; the w4a8 file loads if you set it yourself, untried) | Qwen3-VL-4B with its text connector, int8 5.1 GB, bf16 9.1 GB |
 | MiniMax-H3-Image | Comfy-Org/MiniMax-H3-Image | int8 21.0 GB, bf16 40.2 GB, w4a8 12.5 GB (all pruned; the 4-bit w4a8 file is a smaller download that takes int8's memory once loaded) | MiniMax H3's Qwen3-VL-32B files, from Comfy-Org/MiniMax-H3 (the same files: an H3 download is used again) |
-| PAN 2 | IFM/PAN2 (the diffusers folder, 81 GB, `model_source: hf`). No single files are published: `scripts/pan2/convert_pan2.py` makes them | nvfp4 16.6 GB, int8 29.4 GB (39.8 GB as a file that keeps the norm layers in fp32), bf16 58 GB; the folder is quantized as it loads, one shard at a time | Qwen3.5-9B without its last two layers: int8 9.0 GB, nvfp4 4.9 GB, bf16 15 GB in the folder |
+| PAN 2 | IFM/PAN2 (the diffusers folder, 81 GB, `model_source: hf`). No single files are published: `scripts/pan2/convert_pan2.py` makes them | nvfp4 16.6 GB, int8 29.4 GB (42.7 GB as the file that keeps the norm layers in fp32; the converter makes both), bf16 58 GB; the folder is quantized as it loads, one shard at a time | Qwen3.5-9B without its last two layers: int8 9.0 GB, nvfp4 4.9 GB, bf16 15 GB in the folder |
 
 Already have the files? Point the optional file fields (`transformer_file`, `text_encoder_file`, `vae_file`) at them;
 only the empty ones are downloaded. The original diffusers repos work too (`model_source: hf`).

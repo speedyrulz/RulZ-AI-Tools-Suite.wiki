@@ -2,11 +2,13 @@
 
 ## While it runs
 
-**3. Progress** shows counters (pictures found, checked by the model, answered from memory, matches saved; pages
-too for websites), the page it's on, and **Pause**, **Resume** and **Cancel**. Extra counters (full-size originals,
-below min size, too small, duplicates, pages skipped, errors) appear once they're above zero. Pictures that couldn't be downloaded
-or read, and pages that failed, are listed under **Problems** as they happen (click it to open the list); they don't
-stop the search ([what they mean](Image-Crawler-Troubleshooting#messages-under-problems)).
+**3. Progress** shows counters (**images found**, **downloaded**, **checked by model**, **from cache** for pictures
+answered from memory, and **matches saved**; for websites also **pages crawled** and **pages queued**; a folder
+search says **image files**, **read** and **unreadable files** instead), the page or file it's on, and **Pause**, **Resume** and
+**Cancel**. Extra counters (full-size originals, below min size, too small, duplicates, download errors, model or
+save errors, pages failed, pages skipped) appear once they're above zero. Pictures that couldn't be downloaded or
+read, and pages that failed, are listed under **Problems** as they happen (click it to open the list; the newest 100
+are kept); they don't stop the search ([what they mean](Image-Crawler-Troubleshooting#messages-under-problems)).
 
 The settings above are locked while a search runs. When it finishes, click **New search** to unlock them. If you
 reload the page or close and reopen it, a search that is still running comes back with its counters, matches and
@@ -25,7 +27,8 @@ to open it full size.
 
 - Drag the **Show confidence** slider to the right to hide the less certain matches. It starts at the search's
   **Save if confidence ≥** value.
-- **Download shown as zip** downloads the matches you can currently see, in one zip file, with their `matches.json`.
+- **Download shown as zip** downloads the matches you can currently see, in one zip file, with the search's
+  `matches.json` (which lists every match of the search, including hidden ones).
   The download starts at once: the zip is put together while it downloads, so your browser may not show its total
   size.
 

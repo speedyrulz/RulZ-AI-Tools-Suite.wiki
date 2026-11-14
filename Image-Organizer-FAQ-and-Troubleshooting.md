@@ -31,10 +31,16 @@ Click **Scan now** (`F5`) on the Library page. Also check the folder is listed t
 It couldn't be read (corrupt, or an unsupported format). Other photos are not affected.
 
 **I moved or renamed photos; did I lose my tags?**
-No, as long as they stay inside the same library folder: RulZ recognizes moved and renamed files and keeps their faces and names. A photo moved into a different library folder is treated as a new photo. A photo you edited is analyzed again from scratch, so corrections made to its faces are lost.
+No, as long as they stay inside the same library folder: RulZ recognizes moved and renamed files and keeps their faces and names. A photo moved into a different library folder is treated as a new photo.
+
+**I edited a photo (or rated it in Explorer); are its tags gone?**
+No. It is analyzed again, and your names and corrections move over to the same faces found in the same places. Boxes you drew stay unless the picture was rotated, mirrored or cropped. See [Library and Scanning](Image-Organizer-Library-and-Scanning#when-scanning-happens).
 
 **It says "Library is busy".**
 RulZ was saving scan results at the moment you made a change, so your change wasn't saved. Try again in a moment.
+
+**It says "Library changed".**
+A scan or a regroup changed that person or face just before your change, so your change wasn't saved. The page (or the viewer) shows the current state; make the change again.
 
 **The window says "Finishing…" when I close it.**
 A scan was running. RulZ waits for the current step to be saved, usually a second or two, and then closes by itself. The scan carries on next time.

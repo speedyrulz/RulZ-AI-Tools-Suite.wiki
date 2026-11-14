@@ -13,7 +13,10 @@ The start page lists every model, dataset, space and bucket in one table.
 - **Filter by name…** narrows the table as you type.
 - Click a column heading to sort. The table starts with the most recently updated.
 - **Public** and **private** show as a pill next to each repo; private ones are red.
+- The last column shows downloads, likes and the number of files where the Hub gives them.
 - The refresh button reloads the list.
+- Tick repos and click **To vast.ai** to send them whole to your vast.ai instance, or add them to its transfer
+  list: see [Sending to vast.ai](HF-Manager-Sending-to-vast.ai#2-pick-what-to-send).
 
 ## Favorites and recent
 
@@ -36,6 +39,7 @@ The **⋮** menu on each row has:
 | Item | What it does |
 | --- | --- |
 | Add to / Remove from favorites | Pins it to the favorites row |
+| Send to vast.ai... / Add to vast.ai transfer list | Sends the whole repo to your vast.ai instance, or collects it to send later (see [Sending to vast.ai](HF-Manager-Sending-to-vast.ai)) |
 | Rename / transfer | A new `owner/name`. A different owner moves it to that organization. For repos the Hub keeps a redirect from the old address. |
 | Make private / Make public | Asks first |
 | Duplicate | Makes a private copy on the Hub under a new `owner/name` (`<name>-copy` in your account is suggested), then opens it. Repos only, not buckets. |

@@ -16,6 +16,8 @@ The search box on the **Photos** page understands people, expressions, head dire
 - Names can be partial: `pegg` finds Peggy Whitson. As you type, matching names are suggested.
 - Leave out the name to mean anyone: `smiling` finds photos where anybody smiles.
 - Only names you gave on the People page are searched (hidden people included). If no one has that name, the page says so.
+- A group that is exactly someone's name always means that person, even if the name is also a search word (someone you named `Happy`).
+- Forgot the commas? `mom dad smiling` still works when each word matches a name: it is read as `mom smiling, dad smiling`.
 
 | You type | You get |
 | --- | --- |

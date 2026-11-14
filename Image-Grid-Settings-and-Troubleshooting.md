@@ -23,7 +23,7 @@ variable to a folder before starting the app; it then uses `RULZ_IMAGEGRID_DATA\
 
 ## Problems
 
-**"These could not be opened".** The file is damaged or isn't a supported format, or the file or folder is gone or
+**"These could not be opened".** The picture is damaged or isn't really the type its name says, or the file or folder is gone or
 you don't have permission to open it (the message says which). HEIC/HEIF pictures need the free *HEIF Image
 Extensions* from the Microsoft Store.
 

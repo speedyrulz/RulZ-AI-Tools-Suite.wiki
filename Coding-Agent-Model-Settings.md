@@ -41,7 +41,7 @@ Whether that box stays open after the answer starts is not a per-model setting: 
 
 ## How it loads
 
-These settings decide how RulZ LLM Suite loads the model. They're **saved in RulZ LLM Suite** as that model's load defaults, the same ones its **Models** page uses, so both apps always agree.
+These settings decide how RulZ LLM Suite loads the model. They're **saved in RulZ LLM Suite** as that model's load defaults, the same ones its **My Models** page uses, so both apps always agree.
 
 | Setting | What it does |
 | --- | --- |
@@ -90,8 +90,8 @@ Changes wait until you press **Save** (or **Save and restart model** when the mo
 
 The line next to the button shows whether the model is loaded and with how much context. "Using RulZ LLM Suite defaults" means this model has no saved settings of its own yet.
 
-**Requirement:** load settings need **RulZ LLM Suite 0.3.5 or later**, the GPU split, draft tuning and memory estimate need **0.3.7 or later**, and expert offload needs **0.14.0 or later**. With 0.3.5 or 0.3.6 those controls are hidden, and only the settings you change are sent. With an older version, this section says to update it. You can still change these settings on RulZ LLM Suite's Models page. (Technical details: [load-config endpoint](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/wiki/LLM-Suite-Local-API-Server#load-settings-from-other-apps).)
+**Requirement:** load settings need **RulZ LLM Suite 0.3.5 or later**, the GPU split, draft tuning and memory estimate need **0.3.7 or later**, and expert offload needs **0.14.0 or later**. With 0.3.5 or 0.3.6 those controls are hidden, and only the settings you change are sent. With an older version, this section says to update it. You can still change these settings on RulZ LLM Suite's My Models page. (Technical details: [load-config endpoint](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/wiki/LLM-Suite-Local-API-Server#load-settings-from-other-apps).)
 
 ## From the phone
 
-Since [RulZ Coding Agent for Android](Coding-Agent-Phone-Access) 0.3.0, the phone has the same Model settings (**Settings → AI model → Model settings**), and tapping the model under the project name opens a quick switch. Changes made there are saved on the computer, so both stay in sync. Older phone versions can only pick the model; their tasks still use the settings saved here.
+Since [RulZ Coding Agent for Android](Coding-Agent-Android-App#model-and-settings) 0.3.0, the phone has the same Model settings (**Settings → AI model → Model settings**), except **Expert offload (MoE)**, which is only here; a value set here is kept when the phone saves other changes. Tapping the model under the project name opens a quick switch. Changes made there are saved on the computer, so both stay in sync. Older phone versions can only pick the model; their tasks still use the settings saved here.

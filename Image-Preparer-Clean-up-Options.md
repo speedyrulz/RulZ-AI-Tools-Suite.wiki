@@ -66,7 +66,8 @@ look at the picture at **100%**. It starts at **0** (off). Too much gives bright
   all three sliders. **Set all to 0** gives that picture its own value of 0 on all three sliders (turning its
   clean-up off), without changing the global sliders.
 - Pictures with their own values get a red **Custom** badge on their card, and the count at the top says how many
-  there are (for example *12 images · 3 custom*).
+  there are (for example *12 images · 3 custom*). Pictures with [painted shadow areas](Image-Preparer-Shadow-Areas)
+  get the red badge too, but aren't counted.
 - On the main screen, **Reset all to global** clears every picture's own values. To do it for only a few, select
   them, right-click and choose **Use global settings**.
 - On the main screen, **Set all to 0** moves all three global sliders back to 0 in one click.

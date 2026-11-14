@@ -29,7 +29,7 @@ If a round has an odd number of images, the last image **advances automatically*
 
 That's 9 matches for 10 images.
 
-The status line at the bottom of the window always shows the round, which match you're on, how many images are left, and who has the bye.
+The status line at the bottom of the window shows the round, which match you're on, how many images are left, and who has the bye (when someone has one).
 
 ## Adding images mid-tournament
 
@@ -45,6 +45,6 @@ The undo history lasts until you close the app. After you resume a saved tournam
 
 ## Saving and resuming
 
-Progress is saved after every pick. If you close the app mid-tournament, it offers to resume the next time it starts.
+Progress is saved a moment after every pick, and when the app closes. If you close the app mid-tournament, it offers to resume the next time it starts; answering **No** to that question discards the saved tournament.
 
 If some images can't be found when you resume (moved or deleted outside the app, or on a drive that isn't connected yet), the app says how many and asks whether to go on without them. **Yes** drops them from the bracket. **No** starts with an empty window but keeps the saved tournament until you start a new one, so you can connect the drive and start the app again. If you add images meanwhile, the app asks before they replace the kept tournament.

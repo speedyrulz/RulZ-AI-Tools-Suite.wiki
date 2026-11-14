@@ -29,7 +29,7 @@ it, and you can label the rows and columns ("Step 500", "Step 1000", "CFG 4"…)
 
 ## Requirements
 
-- Windows 10 or 11. Nothing else: it uses .NET Framework 4.8, which is built into Windows.
+- Windows 10 or 11. Nothing else: it uses .NET Framework 4.8, which is built into Windows 10 (version 1903 and later) and Windows 11.
 - No graphics card needed.
 
 ## Links

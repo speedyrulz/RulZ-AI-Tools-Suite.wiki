@@ -92,8 +92,10 @@ around it on those versions; upgrading MediaPipe to 1.1 or newer removes the nee
 
 Loading a model, caching latents and scoring the face references can take minutes with the step still at 0. The
 run strip's second line (3.16.0) says how long the stage has run, how far it is when the stage reports it, the
-trainer's CPU use, how long since its status or log last changed, and the newest log line. A stage that is
-counting, a CPU above a few percent, or the GPU load on the Monitor (every view) mean it is working. When the line
+trainer's CPU use (since 3.19.1 in cores against the CPUs the machine allows, "1.3 of 11.5 cores"), how long since its
+status or log last changed, and the newest log line. A model download logs its progress too (since 3.19.1, a line per
+2% or every 15 seconds). A stage that is counting, a CPU use above zero, or the GPU load on the Monitor (every view)
+mean it is working. When the line
 turns amber (no status update and no log line for 10 minutes) and the CPU and GPU sit near 0%, the run is likely
 hung: look at the end of the log (*Log & files*), then *Kill* it and start again.
 
@@ -107,8 +109,20 @@ that arrived stay.
 
 ## The WebUI cannot find my files on a remote machine
 
-Browse dialogs only work on the machine whose screen you are looking at. Type the server's path, or upload on the Dataset
-tab.
+Native Browse dialogs only work on the machine whose screen you are looking at. From another device (Tailscale, a
+vast.ai instance, a machine with no display) *Browse* opens a browser of the server's own files inside the page
+instead; you can also type the server's path, or upload on the Dataset tab.
+
+## My LoRA does nothing in ComfyUI
+
+- **FIBO 2.0**: RulzTrainer's FIBO LoRAs are in the diffusers layout, which ComfyUI's loader does not map; use them
+  in diffusers. See [ComfyUI](RulzTrainer-ComfyUI).
+- **PAN 2**: stock ComfyUI does not know the model; use a build with PAN 2 support.
+- **Krea 2 or Qwen-Image 2.1 from before 3.18.0**, with an alpha other than its rank: ComfyUI applies the file at
+  rank / alpha times the trained strength; set the LoRA strength to alpha / rank.
+- **MiniMax-H3-Image looks weaker than in the samples**: ComfyUI's dynamic VRAM loading applies the LoRA about 15%
+  weaker (Fizgig's report); start ComfyUI with `--disable-dynamic-vram`.
+- **LoRA Isolation**: prompt with the joined trigger word (`gweltman`, not `gwelt, a man`).
 
 ## Still stuck
 

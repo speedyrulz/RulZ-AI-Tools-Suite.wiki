@@ -15,7 +15,7 @@ The repo is public, so a vast.ai template only has to point at it. Everything is
 Models download from Hugging Face on the first run; none of Comfy-Org's single-file repos needs a token. A token
 (`HF_TOKEN`, in your vast.ai account's environment variables) is needed for gated repos: FLUX 3 Klein's and FLUX.2
 Klein 9B's diffusion models (Black Forest Labs' own repos; accept the license on the model page first), SAM 3, or the
-original MOSS-Image repos.
+original diffusers repos of MOSS-Image, FIBO 2.0 and Krea 2 (`model_source: hf`).
 
 ### The page on an instance (3.0.0)
 
@@ -27,8 +27,12 @@ original MOSS-Image repos.
   much has arrived. A run that needs a file that is not there yet fails at loading.
 - **Progress without looking.** The run strip under the tabs and the browser tab's title show how far the run is.
   Since 3.16.0 a second line in the strip shows how long the current stage has run, how far it is, the trainer's
-  CPU use, how fresh its status and log are, and the newest log line, so a long setup step (loading a model,
-  scoring the face references) does not look hung.
+  CPU use (since 3.19.1 in cores against the container's quota, "1.3 of 11.5 cores"), how fresh its status and log
+  are, and the newest log line, so a long setup step (loading a model, scoring the face references) does not look
+  hung.
+- **CPU quota.** A vast.ai container can show more CPUs than its quota allows (24 shown, 11.5 allowed), and too many
+  threads make CPU work crawl. The trainer caps PyTorch's CPU threads to the quota at start (3.16.0), and face
+  scoring follows the same cap (3.18.0); the log says so. A thread count you set yourself (`OMP_NUM_THREADS`) is kept.
 - **Uploads from a phone.** Dataset uploads go one file at a time in 8 MB pieces (3.16.0), so a dropped mobile
   connection costs one piece, which is sent again, instead of the whole batch.
 
@@ -67,14 +71,15 @@ python scripts/vast/rulz_remote.py connect                  # find the instance,
 python scripts/vast/rulz_remote.py jobs                     # every run: step, loss, best probe
 python scripts/vast/rulz_remote.py log my_lora -n 200       # train.log; --console for tracebacks, --grep REGEX
 python scripts/vast/rulz_remote.py probes my_lora --last 5  # the likeness scores of the last probes
-python scripts/vast/rulz_remote.py pull my_lora --what logs --what probes   # to ~/.rulz_vast/runs/<instance>
+python scripts/vast/rulz_remote.py pull my_lora --what logs --what probes   # to ~/.rulz_vast/runs/<instance>; also samples, maps, loras, best, all
 python scripts/vast/rulz_remote.py start --job test1 --from my_lora --set steps=300 --dry-run
 python scripts/vast/rulz_remote.py wait test1               # blocks until the run ends
 ```
 
 - `start` puts the run in the WebUI's queue, so it shows on the **Monitor** like one you queued yourself, waits its turn
   behind a running job, and *Stop* on the page stops it. `--dry-run` shows what would change and queues nothing. With or without it, the settings get the trainer's full check first, so what training would refuse is refused here. `--config FILE` starts from a local config of any size.
-- `sync` copies your own checkout's code to the instance, to test a change before a release.
+- `sync` copies your own checkout's code to the instance, to test a change before a release. It refuses while a job
+  runs unless `--force`, and `--restart-webui` restarts the WebUI on the new code.
 - `push PATH datasets` copies a dataset up. Its hidden files and folders stay behind (v2.46.0), including its
   `.rulz_cache` of prepared latents, which can be gigabytes and which the instance makes for itself; `--with-cache`
   sends them too.
@@ -91,6 +96,8 @@ The **Fleet** tab of the WebUI on your own computer, and `scripts/vast/rulz_flee
 vast.ai instance you have running as one fleet. Start the WebUI on your computer (`python webui.py`; this tab needs no
 GPU). It needs what `rulz_remote.py` needs: the `vastai` CLI with your API key, and your ssh key on your vast.ai
 account. The tab is not shown on an instance.
+
+![The Fleet tab: two instances, the fleet queue](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/apps/RulzTrainer/docs/screenshots/06-fleet.png)
 
 | Part of the tab | What it does |
 |---|---|

@@ -9,7 +9,7 @@ No. It never edits an image. It only moves, recycles or deletes the loser, depen
 Yes, press `Ctrl+Z`. With *Move to Losers folder* or *Leave in place*, the image is put back where it was. After *Send to Recycle Bin* or *Delete permanently*, undo isn't available. Restore recycled files from the Recycle Bin yourself. Undo also can't reach picks made before you last closed the app. See [Options and Settings](Image-Tournament-Options-and-Settings).
 
 ### What if I close the app halfway?
-Your progress is saved after every pick. The next time you start the app, it offers to resume.
+Your progress is saved a moment after every pick, and when the app closes. The next time you start the app, it offers to resume.
 
 ### I used *Send to* while the app was open. Did a second copy start?
 No. Only one copy runs at a time. Starting it again (with *Send to*, a double-click, or files dropped on the `.exe`) brings the open window to the front and adds those images to its tournament.

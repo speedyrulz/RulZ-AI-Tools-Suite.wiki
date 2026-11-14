@@ -2,13 +2,15 @@
 
 [MCP](https://modelcontextprotocol.io) (Model Context Protocol) lets a model use tools: read files, search the web, query a database or reverse-engineer a binary, depending on the server. The **MCP Tools** page (Ctrl+3) connects RulZ to MCP servers and decides how their tools reach the model.
 
+![The MCP Tools page with the built-in rulz tools and the mcp.json editor](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/catalog/llm-suite/screenshots/05-mcp-tools.png)
+
 > **Security.** An MCP server is a program that runs with your user account's permissions (or a remote service you give access to). Only add servers you trust. Tool results are text the model reads, so treat what comes back as untrusted, especially from servers that fetch web pages or open files you did not write.
 
 ## Adding servers
 
 Servers are configured in `mcp.json`, in the same `mcpServers` format LM Studio and Cursor use. Edit it in the panel on the right of the MCP Tools page and press **Save & reconnect** (or Ctrl+S). The file lives in your [data folder](LLM-Suite-Settings-and-Data#where-your-data-is-stored), so you can also edit it with any editor.
 
-**Add example** inserts a ready-made entry. A server is either a local program (`command`) or a remote one (`url`):
+**Add example** inserts a ready-made entry: **Filesystem**, **Memory**, **Fetch web pages** (needs uv) or **Remote server (HTTP)**. A server is either a local program (`command`) or a remote one (`url`):
 
 ```json
 {

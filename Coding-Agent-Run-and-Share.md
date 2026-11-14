@@ -7,7 +7,7 @@
 **Run my app** starts the project and shows its output in a panel:
 - Node projects run `npm start` or `npm run dev` (with `npm install` first if the packages aren't installed yet).
 - Python projects run `main.py` (or `app.py`, `gui.py` or `run.py`), with the project's `.venv` if it has one.
-- Websites open `index.html` in your web browser.
+- Websites open `index.html` (or `public/index.html` or `src/index.html`) in your web browser.
 
 Web servers get an **Open in browser** button. **Stop my app** in the top bar (or **Stop app** in the panel) closes it.
 

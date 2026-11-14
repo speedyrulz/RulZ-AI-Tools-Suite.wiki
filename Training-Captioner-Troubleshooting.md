@@ -79,7 +79,7 @@ In Parallel mode one llama-server stopped answering, usually because it ran out 
 Every server stopped answering, so the app stopped the job instead of failing each remaining image one by one. The remaining images keep their old state. Check the log for the servers' last output, fix the cause (often VRAM), and caption again; *Skip images that already have a caption* carries on where it stopped.
 
 ### "Captioning is using the servers: stop it first"
-**Server ▸ Start Servers** does nothing while a job runs on the app's own servers, because restarting them would end the job. **Server ▸ Stop Servers** during a job asks first, then stops the job and the servers; the interrupted images go back to uncaptioned, not failed.
+**Server ▸ Start Servers** is greyed out (and does nothing) while a job runs on the app's own servers, because restarting them would end the job. **Server ▸ Stop Servers** during a job asks first, then stops the job and the servers; the interrupted images go back to uncaptioned, not failed.
 
 ## Files and captions
 
@@ -98,11 +98,14 @@ The caption file is there but can't be read: another program has it locked, or y
 ### Files called `settings.bad-….json` or `prompts.bad-….json` appeared
 Since 1.5.0, a settings or prompts file that can't be used (not valid JSON, a value of the wrong type, an entry that isn't a prompt) is copied or moved aside under that name, and the app uses the defaults (or the prompts that were fine). Open the `.bad` file to recover what you need, then delete it. They are in `%APPDATA%\RulzCaptioner` (or your `RULZ_CAPTIONER_DIR`). Before 1.5.0 a broken prompts file was replaced by the built-in prompts, and a wrongly typed setting stopped the app from starting.
 
+### "Settings not saved" / "Prompts not saved"
+`settings.json` or `prompts.json` couldn't be opened when the app started (another program, such as a backup tool or a virus scanner, had it locked), so the app doesn't write over it: it may hold settings or prompts worth keeping. Your change lasts until you close the app. Close the other program and restart the app, then make the change again.
+
 ### My edit did not save
-Edits are saved when you **click out of the box**. If the app is closed while the box is still active, press `Tab` or click another card first.
+Edits are saved when you **click out of the box** (or press `Tab`). Before closing the app with a box still open, click another card first. `Esc` while editing throws the change away.
 
 ### Captions loaded with strange characters
-Captions are written as UTF-8. Files that aren't UTF-8 are read as Windows-1252 (the usual Windows encoding for Western languages), so captions from older Windows tools load correctly. Other encodings (for example a Chinese or Japanese Windows code page) can still show odd characters; re-save those files as UTF-8.
+Captions are written as UTF-8. Files that aren't UTF-8 are read as Windows-1252 (the usual Windows encoding for Western languages), so captions from older Windows tools load correctly, and Notepad's "Unicode" (UTF-16) files are read too (since 1.5.0). Other encodings (for example a Chinese or Japanese Windows code page) can still show odd characters; re-save those files as UTF-8.
 
 ### I captioned the wrong images
 **Caption Selected** always overwrites. There is no undo, so keep a backup of your `.txt` files if the old captions matter.

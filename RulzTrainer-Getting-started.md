@@ -2,7 +2,8 @@
 
 ## Install
 
-You need an NVIDIA GPU, Python and a CUDA build of PyTorch (the installers handle it).
+You need an NVIDIA GPU, Python 3.10 or newer (the Windows installer asks for 3.10 to 3.12) and a CUDA build of PyTorch
+(the installers handle it).
 
 **Windows:** download the source from the [latest release](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/releases),
 double-click `install.bat`, then `run_webui.bat`. It opens the WebUI in your browser. (A different CUDA build: pass its
@@ -14,7 +15,8 @@ install the newest build it runs (Windows: cu130, cu128 or cu126; Linux: cu128 o
 driver when it is older than the default.
 
 **Linux:** `./install.sh`, then `./run_webui.sh [port] [host]`. On a machine with no display there are no native Browse
-dialogs: type paths, or upload your dataset on the Dataset tab.
+dialogs: *Browse* opens a browser of that machine's files inside the page instead, and you can upload your dataset on
+the Dataset tab.
 
 You can also install and update it from the [RulZ AI Tools Suite](https://github.com/speedyrulz/RulZ-AI-Tools-Suite)
 launcher.
@@ -46,7 +48,9 @@ variable yourself for another number.
    the Train tab.
 3. **Pick the model.** The default is single safetensors files from Comfy-Org, downloaded on the first run (about
    10 to 20 GB depending on the model and the quantization; about 32 GB for P-H3-Image, about 50 GB for MiniMax-H3-Image and over 50 GB for MiniMax H3).
-   *Download now* fetches them ahead of time.
+   *Download now* fetches them ahead of time. PAN 2 has no published single files: make them once with the included
+   converter, or train from its 81 GB Hugging Face folder (see [Models and memory](RulzTrainer-Models-and-memory)).
+   While a run downloads, the log shows the progress (since 3.19.1).
 4. **Start training.** First it lists the usual mistakes, with **Start anyway** (it never blocks a run): images with
    no caption, captions that already contain the trigger word (it is added to every caption, so they would have it
    twice), and a learning rate far outside the usual range. The wizard's review shows the same list. The **Monitor** tab shows progress, the loss curve, the gradient norm, sample images and, for a character, the
@@ -59,6 +63,10 @@ variable yourself for another number.
 5. **Collect the result.** `output/<job>/<job>.safetensors` is the final LoRA, and `output/<job>/<job>_<step>.safetensors`
    are the checkpoints saved along the way. The Monitor's *Log & files* view (*Saved files*) downloads any of them (pick one in
    the dropdown), all of them as one zip, the run's logs and settings as a zip, or every probe or sample image as a zip.
+   To use the LoRA, see [ComfyUI](RulzTrainer-ComfyUI). Switch on *Run report when training ends* (Train tab, *Saving
+   & samples*) for a summary picture and a PDF of the run ([Run report](RulzTrainer-Training-options#run-report)).
+
+![The wizard's first page: job name, trigger word and what the likeness should cover](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/catalog/rulz-trainer/screenshots/04-wizard-goal.png)
 
 The **Train** tab holds every option, one section at a time: pick it in the list on the left (Job, Model, Dataset, LoRA
 and so on). Each setting's explanation sits beside it, and rarely changed ones are folded under *Advanced*. *Save* and
@@ -77,15 +85,17 @@ python -m rulztrainer.train --config configs/example.yaml --set steps=1000 --set
 |---|---|---|
 | **Krea 2** | 12B | Train on **Raw**, use the LoRA on **Turbo** (or Raw). |
 | **MOSS-Image** | 5B | Base or SFT checkpoints. The lightest of them. |
-| **FIBO 2.0** (Bria) | 8B | Train on **dev**, use the LoRA on **Edit Turbo**. |
+| **FIBO 2.0** (Bria) | 8B | Train on **dev**, use the LoRA on **Edit Turbo** in diffusers (ComfyUI does not load RulzTrainer's FIBO LoRAs). |
 | **Qwen-Image 2.1** | 7B | Text-to-image LoRAs on one 16 GB card, with Fizgig's training adapter (on by default). Use the LoRA on the base model or Turbo. |
 | **FLUX 3 Klein** (Black Forest Labs) | 5.5B | Train on **Base**, use the LoRA on Base or the 16-step distilled Klein. One 16 GB card trains it in bf16. Accept the FLUX Kommunity License on Hugging Face once first. |
 | **FLUX.2 Klein 9B** (Black Forest Labs) | 9B | Train on **Base**, use the LoRA on Base or the 4-step distilled Klein. Text-to-image only. Non-commercial license: accept it on Hugging Face once first. Not yet tried in a real training run. |
 | **Ideogram 4** | 9.3B | One 16 GB card (int8). Trained on structured JSON captions: a same-name `.json` caption trains it best, a plain caption is wrapped into JSON. Non-commercial license, which covers your LoRA too. |
-| **MiniMax H3** | 33B | Experimental. A video + audio model: your pictures train as one-frame videos, for use in H3 video generation. Needs two 16 GB cards (model split) or one with block swap and plenty of RAM. Users in the USA, EU, UK and South Korea must apply for MiniMax's license. |
+| **MiniMax H3** | 33B | Experimental. A video + audio model: your pictures train as one-frame videos, and video clips as clips (since 3.13.0), for use in H3 video generation. Needs two 16 GB cards (model split) or one with block swap and plenty of RAM. Users in the USA, EU, UK and South Korea must apply for MiniMax's license. |
 | **P-H3-Image** (PrunaAI) | 33B | Experimental. PrunaAI's image version of MiniMax H3: 8 steps, no guidance. Text-to-image LoRAs with ostris' training adapter (on by default). Same memory as MiniMax H3, and the same license terms. Not yet tried in a real training run. |
 | **MiniMax-H3-Image** (MiniMax) | 33B | Experimental. MiniMax's own image model: 6 steps, no guidance, made for 4 to 20 megapixel pictures. Text-to-image LoRAs, trained with ostris' MiniMax-H3-Image training adapter by default. Same memory as MiniMax H3, and it uses H3's text encoder files. Its own license excludes the USA, EU, UK and South Korea unless MiniMax authorizes the use. Run on the real model since 3.11.0 (one RTX 5090, int8). |
-| **PAN 2** (IFM) | 29B | Experimental. A video model: your pictures train as one-frame videos, for use in PAN 2 video generation. Run on the real model in NVFP4: fits a 24 GB card whole, or a 16 GB card with block swap. It reads structured JSON captions only; a plain caption is wrapped into that structure automatically. An 81 GB download (or single files you make with the included converter). The LoRA needs a ComfyUI build with PAN 2 support. |
+| **PAN 2** (IFM) | 29B | Experimental. A video model: your pictures train as one-frame videos, and video clips as clips (since 3.13.0), for use in PAN 2 video generation. Run on the real model in NVFP4: fits a 24 GB card whole, or a 16 GB card with block swap. It reads structured JSON captions only; a plain caption is wrapped into that structure automatically. An 81 GB download (or single files you make with the included converter). The LoRA needs a ComfyUI build with PAN 2 support. |
+
+![The wizard's model page: a card per model](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/apps/RulzTrainer/docs/screenshots/03-wizard-model.png)
 
 Each model has its own sample defaults and turbo LoRA (`turbo_lora: auto` downloads it), so previews take 4 to 12
 steps (Krea 2, Qwen-Image 2.1, Ideogram 4, MiniMax H3 and P-H3-Image: 8; MiniMax-H3-Image: 6; P-H3-Image and MiniMax-H3-Image need no turbo LoRA). PAN 2 has no turbo LoRA either: its previews are single frames at 50 steps, CFG 2.5, about 20 to 30 seconds each on an RTX 5090, or short video clips when you set *Frames per sample* above 1. FLUX 3 Klein has no turbo LoRA: its previews take 50 steps
@@ -97,6 +107,8 @@ strength 1; lower the strength if they come out as static, which its author repo
 The WebUI has a dark and a light look. The first time you open it in a browser it asks which one you want (*Choose
 your look*); the sun / moon button at the top right switches at any time. *Stop* saves the LoRA and
 ends the run, *Kill* ends it at once without a save.
+
+![Choose your look, on the first visit](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/apps/RulzTrainer/docs/screenshots/05-choose-your-look.png)
 
 Next: [Models and memory](RulzTrainer-Models-and-memory) if the card is small, or [Character LoRAs](RulzTrainer-Character-LoRAs) if you are
 training a person.

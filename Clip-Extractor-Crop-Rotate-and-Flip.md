@@ -34,7 +34,7 @@ Use **Reset box** to return to the full frame.
 
 **R** (or the Rotate button) turns the picture **90° clockwise**. Four presses return it to upright.
 
-Phone videos that carry their own rotation flag are shown upright automatically. The label beside the buttons shows your added rotation and the file's own flag.
+Phone videos that carry their own rotation flag are shown upright automatically. The label beside the buttons shows your added rotation, whether the picture is mirrored, and the file's own flag.
 
 ## Flip
 

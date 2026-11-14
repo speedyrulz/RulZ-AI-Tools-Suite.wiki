@@ -6,8 +6,8 @@ Click **Export Image…** (Ctrl+E) to save the grid as one picture.
 
 ## Size
 
-- **Full resolution (100%)** is the size where every picture keeps its original resolution (each tile is as big as
-  the largest picture).
+- **Full resolution (100%)** is the size where no picture is shrunk (each tile is as wide as the widest picture and
+  as tall as the tallest), so the largest pictures keep their original resolution.
 - **Scale (% of original)** goes from 1% to 200%. The slider covers 1% to 100%; to go higher, type the number
   (up to 200) in the box next to it. The **100%**, **75%**, **50%**, **25%** and **10%** buttons jump straight to
   those sizes. The **Output resolution** box shows the exact width and height in pixels of the file you'll get.
@@ -30,7 +30,7 @@ size of the saved file.
 Click **Save…** (or press **Enter**) and choose where to save it; the suggested name is `RulZ Image Grid.png` (or
 `.jpg`). The name you type decides the format: typing `grid.png` while **JPG** is picked saves a real PNG, and the
 **Format** choice switches to match (if that format can't be used at this size, nothing is saved and a message says
-why). Other endings, such as `.bmp` or `.webp`, aren't accepted: end the name with `.png` or `.jpg`. **Cancel** (or
+why). Other endings, such as `.bmp` or `.webp`, aren't accepted: end the name with `.png`, or `.jpg` (`.jpeg`, `.jpe` and `.jfif` work too). **Cancel** (or
 **Esc**) closes the window without saving. While it saves, the window shows its progress, and the size, format
 and quality controls are locked. The window can't be closed until the save finishes. When it's done, the bar at the
 bottom of the main window says where the file went.

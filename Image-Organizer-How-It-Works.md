@@ -62,7 +62,7 @@ To make the packaged app:
 powershell -ExecutionPolicy Bypass -File .\build.ps1
 ```
 
-This downloads any missing models and builds `dist\RulZ Image Organizer\RulZ Image Organizer.exe` with PyInstaller. Double-clicking `Launch RulZ Image Organizer.bat` starts the built app, or the source version if it hasn't been built.
+This downloads any missing models and builds `dist\RulZ Image Organizer\RulZ Image Organizer.exe` with PyInstaller. Add `-Test` to run the test suite first (GitHub Actions always does, and a failing test stops the release). Double-clicking `Launch RulZ Image Organizer.bat` starts the built app, or the source version if it hasn't been built.
 
 ## License
 Source code: [MIT License](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/blob/main/apps/RulZ-Image-Organizer/LICENSE). The RulZ name and logo are not covered by it; see [LOGO-NOTICE.md](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/blob/main/apps/RulZ-Image-Organizer/LOGO-NOTICE.md). The models keep their own licenses.

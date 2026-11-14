@@ -74,6 +74,10 @@ Then open `out.mkv`. A file that fails to open leaves the video you had open as 
 
 Rotate it with **R**. Phone videos with their own rotation flag normally show upright automatically.
 
+## The picture looks squeezed (HDV, DVD)
+
+Video with non-square pixels, such as HDV at 1440 × 1080 or DVD, is shown, cropped and saved as frame PNGs in its stored pixels, so it looks narrower than in a player. Lossless and NVENC exports keep the source's pixel-shape flag, so players show them correctly. Exports with distortion repair come out with square pixels, squeezed the same way as the preview.
+
 ## Colour match gives a strange result
 
 - Make sure the box is on the **same person's skin** in both images.

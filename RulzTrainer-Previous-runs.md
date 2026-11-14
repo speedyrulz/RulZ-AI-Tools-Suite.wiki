@@ -34,6 +34,8 @@ or any time with **Import old runs**.
 5. **Saved files** downloads a ticked run's LoRAs (one picked in a dropdown, or all of them as a zip), its logs and
    settings as a zip, and every probe or sample image as a zip, while its job folder still holds that run. When a later run of the same job name has reused the
    folder, the section says so instead.
+6. **Make report** writes a run report for each ticked run, a summary picture and a PDF, into the run's `report/`
+   folder and downloads them to your browser, while its job folder still holds that run. See [Run report](RulzTrainer-Training-options#run-report).
 
 A run that is still training updates on the page by itself.
 

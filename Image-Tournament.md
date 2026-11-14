@@ -23,7 +23,7 @@
 - **Any amount of images:** pick files, pick a folder, or drag images and folders into the window.
 - **Side by side or split view:** in split view, drag a divider to flip between the two images.
 - **Synced zoom and pan:** the mouse wheel zooms both images together, and dragging moves both, so you're always looking at the same spot in each.
-- **Undo, and resume where you left off:** progress is saved after every pick.
+- **Undo, and resume where you left off:** progress is saved a moment after every pick.
 - **Dark and light looks:** black and red by default, or a white look if you prefer.
 
 ## Recent versions

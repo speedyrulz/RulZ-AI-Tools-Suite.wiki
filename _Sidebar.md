@@ -47,7 +47,7 @@
 - [Settings Reference](Training-Captioner-Settings-Reference)
 - [Troubleshooting](Training-Captioner-Troubleshooting)
 
-[GitHub repository](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/tree/main/apps/Rulz-Training-Captioner)
+[README (full reference)](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/blob/main/apps/Rulz-Training-Captioner/README.md#readme)
 
 </details>
 
@@ -74,8 +74,7 @@
 **Contributing**
 - [Development](LLM-Suite-Development)
 
----
-[Releases](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/releases) · [Issues](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/issues) · [Source](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/tree/main/apps/rulz-llm-suite)
+[README (full reference)](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/blob/main/apps/rulz-llm-suite/README.md#readme)
 
 </details>
 
@@ -93,6 +92,7 @@
 - [Notes and Instructions](Coding-Agent-Notes-and-Instructions)
 - [Extra Tools (MCP)](Coding-Agent-Extra-Tools-MCP)
 - [Phone Access](Coding-Agent-Phone-Access)
+- [Android App](Coding-Agent-Android-App)
 
 **Reference**
 - [How It Works](Coding-Agent-How-It-Works)
@@ -101,8 +101,7 @@
 **Contributing**
 - [Development](Coding-Agent-Development)
 
----
-[Releases](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/releases) · [Issues](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/issues) · [Source](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/tree/main/apps/rulz-coding-agent)
+[README (full reference)](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/blob/main/apps/rulz-coding-agent/README.md#readme)
 
 </details>
 
@@ -124,6 +123,8 @@
 - [[How It Works|Image-Organizer-How-It-Works]]
 - [[Credits|Image-Organizer-Credits]]
 
+[README (full reference)](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/blob/main/apps/RulZ-Image-Organizer/README.md#readme)
+
 </details>
 
 <details>
@@ -142,6 +143,8 @@
 
 **Developers**
 - [Building from Source](Image-Tournament-Building-from-Source)
+
+[README (full reference)](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/blob/main/apps/RulZ-Image-Tournament/README.md#readme)
 
 </details>
 
@@ -244,5 +247,7 @@
 **Help**
 - [Troubleshooting](Clip-Extractor-Troubleshooting)
 - [Building from Source](Clip-Extractor-Building-from-Source)
+
+[README (full reference)](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/blob/main/apps/rulz-simple-video-clip-extractor/README.md#readme)
 
 </details>

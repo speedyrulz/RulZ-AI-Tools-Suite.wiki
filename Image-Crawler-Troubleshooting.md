@@ -14,7 +14,8 @@ Launch it again.
 
 ## The console window shows red text
 
-Read the red lines. The common ones:
+Read the red lines, and the lines printed under *… stopped unexpectedly* (the last lines of that model server's
+log). The common ones:
 
 | Message | What to do |
 | --- | --- |

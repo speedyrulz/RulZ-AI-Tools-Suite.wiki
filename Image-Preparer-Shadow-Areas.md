@@ -35,7 +35,8 @@ first** is ticked.
 **Shadow lift** and **Edge blend** belong to the picture you're on, like the painted areas: every picture starts
 at 70 and 40. Setting **Shadow lift** to 0 turns the brightening off without losing what you painted.
 
-A picture with painted shadows shows **Shadows** on its card in the grid, and its thumbnail shows the change.
+A picture with painted shadows shows **Shadows** on its card in the grid (in the red **Custom** badge), and its
+thumbnail shows the change.
 
 ## How it works
 

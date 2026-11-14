@@ -337,7 +337,8 @@ race or a best checkpoint that won by a few points, measure that luck once per m
 - **Direct identity loss** (*Identity loss weight*, `id_loss_weight`, 0 = off; in the Region-weighted loss section's
   folded *Experimental: identity loss* panel, with **Advanced** on) decodes the face of the model's predicted picture on low-noise steps
   and pulls it toward a face reference. It needs face references. Its *Backend* is ArcFace, the probes' own face
-  recognizer, so the face score can rise without a real gain, or FaceNet, which keeps the probe independent. At weight
+  recognizer with the default *Face score model* (R100 is a close relative), so the face score can rise without a
+  real gain, or FaceNet, which keeps the probe independent. At weight
   0.2 it scored below a plain run, on one seed of one small Krea 2 set.
 - **LoKr** instead of a LoRA is Fizgig's best measured likeness setting (factor 8). The Wizard recommends OFT for a person on
   Krea 2 and a LoRA otherwise: in RulzTrainer's tests so far a LoRA reached likeness much sooner, though LoKr showed some positives.

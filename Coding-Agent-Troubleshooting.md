@@ -28,7 +28,7 @@ The model's answers kept hitting the server's length limit before they were fini
 
 ## "This version of RulZ LLM Suite cannot change load settings from here"
 
-Update RulZ LLM Suite to 0.3.5 or later, or change the settings on its Models page.
+Update RulZ LLM Suite to 0.3.5 or later, or change the settings on its My Models page.
 
 ## "A task is running" when saving load settings
 
@@ -65,10 +65,12 @@ The settings file couldn't be read (it was cut short or damaged). Since 0.15.0 i
 
 ## The phone can't connect
 
-See [Phone Access](Coding-Agent-Phone-Access). Make sure Tailscale is connected on both devices and that Windows was allowed to let the app use your networks.
+See [Phone Access](Coding-Agent-Phone-Access) and [Android App](Coding-Agent-Android-App#pair-with-the-computer). Make sure Tailscale is connected on both devices, that RulZ Coding Agent is running on the computer with **Let my phone connect** on, and that Windows was allowed to let the app use your networks.
 
 - If **Settings → Phone access** says *Tailscale isn't connected on this computer*, start Tailscale and sign in. The app checks again every 15 seconds, so you don't need to switch phone access off and on.
-- After 10 wrong pairing codes, that device is locked out for 10 minutes. Check the code (the eye button in Settings shows it), wait, and try again.
+- *The pairing code doesn't match*: the code was changed on the computer (**Make a new code**), or typed wrong. Scan the QR code in **Settings → Phone access** again.
+- *Too many wrong codes*: after 10 wrong pairing codes, that device is locked out for 10 minutes. Check the code (the eye button in Settings shows it), wait, and tap **Try again** on the phone.
+- *This app needs an update* or *The computer needs an update*: the phone app and RulZ Coding Agent are too far apart in version. Update the one it names.
 
 ## "This needs RulZ LLM Suite 0.15.0 or later"
 

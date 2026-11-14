@@ -41,7 +41,7 @@ small `.cache\huggingface` folder that lets the next download skip unchanged fil
 | A private repo isn't in My Hub | Check **Namespace** (your account or the organization), and that the token can see it. |
 | A vast.ai problem | See [Sending to vast.ai ▸ Troubleshooting](HF-Manager-Sending-to-vast.ai#troubleshooting). |
 | "This address is not allowed" | The app answers only to this computer's own names: open it as <http://localhost:8765> or <http://127.0.0.1:8765>. To use another name (a hosts-file alias, a reverse proxy, `tailscale serve`), start it with the environment variable `RULZ_HF_ALLOWED_HOSTS=name1,name2` (`*` turns the check off). With **Listen on: Whole network** there is no check. |
-| The token and settings are gone, and there is a `settings.json.broken-…` file | The settings file was damaged, so the app started with defaults and kept the old file under that name. Copy what you need back, or paste the token again. |
+| The token and settings are gone, and there is a `settings.json.broken-…` (or `settings.json.unread-…`) file | The settings file was damaged (or couldn't be read when the app started, for example while a virus scanner held it), so the app started with defaults and kept the old file under that name. Copy what you need back, or paste the token again. |
 | The browser didn't open | Open <http://localhost:8765> yourself. If port 8765 was busy, the console window shows the port it used instead. |
 | Nothing happens in the page | The console window was closed, which stops the app. Launch it again. |
 | A huge upload through the browser is slow or fails | Use **Upload ▸ Files or folders from this computer**: it reads from disk instead. |
