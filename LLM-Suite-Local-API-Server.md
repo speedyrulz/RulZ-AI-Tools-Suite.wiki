@@ -67,6 +67,8 @@ The [request log](#request-log) shows "(asked for …)" next to the model when t
 
 Requests are forwarded to that model's `llama-server`, so behaviour, parameters and response formats are llama.cpp's. If a client disconnects mid-stream, generation stops.
 
+A request body may be up to 64 MiB; a bigger one gets `413`. A malformed URL, or a body for the app's own endpoints (load settings, RE sessions, practice tasks) that isn't a JSON object, gets `400`. (0.15.1+; before, a malformed URL could leave the request hanging.)
+
 Anthropic example:
 
 ```

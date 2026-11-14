@@ -42,14 +42,14 @@ Switch the **New session** card from **Analyse** to **Clone** to have the model 
    - **Specific pieces**: click a preset (File format, Network protocol, Algorithm, License logic, Config & CLI, One function) and edit its text, or describe the pieces yourself.
    - **The whole program**: optionally add notes, such as "command-line only, no auto-updater".
 3. Pick a **Language**, or leave it on **Same as the original**.
-4. Pick an **Output folder**. It can't be the target's own folder.
+4. Pick an **Output folder**. It can't be the target folder or a folder inside it, because nothing may be written there. (Before 0.15.1 only the target's own folder was caught.)
 5. Click **Start cloning**.
 
 The session is titled *Clone: <name>*. The model studies the target first, using REA's reconstruction checklist, then writes readable new code rather than decompiler output. In the output folder it keeps a `NOTES.md` of what it found and what's left, so it can carry on after older messages are cut, and writes a `README.md` on how to build the clone and what is and isn't reproduced. It ends with a summary instead of an `ANSWER:` line.
 
 Two built-in tools exist only in clone sessions:
 
-- **write_file** writes only inside the output folder. It refuses paths outside it, links that lead elsewhere, and the target itself.
+- **write_file** writes only inside the output folder. It refuses paths outside it, links that lead elsewhere, and the target itself, also when it is reached through a link or its path was pasted in quotes (0.15.1+).
 - **read_file** reads text files in the output folder and the target's folder.
 
 Clone sessions can run up to 400 tool rounds (**Most tool rounds in a clone session** in the page's **Options**). The RE strip shows **Clone → folder**, which opens the output folder. Exported samples are tagged `clone-pieces` or `clone-full`.
@@ -70,7 +70,7 @@ The chat list marks RE chats with an **RE** badge in the grade's color.
 
 **Practice tasks** uses the tasks from the RE training kit (`build/tasks.jsonl` in the **Kit folder** you set, `C:\coding\Trainers\re-training-kit` by default). Each family shows how many of its tasks are solved and how many have been tried; click a family to practise only that one, and click it again to go back to all.
 
-**Start next task** picks an unsolved task (the one tried the fewest times first) and copies its program into a fresh work folder under `%APPDATA%\RulZ LLM Suite\re-practice\`. When the model finishes, its last `ANSWER:` line is checked against the task automatically and the session is graded **Solved** or **Failed**. The strip then shows the answer, and the expected answer if it was wrong. The model never sees the expected answers.
+**Start next task** picks an unsolved task (the one tried the fewest times first) and copies its program into a fresh work folder under `%APPDATA%\RulZ LLM Suite\re-practice\`. When the model finishes, its last `ANSWER:` line is checked against the task automatically and the session is graded **Solved** or **Failed**. The strip then shows the answer, and the expected answer if it was wrong. The model never sees the expected answers. Once graded, only a reply with a new `ANSWER:` line changes the grade, so you can ask follow-up questions without losing it (0.15.1+); a grade you set by hand is never changed.
 
 ## Recording and exporting training data
 

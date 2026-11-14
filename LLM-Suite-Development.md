@@ -71,8 +71,8 @@ In the suite repository, GitHub Actions (`.github/workflows/apps.yml`) runs the 
 2. Tag and push, with the `llm-suite-v` prefix and the same version:
 
    ```
-   git tag llm-suite-v0.15.0
-   git push origin llm-suite-v0.15.0
+   git tag llm-suite-v0.15.1
+   git push origin llm-suite-v0.15.1
    ```
 
 3. The same workflow type-checks, tests and builds the installer on a Windows runner, then attaches `RulZ-LLM-Suite-Setup-<version>.exe` to a new GitHub Release in the suite repository, with notes listing the app's commits since its previous tag. The RulZ AI Tools Suite launcher installs and updates the app from these releases.
