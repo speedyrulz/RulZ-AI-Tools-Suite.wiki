@@ -26,6 +26,8 @@ Since RulZ Coding Agent for Android [0.4.0](https://github.com/speedyrulz/rulz-c
 ## Security
 
 - The app listens only on this computer's Tailscale address (port 7420), so only your own devices can reach it.
-- Each connection needs the pairing code. After 10 wrong codes, that device is locked out for 10 minutes.
+- Each connection needs the pairing code. After 10 wrong codes, that device is locked out for 10 minutes. Since 0.19.0 codes tried side by side, over several connections at once, count too.
+- Since 0.19.0 web pages from other sites can't connect (only the phone app and programs without a web page), and one device can't hold more than 8 connections waiting for the code, so it can't keep your phone out.
+- The phone app (since 0.6.0) doesn't try again by itself after a wrong code, since every try counts towards that limit: press **Try again** on its banner once the code is right. Its data, including the pairing code, is left out of Android backups.
 - **Make a new code** disconnects every phone using the old one.
 - The phone can do what this window does, except change phone access, the RulZ LLM Suite address and API key, or open dialogs, the browser or Explorer on the computer. Before 0.18.2 the computer still accepted an address sent from the phone (the Android app never offered it), so update if you use phone access.

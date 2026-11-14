@@ -28,6 +28,8 @@ When a command does several of these, the question names them all, and **Allow f
 
 Code that is hidden or put together while it runs can't be checked before it runs, so it is asked about every time, even after **Allow for this task** (since 0.15.0): an encoded script (`powershell -enc …`) that can't be decoded, `Invoke-Expression`/`iex`, a command whose name is built from pieces, and programs or scripts downloaded from the internet. An encoded script that can be decoded is checked as what it really runs, like any other command.
 
+Since 0.19.0 that also covers names put together with `+=`, `-replace`, `-split`, `.Substring()`, reversing, character codes or a wildcard lookup (`Get-Command *-Computer`), an alias set to such a name, a name called after `return` or inside another PowerShell's `-Command "…"`, and cmd's own variables (`cmd /c "set a=…&& call %a%…"`).
+
 ## Always refuses
 
 The agent refuses these and explains why:
@@ -55,5 +57,7 @@ The question starts on **Don't allow**, and its buttons wait a moment before the
 
 - **Path guard:** file tools only work inside the project folder. `..`, absolute paths elsewhere, and links that lead out are rejected. Files inside `.git` folders can't be written, under any name (including Windows short names like `GIT~1`).
 - **Commands** run in PowerShell in the project folder, with a time limit (10 minutes by default; change it in **Settings → Show details → Time limit for one command**). The agent can give a single command its own limit, up to an hour. If PowerShell finishes but a program it started keeps running and holding on to its output, that program is stopped after a few seconds and the agent is told to start it as a background command instead, so a command can't hang.
+- **Run my app** never starts a command the agent would refuse, whoever wrote it. The way to run the app that the AI works out is also turned down when it hides what it runs, and a page it names must be an `.html` file in the project (since 0.19.0). See [Run and Share](Coding-Agent-Run-and-Share#run-my-app).
+- **A command that can't be stopped** (Stop, or its time limit, couldn't end it) is given up after 5 seconds and reported as left running, so the task carries on; the app stops it the next time it starts (since 0.19.0).
 - **Page checks** open only local pages or the project's own HTML files, in a hidden, sandboxed window. Internet addresses, downloads, pop-ups and permission requests are blocked.
 - **Extra tools:** a tool server's ordinary tools ask once per task (with **Allow for this task**). Tools the server marks as destructive ask separately, one tool at a time, even in Hands-off: **Allow for this task** on one of them covers only that tool. See [Extra Tools (MCP)](Coding-Agent-Extra-Tools-MCP).

@@ -20,7 +20,11 @@ RulZ couldn't load the model, usually because it doesn't fit in memory. Try a sm
 
 ## "The conversation got too long for the model"
 
-Raise the **context length** in [Model Settings](Coding-Agent-Model-Settings#how-it-loads), or start a fresh task. Your [Notes](Coding-Agent-Notes-and-Instructions) carry over.
+Raise the **context length** in [Model Settings](Coding-Agent-Model-Settings#how-it-loads), or start a fresh task. Your [Notes](Coding-Agent-Notes-and-Instructions) carry over. Since 0.19.0, when the server says a request is too long, the agent first tries once more with a smaller one by itself.
+
+## "My replies kept getting cut off"
+
+The model's answers kept hitting the server's length limit before they were finished, so the agent stopped the task after the third time (since 0.19.0; before, it could go on for good). Raise the **context length** in [Model Settings](Coding-Agent-Model-Settings#how-it-loads), or ask for the work in smaller pieces (one file at a time).
 
 ## "This version of RulZ LLM Suite cannot change load settings from here"
 

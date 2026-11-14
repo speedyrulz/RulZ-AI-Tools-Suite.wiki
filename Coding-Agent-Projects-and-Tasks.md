@@ -91,6 +91,11 @@ Since 0.15.0:
 - Files are put back byte for byte: `.gitattributes` can't change their line endings.
 - A folder inside the project that has a Git repository of its own (after `git init web` or `cargo new app`) is covered file by file, and its own `.git` is left alone.
 
+Since 0.19.0:
+- The agent won't delete a folder that has a Git repository of its own (its files can still go one by one).
+- A new task can't start while Undo, **Go back to before this** or a redo is putting files back.
+- Without Git for Windows, the files the agent changes with its file tools are copied aside before it changes them; what its commands change can only be undone with Git installed. The Undo notice says so.
+
 ## When the agent gets stuck
 
 The agent pauses and asks whether to keep going, try another way, or stop when it:
