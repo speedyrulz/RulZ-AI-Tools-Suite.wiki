@@ -1,6 +1,6 @@
 # Building a Grid
 
-![The main window: toolbar, grid and side panel](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/catalog/image-grid/screenshots/02-light.jpg)
+![The main window: toolbar, grid and side panel](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/catalog/image-grid/screenshots/02-light.png)
 
 ## Adding pictures
 

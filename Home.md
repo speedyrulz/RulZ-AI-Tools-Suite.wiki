@@ -5,9 +5,10 @@ keep it updated, and launch it, all from one window.
 
 ![The launcher's home page](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/docs/screenshots/home-dark.png)
 
-**Latest version: 1.13.2.** New screenshots of the launcher and of most apps, app descriptions that match their
-latest versions, and the README shown on each app's page when you're offline is up to date again. What changed in
-earlier versions is in the [release history](Settings-and-Launcher-Updates#release-history).
+**Latest version: 1.14.0.** A home page that fits more apps on screen: installed apps first, the others by
+category, filter buttons with counts, and a compact list view. An app's page keeps its Launch button in view and
+lists its README's sections. What changed in earlier versions is in the
+[release history](Settings-and-Launcher-Updates#release-history).
 
 Every app lives in this repository: its source in `apps/`, its downloads on this repository's Releases page and its
 guide in this wiki.
@@ -22,17 +23,17 @@ launcher keeps itself up to date (see [Settings and Launcher Updates](Settings-a
 
 | App (guide) | Category | What it does |
 | --- | --- | --- |
-| [RulzTrainer](RulzTrainer) | AI Training | LoRA trainer for MOSS-Image, FIBO 2.0, Krea 2, Qwen-Image 2.1, FLUX 3 Klein, FLUX.2 Klein 9B, Ideogram 4, MiniMax H3, P-H3-Image, MiniMax-H3-Image and the PAN 2 video model, with a guided WebUI |
+| [RulzTrainer](RulzTrainer) | AI Training | LoRA trainer for nine image models (MOSS-Image, FIBO 2.0, Krea 2, Qwen-Image 2.1, FLUX 3 Klein, FLUX.2 Klein 9B, Ideogram 4, P-H3-Image, MiniMax-H3-Image) and two video models (MiniMax H3, PAN 2), with a guided WebUI |
 | [Rulz Training Captioner](Training-Captioner) | AI Training | Captions image datasets with a local vision LLM |
 | [RulZ LLM Suite](LLM-Suite) | LLM | Local LLMs with llama.cpp: models, chat, MCP tools, API server, reverse engineering |
 | [RulZ Coding Agent](Coding-Agent) | LLM | Describe an app in plain English and a local model builds it |
-| [RulZ Coding Agent for Android](Coding-Agent-Android-App) | LLM | Watch and control RulZ Coding Agent from your phone, over Tailscale. Not installed by the launcher: scan the QR code on its home page with the phone |
-| [RulZ Image Organizer](Image-Organizer) | Photos | Offline face grouping and search for your photo library |
-| [RulZ Image Tournament](Image-Tournament) | Photos | Finds your favorite image, two at a time |
+| [RulZ Coding Agent for Android](Coding-Agent-Android-App) | LLM | Watch and control RulZ Coding Agent from your phone, over Tailscale. Not installed by the launcher: press **Coding Agent for Android** on its home page and scan the QR code with the phone |
+| [RulZ Image Organizer](Image-Organizer) | Images | Offline face grouping and search for your photo library |
+| [RulZ Image Tournament](Image-Tournament) | Images | Finds your favorite image, two at a time |
 | [RulZ Simple Video Clip Extractor](Clip-Extractor) | Video | Frame-accurate clips with lossless cuts, NVENC export and distortion repair |
-| [RulZ Image Crawler](Image-Crawler) | Photos | Crawls a website or folder and keeps the images that match your description |
+| [RulZ Image Crawler](Image-Crawler) | Images | Saves the images from a website or folder that match your description |
 | [RulZ Image Preparer](Image-Preparer) | AI Training | Cleans up training images (color noise, JPEG damage, lost detail) and crops them to what you describe with AI |
-| [RulZ Image Grid](Image-Grid) | Photos | Arranges pictures into a labelled grid and saves it as one PNG or JPG |
+| [RulZ Image Grid](Image-Grid) | Images | Arranges pictures into a labelled grid and saves it as one PNG or JPG |
 | [RulZ Huggingface Manager](HF-Manager) | AI Training | Manages your Hugging Face models, datasets, spaces and buckets: browse, upload, download, move, copy and rename files, and send models straight to a vast.ai instance |
 
 Every app's source is in [apps/](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/tree/main/apps) in this repository, and its downloads are on the [Releases page](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/releases) (tagged with the app's name).

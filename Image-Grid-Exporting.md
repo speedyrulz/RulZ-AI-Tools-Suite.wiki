@@ -2,7 +2,7 @@
 
 Click **Export Image…** (Ctrl+E) to save the grid as one picture.
 
-![The Export window with its size, format and preview](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/catalog/image-grid/screenshots/03-export-dark.jpg)
+![The Export window with its size, format and preview](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/catalog/image-grid/screenshots/03-export.png)
 
 ## Size
 

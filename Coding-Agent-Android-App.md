@@ -12,7 +12,7 @@ The phone reaches the computer over [Tailscale](https://tailscale.com), so it wo
 
 ## Install the app
 
-1. Open the RulZ AI Tools Suite launcher on the computer (1.11.0 or later). The home page shows a QR code for **RulZ Coding Agent for Android**, and so does the **Phone app** card on the RulZ Coding Agent page.
+1. Open the RulZ AI Tools Suite launcher on the computer (1.11.0 or later). On the home page, press **Coding Agent for Android** to show its QR code (since 1.14.0; older versions show the code on the home page itself). The **Phone app** card on the RulZ Coding Agent page shows it too.
 2. Scan the code with the phone's camera and open the link. It downloads the APK.
 3. Open the APK to install it. Android asks you to allow installing apps from that source (your browser or files app) the first time.
 

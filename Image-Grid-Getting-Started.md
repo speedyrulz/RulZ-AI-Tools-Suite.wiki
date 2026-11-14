@@ -2,7 +2,7 @@
 
 ## Install with the launcher (recommended)
 
-1. Open the **RulZ AI Tools Suite** launcher and click **RulZ Image Grid** (under **Photos**).
+1. Open the **RulZ AI Tools Suite** launcher and click **RulZ Image Grid** (under **Images**).
 2. Click **Install**. It's one small program, so this takes a few seconds.
 3. Click **Launch**.
 

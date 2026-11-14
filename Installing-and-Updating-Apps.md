@@ -2,12 +2,30 @@
 
 ## Browsing
 
-The home page shows a card per app with its screenshot, description and status: installed, update available, or
-running. Filter by category (or **Installed**) with the buttons above the cards, or use the search box in the top
-bar.
+The home page lists the apps: the ones you have installed first, then the others by category (AI Training, Images,
+Video, LLM). Each card shows a screenshot, a one-line description, the version and the status: installed, update
+available, or running.
 
-Click a card for the app's page: a screenshot gallery (click for full size, arrow keys to browse), the full README,
-version details, requirements and shortcuts.
+- **Filter** with the buttons above the list: **All**, one category, **Installed**, or **Updates** (shown while an
+  installed app has a newer release). Each button shows how many apps it lists.
+- **Cards or list:** the two buttons at the right end of that row switch between cards and a compact list with one
+  row per app, which fits every app on one screen. The launcher remembers the choice.
+- **Search** with the box in the top bar (Ctrl+K, Ctrl+F or `/` puts the cursor in it). It looks for every word you
+  type in the apps' names, descriptions and highlights, and lists apps whose name matches first. Esc clears it.
+- **Coding Agent for Android**, at the right of the banner, shows the QR code that downloads the phone app (see
+  [Android App](Coding-Agent-Android-App)).
+
+![The home page as a list](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/docs/screenshots/home-list.png)
+
+Click a card or row for the app's page: its highlights, a screenshot gallery (click for full size, arrow keys to
+browse), the full README, version details, requirements and shortcuts.
+
+- A bar at the top stays in view while you scroll. It has **All apps** (also Esc, Alt+Left or the mouse's Back
+  button), arrows to the previous and next app, and, once the page's header has scrolled away, the app's name with
+  its **Launch**, **Update** or **Install** button. Click the name to jump back to the top.
+- **On this page**, in the right column, lists the README's sections and marks the one you are reading. Click a
+  section to jump to it, or **Top** to go back up.
+- Coming back to the home page puts you where you left it: same filter, same place in the list.
 
 ![An app's page](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/docs/screenshots/app-page.png)
 

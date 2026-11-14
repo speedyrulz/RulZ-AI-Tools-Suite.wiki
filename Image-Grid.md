@@ -4,7 +4,7 @@ Lays out a set of pictures in a neat grid and saves the whole grid as one pictur
 samples, showing off a batch of generations, or making a contact sheet. Each picture can have its file name under
 it, and you can label the rows and columns ("Step 500", "Step 1000", "CFG 4"…).
 
-![The main window with a labelled grid](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/catalog/image-grid/screenshots/01-dark.jpg)
+![The main window with a labelled grid](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/catalog/image-grid/screenshots/01-dark.png)
 
 ## What it does
 

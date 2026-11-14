@@ -16,6 +16,8 @@ If you change it, use only lowercase letters, digits and underscores (up to 64),
 
 ## Settings
 
+![A website search set up: address, description, checklist and the website options](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/catalog/rulz-image-crawler/screenshots/04-website.png)
+
 | Setting | What it does | Default |
 | --- | --- | --- |
 | Save if confidence ≥ | Only matches the model is at least this sure of are saved (0 to 1). For small details such as hands or eyes, **0.8** works better; **Generate checklist** sets 0.8 for you when your description mentions one | 0.7 |

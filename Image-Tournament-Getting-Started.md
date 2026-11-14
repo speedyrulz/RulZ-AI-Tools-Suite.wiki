@@ -6,7 +6,7 @@ Windows 10 or 11. Nothing else: the app uses .NET Framework 4.8, which is built 
 
 ## Install with the launcher (recommended)
 
-1. Open the **RulZ AI Tools Suite** launcher and click **RulZ Image Tournament** (under **Photos**).
+1. Open the **RulZ AI Tools Suite** launcher and click **RulZ Image Tournament** (under **Images**).
 2. Click **Install**. It's one small program, so this takes a few seconds.
 3. Click **Launch**.
 

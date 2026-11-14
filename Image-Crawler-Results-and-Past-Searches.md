@@ -10,6 +10,8 @@ save errors, pages failed, pages skipped) appear once they're above zero. Pictur
 read, and pages that failed, are listed under **Problems** as they happen (click it to open the list; the newest 100
 are kept); they don't stop the search ([what they mean](Image-Crawler-Troubleshooting#messages-under-problems)).
 
+![A finished website search: the counters, one entry under Problems, and the first matches](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/catalog/rulz-image-crawler/screenshots/05-website-run.png)
+
 The settings above are locked while a search runs. When it finishes, click **New search** to unlock them. If you
 reload the page or close and reopen it, a search that is still running comes back with its counters, matches and
 buttons.

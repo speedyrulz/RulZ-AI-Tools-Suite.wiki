@@ -5,6 +5,8 @@ Auto crop crops your pictures to something you describe, such as `face`, `dog` o
 [RulZ Mask Intelligent Crop](https://github.com/speedyrulz/ComfyUI-RulZnodes#rulz-mask-intelligent-crop) ComfyUI
 node, with all of its settings. Added in version **0.2.0**.
 
+![The Auto crop screen, before Preview](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/catalog/image-preparer/screenshots/04-auto-crop.png)
+
 ## Using it
 
 1. **Pick the pictures.** Ctrl+click or Shift+click pictures on the main screen to select them. With none
