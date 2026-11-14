@@ -10,6 +10,7 @@ Open a repo or bucket from [My Hub](HF-Manager-My-Hub) (or type its name in the 
 - **Filter…** narrows the list as you type. Click a column heading to sort.
 - Tick files and folders to work on several at once. The bottom line shows how many and how big.
 - **Xet** and **LFS** badges mark large files stored the Hub's way for big files.
+- **Updated** shows when each file last changed; hover a date to see how long ago that was. In a repo it is the date of the last commit that changed the file, filled in a moment after the list appears (for a folder of thousands of files, the first 3,000 get a date). The Hub keeps no record of when a file was first added, so repos have no "created" date per file; the header shows when the repo itself was created. In a bucket, **Updated** is the file's own date from before the upload, and **Uploaded** is when it reached the bucket.
 - The `hf://` path at the right copies the folder's address for the `hf` command line or Python.
 - At the top: the type, the name (with a copy button), public or private, size and other details. Repos have a
   **Branch** picker; the star adds it to your favorites; **Open on HF** opens it on huggingface.co; the gear has
