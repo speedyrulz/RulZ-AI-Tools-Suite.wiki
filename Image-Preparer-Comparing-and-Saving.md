@@ -28,7 +28,7 @@ Click a picture to open it full size. The original and the cleaned version appea
 | Scroll the mouse wheel | Zoom in and out |
 | Drag the picture | Move around when zoomed in |
 | Double-click the picture, or **Fit** / **100%** | Switch between the whole picture and actual pixels |
-| **←** / **→**, or the arrow buttons | Go to the previous or next picture |
+| **←** / **→**, or the arrow buttons | Go to the previous or next picture (right after you drag a slider, ← / → nudge that slider instead; click the picture to switch back) |
 | **Esc**, or **All images** | Go back to the main screen (while painting shadows, Esc stops painting first) |
 | **B** / **E**, **[** / **]**, **Ctrl+Z** | Paint or erase [shadow areas](Image-Preparer-Shadow-Areas), change the brush size, undo a stroke |
 
@@ -54,7 +54,7 @@ failed and offers **Open folder**.
   the whole set. Those are copied exactly as they are, so they don't lose any quality to being saved again. (A
   photo marked as turned sideways is saved again the right way up, as is a CMYK JPG.)
 - On a PC with 16 GB of memory or more, two pictures are saved at the same time, which finishes a batch sooner.
-  With **Best quality (AI)** they're done one at a time.
+  With **Best quality (AI)**, they're done one at a time when any picture uses JPEG artifact removal.
 - If **Best quality (AI)** is on and any picture uses JPEG artifact removal, the app makes sure the AI is set up
   before it starts.
 
@@ -67,13 +67,15 @@ black-and-white. Photos the camera marked as turned sideways are shown and saved
 
 | Format | How it's saved |
 | --- | --- |
-| JPG | Quality 97 (very high), 8-bit |
+| JPG | Quality 97 (very high), 8-bit, full color resolution (4:4:4) |
 | PNG | Lossless; 16-bit stays 16-bit; transparency kept |
 | WebP | Lossless, 8-bit; transparency kept |
-| TIFF | 16-bit stays 16-bit; transparency kept (except on a black-and-white TIFF, which loses it when it's cleaned) |
+| TIFF | 16-bit stays 16-bit; transparency kept (except on a black-and-white TIFF, which loses it when it's cleaned); a cleaned TIFF loses its color profile |
 | BMP | 8-bit |
 
 Transparent areas are left exactly as they were; only the visible picture is cleaned.
+
+**Color profiles are kept.** A photo's color profile (for example Display P3 from a phone or Adobe RGB from a camera) is copied into the cleaned or cropped JPG, PNG or WebP, so other apps show the same colors as in the original. Before 0.5.0 it was dropped, and such photos looked duller in other apps.
 
 Camera information stored inside the file (EXIF: camera model, date taken, location and so on) is **not** copied
 to the pictures the app cleans or crops. For training data that's usually what you want. Pictures with *No

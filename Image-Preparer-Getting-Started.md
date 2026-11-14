@@ -78,7 +78,7 @@ download then shows a progress bar. When it's done, the app checks the model fil
 download is never used.
 
 If something fails, the button changes to **Try again**. **Cancel** (or Esc, or closing the window) stops the setup, including a download in progress, and keeps
-**Balanced** mode.
+**Balanced** mode. If PyTorch was only half installed when you stopped, the app notices and offers the setup again.
 Setup only does the parts that are still missing, so trying again doesn't download PyTorch twice. If it keeps
 failing, see [Troubleshooting](Image-Preparer-Troubleshooting#the-ai-setup-fails).
 

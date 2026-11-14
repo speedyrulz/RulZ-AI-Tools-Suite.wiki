@@ -22,14 +22,16 @@ node, with all of its settings. Added in version **0.2.0**.
    until then); after that it's well under a second per picture. The note then counts how many pictures were
    checked and in how many nothing was found.
 5. **Adjust the crop settings.** The dashed box moves straight away. If you change the words or the
-   **Finding it** settings, click **Preview** again.
+   **Finding it** settings, click **Preview** again (a Preview still running stops after the picture it's on,
+   so you can start the new one straight away).
 6. Click **Crop…**, pick a folder, and every picture is cropped and saved there with the same file name and
    format. Your originals are never changed: names follow the same rules as
-   [Save all](Image-Preparer-Comparing-and-Saving#saving), so `_prepared` is added rather than write over a
-   picture in the list, and the app asks *Replace files?* before writing over other files. Pictures where
+   [Save all](Image-Preparer-Comparing-and-Saving#saving), so `_prepared` is added rather than write over any
+   picture in the list (selected or not), and the app asks *Replace files?* before writing over other files. Pictures where
    nothing was found are skipped and listed when it's done.
 
-**Close** (or Esc) closes the screen and frees the graphics memory the AI used.
+**Close** (or Esc) closes the screen straight away, even while a Preview is running or the AI is still
+loading, and frees the graphics memory the AI used as soon as that finishes.
 
 ## Clean up and crop in one press
 
