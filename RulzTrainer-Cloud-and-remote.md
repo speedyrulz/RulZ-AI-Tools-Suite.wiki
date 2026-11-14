@@ -77,7 +77,7 @@ python scripts/vast/rulz_remote.py wait test1               # blocks until the r
 ```
 
 - `start` puts the run in the WebUI's queue, so it shows on the **Monitor** like one you queued yourself, waits its turn
-  behind a running job, and *Stop* on the page stops it. `--dry-run` shows what would change and queues nothing. With or without it, the settings get the trainer's full check first, so what training would refuse is refused here. `--config FILE` starts from a local config of any size.
+  behind a running job, and *Stop* on the page stops it. `--dry-run` shows what would change and queues nothing. With or without it, the settings get the trainer's full check first, so what training would refuse is refused here. `--config FILE` starts from a local config of any size. Since v3.20.0 a job name whose folder already holds an earlier run's files is refused with the next free name; `--overwrite` starts afresh under the same name by first moving the earlier run's folder aside to `<job>_replaced_<date-time>` (nothing is deleted).
 - `sync` copies your own checkout's code to the instance, to test a change before a release. It refuses while a job
   runs unless `--force`, and `--restart-webui` restarts the WebUI on the new code.
 - `push PATH datasets` copies a dataset up. Its hidden files and folders stay behind (v2.46.0), including its

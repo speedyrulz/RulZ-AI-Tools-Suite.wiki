@@ -44,7 +44,12 @@ From the cheapest change to the most involved:
 4. **Block swap** keeps the frozen weights of some blocks in system RAM and streams them to the GPU as they run. On
    Krea 2 int8, swapping 14 of 28 blocks cut the training step's peak from 10.8 to 7.7 GB at about the same speed.
    It needs gradient checkpointing and a single GPU, and not a fine-tune. The Wizard's Training page (Advanced) recommends a
-   block count when the model plus about 4.5 GB for a step does not fit your card. Block swap turns torch.compile off
+   block count when the model plus about 4.5 GB for a step does not fit your card. Since v3.20.0 it also counts the
+   adapter: the 4.5 GB was set for a rank-16 LoRA, and a bigger adapter keeps more on the GPU (its weights, their
+   gradients, the optimizer's state and the weight average's copy). On Krea 2 a rank-64 LoRA with AdamW counts
+   3.4 GB more, LoKr factor 8 2.8 GB, rank 32 with adamw8bit 0.5 GB; the recommendation swaps more blocks for it and
+   says what it counted. A race counts its largest configuration. These are counts of what the adapter holds, not
+   measurements on a card. Block swap turns torch.compile off
    unless *Compile with block swap* (`block_swap_compile`, v2.46.0, experimental, never run in a real training here)
    is on: then the swapped blocks compile their own work and the swapping runs outside it. Check the compile report
    for recompiles and compare the step time with a run without it.

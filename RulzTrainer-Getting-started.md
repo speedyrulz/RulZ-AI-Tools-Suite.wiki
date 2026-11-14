@@ -60,6 +60,13 @@ variable yourself for another number.
    *Stop* moves on to the next run. Each queued run keeps a copy of the settings it was added with, so you can set up
    the next one right away. Keep the WebUI running: it is what starts the next run (a WebUI restarted with runs
    waiting pauses the queue until you resume it).
+   **One name, one run** (v3.20.0): *Start training* and *Add to queue* refuse a job name whose folder already holds
+   an earlier run's files (a LoRA, a training state, or sample and probe pictures from after step 0) and tell you
+   the next free name, such as `my_lora_2`. Two runs in one folder would mix their files, and the later one would
+   write over files of the same step. A run you stopped in its first minutes to fix a setting leaves the name free.
+   To train a run further, use *Resume from training state* with one of its own `state_...` folders: that is the
+   same run and starts as before. A seed soup, a probe noise check and a run that starts from a LoRA file need a
+   name of their own.
 5. **Collect the result.** `output/<job>/<job>.safetensors` is the final LoRA, and `output/<job>/<job>_<step>.safetensors`
    are the checkpoints saved along the way. The Monitor's *Log & files* view (*Saved files*) downloads any of them (pick one in
    the dropdown), all of them as one zip, the run's logs and settings as a zip, or every probe or sample image as a zip.

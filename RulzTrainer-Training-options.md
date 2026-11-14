@@ -586,6 +586,35 @@ a typical training step.
 validated on synthetic characters and consenting volunteers, and the order it would be built and raced in, each part
 staying only if a race shows it helps.
 
+## Regularisation dataset
+
+New in v3.20.0, after Fizgig's regularisation dataset. For a LoRA that changes too much besides its subject: plain
+prompts drift toward the subject, or the model's whole look shifts. You give the run a second folder of ordinary
+pictures of the same kind of thing (other people for a person, other dogs for a dog), each with its own caption and
+without your trigger word. They train beside your pictures, so the model's idea of that kind stays in place while
+the LoRA learns your subject. Set it in the Train tab's *Regularisation dataset* section.
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `reg_dir` | empty (off) | The folder; its sub-folders count. |
+| `reg_weight` | 1.0 | How much one of its pictures counts in the loss against one of yours. Lower makes it a lighter anchor. |
+| `reg_per_epoch` | -1 | How many of them an epoch trains on: -1 as many as your own pictures, 0 the whole folder, N that many. |
+
+- Use real pictures, not ones the model made. Every picture needs a caption: the run stops at its start and names
+  the pictures that have none.
+- Each epoch takes the next pictures of a shuffled pass through the folder, so the whole folder comes up before any
+  picture repeats.
+- A run is counted in steps. With the default share, half of the steps train regularisation pictures, so raise
+  `steps` (about double) to give your subject as many as before. The log says the share at the start.
+- Their captions are never dropped, and they get no crops, region weights or identity loss. Face analysis, held-out
+  photos, likeness references, the copy check, training maps and the per-image loss watch do not see them.
+- Not with LoRA Isolation (pick one of the two) or a full fine-tune. The folder must be apart from your dataset
+  folders.
+- On vast.ai, a run queued through the Fleet tab sends the folder with the run.
+
+Not measured: Fizgig published no numbers for it, and here it has only run in the CPU tests on a tiny model, never
+on a real model or a GPU. Treat it as something to try and compare.
+
 ## Several datasets and resolutions
 
 Train at several resolutions at once (the images are bucketed by shape), or step up from low to high resolution as the
