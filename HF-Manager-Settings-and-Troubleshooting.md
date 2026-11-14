@@ -6,7 +6,7 @@ Click **Settings** at the top.
 
 | Section | What's there |
 | --- | --- |
-| Hugging Face access token | Paste a token and **Save & test**, **Test current token**, **Import from "hf auth login" / HF_TOKEN** (shown when such a token is found), **Remove saved token**. Shows where the token in use comes from, who you're signed in as, the token's permission and your organizations. |
+| Hugging Face access token | Paste a token and **Save & test**, **Test current token**, **Import from "hf auth login" / HF_TOKEN** (shown when such a token is found), **Remove saved token**. Shows where the token in use comes from, who you're signed in as, the token's permission and your organizations. Once saved, the token itself is never shown again: the box shows `Saved: hf_...abcd`. Paste a new one to replace it; **Save & test** with the box empty keeps the saved token and tests it. |
 | Downloads | The folder **To my download folder** saves into (default `Downloads\HuggingFace`), with buttons to pick it and to open it. Files go in `<folder>\<type>s\<owner>\<name>\…`. |
 | Appearance & behaviour | **Look**: Dark or Light (same as the sun / moon button). **Show hidden files** (names starting with `.`; on by default). **Show "last modified" for repo files** (off by default; slower on big folders). **Rows per page** in the file list: 50, 100 (default), 250 or 0 for all. |
 | vast.ai | Not here: the vast.ai API key, your ssh key file and the attached instance are on the **vast.ai** page (see [Sending to vast.ai](HF-Manager-Sending-to-vast.ai)). They are saved in the same settings file. |
@@ -40,6 +40,8 @@ small `.cache\huggingface` folder that lets the next download skip unchanged fil
 | "Rate limited by the Hub (429)" | Wait a minute and try again. |
 | A private repo isn't in My Hub | Check **Namespace** (your account or the organization), and that the token can see it. |
 | A vast.ai problem | See [Sending to vast.ai ▸ Troubleshooting](HF-Manager-Sending-to-vast.ai#troubleshooting). |
+| "This address is not allowed" | The app answers only to this computer's own names: open it as <http://localhost:8765> or <http://127.0.0.1:8765>. To use another name (a hosts-file alias, a reverse proxy, `tailscale serve`), start it with the environment variable `RULZ_HF_ALLOWED_HOSTS=name1,name2` (`*` turns the check off). With **Listen on: Whole network** there is no check. |
+| The token and settings are gone, and there is a `settings.json.broken-…` file | The settings file was damaged, so the app started with defaults and kept the old file under that name. Copy what you need back, or paste the token again. |
 | The browser didn't open | Open <http://localhost:8765> yourself. If port 8765 was busy, the console window shows the port it used instead. |
 | Nothing happens in the page | The console window was closed, which stops the app. Launch it again. |
 | A huge upload through the browser is slow or fails | Use **Upload ▸ Files or folders from this computer**: it reads from disk instead. |

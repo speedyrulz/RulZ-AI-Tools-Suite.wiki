@@ -27,8 +27,8 @@ tick files in a table, click a button, done.
 - **Activity panel:** uploads, downloads, moves and vast.ai transfers run in the background with progress.
 - **Dark or light:** black and red, or white and red, like the other RulZ apps.
 
-It runs on your own computer and only listens to your own computer by default. Your Hugging Face token is kept on
-your computer too.
+It runs on your own computer and only listens to your own computer by default (and only to its own names, so other
+websites in your browser can't reach it). Your Hugging Face token is kept on your computer too.
 
 ## Start here
 
@@ -59,6 +59,7 @@ your computer too.
 
 | Version | Highlights |
 | --- | --- |
+| **1.4.0** | **Audit fixes and speed-ups.** Space pages work again (they showed "Hub error 400"). A second **Copy to…** of a folder into a bucket no longer nests it. A download no longer reports success when the Hub can't be reached, and a single file downloads without listing the whole repo. **Mirror** push deletes last, after every upload (and inside the pull request when you asked for one). My Hub refreshes after rename / visibility / delete. The editor keeps a file's encoding and line endings. `hf://` paths and links to a branch open the right folder and branch. vast.ai transfers: two repos with the same file name no longer share a temporary file, an empty file no longer keeps an old one, Cancel and Retry are safe, and the command prompt shows questions and accented text correctly. Safer: the app answers only to `localhost` / `127.0.0.1` (see [Settings ▸ Troubleshooting](HF-Manager-Settings-and-Troubleshooting#troubleshooting)), and saved keys are never sent back to the browser. Faster: the Activity panel, commit history, browser zips and the file picker. |
 | **1.3.0** | **Command prompt** for the attached vast.ai instance: run commands and watch their output (folder carries over, history on ↑ / ↓, live progress line, answer questions, Stop sends Ctrl+C), plus **Open terminal** for a real ssh window and **Copy ssh command**. See [Sending to vast.ai](HF-Manager-Sending-to-vast.ai#command-prompt). |
 | **1.2.0** | **Send to vast.ai:** attach a vast.ai instance (with your vastai CLI key, a pasted key, or an ssh command), tick repos on My Hub or files in any repo, paste links or search the Hub, and send them straight from Hugging Face to a folder you choose on the instance. Suggests the instance's ComfyUI model folders, can drop the folders or fill the Hugging Face cache, filters by pattern, checks free space; transfers run on the instance with progress, cancel and retry. |
 | **1.1.0** | First version in the RulZ AI Tools Suite. The RulZ look: black and red or white and red, the RulZ logo, a **Choose your look** question on first start and a sun / moon button to switch. Installs and updates from the launcher. |

@@ -11,8 +11,9 @@ Open **vast.ai** in the top bar.
 
 - **With a vast.ai API key** (the easy way): if you once ran `vastai set api-key <key>`, the app already finds that
   key. Otherwise open **vast.ai API key and ssh key**, paste a key from
-  [cloud.vast.ai/manage-keys](https://cloud.vast.ai/manage-keys/) and click **Save**. Your instances appear in a
-  list; click **Attach** on a running one. The app tries the instance's direct ssh port first, then vast's ssh proxy.
+  [cloud.vast.ai/manage-keys](https://cloud.vast.ai/manage-keys/) and click **Save**. (A saved key is never shown
+  again: the box shows its first and last characters; the key-off button next to **Save** forgets it.) Your instances
+  appear in a list; click **Attach** on a running one. The app tries the instance's direct ssh port first, then vast's ssh proxy.
 - **Without an API key:** open **Connect with an ssh command instead**, paste the command from the instance's
   *Connect* button on vast.ai (`ssh -p 12345 root@ssh4.vast.ai -L 8080:localhost:8080`) and click **Connect**. This
   also works for any other Linux machine you reach with ssh.
@@ -94,8 +95,9 @@ input run those for you.
 - **↑ / ↓** bring back earlier commands. `clear` empties the box.
 - Progress bars (pip, downloads, tqdm) show as one live line under the box instead of hundreds of lines.
 - While a command runs, **Enter** types your answer into it, for a question like `Proceed (y/n)?`.
-- **Stop** presses Ctrl+C on the instance and closes the connection, so nothing is left running. Closing the app
-  stops the command too: start anything long (a training, a big download) with `nohup ... &` or in a terminal.
+- **Stop** presses Ctrl+C on the instance and closes the connection, so nothing is left running. Leaving the vast.ai
+  page or closing the app stops the command too: start anything long (a training, a big download) with `nohup ... &`
+  or in a terminal.
 - **Open terminal** opens a real ssh window on your computer, logged in to the instance. vast.ai runs that session
   in `tmux`, so it keeps going when you close the window (press Ctrl+B then D to leave it running).
 - **Copy ssh command** copies the line to paste into a terminal of your own.

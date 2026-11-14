@@ -80,8 +80,10 @@ on. The **History** tab lists the commits; click an id to open it on huggingface
 2. Click **Preview changes** to see exactly what will be uploaded, downloaded or deleted, and how much.
 3. Click **Run sync**.
 
-In a repo, **Upload ▸ Push a whole folder…** uploads a folder in one commit, optionally deleting files on the Hub
-that are no longer in the folder.
+In a repo, **Upload ▸ Push a whole folder…** uploads a folder (a big folder goes in several commits; a push that broke
+off continues where it stopped when you run it again). With **Mirror** it also deletes files on the Hub that are no
+longer in the folder: in a last commit, once every upload has gone through, so a push that breaks off never leaves the
+repo with files deleted and the new ones missing. A pull request can be opened only on the `main` branch.
 
 ## The Activity panel
 
