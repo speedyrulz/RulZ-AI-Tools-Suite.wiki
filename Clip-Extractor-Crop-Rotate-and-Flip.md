@@ -12,7 +12,7 @@ The size and position, in source pixels, are shown above the box and in the crop
 
 ### Aspect ratio
 
-The **Aspect** menu locks the shape of the box: Free, 16:9, 9:16, 4:3, 3:4, 1:1, 21:9, 2.39:1, 3:2, 2:3, or **Custom** (type `W:H`, such as `5:4`, or a decimal). Changing the aspect refits the current box around its centre.
+The **Aspect** menu locks the shape of the box: Free, 16:9, 9:16, 4:3, 3:4, 1:1, 21:9, 2.39:1, 3:2, 2:3, or **Custom** (type `W:H`, such as `5:4`, or a decimal). Picking another aspect grows the box to the largest one of that shape that fits the frame, as close as the frame allows to where the box was: a 9:16 box at the left edge becomes the 1:1 box at the left edge. **Free** keeps the box as it is.
 
 ### Output size
 

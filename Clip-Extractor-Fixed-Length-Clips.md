@@ -4,6 +4,17 @@ Use this when every clip should be the same length, for example a series of 5-se
 
 Press **L** (or the **Fixed length** button) to turn it on. The clip starts at the frame you are on.
 
+## Two views
+
+While fixed length is on, the video area shows two views side by side:
+
+- **Left: the normal view.** The frame at the playhead, with playback, stepping and the crop box as usual.
+- **Right: the last frame of the clip** as it is selected now, with its time and frame number in the corner. You see where the clip ends without moving the playhead.
+
+The right view follows the clip box when you move it and the length when you change it. It shows the same rotation, flip, colour match, distortion repair and crop box as the left view. The crop box can only be changed in the left view. On video with slow seeks (typically 4K), the right view shows the keyframe before that frame while you drag the clip box, and the exact frame when you let go.
+
+Turning fixed length off brings back the single view.
+
 ## Setting the length
 
 Type the length in either box:
