@@ -50,8 +50,9 @@ Select the right faces and click **Yes, it's {name}** (**Yes, same person** for 
 
 ## Your corrections are permanent
 - Faces you assign by hand are **never moved** by automatic grouping.
-- A face you say is *not* someone is never auto-assigned to them again.
+- A face you say is *not* someone is never auto-assigned to them again, even if you say so while a scan is grouping faces.
 - Dissolving a group does not make the same group re-form.
+- Editing a photo in another program (or rating it in Explorer) keeps your corrections on its faces; see [Library and Scanning](Image-Organizer-Library-and-Scanning).
 - Changing the grouping sensitivity or regrouping only rebuilds **unnamed** groups.
 
 ## Tips

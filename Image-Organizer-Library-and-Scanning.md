@@ -6,7 +6,7 @@ The **Library** page controls which folders RulZ watches and how it groups faces
 
 ## Folders
 - **Add folder...** adds a folder and everything inside it. Adding a folder that is already covered by another one is refused; adding a parent folder absorbs its sub-folders.
-- **Remove from library** stops showing a folder's photos and deletes RulZ's face tags for them. **The files on your PC are never deleted.**
+- **Remove from library** stops showing a folder's photos and deletes RulZ's face tags for them. **The files on your PC are never deleted.** It runs in the background (the folder shows **Removing…**); a scan that is running stops first and carries on with your other folders afterwards.
 - Double-click a folder (or select it and click **Open**) to open it in Explorer.
 - Each folder shows how many photos it holds, or **folder not found** if it isn't there right now.
 - Files and folders whose names start with `.` or `$` are skipped.
@@ -23,10 +23,12 @@ Each scan notices:
 | Change on disk | What RulZ does |
 | --- | --- |
 | New photo | Detects its faces, adds it to the timeline |
-| Edited photo | Finds its faces again from scratch. Corrections you made to the faces in that photo (and faces you tagged by hand) are not kept, though its faces can still join the right people automatically. |
+| Edited photo (including a rating or tags another program writes into the file) | Finds its faces again. Your corrections move over to the same faces found in the same places: names, "not this person", "not a face" and profile photos. Faces you tagged by hand stay unless the picture was rotated, mirrored or cropped. |
+| Only the file date changed (a backup or copy tool, a clock change on a memory card) | Nothing: the picture is the same, so its faces and tags stay as they are |
 | Deleted photo | Removes it from the library |
-| Moved or renamed photo (inside the same library folder) | Recognizes it as the same photo and **keeps its face tags**. A photo moved to a different library folder counts as deleted and new. |
+| Moved or renamed photo (inside the same library folder) | Recognizes it as the same photo and **keeps its face tags**, duplicate copies included. A photo moved to a different library folder counts as deleted and new. |
 | Folder missing (drive unplugged) | Leaves everything as it is until the folder is back |
+| Folder or file that can't be read right now (access denied, network drop) | Keeps its photos and tags, and looks again on the next scan |
 
 Scanning runs in the background and you can **Pause** it (the button shows while a scan runs). A paused or interrupted scan continues where it left off next time.
 

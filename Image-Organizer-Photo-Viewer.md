@@ -38,3 +38,5 @@ Faces that are tiny, turned away, blurred or covered can be missed.
 3. Choose who it is. If you cancel this step, the box is thrown away.
 
 RulZ measures the expression, direction and pose for your box too, and the face is treated like any other from then on. A face you tagged can be removed again from its menu (**Remove this face tag**).
+
+You can tag faces in photos the scan hasn't analyzed yet: your box and name stay when the scan gets there, and the same face isn't added a second time.
