@@ -5,7 +5,7 @@ keep it updated, and launch it, all from one window.
 
 ![The launcher's home page](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/docs/screenshots/home-dark.png)
 
-**Latest version: 1.14.0.** A home page that fits more apps on screen: installed apps first, the others by
+**Latest version: 1.14.2.** 1.14.0 brought a home page that fits more apps on screen: installed apps first, the others by
 category, filter buttons with counts, and a compact list view. An app's page keeps its Launch button in view and
 lists its README's sections. What changed in earlier versions is in the
 [release history](Settings-and-Launcher-Updates#release-history).

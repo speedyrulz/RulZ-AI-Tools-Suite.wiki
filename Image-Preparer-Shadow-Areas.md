@@ -3,6 +3,8 @@
 Paint over a shadow in a picture and RulZ Image Preparer brightens it to match the light around it. Texture,
 contrast and color are kept, and the edge blends into the rest of the picture.
 
+![A cloud shadow on a dune, painted over on the left and lifted on the right](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/catalog/image-preparer/screenshots/05-shadow-areas.png)
+
 Added in RulZ Image Preparer 0.3.0.
 
 ## How to use it
@@ -47,6 +49,9 @@ It doesn't just turn up the brightness, which would wash the shadow out and flat
 - It puts that light back, the way an extra lamp would. Everything in the shadow is brightened by the same
   amount, so a dark tyre stays darker than a bright car door, and texture keeps its contrast.
 - Parts you painted that weren't in shadow are left almost unchanged.
+- The shadow's soft edge, where the light fades back in, is brightened only as much as it was darkened, so
+  painting past it onto open lit ground leaves no bright ring. (Before 0.5.1 the soft edge got the whole
+  shadow's lift.) A bright thing inside the shadow still gets the full lift, because it's surrounded by shadow.
 - Shadows outdoors are often bluish (lit only by the sky). That tint is matched to the surroundings.
 - The edge of the painted area is feathered so there's no visible seam.
 
@@ -55,7 +60,13 @@ It doesn't just turn up the brightness, which would wash the shadow out and flat
 - Paint each separate shadow with its own strokes. The depth is measured from everything you painted on
   the picture, so one deep and one light shadow together are both lifted to about the same degree. If they
   differ a lot, do the deeper one and save, then the lighter one.
-- If the brightened area looks flat or too bright, lower **Shadow lift** to 50–70.
+- Paint the soft edge of the shadow too. Any part of the shadow left unpainted stays dark and can show as a
+  darker outline.
+- Don't paint across a narrow lit strip between two shadows (narrower than about an eighth of the picture):
+  it looks like a bright object in the shadow and is brightened too. Paint each shadow up to the strip.
+- If the brightened area looks flat or too bright, lower **Shadow lift** to 50–70. This happens most on ground
+  whose brightness changes a lot across the shadow (a dune's slope, a wall lit at an angle): the light level is
+  filled in from around the shadow, so it comes out a little too bright toward the brighter side.
 - Painted areas are for this picture only and aren't kept after you close the app.
 - Painting over something that is simply dark (a black car, dark hair) where there's no shadow does nothing
   useful. It works on shadows cast onto surfaces.
