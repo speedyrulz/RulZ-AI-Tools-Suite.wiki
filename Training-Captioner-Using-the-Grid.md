@@ -17,7 +17,9 @@ Folders are read in the background (since 1.4.0): the status bar counts the imag
 
 If images you add share a name with different extensions (`photo.png` and `photo.jpg`), the app warns you: they would share one caption file, `photo.txt`. Rename or remove one of each pair.
 
-Removing images from the list never deletes files on disk.
+Removing images from the list never deletes files on disk. Images you remove (or clear) while a run is going are skipped by it (since 1.5.0), instead of being captioned for nothing.
+
+A caption file that is there but can't be read (another program has it locked, no permission) is named in **View ▸ Log** and its card is red. *Caption All* with *Skip images that already have a caption* leaves it out, and it is never replaced by a caption you haven't seen: if you type in its box later, the app reads the file again first and shows its caption if it can.
 
 ## Each card
 
@@ -33,7 +35,7 @@ Removing images from the list never deletes files on disk.
 | Amber | No caption yet |
 | Purple | Queued for captioning |
 | Blue | Being captioned right now (before 1.4.0 this dot never appeared) |
-| Red | Captioning failed, or the caption couldn't be saved (see **View ▸ Log**) |
+| Red | Captioning failed, the caption couldn't be saved, or the caption file couldn't be read (see **View ▸ Log**) |
 
 ## Editing captions
 
@@ -45,11 +47,14 @@ Rules:
 
 - If the image has **no `.txt` yet**, one is **created** as soon as you add text.
 - Removing text **updates** the file. If you delete everything, an empty `.txt` is left in place (some trainers need the file to exist).
-- Clicking into an empty box and leaving without typing does **not** create a file.
+- Clicking into a box and leaving without typing does **not** create or change the file (before 1.5.0, a file with Windows line endings or a trailing new line was rewritten, and during a run the model's new caption was then thrown away as if you had edited it).
+- What you type stays put while the card updates (its thumbnail finishing, its status dot changing). Before 1.5.0 those updates could erase it.
+- Pressing **Caption All** or **Caption Selected** while a box is open saves what you typed first, so *skip existing* counts it as a caption.
 - `Esc` while editing cancels the change.
 - If you edit a caption while its image is waiting for or being captioned, your edit wins: the model's caption is not saved, and the log shows it (*Kept your edit of …*).
 - `Enter` starts a new line inside the caption. The *single line* option in Settings only applies to captions the model generates.
-- Files are saved as UTF-8. Existing captions that aren't UTF-8 are read as Windows-1252 (the usual Windows encoding for Western languages), so older files load without odd characters.
+- Files are saved as UTF-8. Existing captions that aren't UTF-8 are read as Windows-1252 (the usual Windows encoding for Western languages), so older files load without odd characters. Notepad's "Unicode" files (UTF-16) are read too, since 1.5.0.
+- A caption is saved as a new file that then replaces the old one (since 1.5.0), so a full disk, a dropped network drive or a crash while saving leaves the old caption as it was. If another program keeps the file open, it is written in place instead, as before.
 
 Edits are made directly in your dataset folder, so there is no separate "save" step and nothing is lost if the app closes.
 
@@ -71,7 +76,7 @@ Edits are made directly in your dataset folder, so there is no separate "save" s
 The toolbar has:
 
 - **Show**: *All*, *Missing captions*, *Captioned*
-- **Search**: filters by file name **or** caption text, as you type
+- **Search**: filters by file name **or** caption text once you pause typing (pressing *Caption All* right away still uses what you typed)
 - **Thumbnails** slider: card size from small to large
 
 **Caption All** works on what is currently **shown**. Filter to *Missing captions* first if you only want to fill gaps (or just leave *Skip images that already have a caption* ticked).

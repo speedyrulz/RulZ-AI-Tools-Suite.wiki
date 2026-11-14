@@ -26,7 +26,7 @@ The error dialog ends with the last lines of the server's output. Common causes:
 Something already holds one of the ports the servers need (*First port*, and +1, +2 … in Parallel mode). It may be a `llama-server.exe` left over from an older version of the app, or another program such as a local web server. End it in Task Manager, or change **First port** in **Settings ▸ Backend**.
 
 ### "Timed out waiting for llama-server to load the model."
-Loading took over 15 minutes. Very large models on a slow disk can; otherwise check the log for what it is stuck on.
+Loading took over 15 minutes. Very large models on a slow disk can; otherwise check the log for what it is stuck on. If the log says *ready* never appeared although llama-server printed that it is listening, and Windows has a proxy set (Settings ▸ Network ▸ Proxy, or an `HTTP_PROXY` variable), update to 1.5.0: older versions sent the check to the proxy.
 
 ### "Add at least one endpoint URL in Settings."
 You chose the External backend with an empty URL list.
@@ -87,7 +87,16 @@ Every server stopped answering, so the app stopped the job instead of failing ea
 Two or more images have the same name with different extensions, such as `photo.png` and `photo.jpg`. They both use `photo.txt`, so captioning or editing one overwrites the other's caption, and a trainer can't tell which image it belongs to. Rename or remove one image of each pair; the full list is in **View ▸ Log**.
 
 ### "Could not write … .txt"
-The folder is read-only or protected, or the file is open in another program. Check permissions and try again. Dataset folders on cloud-synced or network drives sometimes lock files.
+The folder is read-only or protected, the file is read-only (*The caption file is read-only*), or the file is open in another program. Check permissions and try again. Dataset folders on cloud-synced or network drives sometimes lock files. Since 1.5.0 the old caption is left as it was when saving fails.
+
+### "Kept photo.txt: it changed on disk while photo.png was being captioned"
+Another program (or the other image of a pair sharing one caption file) wrote the caption file after it was read. The file is kept and the card shows what is in it; the model's caption is in the log line if you want it.
+
+### "Couldn't read … .txt, so it is left alone" / "… so it wasn't replaced"
+The caption file is there but can't be read: another program has it locked, or you have no permission to read it. Its card is red. Close the other program (or fix the permission), then remove the image and add it again to load the caption.
+
+### Files called `settings.bad-….json` or `prompts.bad-….json` appeared
+Since 1.5.0, a settings or prompts file that can't be used (not valid JSON, a value of the wrong type, an entry that isn't a prompt) is copied or moved aside under that name, and the app uses the defaults (or the prompts that were fine). Open the `.bad` file to recover what you need, then delete it. They are in `%APPDATA%\RulzCaptioner` (or your `RULZ_CAPTIONER_DIR`). Before 1.5.0 a broken prompts file was replaced by the built-in prompts, and a wrongly typed setting stopped the app from starting.
 
 ### My edit did not save
 Edits are saved when you **click out of the box**. If the app is closed while the box is still active, press `Tab` or click another card first.

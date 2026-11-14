@@ -61,7 +61,7 @@ Many recent models "think" before answering. For captioning that wastes time and
 
 Choose **External OpenAI-compatible server(s)** and fill in:
 
-- **Endpoint URLs**: one base URL per line, e.g. `http://127.0.0.1:1234/v1`. `/v1` is added if missing.
+- **Endpoint URLs**: one base URL per line, e.g. `http://127.0.0.1:1234/v1`. `/v1` is added if missing, and a full request URL ending in `/chat/completions` works too (since 1.5.0). Servers on this computer (`127.0.0.1`, `localhost`) are reached directly even when Windows has a proxy set.
 - **Model name**: required by LM Studio and Ollama (the name shown in that program)
 - **API key**: only if the server asks for one
 
