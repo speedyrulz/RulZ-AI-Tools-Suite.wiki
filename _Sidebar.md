@@ -239,6 +239,7 @@
 - [Playback and Marks](Clip-Extractor-Playback-and-Marks)
 - [Fixed-Length Clips](Clip-Extractor-Fixed-Length-Clips)
 - [Exporting](Clip-Extractor-Exporting)
+- [Clip List](Clip-Extractor-Clip-List)
 - [Crop, Rotate and Flip](Clip-Extractor-Crop-Rotate-and-Flip)
 - [Colour Matching](Clip-Extractor-Colour-Matching)
 - [Distortion Repair](Clip-Extractor-Distortion-Repair)

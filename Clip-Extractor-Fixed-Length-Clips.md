@@ -65,6 +65,8 @@ Mark In moves the clip to start at the current frame; Mark Out moves it to end j
 
 **Next clip** uses the true frame count of the clip, so consecutive exports line up with **no overlap and no gap**. When there is no room for another full clip, it moves to the end of the video and says so in the status bar.
 
+To mark all the clips first and export them together, press **A** (Add to list) instead of exporting in step 2 and 3: **A**, **N**, **A**, **N**, and so on. Then press **Ctrl+Shift+A** to export the whole list in the background. See [Clip List](Clip-Extractor-Clip-List).
+
 ## Exporting and lossless
 
 Export and Quick export use the selection. Lossless is still offered when both ends happen to land on keyframes and no crop, flip, colour match or distortion repair is active; otherwise the clip is re-encoded. Crop works at the same time. See [Exporting](Clip-Extractor-Exporting).

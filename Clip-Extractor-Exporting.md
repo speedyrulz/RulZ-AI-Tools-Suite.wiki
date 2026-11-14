@@ -2,7 +2,7 @@
 
 <img src="https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/apps/rulz-simple-video-clip-extractor/docs/screenshots/export-dialog.png" alt="Export dialog" width="520">
 
-There are two ways to export a clip: the **Export dialog** (Ctrl+E) where you choose options, and **Quick export** (Ctrl+Shift+E) which uses your saved defaults with no dialog.
+There are two ways to export a clip: the **Export dialog** (Ctrl+E) where you choose options, and **Quick export** (Ctrl+Shift+E) which uses your saved defaults with no dialog. To export several clips in one go, add them to the [Clip List](Clip-Extractor-Clip-List) (A) and press **Export list** (Ctrl+Shift+A); it uses the Quick export settings.
 
 ## Lossless or re-encode
 
@@ -69,6 +69,8 @@ When [Distortion Repair](Clip-Extractor-Distortion-Repair) is on, ffmpeg decodes
 
 Quick export can have its own settings, separate from the Export dialog, and can be told to cut losslessly when the clip qualifies. See [Preferences and Themes](Clip-Extractor-Preferences-and-Themes).
 
+One export runs at a time: while the [Clip List](Clip-Extractor-Clip-List) is exporting, Quick export and the Export dialog wait until it is done.
+
 ## Where files go and how they are named
 
 Files go next to the source video, or into the folder you chose under *Preferences > Output*.
@@ -92,6 +94,7 @@ Audio packets do not line up exactly with video keyframes, so a lossless clip ma
 
 ## See also
 
+- [Clip List](Clip-Extractor-Clip-List): export several clips in one go
 - [Crop, Rotate and Flip](Clip-Extractor-Crop-Rotate-and-Flip)
 - [Colour Matching](Clip-Extractor-Colour-Matching)
 - [Distortion Repair](Clip-Extractor-Distortion-Repair)

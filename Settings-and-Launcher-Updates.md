@@ -29,6 +29,7 @@ At startup (if the update check is on) the launcher checks its own latest GitHub
 
 | Version | What changed |
 | --- | --- |
+| 1.14.4 | The README and pictures shown in the launcher describe RulZ Simple Video Clip Extractor 1.7.0 (a clip list: mark several clips, then export them all in one go). |
 | 1.14.3 | The README shown in the launcher describes RulZ Image Preparer 0.5.2 (a lit strip between painted shadows is no longer brightened). |
 | 1.14.2 | A new picture of RulZ Image Preparer's Shadow areas in the launcher's gallery, and the README shown in the launcher describes 0.5.1 (painting past a shadow's soft edge no longer leaves a bright ring). |
 | 1.14.1 | New pictures of RulZ Simple Video Clip Extractor's fixed-length mode with its two views (1.6.0), in the launcher's gallery and the app's README. The README shown in the launcher describes 1.6.0. |

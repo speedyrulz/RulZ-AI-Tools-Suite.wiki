@@ -23,6 +23,8 @@ Every action also has an on-screen button or a menu item; hover over a button to
 | Mark Out | O |
 | Export (dialog) | Ctrl+E |
 | Quick export | Ctrl+Shift+E |
+| Add the selection to the [clip list](Clip-Extractor-Clip-List) | A |
+| Export the clip list | Ctrl+Shift+A |
 | Open last export | Ctrl+Shift+O |
 | Save current frame as PNG | S |
 
