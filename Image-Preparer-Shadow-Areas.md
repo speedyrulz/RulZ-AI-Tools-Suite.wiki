@@ -48,7 +48,9 @@ It doesn't just turn up the brightness, which would wash the shadow out and flat
 - It measures how much darker the painted shadow is than the area just around it.
 - It puts that light back, the way an extra lamp would. Everything in the shadow is brightened by the same
   amount, so a dark tyre stays darker than a bright car door, and texture keeps its contrast.
-- Parts you painted that weren't in shadow are left almost unchanged.
+- Parts you painted that weren't in shadow are left almost unchanged. That includes a lit strip between two
+  shadows, or one cutting into a shadow, and its soft edges (before 0.5.2 a strip narrower than about an
+  eighth of the picture was brightened like a bright object).
 - The shadow's soft edge, where the light fades back in, is brightened only as much as it was darkened, so
   painting past it onto open lit ground leaves no bright ring. (Before 0.5.1 the soft edge got the whole
   shadow's lift.) A bright thing inside the shadow still gets the full lift, because it's surrounded by shadow.
@@ -62,8 +64,13 @@ It doesn't just turn up the brightness, which would wash the shadow out and flat
   differ a lot, do the deeper one and save, then the lighter one.
 - Paint the soft edge of the shadow too. Any part of the shadow left unpainted stays dark and can show as a
   darker outline.
-- Don't paint across a narrow lit strip between two shadows (narrower than about an eighth of the picture):
-  it looks like a bright object in the shadow and is brightened too. Paint each shadow up to the strip.
+- A lit spot with shadow all around it (sun through leaves, light through a window onto a shaded floor) looks
+  just like a bright object in the shadow, so it's brightened too. Rub it out with **Erase**. The same goes
+  for a lit strip so narrow that its middle is still in the shadows' soft edges, and often for a lit strip in a
+  faint shadow on busy ground (gravel, grass), where the ground's own pattern is about as strong as the shadow.
+  Something bright in a lit strip or where it starts (a white line, a pale stone, a person in the sun) makes the
+  part of the strip near it count as a bright object too, as can lighting that changes a lot across the picture.
+  Erase whatever part of a lit strip still comes out too bright.
 - If the brightened area looks flat or too bright, lower **Shadow lift** to 50–70. This happens most on ground
   whose brightness changes a lot across the shadow (a dune's slope, a wall lit at an angle): the light level is
   filled in from around the shadow, so it comes out a little too bright toward the brighter side.
