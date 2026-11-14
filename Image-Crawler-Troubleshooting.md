@@ -23,6 +23,9 @@ Read the red lines. The common ones:
 | *Python is not on PATH* | Use **Repair** in the launcher, which sets up Python and the app's environment again |
 | *did not become ready within 180 s* | The graphics card is busy or out of memory. Close games, other AI apps or models loaded in LM Studio, then launch again |
 | *GPU 1 is not available … continuing without it* | Just a warning: that card was busy, so the app uses the others and frees what it had loaded there |
+| *GPU 1 has only … MiB free* (yellow) | Another program is using that card's memory, so the model may not fit or may run slowly there. Close it if the card isn't used |
+| *Port 8080 is used by another program* | Something else on this PC answers on the model's port. Close it, or start with `start_app.ps1 -LlamaPort 8090` |
+| *Port 8080 runs a llama-server whose model can't read images* | Another llama-server (from a different app) holds the port with a text-only model. Stop it, or use `-LlamaPort` |
 
 ## The install stopped while downloading the model
 
@@ -56,6 +59,9 @@ They're about single pictures or pages; the search carries on.
 | *… asked us to slow down; waiting …* | The site said "too many requests": downloads from it pause for as long as it asked, then carry on |
 | *… asked us to slow down; using the page's copies …* | The site refused a full-size original, so the app saves the page's own copies for a while |
 | *robots.txt on … answered HTTP 5xx* | With **Respect robots.txt** on, the site counts as closed while its robots.txt is broken; untick it to search the site anyway |
+| *blocked by robots.txt: … (redirected from …)* | A link led somewhere robots.txt rules out, so that page is skipped |
+| *could not save …* | That match couldn't be written to disk (a path too long, or another program holding the file); the search carries on without it |
+| *could not write matches.json* | The list of matches couldn't be saved, so this search may be missing from **Past searches** after a restart; its pictures are still in its folder |
 
 ## It's slow
 

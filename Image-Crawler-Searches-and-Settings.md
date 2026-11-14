@@ -59,6 +59,10 @@ anything below it.
 `…/cats`, `…/cats/` and `…/cats/index.html` all mean the same folder. Pictures on those pages are still saved even
 if the site stores them somewhere else.
 
+With or without this option, a link that turns out to redirect to another website (or, with it, out of the folder)
+is skipped as soon as the app sees where it landed, and so is a page **Respect robots.txt** rules out at its new
+address. These count as **pages skipped** and toward **Max pages**.
+
 ## Confidence
 
 Confidence is how sure the model is of its yes-or-no answer, from 0 to 1. Clear-cut pictures score about 1.00 and
