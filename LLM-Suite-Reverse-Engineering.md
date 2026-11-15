@@ -6,7 +6,7 @@ The **Reverse Engineering** page (left rail, or **Ctrl+6**) has a local model ta
 
 It was tuned first for **Ornith 1.5 35B-A3B** (Qwen3.5 MoE), but any model that handles tool calls well can be used.
 
-> **Not yet tried on a real model.** Reverse Engineering mode (since 0.12.0) and cloning (since 0.15.0) have so far only been tested without one. Treat the first sessions as a test, and [open an issue](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/issues) if something goes wrong.
+> **Not yet tried on a real model.** Reverse Engineering mode (since 0.12.0), cloning (since 0.15.0) and batch runs (since 0.16.0) have so far only been tested without one. Treat the first sessions as a test, and [open an issue](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/issues) if something goes wrong.
 
 ## Before you start
 
@@ -75,6 +75,25 @@ The chat list marks RE chats with an **RE** badge in the grade's color.
 **Practice tasks** uses the tasks from the RE training kit (`build/tasks.jsonl` in the **Kit folder** you set, `C:\coding\Trainers\re-training-kit` by default). Each family shows how many of its tasks are solved and how many have been tried; click a family to practise only that one, and click it again to go back to all.
 
 **Start next task** picks an unsolved task (the one tried the fewest times first) and copies its program into a fresh work folder under `%APPDATA%\RulZ LLM Suite\re-practice\`. When the model finishes, its last `ANSWER:` line is checked against the task automatically and the session is graded **Solved** or **Failed**. The strip then shows the answer, and the expected answer if it was wrong. The model never sees the expected answers. Once graded, only a reply with a new `ANSWER:` line changes the grade, so you can ask follow-up questions without losing it (0.15.1+); a grade you set by hand is never changed.
+
+### Batch runs
+
+**Start batch run** (0.16.0+) under the practice tasks runs them one after another without you and keeps a score, so you can compare two models, or one model before and after fine-tuning, on the same tasks.
+
+| Option | What it does |
+| --- | --- |
+| Family | All families, or only the one selected above |
+| At most N tasks | Tasks are taken family by family in turn, so a short run still covers every family. 0 = all |
+| Tries per task | Every task gets its first try before any task gets a second |
+| Minutes per task | Counted from the task's first reply, so loading the model isn't counted |
+| Only unsolved | Skip tasks an earlier session already solved |
+| Label | A name for the run on the scoreboard |
+
+Each task is a normal recorded practice session in its own chat. A tool call that would ask for approval is **refused** instead of waiting for you; the model is told why and carries on, and the refusals are counted. The form warns when a tool every session starts with, such as `rea__open_binary`, still asks, and offers **Always allow**. A task still calling tools at the round limit or the time limit is graded **Failed**; a final reply that is already being checked is allowed to finish. If the loaded model is changed during a run, that task is marked **Not counted**.
+
+**Stop after this task** lets the current task finish; **Stop now** ends it at once. Either way the play button on the run's row carries on later with the tasks not run yet, including the one Stop now interrupted. A run that was going when the app closed shows as stopped.
+
+The **Batch runs** list shows every run: solved tries out of the tries that ran to an end (errors and tasks you stopped don't count), median tool rounds and time of the solved ones, and the limits used. Expand a run for a score per family and each task's result, rounds, time, largest prompt and refused tools, with a button to open its chat. Runs are kept in `%APPDATA%\RulZ LLM Suite\re-batches.json` (newest 200); removing a run keeps its chats. The chat being used is busy while a run is going, so other replies wait until the run ends or is stopped.
 
 ## Recording and exporting training data
 
