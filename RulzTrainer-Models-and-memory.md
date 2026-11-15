@@ -49,11 +49,54 @@ From the cheapest change to the most involved:
    gradients, the optimizer's state and the weight average's copy). On Krea 2 a rank-64 LoRA with AdamW counts
    3.4 GB more, LoKr factor 8 2.8 GB, rank 32 with adamw8bit 0.5 GB; the recommendation swaps more blocks for it and
    says what it counted. A race counts its largest configuration. These are counts of what the adapter holds, not
-   measurements on a card. Block swap turns torch.compile off
+   measurements on a card. Since v3.22.0 the recommendation uses a finished run of your own where one matches
+   ([below](#the-block-swap-plan-from-your-own-runs)). Block swap turns torch.compile off
    unless *Compile with block swap* (`block_swap_compile`, v2.46.0, experimental, never run in a real training here)
    is on: then the swapped blocks compile their own work and the swapping runs outside it. Check the compile report
    for recompiles and compare the step time with a run without it.
 5. **Lower the training resolution** (0.25 to 1 megapixel).
+
+## The block swap plan from your own runs
+
+New in v3.22.0. The Wizard's block swap count was an estimate: the model's size, about 4.5 GB for a step, and the
+adapter's counted size. Every finished run now leaves a row in a small local record (`output/_vram_measured.json`):
+the settings that decide memory, and what the run measured. When the settings on the form match a finished run of
+yours, the Wizard picks the block count from that run, and its reason says so:
+
+> measured on your run 'portrait_a': a step took 11.8 GB at 8 blocks swapped (its 13.6 GB peak includes the 6 blocks
+> it kept in spare memory); adjusted for 4 fewer blocks swapped (...), 4 blocks' frozen weights (1.8 GB) wait in
+> system RAM and stream in as each block runs, leaving a step about 2.3 GB of 16 GB free
+
+With a record but no matching run, the reason ends "estimated (no comparable finished run of yours yet)". With no
+record at all, the Wizard is exactly what it was.
+
+| | |
+|---|---|
+| **What is measured** | Not simply the run's peak. With gradient checkpointing and *Kept blocks* on auto (the default) the trainer fills the card's spare memory on purpose: at the start it measures one training step on the largest picture and keeps as many blocks' activations as fit, so every run's peak ends up near the card's size whatever its settings. The plan uses that start-of-run measurement itself (the step with one block kept), plus whatever the run's peak later went over what the measurement expected (the identity loss, samples, probes, the optimizer's state). A run with a fixed number of kept blocks, or without checkpointing, did not fill the card: its peak is used as it is. |
+| **Which runs count** | Runs that finished without an error, trained at least 100 steps, ran at least one likeness probe if they had probes, and, with resolution step-up, reached their highest resolution. Failed runs, killed runs and short test runs are left out. |
+| **Which runs match** | The same model family, model source and file format, quantization, largest training resolution, batch size, gradient checkpointing, clip length, and whether the identity loss, the alignment losses, LoRA Isolation, activation offload and reward fine-tuning are on; one GPU, not a fine-tune. Sample and probe sizes, the sampling model and the photos' aspect ratios are **not** compared. |
+| **What is adjusted** | A matching run made with another block swap count or adapter is adjusted: by the weights of the blocks in between (each block's real size where the run kept it, else the estimate's size) and by the difference of the two adapters' counted sizes. A run that would need more than 4 GB of adjusting is not used. When several runs match, the newest five are weighed and the one that needs the most is used. |
+| **What it leaves free** | What the trainer itself leaves (1.5 GB or 8% of the card, 1.5 GB more with the identity loss) plus 0.5 GB. The plan is the fewest blocks that fit; blocks kept in spare memory are not planned for. The reason warns when the measured run's peak came within 1 GB of its card. |
+| **Still estimated** | The adapter's size used to adjust a run, the per-block size for a run that did not keep its own, and everything for settings no finished run of yours has. |
+
+**Runs from before v3.22.0** count once the record is rebuilt from their job folders:
+
+```
+python -m rulztrainer.measured --dry-run
+python -m rulztrainer.measured
+```
+
+The first lists every run with what was measured, or why it is left out, and writes nothing; the second adds them.
+`--fresh` starts from an empty record, `--card-gb 16` gives the card's size for runs that did not save it, and
+another folder of job folders can be named as the first argument. For older runs the figures are read from the
+*Checkpointing* and *Block swap* lines of `train.log`, which are rounded, so 0.5 GB is added. The record is per
+install: runs made on a rented instance are in that instance's record. Deleting the file returns the Wizard to the
+estimate.
+
+**Not yet checked on a GPU.** The lookup has only been checked against faked and saved run files (status files,
+logs, job folders). No training run has been planned from a measurement yet, and the figures a new run saves have
+not been written by a real run. Compare the first measured pick with the run's own *Checkpointing* log line before
+relying on it.
 
 ## Two GPUs
 
