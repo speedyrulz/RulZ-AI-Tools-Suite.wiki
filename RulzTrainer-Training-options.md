@@ -32,7 +32,9 @@ the YAML config; the
   runs, and has no race, data parallel or weight average. Fizgig found an extracted LoRA beats one trained at the same
   rank; not yet measured here. Its weights are held near the original model's (`finetune_anchor`, 0.01: after each
   step they move back a little, the bounded drift of *Preserve and Personalize*, ICLR 2026) instead of decaying toward
-  zero.
+  zero. Each window change logs the GPU memory in use ("window 3 of 4 (...) from step 174, 6.8 GiB in use on the
+  GPU"); it should be about the same at every change. Before v3.22.1 it could grow by a window's worth at each change
+  and run out of memory a few windows in (see Recent versions on the [RulzTrainer](RulzTrainer) page).
 
 ## Likeness-filtered self-training
 
