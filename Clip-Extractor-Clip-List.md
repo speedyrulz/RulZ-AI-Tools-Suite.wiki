@@ -26,6 +26,8 @@ Adding a selection that is already in the list does not list it twice. If that c
 
 With Fixed length on, pressing **A** and then **N** (Next clip) adds back-to-back clips of the same length.
 
+To list every scene of a video at once, find its [scene cuts](Clip-Extractor-Scene-Cuts) (X) and press **Ctrl+Shift+X**.
+
 ## The list
 
 | Column | Shows |
@@ -88,4 +90,5 @@ The list belongs to the video and is saved as you go. Open the video again, also
 
 - [Exporting](Clip-Extractor-Exporting): lossless vs NVENC, Quick export settings, file names
 - [Fixed-Length Clips](Clip-Extractor-Fixed-Length-Clips): cut a whole video into equal clips
+- [Scene Cuts](Clip-Extractor-Scene-Cuts): one clip per scene
 - [Keyboard Shortcuts](Clip-Extractor-Keyboard-Shortcuts)

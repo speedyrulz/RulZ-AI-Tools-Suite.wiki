@@ -241,6 +241,7 @@
 - [Fixed-Length Clips](Clip-Extractor-Fixed-Length-Clips)
 - [Exporting](Clip-Extractor-Exporting)
 - [Clip List](Clip-Extractor-Clip-List)
+- [Scene Cuts](Clip-Extractor-Scene-Cuts)
 - [Crop, Rotate and Flip](Clip-Extractor-Crop-Rotate-and-Flip)
 - [Colour Matching](Clip-Extractor-Colour-Matching)
 - [Distortion Repair](Clip-Extractor-Distortion-Repair)

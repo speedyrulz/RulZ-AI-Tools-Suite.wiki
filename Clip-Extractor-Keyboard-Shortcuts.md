@@ -28,6 +28,19 @@ Every action also has an on-screen button or a menu item; hover over a button to
 | Open last export | Ctrl+Shift+O |
 | Save current frame as PNG | S |
 
+## Scene cuts
+
+See [Scene Cuts](Clip-Extractor-Scene-Cuts).
+
+| Action | Key |
+| --- | --- |
+| Find the scene cuts | X |
+| Previous / next scene cut | Page Up / Page Down |
+| Mark the scene at the playhead | Shift+X |
+| Add every scene to the clip list | Ctrl+Shift+X |
+
+With Fixed length on, Page Up / Page Down and Shift+X move the clip box instead.
+
 ## View
 
 | Action | Key |
