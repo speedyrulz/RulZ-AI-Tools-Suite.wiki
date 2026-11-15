@@ -98,7 +98,7 @@ No video is open, or (when running from source) OpenCV is missing. Hover over th
 
 ## Exports with distortion repair are slow
 
-Every frame is corrected on the CPU before it is encoded, so these exports take longer than plain ones: about 10 frames a second for 4K on a fast PC, and quicker for smaller video. Exporting a shorter range or scaling down doesn't speed up the correction itself, because it runs on the full frame first. See [Distortion Repair](Clip-Extractor-Distortion-Repair).
+Every frame is corrected on the CPU before it is encoded, so these exports take longer than plain ones: about 28 frames a second for 4K on a fast PC (about 16 with the Miniature effect or a rotation or flip made after the adjustments), and quicker for smaller video. Exporting a shorter range or scaling down doesn't speed up the correction itself, because it runs on the full frame first. See [Distortion Repair](Clip-Extractor-Distortion-Repair).
 
 ## Reset everything
 

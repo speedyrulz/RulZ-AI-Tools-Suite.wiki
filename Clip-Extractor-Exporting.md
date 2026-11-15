@@ -55,7 +55,7 @@ NVENC exports also decode the source on the GPU, which is 2 to 4 times faster on
 
 ### With distortion repair
 
-When [Distortion Repair](Clip-Extractor-Distortion-Repair) is on, ffmpeg decodes the clip, each frame is corrected on the CPU, and a second ffmpeg encodes it with NVENC. All the options above work the same way. It is slower than a plain NVENC export: about 10 frames a second for 4K on a fast PC. Video with a variable frame rate comes out at a constant rate.
+When [Distortion Repair](Clip-Extractor-Distortion-Repair) is on, ffmpeg decodes the clip, each frame is corrected on the CPU, and a second ffmpeg encodes it with NVENC. All the options above work the same way. It is slower than a plain NVENC export: about 28 frames a second for 4K on a fast PC (about 16 with the Miniature effect or a rotation or flip made after the adjustments). Video with a variable frame rate comes out at a constant rate.
 
 ## Quick export
 

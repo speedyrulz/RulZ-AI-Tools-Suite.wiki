@@ -242,6 +242,7 @@
 - [Exporting](Clip-Extractor-Exporting)
 - [Clip List](Clip-Extractor-Clip-List)
 - [Scene Cuts](Clip-Extractor-Scene-Cuts)
+- [Sound Waveform](Clip-Extractor-Sound-Waveform)
 - [Crop, Rotate and Flip](Clip-Extractor-Crop-Rotate-and-Flip)
 - [Colour Matching](Clip-Extractor-Colour-Matching)
 - [Distortion Repair](Clip-Extractor-Distortion-Repair)

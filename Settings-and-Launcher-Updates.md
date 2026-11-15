@@ -34,6 +34,7 @@ At startup (if the update check is on) the launcher checks its own latest GitHub
 
 | Version | What changed |
 | --- | --- |
+| 1.15.2 | The README and pictures shown in the launcher describe RulZ Simple Video Clip Extractor 1.9.0 (a sound waveform under the timeline, and faster distortion-repair exports). |
 | 1.15.1 | The README and pictures shown in the launcher describe RulZ Simple Video Clip Extractor 1.8.0 (scene cuts: find where the shots of a video change, jump between them and list every scene). |
 | 1.15.0 | READMEs, their pictures, screenshots and app icons come from GitHub and are kept on this PC, so a new screenshot or README no longer needs a launcher update. Only changed files are downloaded, each checked against GitHub's copy. The setting is now called **Get the latest READMEs and screenshots from GitHub**, and it applies even when the startup update check is off. |
 | 1.14.4 | The README and pictures shown in the launcher describe RulZ Simple Video Clip Extractor 1.7.0 (a clip list: mark several clips, then export them all in one go). |

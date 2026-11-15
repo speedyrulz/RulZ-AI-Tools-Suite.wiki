@@ -50,6 +50,7 @@ With Fixed length on, Page Up / Page Down and Shift+X move the clip box instead.
 | Toggle crop box | C |
 | Match colour to reference photo | B |
 | Distortion repair window | D |
+| Show or hide the [sound waveform](Clip-Extractor-Sound-Waveform) | W |
 
 Inside the Distortion repair window: **Enter** keeps a drawing tool's change and **Esc** drops it (Esc with no tool active closes the window), Ctrl+Z / Ctrl+Y (or Ctrl+Shift+Z) undo and redo, Ctrl+0 fits the picture and Ctrl+1 shows it at 100%. See [Distortion Repair](Clip-Extractor-Distortion-Repair).
 
