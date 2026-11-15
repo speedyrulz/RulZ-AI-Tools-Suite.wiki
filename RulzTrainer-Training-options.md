@@ -621,3 +621,41 @@ Train at several resolutions at once (the images are bucketed by shape), or step
 likeness plateaus. Each dataset can have its own resolutions and repeats.
 
 Buckets keep the pixel count of the selected resolution (like ai-toolkit): 0.25 MP is ~512x512 of area, 4 MP ~2048x2048, whatever the aspect ratio. `min_bucket_side` / `max_bucket_side` only bite on extreme aspect ratios; the minimum is capped at half the resolution and the maximum raised to twice it.
+
+## Check run: try the untested features on a real model (3.21.0)
+
+Several features were released after unit tests on the CPU only (the README says so where it describes them). The
+check run turns trying them on a real model into one step: it queues a set of short training runs, each switching on
+one such feature, and afterwards reads the job folders and writes a pass / fail table.
+
+**The check run itself has not been run on a real model yet.** It was built and tested with made-up job folders on
+the CPU, so its first real use also tests the check run: read a failed case's checks before taking its word.
+
+```bash
+python -m rulztrainer.checkrun --list                                # the cases, what each sets, needs and is checked for
+python -m rulztrainer.checkrun queue --config my_run.yaml --dry-run  # the plan on your config; nothing is queued
+python -m rulztrainer.checkrun queue --config my_run.yaml            # add the runs to the WebUI's queue
+python -m rulztrainer.checkrun report                                # the table of the newest check run
+```
+
+- **It starts nothing itself.** `queue` adds the runs to the WebUI's own training queue (Monitor tab), and the WebUI
+  starts them one after another, so keep it open. Each run is 30 steps by default (`--steps`).
+- **The base config** (`--config`) is a config that already trains on that machine: its model, dataset and output
+  folder (a `config.yaml` from a job folder works). Every run is that config made short and plain, plus the settings
+  of its one case. The dry run lists every setting it changes.
+- **The cases:** a plain baseline, the regularisation dataset, block swap at the Wizard's count for a rank-64 LoRA
+  and for a LoKr, `block_swap_compile`, activation offloading, the `normuon` optimizer, `oft_scaled_lr`,
+  out-of-memory recovery, `face_model: antelopev2`, `body_score: smplx_ratio`, a relay race with `race_pick`, the
+  *H3 Image likeness* recipe and the run report. A case whose needs are not met (a folder, face or body references,
+  a model family) is left out and the plan says why.
+- **What counts as a pass** is read from the files the run leaves in its job folder: it finished at its last step
+  without an error, the loss is a finite number, the final LoRA and sample exist, and the feature left the log line,
+  status field or file it writes. The two block swap cases also hold the peak VRAM against the card size the plan was
+  made for (`--vram`).
+- **The table** has each run's verdict (pass, fail, not exercised, not finished, not started, skipped), last step,
+  average loss, peak VRAM and seconds per step, and is saved as `report.md` and `report.json`.
+- **On vast.ai:** `queue --fleet --vram 24` adds the runs to the fleet's queue instead (see
+  [Cloud and remote](RulzTrainer-Cloud-and-remote)), or run `queue` and `report` on the instance itself.
+
+It does not judge quality (30 steps show that a feature runs, not that it helps), and it rents, stops and pays for
+nothing. The README's *Check run* section has every case's needs and the limits of the block swap comparison.
