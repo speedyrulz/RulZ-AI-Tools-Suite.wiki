@@ -3,7 +3,7 @@
 ## Privacy and safety
 
 **Do my photos or faces get uploaded anywhere?**
-No. Everything is analyzed on your PC and stored in a local folder. The app doesn't need an internet connection.
+No. Everything is analyzed on your PC and stored in a local folder. The app doesn't need an internet connection. The one exception is the optional [[AI tagging and search|Image-Organizer-AI-Tagging-and-Search]], which is off by default: once you turn it on, photos go to the AI server you chose (usually one on your own PC), and RulZ asks first before sending any to a server on another computer.
 
 **Will RulZ change my photos?**
 No. It only reads them. It never moves, renames, edits or deletes your files, not even when you remove a folder from the Library.
