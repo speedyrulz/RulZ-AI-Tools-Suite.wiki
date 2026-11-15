@@ -24,7 +24,7 @@ A caption file that is there but can't be read (another program has it locked, n
 ## Each card
 
 - **Thumbnail** with a coloured status dot (see below)
-- **File name**
+- **File name**, and when the [caption check](#needs-review-caption-check) found something, an amber **!** on the thumbnail and a short reason (*cut off*, *chat text*…) at the right of the name. Hover the card for the whole reason.
 - **Caption box**: the contents of the matching `.txt` file
 
 ### Status dots
@@ -75,13 +75,62 @@ Edits are made directly in your dataset folder, so there is no separate "save" s
 
 The toolbar has:
 
-- **Show**: *All*, *Missing captions*, *Captioned*
+- **Show**: *All*, *Missing captions*, *Captioned*, *Needs review*, *Failed*
 - **Search**: filters by file name **or** caption text once you pause typing (pressing *Caption All* right away still uses what you typed)
 - **Thumbnails** slider: card size from small to large
 
 **Caption All** works on what is currently **shown**. Filter to *Missing captions* first if you only want to fill gaps (or just leave *Skip images that already have a caption* ticked).
 
 The status bar shows totals: images, captioned and missing.
+
+## Needs review (caption check)
+
+Since 1.6.0 every caption is checked for signs that the model got it wrong. The check reads the text only
+(no model), so it is quick even on 20,000 captions, and it can be wrong. It looks for:
+
+| Check | Card shows | Example |
+| --- | --- | --- |
+| Cut off | *cut off* | Stopped by *Max new tokens*, or ends in the middle of a sentence |
+| Refusal | *refusal* | "I'm sorry, I can't…" |
+| Chat text | *chat text* | "Sure, here is…", "Let me know if…" |
+| About the image | *about the image* | "This image shows…" ("A photo of…" is fine) |
+| Markup | *markup* | Markdown, lists, or leftover model tokens |
+| Repeats | *repeats* | A phrase or tag repeated over and over |
+| Length | *length* | Much shorter or longer than the other captions (needs 8 or more captions to compare) |
+| Duplicate | *duplicate* | The same caption as another image (captions of 5 words or more) |
+| Flagged word | *flagged word* | One of the words you list in Settings |
+
+- **Show ▸ Needs review** lists the flagged images, plus the ones whose captioning failed.
+- Your caption prefix and suffix are left out when the check looks at how a caption starts and ends, so a
+  trigger word in front doesn't hide a refusal behind it.
+- A caption that is fine after all: select it and use **Edit ▸ Mark Selected as Checked**. The mark stays away
+  until the caption changes.
+- Each check can be switched off in [Settings ▸ Caption check](Training-Captioner-Settings-Reference#caption-check-tab).
+- A card whose caption box is open stays in the list while you type, even if the filter would drop it now.
+
+## Editing many captions at once
+
+**Edit ▸ Find and Replace** (`Ctrl+H`) and **Edit ▸ Add Text to Captions** open one dialog:
+
+- **Action**: find and replace, add to the start, or add to the end.
+- **Find** / **Replace with**: leave *Replace with* empty to remove what is found. Options: *Match case*,
+  *Whole words* ("cat" in "a cat sits", not in "category"), *Regular expression* (Python syntax; the
+  replacement may use `\1`, `\2`… for groups).
+- **Apply to**: the selected images, or all images the grid shows (so a filter or search narrows it).
+- Before you press **Apply** the dialog says how many matches and captions would change.
+- Adding text skips empty captions and ones that already start (or end) with it, whatever its case or spacing.
+- The dialog stays open for the next edit. Each **Apply** is one undo step.
+
+## Undo and redo
+
+**Edit ▸ Undo** (`Ctrl+Z`) and **Edit ▸ Redo** (`Ctrl+Y`) take back caption changes made in the app: typing in a
+box, bulk edits, clearing captions, and the captions a captioning run wrote (the whole run is one step). The
+menu names the step and how many captions it holds.
+
+- The last 30 steps are kept (at most 200,000 captions in all).
+- A caption file another program changed since is left alone; the status bar says how many were.
+- Undo and redo are off while captioning runs.
+- Undo forgets everything when the app closes or the list is cleared.
 
 ## Shortcuts
 
@@ -93,6 +142,8 @@ The status bar shows totals: images, captioned and missing.
 | `Ctrl+Enter` | Caption all |
 | `Ctrl+Shift+Enter` | Caption selected |
 | `Esc` | Stop captioning |
+| `Ctrl+Z` / `Ctrl+Y` | Undo / redo a caption change |
+| `Ctrl+H` | Find and replace in captions |
 | `Ctrl+,` | Settings |
 
 ## Themes

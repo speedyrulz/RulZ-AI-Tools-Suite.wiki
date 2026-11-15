@@ -40,6 +40,16 @@ Open with **Server ▸ Settings…** or `Ctrl+,`. Settings are saved to `%APPDAT
 | **Disable thinking / reasoning** | on | Recommended. See [Thinking models](Training-Captioner-Models-and-Backends#thinking-models) |
 | **Thinking limit** | 1024 tokens | Only active when thinking is enabled. Added on top of *Max new tokens*. `-1` = Unlimited: no token cap at all, only the context size limits the reply. The limit itself is enforced by the managed backend only |
 
+## Caption check tab
+
+Since 1.6.0. See [Needs review](Training-Captioner-Using-the-Grid#needs-review-caption-check) for what each
+check finds.
+
+| Setting | Default | Notes |
+| --- | --- | --- |
+| One box per check | all on | Untick a check to stop it marking captions (for example *Much shorter or longer* on a set with deliberately mixed lengths) |
+| **Flagged words** | empty | Comma-separated. A caption containing one as a whole word, in any case, is marked |
+
 ## Main window options
 
 These live in the left panel and toolbar rather than the dialog:
@@ -58,6 +68,7 @@ These live in the left panel and toolbar rather than the dialog:
 | Menu | Items |
 | --- | --- |
 | **File** | Add Images, Add Folder, Add Folder (with subfolders), Remove Selected, Clear List, Exit |
+| **Edit** | Undo, Redo, Find and Replace, Add Text to Captions, Mark Selected as Checked |
 | **Captions** | Caption All, Caption Selected, Stop |
 | **Server** | Start Servers, Stop Servers, Settings |
 | **View** | Log, Light mode |
