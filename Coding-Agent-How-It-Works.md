@@ -1,7 +1,8 @@
 # How It Works
 
 - **Connection:** tries the saved address, then `127.0.0.1:1234` and `:1235`. It tells RulZ apart from LM Studio by the extra fields RulZ adds to `/v1/models` (`path`, `state`, …).
-- **Agent loop:** streams `/v1/chat/completions` with tools until the model answers without a tool call. The tools are `list_files`, `find_files`, `search_text`, `read_file`, `write_file`, `edit_file`, `delete_path`, `run_command`, `start_background_command`, `check_background_command`, `stop_background_command`, `check_page` and `ask_user`, plus `find_tools` and `load_tools` when tool servers are set up.
+- **Agent loop:** streams `/v1/chat/completions` with tools until the model answers without a tool call. The tools are `list_files`, `find_files`, `search_text`, `read_file`, `write_file`, `edit_file`, `delete_path`, `run_command`, `start_background_command`, `check_background_command`, `stop_background_command`, `check_page`, `set_plan` (since 0.20.0) and `ask_user`, plus `find_tools` and `load_tools` when tool servers are set up.
+- **Checklist:** with `set_plan` the model sends its whole list of steps as text, one per line, each marked `[x]` done, `[>]` doing or `[ ]` to do. It is kept on the task and shown as the [Plan](Coding-Agent-Projects-and-Tasks#the-plan). Updating it isn't listed under Steps, doesn't count towards the step limit, and is left out of the "same call three times" and "five failures" checks, so it can't hide a loop; four updates in a row with no work between them count as going round in circles. When older turns are summarised and the model's last `set_plan` call goes with them, the unfinished checklist is given to the model again as a note, which is taken out again when the task ends.
 - **Generation settings:** each request carries the model's [How it writes](Coding-Agent-Model-Settings#how-it-writes) values over the recommended ones. The answer length is capped by **Longest answer** and by what's left of the context.
 - **Thinking:** sent as `chat_template_kwargs.enable_thinking`, `reasoning_effort`, `thinking_budget_tokens` and `reasoning_budget_message`, like RulZ LLM Suite's chat.
 - **Load settings:** read and saved through RulZ LLM Suite's `GET`/`POST /v1/models/{id}/load-config` (0.3.5+). Only changed settings are sent, and saving restarts a loaded model. While you edit, `"dry_run": true` requests fetch the memory estimate (0.3.7+).
@@ -13,6 +14,25 @@
 - **Context:** sizes are estimated at 3.2 characters per token, then corrected after every reply by the exact count llama.cpp reports (`timings.cache_n + prompt_n`).
 - **Phone access:** with **Let my phone connect** on, the app serves the same requests and events its window uses over a WebSocket at `ws://<Tailscale address>:7420/rulz`. A connection must send the pairing code within 10 seconds; the [Android app](Coding-Agent-Android-App) then sees exactly what the window sees. Requests that would open a dialog, the browser or Explorer on the computer are refused, and settings changes from the phone can't touch phone access, the RulZ LLM Suite address or its API key.
 - **Undo:** before each task, the project is committed to a private Git repository in the app's data folder. It uses its own exclude list, not the project's `.gitignore`, keeps files byte for byte, and adds folders with a repository of their own file by file. Without Git for Windows, files are copied aside before they're changed.
+
+## Syntax check
+
+*New in 0.20.0.* Right after the agent writes or changes a file (`write_file`, `edit_file`), the file is checked for syntax errors: a missing bracket, a stray comma, wrong indentation in Python. An error comes back to the model with the result of the write, with the line it is on, so the model fixes it at once. Before, it only found out a step later, when the app wouldn't start.
+
+| File | Checked by |
+| --- | --- |
+| `.json` | This app. |
+| `.js`, `.cjs` (plain scripts) | This app. |
+| `.js`, `.mjs` written as modules (`import` / `export`) | The computer's Node.js. |
+| `.py`, `.pyw` | The computer's Python. |
+
+- Files are only read and parsed. Nothing in the project is run, and the Node.js or Python used is the one installed on the computer, never a program inside the project folder or on a network share.
+- Without Node.js, modules aren't checked; without Python, Python files aren't. Plain scripts and JSON are always checked.
+- Cases that are often fine are passed over: JSON with comments in it (except `package.json`, where npm refuses them) and files known to allow them (`tsconfig.json`, anything in `.vscode/`, `angular.json`, `biome.json` and others), JSX inside a `.js` file, a web page script that names its own `module` or `require`, import attributes an older Node.js doesn't know, Python errors when the project's own virtual environment (`.venv`) is a newer Python than the one that checked, files over 1 MB, and a check that takes longer than 10 seconds.
+- Other kinds of file (TypeScript, HTML, CSS) aren't checked.
+- A file that passes can still be wrong in other ways, so the agent still runs your app to see that it works.
+
+In **Steps**, open the step that wrote the file to see what the check found.
 
 ## Where data is kept
 

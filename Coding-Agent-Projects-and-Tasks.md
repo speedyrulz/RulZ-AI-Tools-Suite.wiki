@@ -19,6 +19,7 @@ The arrow at the top left of a project goes back to this screen (not while a tas
 | --- | --- |
 | **Conversation** (left) | What you asked and what the agent says, in plain words. |
 | **Task** (top right) | Which task the Steps and Files changed show: the latest one, or pick an earlier one from the list. |
+| **Plan** (right, above Steps) | *New in 0.20.0.* The agent's own checklist for a bigger task, ticked off as it goes. See [The plan](#the-plan). |
 | **Steps** (right) | Each action, such as "Installing the pieces your app needs", with a status icon. Click a step to see the exact command and its output. |
 | **Files changed** | Every file the task created, changed or deleted. Click one to see the changes. |
 | **Memory** (under the message box) | How full the model's context is, for example "23% of 100K", using the exact token counts RulZ reports. |
@@ -26,6 +27,20 @@ The arrow at the top left of a project goes back to this screen (not while a tas
 | **Model** (top bar) | The model in use and whether it's ready. Click it to switch ([Model Settings](Coding-Agent-Model-Settings)). |
 
 While the server reads a long request (more than about 4,000 tokens), the status line shows how far it has got, for example *Reading the project notes… 40%* (since 0.19.0).
+
+### The plan
+
+*New in 0.20.0.* For a task that takes more than three or four steps, the agent first writes itself a short checklist in plain words, such as "Build the main window", "Add the buttons", "Check that it works". It shows as **Plan** above the steps, with a count like "2 of 5 done":
+
+- a tick: done,
+- a spinner: the step it is working on,
+- an empty circle: not started yet.
+
+The agent updates the list whenever it finishes a step or changes its mind, so the list can change during a task. Small tasks have no plan. The plan is saved with the task: pick an earlier task under **Task** to see its plan again.
+
+The plan is the agent's own note of what it means to do, not proof that it was done. A step still shown as started (a dot instead of a tick) after the task ended was never ticked off; read the agent's last message and try your app.
+
+On a long task the plan also helps the agent itself: when older parts of the conversation are [summarised](#long-conversations), it gets its unfinished checklist back, so it knows what is left.
 
 ### Drafts
 
@@ -101,7 +116,8 @@ Since 0.19.0:
 ## When the agent gets stuck
 
 The agent pauses and asks whether to keep going, try another way, or stop when it:
-- makes the same call three times in a row,
+- makes the same call three times in a row (updates to its [plan](#the-plan) in between don't count as something different),
+- only updates its plan four times in a row without doing any work (since 0.20.0),
 - fails five times in a row, or
 - reaches the step limit (40 by default; change it in **Settings → Show details → Most steps per task**).
 

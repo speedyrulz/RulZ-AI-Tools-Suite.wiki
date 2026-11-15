@@ -52,7 +52,7 @@ The project's name is at the top, with the model in use underneath it. Tap the m
 | Tab | What it shows |
 | --- | --- |
 | **Chat** | What you asked and what the agent says, live. Type the next task and tap the arrow; the red square stops the task. When the agent asks a question, the box answers it. When it is stuck, choose **Keep going**, **Try another way** or **Stop**. The model's thinking shows in a **Thinking…** box that folds into **Thought process** when it answers; tap it to open or close it. |
-| **Steps** | Each step the agent took, with its command and output. When the task used a draft model (MTP), **Drafts** at the top shows how many drafted tokens were accepted and about how much time that saved; tap it for the counts. |
+| **Steps** | Each step the agent took, with its command and output. When the agent keeps a checklist for the task, **Plan** at the top shows it with "N of M done": a tick for done, a spinner for the step it is on, a dot for one started but not finished, an empty circle for one not started (since 0.7.0). When the task used a draft model (MTP), **Drafts** at the top shows how many drafted tokens were accepted and about how much time that saved; tap it for the counts. |
 | **Files** | Every file the task created, changed or deleted, as a diff. Long diffs show the first 2,000 lines. |
 | **App** | **Run my app** on the computer and watch what it prints. **Fix this** hands an error to the agent. For a web app, **Open on this phone** opens it in the phone's browser through the computer's Tailscale address; the app's server must accept visits from other devices (for Vite, start it with `--host`). If the agent doesn't know how to start the app yet, **Ask the AI to work it out** or type the command yourself. |
 
@@ -110,5 +110,6 @@ Most of the app works with RulZ Coding Agent 0.6.0 or later on the computer. The
 | Thinking box and Drafts | RulZ Coding Agent 0.10.0 |
 | Keep thinking open after the answer | RulZ Coding Agent 0.11.0 |
 | Reverse engineering | RulZ Coding Agent 0.18.0 and RulZ LLM Suite 0.15.0 |
+| The agent's Plan (phone app 0.7.0) | RulZ Coding Agent 0.20.0 |
 
 What changed in each version of the phone app is listed under [What's new](Coding-Agent#whats-new), in the rows marked *Android*.
