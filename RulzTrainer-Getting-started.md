@@ -105,7 +105,7 @@ python -m rulztrainer.train --config configs/example.yaml --set steps=1000 --set
 ![The wizard's model page: a card per model](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/apps/RulzTrainer/docs/screenshots/03-wizard-model.png)
 
 Each model has its own sample defaults and turbo LoRA (`turbo_lora: auto` downloads it), so previews take 4 to 12
-steps (Krea 2, Qwen-Image 2.1, Ideogram 4, MiniMax H3 and P-H3-Image: 8; MiniMax-H3-Image: 6; P-H3-Image and MiniMax-H3-Image need no turbo LoRA). PAN 2 has no turbo LoRA either: its previews are single frames at 50 steps, CFG 2.5, about 20 to 30 seconds each on an RTX 5090, or short video clips when you set *Frames per sample* above 1. FLUX 3 Klein has no turbo LoRA: its previews take 50 steps
+steps (Krea 2, Qwen-Image 2.1, Ideogram 4, MiniMax H3, P-H3-Image and SDXL: 8, SDXL's with the DMD2 LoRA and an LCM sampler; MiniMax-H3-Image: 6; P-H3-Image and MiniMax-H3-Image need no turbo LoRA). PAN 2 has no turbo LoRA either: its previews are single frames at 50 steps, CFG 2.5, about 20 to 30 seconds each on an RTX 5090, or short video clips when you set *Frames per sample* above 1. FLUX 3 Klein has no turbo LoRA: its previews take 50 steps
 unless you set the distilled Klein as the sampling model (16 steps). FLUX.2 Klein 9B previews take 4 steps with its turbo LoRA at
 strength 1; lower the strength if they come out as static, which its author reports above 0.5. Sample size is an aspect ratio plus a resolution in megapixels.
 
