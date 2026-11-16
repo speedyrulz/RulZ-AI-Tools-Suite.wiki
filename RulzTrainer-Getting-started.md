@@ -54,7 +54,8 @@ variable yourself for another number.
 4. **Start training.** First it lists the usual mistakes, with **Start anyway** (it never blocks a run): images with
    no caption, captions that already contain the trigger word (it is added to every caption, so they would have it
    twice), and a learning rate far outside the usual range. The wizard's review shows the same list. The **Monitor** tab shows progress, the loss curve, the gradient norm, sample images and, for a character, the
-   likeness scores. Training runs as its own process, so closing or reloading the page does not stop it. Switching to another tab and back does not reload the page.
+   likeness scores. On a screen 1640 px or wider its status tiles sit in a column on the right and the GPU, disk and
+   memory tiles in one on the left, and both stay in view while you scroll. Training runs as its own process, so closing or reloading the page does not stop it. Switching to another tab and back does not reload the page.
    **Add to queue** instead lines the run up to start by itself once the current one (and any queued before it) is
    done. The Monitor's *Queue* section reorders, removes, pauses and resumes waiting runs. *Kill* pauses the queue,
    *Stop* moves on to the next run. Each queued run keeps a copy of the settings it was added with, so you can set up
