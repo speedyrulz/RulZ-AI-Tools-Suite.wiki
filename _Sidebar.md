@@ -27,6 +27,25 @@
 </details>
 
 <details>
+<summary>RulZ AI Trainer Optimizer</summary>
+
+- [[Overview|Trainer-Optimizer]]
+
+**Using the app**
+- [Getting Started](Trainer-Optimizer-Getting-Started)
+- [Recommendations](Trainer-Optimizer-Recommendations)
+- [Run Analysis](Trainer-Optimizer-Run-Analysis)
+- [Ask AI](Trainer-Optimizer-Ask-AI)
+- [Knowledge Base](Trainer-Optimizer-Knowledge-Base)
+
+**Help**
+- [Troubleshooting](Trainer-Optimizer-Troubleshooting)
+
+[README (full reference)](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/blob/main/apps/RulZ-AI-Trainer-Optimizer/README.md#readme)
+
+</details>
+
+<details>
 <summary>Rulz Training Captioner</summary>
 
 - [[Overview|Training-Captioner]]

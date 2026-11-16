@@ -1,0 +1,85 @@
+# RulZ AI Trainer Optimizer
+
+Helps you get a character LoRA right in [RulZ AI Trainer](RulzTrainer). It gives you starting settings with the reason
+for each one, reads your finished runs to show what went wrong and what to change, and can ask an AI assistant on your
+PC for a second opinion. It does not train anything and needs no graphics card.
+
+![Recommend: a settings table with value, reason, confidence and sources](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/catalog/trainer-optimizer/screenshots/01-recommend.png)
+
+> **Version 0.1.0 has never been checked against a finished training run.** The recommendations come from a knowledge
+> base of community reports, model cards, the trainer's documentation and our own measured runs, not from experiments
+> this app ran. The export, queue and vast.ai steps are tested against the trainer's code, but have not been used on a
+> real run. Treat the result as a starting point, and tell us what you find.
+
+## What it does
+
+- **Recommend:** pick a model, point the app at your dataset folder or folders, say what you want, and get a table of
+  settings. Every row has the value, the reason, a confidence rating and the sources. Then save the config, check it
+  with the trainer, or queue it on this PC or on vast.ai.
+- **Runs:** read RulZ AI Trainer run folders. See face, body and combined likeness over the steps, the best checkpoint
+  for each with its probe images, the problems the numbers show, and tick the flaws you see in the images. You get
+  proposed fixes and a corrected config for the next run.
+- **Ask AI:** send the knowledge for your model, your dataset summary, the recommendation and the run analysis to Claude
+  Code, Codex, Grok Build or Antigravity (your choice) and read the answer.
+- **Knowledge:** browse everything the recommendations are built from, one model at a time, read-only.
+
+## What it does not do
+
+- It does not train, and it never starts a run by itself. Queueing hands a config to RulZ AI Trainer, which does the
+  training.
+- It does not promise a good LoRA. The settings are a starting point for one person's character LoRA, not a universal
+  recipe.
+- It does not change your dataset, your trainer install or your run folders. Everything it writes to the trainer goes
+  through the trainer's own code, so the file formats stay the trainer's.
+- It does not look at your images. The dataset scan counts and measures them and compares near-duplicates, and only
+  that summary can be sent to an AI.
+
+## How it fits with RulZ AI Trainer
+
+The Optimizer sits next to the trainer. It reads the trainer's `output` folder, writes config files the trainer can
+load, and uses the trainer's own Python to validate a config and add it to the trainer's queue.
+
+| Step | Where |
+| --- | --- |
+| Choose settings | Optimizer, **Recommend** tab |
+| Train | [RulZ AI Trainer](RulzTrainer) (this PC) or a vast.ai instance, see [Cloud and remote](RulzTrainer-Cloud-and-remote) |
+| Look at the result | Optimizer, **Runs** tab, or the trainer's [Previous runs](RulzTrainer-Previous-runs) |
+| Fix and go again | Optimizer, **Export the next config** |
+
+You can use the Recommend tab and the Knowledge tab without the trainer installed: **Save YAML** writes a file you can
+load in the trainer later. Validate and the two Queue buttons need a RulZ AI Trainer install on the same PC, and the
+vast.ai queue also needs the trainer's vast.ai fleet set up.
+
+## Start here
+
+| If you want to… | Read |
+| --- | --- |
+| Install it and set the trainer folder, helper and export folder | [Getting Started](Trainer-Optimizer-Getting-Started) |
+| Get starting settings, and save or queue them | [Recommendations](Trainer-Optimizer-Recommendations) |
+| Find out why a finished run went wrong | [Run Analysis](Trainer-Optimizer-Run-Analysis) |
+| Get a second opinion from an AI assistant | [Ask AI](Trainer-Optimizer-Ask-AI) |
+| See what the advice is based on, or add a recipe | [Knowledge Base](Trainer-Optimizer-Knowledge-Base) |
+| Fix a problem | [Troubleshooting](Trainer-Optimizer-Troubleshooting) |
+
+## Requirements
+
+- Windows 10 or 11 (it also runs under WSL / Ubuntu, see [Getting Started](Trainer-Optimizer-Getting-Started#wsl--ubuntu)).
+- Python 3.10 or newer. The launcher installs it for you if it's missing.
+- No graphics card.
+- Optional: a RulZ AI Trainer install on the same PC (for Validate and Queue), and one or more of the Claude Code, Codex,
+  Grok Build or Antigravity command line tools, signed in (for Ask AI).
+
+It runs on your own computer and listens only to your own computer by default.
+
+## Links
+
+- Source code: <https://github.com/speedyrulz/RulZ-AI-Tools-Suite/tree/main/apps/RulZ-AI-Trainer-Optimizer>
+- Full technical README: [README](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/blob/main/apps/RulZ-AI-Trainer-Optimizer/README.md#readme)
+- Report a bug or request a feature: [Issues](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/issues)
+- License: MIT. The RulZ name and logo are excluded from it (see [LOGO-NOTICE](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/blob/main/apps/RulZ-AI-Trainer-Optimizer/LOGO-NOTICE.md)).
+
+## What's new
+
+| Version | Highlights |
+| --- | --- |
+| **0.1.0** | First version. Recommend with reasons, confidence and sources for twelve models; export, validate, local and vast.ai queue; run analysis with proposed fixes and a corrected next config; Ask AI with Claude Code, Codex, Grok Build or Antigravity; a read-only Knowledge tab. Never checked against a finished training run. |
