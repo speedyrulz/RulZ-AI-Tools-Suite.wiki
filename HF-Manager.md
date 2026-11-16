@@ -59,6 +59,7 @@ websites in your browser can't reach it). Your Hugging Face token is kept on you
 
 | Version | Highlights |
 | --- | --- |
+| **1.6.2** | **Files can be selected in the file picker.** In the window for choosing files and folders on your computer, files could not be selected, neither by ticking their box nor by clicking their name (folders could). Both work now, and files show a file icon instead of a blank space. In a repo's file list, files of unrecognised types (such as LICENSE or .bat) could not be ticked either; fixed as well. |
 | **1.6.1** | **The file picker scrolls again.** In the window for choosing files and folders on your computer (Upload, Sync, and the other folder pickers), a long folder showed only its first screen and could not be scrolled. The list now scrolls inside the window. |
 | **1.6.0** | **New look and icon.** The same dark and light colours, fonts, buttons and keyboard focus outline as the launcher. The app has its own icon, a drive with a download arrow. |
 | **1.5.0** | **File dates.** The file list has an **Updated** column: in a repo the date of the last commit that changed each file (filled in a moment after the list appears), in a bucket the file's own date plus when it was **Uploaded**. The repo header shows when the repo was created. The file picker on your computer shows **Created** and **Modified**, and the vast.ai folder browser shows when each file and folder last changed. |
