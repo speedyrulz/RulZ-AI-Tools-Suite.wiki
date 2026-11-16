@@ -172,7 +172,7 @@ several blends without training again. The section is on the Train tab, after *S
 For a person on Krea 2 the Wizard recommends **OFT**, the one confirmed gain in RulzTrainer's tests (one small set, two seeds). It is a recommendation, not a starting value: the Wizard starts on a LoRA, because OFT files load in ComfyUI but not diffusers. OFT has not been tested together with the identity recipe the Wizard turns on, so check the pictures and the copy score. On Qwen-Image 2.1 OFT at the same lr 1e-4 overtrained (v2.47.3, one run each with AdamW 8-bit and Muon): fast early gains, then the face drifted away from the subject, training-photo backgrounds showed up in the test pictures and the copy score passed 0.6 by step 200. At half the rate, 5e-5 (v2.47.4, AdamW 8-bit), it held the face, was second only to Keel on likeness, and was the only run whose full-body test picture kept its framing and the outfit asked for. So on Qwen-Image 2.1 start OFT at about half Krea 2's rate; since v2.48.0 the Wizard suggests 5e-5 for OFT on Qwen-Image 2.1. With OFT chosen on Krea 2 the Wizard stops recommending LoRA Isolation, which added no likeness there and went over the copy limit on one seed; turn it on if other people pick up the subject's face.
 
 Besides memory and speed settings, the Wizard starts a character from rank/alpha 32, AdamW 8-bit and a learning rate of 1e-4, and recommends: a learning rate of 1e-5 with adafactor for a full fine-tune
-(and no rate for automagic3, automagic4, keel or keel_fb, which set their own); LoRA for a character (it reached likeness sooner than
+(and no rate for automagic3, automagic4, keel, keel_fb, keel3 or keel3_fb, which set their own); LoRA for a character (it reached likeness sooner than
 LoKr in RulzTrainer's tests); no rank or alpha for LoKr or a fine-tune; the `logsnr` noise mode for a style; and a step count of about 100 epochs, counting repeats and crop images.
 A fine-tune or block swap is recommended one GPU, since neither runs data parallel.
 
@@ -567,6 +567,20 @@ and the face share alone until they are rebuilt. The vote costs 4 bytes per weig
 probes' combined likeness score that the lookahead and the best checkpoint follow is still weighted toward the face,
 so set the probes' face and body weights equal when you race it. Not measured yet: race `keel` against `keel_fb` with
 gradient accumulation of 2 or more, or the vote has nothing to compare.
+
+**Keel on Automagic 3** (`optimizer: keel3` and `optimizer: keel3_fb`, v3.27.0) puts Keel and Keel (face + body) on
+Automagic 3's learning-rate controller instead of Automagic 4's. Automagic 4 is unstable on some models, and ostris
+advises Automagic 3. Everything Keel adds works the same way: the gauge preconditioner, the cautious mask, the noise
+bands, the consensus gate, the lookahead and the token gain. What changes comes from Automagic 3:
+
+- The rate follows Automagic 3's extremes-only vote: only a window of signs that all agree votes up, and only a
+  perfectly alternating one votes down.
+- There is no cap on the steps of the most sensitive weights.
+- The **Sensitivity quantile**, **Vote** and **Max lr change** settings do not apply, and the WebUI hides them.
+- The step is slower than Automagic 4's.
+
+With every Keel switch off, `keel3` is Automagic 3 exactly. A training state resumes between `automagic3`, `keel3`,
+`automagic4` and `keel`. Not run on a real model yet: race `keel3` against `keel` and `automagic3` before relying on it.
 
 **What real Keel tests have shown so far.** These come from two races on one small body-only set of generated images,
 on Qwen-Image 2.1 at 1 MP with 8 probe seeds, so read them as a good start and not as settled:
