@@ -24,6 +24,7 @@ trains as fast, under 1% error).
 | P-H3-Image | PrunaAI/P-H3-Image-Comfy | int8 21.2 GB, bf16 40.5 GB (both pruned; the w4a8 file loads if you set it yourself, untried) | Qwen3-VL-4B with its text connector, int8 5.1 GB, bf16 9.1 GB |
 | MiniMax-H3-Image | Comfy-Org/MiniMax-H3-Image | int8 21.0 GB, bf16 40.2 GB, w4a8 12.5 GB (all pruned; the 4-bit w4a8 file is a smaller download that takes int8's memory once loaded) | MiniMax H3's Qwen3-VL-32B files, from Comfy-Org/MiniMax-H3 (the same files: an H3 download is used again) |
 | PAN 2 | IFM/PAN2 (the diffusers folder, 81 GB, `model_source: hf`). No single files are published: `scripts/pan2/convert_pan2.py` makes them | nvfp4 16.6 GB, int8 29.4 GB (42.7 GB as the file that keeps the norm layers in fp32; the converter makes both), bf16 58 GB; the folder is quantized as it loads, one shard at a time | Qwen3.5-9B without its last two layers: int8 9.0 GB, nvfp4 4.9 GB, bf16 15 GB in the folder |
+| SDXL | none: `stabilityai/stable-diffusion-xl-base-1.0` (diffusers folder, `model_source: hf`; only one precision of each part is fetched), or your own all-in-one checkpoint in the diffusion model field | bf16, about 5 GB (2.6B UNet, no quantization) | CLIP-L + OpenCLIP bigG, from the same folder or file (about 1.6 GB) |
 
 Already have the files? Point the optional file fields (`transformer_file`, `text_encoder_file`, `vae_file`) at them;
 only the empty ones are downloaded. The original diffusers repos work too (`model_source: hf`).
