@@ -8,7 +8,7 @@ The repo is public, so a vast.ai template only has to point at it. Everything is
 2. Create the template once with `bash scripts/vast/create_template.sh`, or in the web editor with the settings in the
    README's *Running on vast.ai* section (image `vastai/pytorch:cuda-12.8.1-auto`, ports 1111 / 7870 / 8080 / 22, the
    provisioning script URL, 120 GB of disk).
-3. Rent a GPU from the template. The instance installs RulzTrainer and starts the WebUI; open it from the instance's
+3. Rent a GPU from the template. The instance installs RulZ AI Trainer and starts the WebUI; open it from the instance's
    *RulzTrainer* link.
 4. Upload your dataset on the **Dataset** tab (uploads go to the instance), train, and download the LoRA.
 
@@ -58,7 +58,7 @@ check on vast.ai that the instance did stop.
 
 ## Work on an instance from your own computer
 
-`scripts/vast/rulz_remote.py` reaches the RulzTrainer on an instance over ssh: its runs, logs and likeness probes,
+`scripts/vast/rulz_remote.py` reaches the RulZ AI Trainer on an instance over ssh: its runs, logs and likeness probes,
 starting and stopping runs, and fetching their files. It is made for an AI assistant with a shell as much as for you:
 tell Claude Code that an instance is up and ask it to run a test, and it can start the run, watch it and read the probes
 itself.
@@ -101,7 +101,7 @@ account. The tab is not shown on an instance.
 
 | Part of the tab | What it does |
 |---|---|
-| Instance cards | One card per instance: its run, progress, loss, time left, cost so far, the last likeness probe, a small loss and likeness chart, disk and GPU, and the RulzTrainer version it runs. **Find instances** asks vast.ai which instances are running: new RulzTrainer ones join, stopped and destroyed ones are marked. **Stop run** is that instance's Stop. **Open WebUI** and the card's **⋮** menu: see below. **Takes queued runs** keeps the queue off an instance when switched off |
+| Instance cards | One card per instance: its run, progress, loss, time left, cost so far, the last likeness probe, a small loss and likeness chart, disk and GPU, and the RulZ AI Trainer version it runs. **Find instances** asks vast.ai which instances are running: new RulZ AI Trainer ones join, stopped and destroyed ones are marked. **Stop run** is that instance's Stop. **Open WebUI** and the card's **⋮** menu: see below. **Takes queued runs** keeps the queue off an instance when switched off |
 | Fleet queue | A run added here goes to the first instance with nothing running and nothing waiting in its own queue; when an instance finishes its run, it takes the next one. The settings come from the Train tab, a config file or a past run, with changes like `steps=300` on top. You can tie a run to one instance |
 | Dataset folder to send first | A local dataset folder is copied to the instance's `datasets` folder when it is not there yet, and the settings' paths into that folder are pointed at it. Model files left empty in the settings are downloaded on the instance. Since 3.18.0 the copy is unpacked beside the datasets and moved into place only once it is whole, with a note of what was sent; a folder changed here since (captions fixed, pictures added), or another folder of the same name, goes beside the old copy as `datasets/<name>_<8 hex>`, since a run there may still read the old one |
 | Split a race over the instances | Deals a race's configurations over the instances, one part each (or the number of parts you give). A part with one configuration trains as a plain run with that row's settings, a part with several as a race among them. The parts are compared by best likeness in the run's details under Past runs. A relay (`race_follow`) cannot be split |
@@ -118,11 +118,11 @@ looks at a time, the other shows what it sees.
 
 ### An instance's own controls (3.17.0)
 
-- **Open WebUI** opens that instance's own RulzTrainer page in a new tab, already signed in through vast.ai's Instance
+- **Open WebUI** opens that instance's own RulZ AI Trainer page in a new tab, already signed in through vast.ai's Instance
   Portal: the link carries the portal's token, as vast.ai's Open button does. The token is asked of the instance on
   each click and never kept on your computer. If the instance's portal uses https, the browser may warn about vast.ai's
   certificate, as it does from vast.ai's own button.
-- **Update RulzTrainer…** (in the card's **⋮** menu) first asks the instance what an update would change: the version
+- **Update RulZ AI Trainer…** (in the card's **⋮** menu) first asks the instance what an update would change: the version
   it runs, the newest one (the `app/rulz-trainer` branch it was installed from), how many commits newer, files changed
   on the instance (by `rulz_remote.py sync`, say, which the update replaces), and whether the requirements changed.
   Then it puts the newest code in place, installs the requirements when they changed (a few minutes), renews the
@@ -154,7 +154,7 @@ python scripts/vast/rulz_fleet.py webui 1234 --open        # its own WebUI in th
 ends, so an assistant sets watches, starts `wait` in the background and is woken when a number crosses its line or a
 run ends. The README's *Several instances at once: the fleet* section lists every command.
 
-The fleet never rents, stops or destroys an instance; it reboots one, or updates its RulzTrainer, only when you ask.
+The fleet never rents, stops or destroys an instance; it reboots one, or updates its RulZ AI Trainer, only when you ask.
 A run it starts goes through that instance's own queue, so it
 shows on that instance's Monitor. An instance's disk goes with the instance: what the download rules have not fetched
 by then is gone.
@@ -166,7 +166,7 @@ git checkouts only).
 
 ## From your phone or another computer (Tailscale)
 
-Start the WebUI with Tailscale: turn on *Tailscale remote access* on RulzTrainer's page in the launcher (1.13.0 or
+Start the WebUI with Tailscale: turn on *Tailscale remote access* on RulZ AI Trainer's page in the launcher (1.13.0 or
 newer) and press **Launch**, double-click `run_webui_tailscale.bat` on Windows, or run `./run_webui.sh 7870 127.0.0.1
 tailscale` on Linux. The console window shows the address. It runs `tailscale serve`, so the WebUI stays on `127.0.0.1` and Tailscale publishes it over HTTPS at
 `https://<machine>.<tailnet>.ts.net:7870`. Only devices logged in to your tailnet can open it. You need Tailscale

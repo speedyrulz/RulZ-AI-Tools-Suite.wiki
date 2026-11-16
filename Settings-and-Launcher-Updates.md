@@ -34,6 +34,7 @@ At startup (if the update check is on) the launcher checks its own latest GitHub
 
 | Version | What changed |
 | --- | --- |
+| 1.16.0 | The catalog shows the new app name **RulZ AI Trainer** (the app's folder and release tags keep the old one). When the launcher makes the new shortcut it removes the app's old desktop and Start menu shortcut, which was named RulzTrainer. Every app has its own icon in the catalog. The launcher keeps its R icon and has the same look as the apps. |
 | 1.15.3 | The README shown in the launcher describes Rulz Training Captioner 1.6.0 (caption check, find and replace in many captions, undo). |
 | 1.15.2 | The README and pictures shown in the launcher describe RulZ Simple Video Clip Extractor 1.9.0 (a sound waveform under the timeline, and faster distortion-repair exports). |
 | 1.15.1 | The README and pictures shown in the launcher describe RulZ Simple Video Clip Extractor 1.8.0 (scene cuts: find where the shots of a video change, jump between them and list every scene). |

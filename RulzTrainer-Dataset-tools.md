@@ -3,11 +3,11 @@
 ![An open dataset: each picture with its Face ref / Body ref / Baseline ticks and its caption](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/apps/RulzTrainer/docs/screenshots/07-dataset.png)
 
 The **Dataset** tab lists every dataset as a card with a few thumbnails. *Create dataset* makes a folder in `datasets/`
-on the machine running RulzTrainer; *Add a folder* lists one you already have, and *Remove from list* (in the opened
+on the machine running RulZ AI Trainer; *Add a folder* lists one you already have, and *Remove from list* (in the opened
 dataset) takes it off the list again without touching its files. Open a dataset to:
 
 - **Upload** images, video clips and `.txt` / `.json` captions from the computer or phone your browser runs on to
-  the machine running RulzTrainer (a plain copy when it is the same machine, and the way in on a rented GPU): drop
+  the machine running RulZ AI Trainer (a plain copy when it is the same machine, and the way in on a rented GPU): drop
   them on the upload box or click it to pick them. Files go one at a time in 8 MB pieces (since 3.16.0). When the
   connection drops, the piece is sent again after a pause and the files already sent stay, so a phone that loses
   signal for a moment does not lose the batch. The box shows each file, the megabytes sent and the dataset they
@@ -46,7 +46,7 @@ at a lower loss weight and reach full weight after a few epochs, while the ident
 
 A character LoRA tends to put its subject's face on everyone else. Fizgig measured on Krea 2 with two people in one
 LoRA: **48 of 50 strangers looked like the subject with a normal LoRA, 0 of 50 with Isolation**, with the subject's own
-likeness unchanged. Turn on **LoRA Isolation** (Train tab) and RulzTrainer adds:
+likeness unchanged. Turn on **LoRA Isolation** (Train tab) and RulZ AI Trainer adds:
 
 - **DOP**: every second step each picture also trains with its trigger removed, held to what the model predicts without
   the LoRA, so without the trigger the LoRA changes nothing.
@@ -58,5 +58,5 @@ likeness unchanged. Turn on **LoRA Isolation** (Train tab) and RulzTrainer adds:
   person in the LoRA helps even if you only care about one.
 
 It takes about 1.5 to 2 times as long to train. Each dataset row has a **Kind**: a person gets everything, an animal or
-thing the fused trigger, a style keeps its trigger as written. Measured by Fizgig; not yet measured on RulzTrainer's own
+thing the fused trigger, a style keeps its trigger as written. Measured by Fizgig; not yet measured on RulZ AI Trainer's own
 runs.

@@ -23,12 +23,12 @@ launcher.
 
 Or by hand: `pip install -r requirements.txt`, then `python webui.py --port 7870` and open http://127.0.0.1:7870.
 
-**No telemetry** (v2.45.0): RulzTrainer switches off onnxruntime's and Hugging Face's usage reporting
+**No telemetry** (v2.45.0): RulZ AI Trainer switches off onnxruntime's and Hugging Face's usage reporting
 (`ORT_DISABLE_TELEMETRY=1`, `HF_HUB_DISABLE_TELEMETRY=1`) before either library loads. onnxruntime's Linux builds from
 1.29, used for face scoring, otherwise send a device ID and machine details to Microsoft. A value you set yourself wins.
 
 **Downloads** (v2.46.0): Hugging Face's downloader opens up to 64 connections per model file, which can saturate a home
-connection. RulzTrainer caps it at 8 (`HF_XET_FIXED_DOWNLOAD_CONCURRENCY=8`), which still fills a fast link. Set the
+connection. RulZ AI Trainer caps it at 8 (`HF_XET_FIXED_DOWNLOAD_CONCURRENCY=8`), which still fills a fast link. Set the
 variable yourself for another number.
 
 ## Your first LoRA
@@ -92,7 +92,7 @@ python -m rulztrainer.train --config configs/example.yaml --set steps=1000 --set
 |---|---|---|
 | **Krea 2** | 12B | Train on **Raw**, use the LoRA on **Turbo** (or Raw). |
 | **MOSS-Image** | 5B | Base or SFT checkpoints. The lightest of them. |
-| **FIBO 2.0** (Bria) | 8B | Train on **dev**, use the LoRA on **Edit Turbo** in diffusers (ComfyUI does not load RulzTrainer's FIBO LoRAs). |
+| **FIBO 2.0** (Bria) | 8B | Train on **dev**, use the LoRA on **Edit Turbo** in diffusers (ComfyUI does not load RulZ AI Trainer's FIBO LoRAs). |
 | **Qwen-Image 2.1** | 7B | Text-to-image LoRAs on one 16 GB card, with Fizgig's training adapter (on by default). Use the LoRA on the base model or Turbo. |
 | **FLUX 3 Klein** (Black Forest Labs) | 5.5B | Train on **Base**, use the LoRA on Base or the 16-step distilled Klein. One 16 GB card trains it in bf16. Accept the FLUX Kommunity License on Hugging Face once first. |
 | **FLUX.2 Klein 9B** (Black Forest Labs) | 9B | Train on **Base**, use the LoRA on Base or the 4-step distilled Klein. Text-to-image only. Non-commercial license: accept it on Hugging Face once first. Not yet tried in a real training run. |

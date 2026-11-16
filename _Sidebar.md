@@ -8,7 +8,7 @@
 **The apps**
 
 <details>
-<summary>RulzTrainer</summary>
+<summary>RulZ AI Trainer</summary>
 
 - [[Overview|RulzTrainer]]
 - [Getting started](RulzTrainer-Getting-started)

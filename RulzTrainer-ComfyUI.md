@@ -5,10 +5,10 @@
 Copy the trained `.safetensors` into `ComfyUI/models/loras/` and add a standard **Load LoRA** node after *Load Diffusion
 Model*. MOSS-Image, Krea 2, Qwen-Image 2.1, FLUX 3 Klein, FLUX.2 Klein 9B, Ideogram 4, MiniMax H3, P-H3-Image and MiniMax-H3-Image are supported by current ComfyUI
 builds, so no plugin is needed. FIBO 2.0 and PAN 2 are the exceptions (below). LoKr files
-(`lokr_w1` / `lokr_w2`) load too; diffusers has no LoKr loader, so a FIBO 2.0 LoKr loads only back into RulzTrainer.
+(`lokr_w1` / `lokr_w2`) load too; diffusers has no LoKr loader, so a FIBO 2.0 LoKr loads only back into RulZ AI Trainer.
 
 - **Krea 2**: train on Raw, use on Turbo (8 steps, no guidance) or on Raw. Since 3.18.0 the file carries alpha / rank in its weights (as for Qwen-Image 2.1), so any alpha loads at the trained strength; a file from an earlier version whose alpha differs from its rank loads in ComfyUI at rank / alpha times that strength (set the LoRA strength to alpha / rank to make up for it).
-- **FIBO 2.0**: train on dev, use on Edit Turbo (about 4 steps) in diffusers, not ComfyUI. ComfyUI runs FIBO 2.0 itself, in its own fused layout, but RulzTrainer saves FIBO LoRAs in the diffusers layout with Bria's module names, and ComfyUI's LoRA loader has no map from those names to its layers, so the file is not expected to load there (not tried). The README's [FIBO 2.0 section](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/blob/main/apps/RulzTrainer/README.md#fibo-20-bria-training-on-dev-using-the-lora-on-edit-turbo) shows how to load it in diffusers.
+- **FIBO 2.0**: train on dev, use on Edit Turbo (about 4 steps) in diffusers, not ComfyUI. ComfyUI runs FIBO 2.0 itself, in its own fused layout, but RulZ AI Trainer saves FIBO LoRAs in the diffusers layout with Bria's module names, and ComfyUI's LoRA loader has no map from those names to its layers, so the file is not expected to load there (not tried). The README's [FIBO 2.0 section](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/blob/main/apps/RulzTrainer/README.md#fibo-20-bria-training-on-dev-using-the-lora-on-edit-turbo) shows how to load it in diffusers.
 - **Qwen-Image 2.1**: use on the base model (25 steps, CFG 1) or Turbo / the Turbo LoRA (8 steps, CFG 1). The file uses diffusers names; ComfyUI maps the feed-forward's gate and up halves onto its fused layer. The training adapter is not in your file and is not needed to use the LoRA. Alpha / rank is in the weights since 3.18.0, as for Krea 2 above.
 - **FLUX 3 Klein**: use on Base (50 steps, CFG 3.5) or on the distilled Klein (16 steps, CFG 1). The file uses BFL's own names with alpha folded in, which ComfyUI and diffusers both read.
 - **FLUX.2 Klein 9B**: use on Base (20 steps, CFG 3.5) or on the distilled Klein (4 steps, CFG 1). The file uses BFL's own names with alpha folded in, as ai-toolkit writes them. Loading one in ComfyUI has not been tried yet.
@@ -33,7 +33,7 @@ ln -s /path/to/RulzTrainer/comfyui/rulztrainer_likeness ~/ComfyUI/custom_nodes/r
 ```
 
 On Windows: `mklink /J <ComfyUI>\custom_nodes\rulztrainer_likeness <RulzTrainer>\comfyui\rulztrainer_likeness`. The nodes find
-the RulzTrainer checkout through the link; a copied folder instead needs the checkout's path in `repo_path.txt` next to
+the RulZ AI Trainer checkout through the link; a copied folder instead needs the checkout's path in `repo_path.txt` next to
 `__init__.py`, or in the `RULZTRAINER_DIR` environment variable. ComfyUI's
 Python needs `insightface`, `onnxruntime`, `mediapipe`, `transformers` and `openpyxl`; `mediapipe` 1.1 or newer is
 recommended. Then load `workflows/RulzTrainer Likeness Scoring.json` from that folder.

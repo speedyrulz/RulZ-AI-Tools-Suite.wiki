@@ -76,7 +76,7 @@ installs its AI parts (about 3 GB) only the first time you pick its AI mode.
 closes afterwards (it stays open while something is installing).
 
 Some apps have **launch options**: switches under the app's name on its page that change how **Launch** starts it.
-RulzTrainer has *Tailscale remote access*, which also serves its WebUI to your own Tailscale devices (see
+RulZ AI Trainer has *Tailscale remote access*, which also serves its WebUI to your own Tailscale devices (see
 [Cloud and remote](RulzTrainer-Cloud-and-remote#from-your-phone-or-another-computer-tailscale)). A switch is
 remembered and applies the next time you press **Launch**; desktop and Start Menu shortcuts start the app without it.
 

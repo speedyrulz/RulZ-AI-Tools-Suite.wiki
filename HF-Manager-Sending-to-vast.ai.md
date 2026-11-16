@@ -49,7 +49,7 @@ destination.
 **Where on the instance**: type a path, click **Browse...** to pick a folder on the instance (it shows file sizes
 and when each item last changed; **New folder** names one that is created when the files arrive), or click a
 suggestion. The app suggests the instance's ComfyUI model
-folders (`checkpoints`, `diffusion_models`, `loras`, `text_encoders`, `vae`...), RulZ Trainer's `models` folder,
+folders (`checkpoints`, `diffusion_models`, `loras`, `text_encoders`, `vae`...), RulZ AI Trainer's `models` folder,
 `/workspace`, your home folder and the last places you sent to.
 
 **How**:
@@ -59,7 +59,7 @@ folders (`checkpoints`, `diffusion_models`, `loras`, `text_encoders`, `vae`...),
 | Keep the repo's folders | `/workspace/models/vae/diffusion_pytorch_model.safetensors` |
 | Files only, no folders | `/workspace/models/diffusion_pytorch_model.safetensors`. Best for ComfyUI model folders; chosen for you when you click one. When two files would get the same name the dialog says so and **Send** stays off until you pick another layout. |
 | In a new folder named after the repo | `/workspace/models/<repo name>/vae/diffusion_pytorch_model.safetensors` |
-| Into the Hugging Face cache | The `hub` cache under the instance's `HF_HOME` (the app fills it in, e.g. `/workspace/.hf_home`), where `from_pretrained()` and RulZ Trainer find the model without downloading it again. Not for buckets. |
+| Into the Hugging Face cache | The `hub` cache under the instance's `HF_HOME` (the app fills it in, e.g. `/workspace/.hf_home`), where `from_pretrained()` and RulZ AI Trainer find the model without downloading it again. Not for buckets. |
 
 When you tick a folder, its name is kept (sending `transformer/` keeps `transformer/...`); a single file arrives
 on its own.

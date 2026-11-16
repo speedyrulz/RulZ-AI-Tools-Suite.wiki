@@ -1,6 +1,6 @@
 # Character LoRAs
 
-Training a person (or a character) is where RulzTrainer does the most. It can **measure** how much the samples look
+Training a person (or a character) is where RulZ AI Trainer does the most. It can **measure** how much the samples look
 like your references, and use that number to keep the best checkpoint, steer the learning rate and compare setups.
 
 ## 0. How much of the person? (Wizard)
@@ -321,7 +321,7 @@ race or a best checkpoint that won by a few points, measure that luck once per m
   equal: the photos' consensus vote counts each gradient by its size, so a full-body photo outweighs a face close-up
   on the body's weights, and the token gain adds a body share next to the face's (it needs person masks). With the
   gain off, the default, it differs from Keel by the vote alone. It tied `keel` on one seed of one set.
-- **OFT** is the one confirmed likeness gain in RulzTrainer's tests so far: 14 to 15 points over its own base rows on
+- **OFT** is the one confirmed likeness gain in RulZ AI Trainer's tests so far: 14 to 15 points over its own base rows on
   two seeds of one small Krea 2 set, on face and body. Check its copy score. **DoRA** showed a small gap on one seed. See
   [Training options](RulzTrainer-Training-options) and the [results](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/blob/main/apps/RulzTrainer/docs/experimental-test-results.md).
 - **Trigger attention on the subject** (`attn_localize`) reads where the trigger word's attention lands inside the
@@ -341,8 +341,8 @@ race or a best checkpoint that won by a few points, measure that luck once per m
   real gain, or FaceNet, which keeps the probe independent. At weight
   0.2 it scored below a plain run, on one seed of one small Krea 2 set.
 - **LoKr** instead of a LoRA is Fizgig's best measured likeness setting (factor 8). The Wizard recommends OFT for a person on
-  Krea 2 and a LoRA otherwise: in RulzTrainer's tests so far a LoRA reached likeness much sooner, though LoKr showed some positives.
-  LoKr 8 tied a plain LoRA on one seed of one small Krea 2 set. A FIBO 2.0 LoKr loads only back into RulzTrainer.
+  Krea 2 and a LoRA otherwise: in RulZ AI Trainer's tests so far a LoRA reached likeness much sooner, though LoKr showed some positives.
+  LoKr 8 tied a plain LoRA on one seed of one small Krea 2 set. A FIBO 2.0 LoKr loads only back into RulZ AI Trainer.
 - **Look warm-up** eases the dataset's look outliers in at a lower loss weight: see [Dataset tools](RulzTrainer-Dataset-tools).
 - **LoRA Isolation** stops the look leaking onto other people: see [Dataset tools](RulzTrainer-Dataset-tools). Its effect
   on the subject's own likeness was unsettled on one small Krea 2 set (54.5 then 32.0 combined, about 31 plain), and it

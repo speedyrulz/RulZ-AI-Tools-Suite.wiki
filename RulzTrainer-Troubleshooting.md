@@ -24,7 +24,7 @@ Open the NVIDIA Control Panel, *Manage 3D settings*, **Global Settings**, set *C
 **Prefer No Sysmem Fallback**, press Apply and restart the WebUI. Use Global Settings, not Program Settings: the
 `python.exe` inside `venv` only starts another Python, so a setting on it never reaches the training. With the
 fallback off, a run too large for the card stops with an out-of-memory error instead; see the section above.
-(From Fizgig's release notes of 11 November 2026; not measured with RulzTrainer.)
+(From Fizgig's release notes of 11 November 2026; not measured with RulZ AI Trainer.)
 
 ## A run stopped with an error
 
@@ -64,7 +64,7 @@ more, and caption dropout must be between 0 and 1. Fix it in the config file, or
   now stops the run with an error.
 - Check that the sample VAE matches the model (MOSS-Image uses the Flux2 "small" VAE).
 - With ai-toolkit's Automagic 4 the learning rate climbs 1.6% a step on a noisy loss (doubling every 44 to 100 steps)
-  and the LoRA turns to noise after a few hundred steps (ai-toolkit issues #1084 and #1091). RulzTrainer's
+  and the LoRA turns to noise after a few hundred steps (ai-toolkit issues #1084 and #1091). RulZ AI Trainer's
   `automagic4` (v2.15.0) has a fixed controller; if you train MiniMax H3 or FLUX Klein in ai-toolkit, copy
   `rulztrainer/optimizers/automagic4.py` over its `toolkit/optimizers/automagic4.py` (see the README). Capping
   ai-toolkit's `max_lr` at the start rate stops the noise but under-trains (issue #1084).
@@ -85,7 +85,7 @@ not use SAM 3.
 
 ## Crash in the body scan on some images
 
-MediaPipe 1.0.0 and 1.0.1 abort the whole program when reading a person mask of some image widths. RulzTrainer works
+MediaPipe 1.0.0 and 1.0.1 abort the whole program when reading a person mask of some image widths. RulZ AI Trainer works
 around it on those versions; upgrading MediaPipe to 1.1 or newer removes the need.
 
 ## A run looks stuck before its first step
@@ -115,7 +115,7 @@ instead; you can also type the server's path, or upload on the Dataset tab.
 
 ## My LoRA does nothing in ComfyUI
 
-- **FIBO 2.0**: RulzTrainer's FIBO LoRAs are in the diffusers layout, which ComfyUI's loader does not map; use them
+- **FIBO 2.0**: RulZ AI Trainer's FIBO LoRAs are in the diffusers layout, which ComfyUI's loader does not map; use them
   in diffusers. See [ComfyUI](RulzTrainer-ComfyUI).
 - **PAN 2**: stock ComfyUI does not know the model; use a build with PAN 2 support.
 - **Krea 2 or Qwen-Image 2.1 from before 3.18.0**, with an alpha other than its rank: ComfyUI applies the file at

@@ -60,6 +60,7 @@ uploaded.
 
 | Version | Highlights |
 | --- | --- |
+| **0.7.0** | **Light theme and new look.** A Light mode / Dark mode button switches the look (**Ctrl+Shift+L**) and your choice is remembered. Both looks use the launcher's colours, fonts, buttons and keyboard focus outline. The app has its own icon, a wand. |
 | **0.6.0** | New: **Keep lit spots** in Shadow areas. A lit spot with shadow all around it, like sun through leaves, looks just like a bright object in the shadow and was brightened far too much. Tick it and lit spots in the painted shadow are left lit, in any light. While it's on, a thing in the shadow about as bright as sunlit ground isn't brightened either, so it's off at first and set per picture ([Shadow Areas](Image-Preparer-Shadow-Areas)). |
 | **0.5.2** | Fixed: a lit strip between two painted shadows, or one cutting into a shadow, was brightened like a bright object when it was narrower than about an eighth of the picture, and its edges came out much too bright. It's now left lit. A lit spot with shadow all around it is still brightened, and so is part of a strip with something bright in it: erase those ([Shadow Areas](Image-Preparer-Shadow-Areas)). |
 | **0.5.1** | Fixed: painting past the soft edge of a shadow (which the guide says is fine) left a bright ring around it, because the soft edge got the whole shadow's lift. Now the soft edge is brightened only as much as it was darkened, and bright things inside the shadow still get the full lift. [Shadow Areas](Image-Preparer-Shadow-Areas) has a new picture. |

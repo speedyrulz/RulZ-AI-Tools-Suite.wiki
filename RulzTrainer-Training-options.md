@@ -52,7 +52,7 @@ rows are free text and are not greyed out).
   step they move back a little, the bounded drift of *Preserve and Personalize*, ICLR 2026) instead of decaying toward
   zero. Each window change logs the GPU memory in use ("window 3 of 4 (...) from step 174, 6.8 GiB in use on the
   GPU"); it should be about the same at every change. Before v3.22.1 it could grow by a window's worth at each change
-  and run out of memory a few windows in (see Recent versions on the [RulzTrainer](RulzTrainer) page).
+  and run out of memory a few windows in (see Recent versions on the [RulZ AI Trainer](RulzTrainer) page).
 
 ## Likeness-filtered self-training
 
@@ -115,7 +115,7 @@ can't outweigh the face; reward prompts like the body references, or body weight
   is `11:4:30:8:2`. The *Slide* and *Slide FT* buttons fill them in. Fizgig has since changed its own default for
   runs on the Muon optimizer to `11:7:40:8:3` (11% until epoch 7, 40% from epoch 8, every 3rd epoch at 11%): it
   reports that this stopped hair getting darker late in a run. The *Slide Muon* button (3.7.1) fills that in. Fizgig
-  tuned it together with a face boost that RulzTrainer does not have, and it has not been measured here, so race
+  tuned it together with a face boost that RulZ AI Trainer does not have, and it has not been measured here, so race
   it before relying on it. Since 2.24.0, an older 5-number value follows
   these rules too. Keel and Automagic set their own learning rate for each weight, so with them the half learning rate
   has no effect; since 2.44.1 the log says so at start.
@@ -169,11 +169,11 @@ several blends without training again. The section is on the Train tab, after *S
 
 ## The Wizard's recommendations
 
-For a person on Krea 2 the Wizard recommends **OFT**, the one confirmed gain in RulzTrainer's tests (one small set, two seeds). It is a recommendation, not a starting value: the Wizard starts on a LoRA, because OFT files load in ComfyUI but not diffusers. OFT has not been tested together with the identity recipe the Wizard turns on, so check the pictures and the copy score. On Qwen-Image 2.1 OFT at the same lr 1e-4 overtrained (v2.47.3, one run each with AdamW 8-bit and Muon): fast early gains, then the face drifted away from the subject, training-photo backgrounds showed up in the test pictures and the copy score passed 0.6 by step 200. At half the rate, 5e-5 (v2.47.4, AdamW 8-bit), it held the face, was second only to Keel on likeness, and was the only run whose full-body test picture kept its framing and the outfit asked for. So on Qwen-Image 2.1 start OFT at about half Krea 2's rate; since v2.48.0 the Wizard suggests 5e-5 for OFT on Qwen-Image 2.1. With OFT chosen on Krea 2 the Wizard stops recommending LoRA Isolation, which added no likeness there and went over the copy limit on one seed; turn it on if other people pick up the subject's face.
+For a person on Krea 2 the Wizard recommends **OFT**, the one confirmed gain in RulZ AI Trainer's tests (one small set, two seeds). It is a recommendation, not a starting value: the Wizard starts on a LoRA, because OFT files load in ComfyUI but not diffusers. OFT has not been tested together with the identity recipe the Wizard turns on, so check the pictures and the copy score. On Qwen-Image 2.1 OFT at the same lr 1e-4 overtrained (v2.47.3, one run each with AdamW 8-bit and Muon): fast early gains, then the face drifted away from the subject, training-photo backgrounds showed up in the test pictures and the copy score passed 0.6 by step 200. At half the rate, 5e-5 (v2.47.4, AdamW 8-bit), it held the face, was second only to Keel on likeness, and was the only run whose full-body test picture kept its framing and the outfit asked for. So on Qwen-Image 2.1 start OFT at about half Krea 2's rate; since v2.48.0 the Wizard suggests 5e-5 for OFT on Qwen-Image 2.1. With OFT chosen on Krea 2 the Wizard stops recommending LoRA Isolation, which added no likeness there and went over the copy limit on one seed; turn it on if other people pick up the subject's face.
 
 Besides memory and speed settings, the Wizard starts a character from rank/alpha 32, AdamW 8-bit and a learning rate of 1e-4, and recommends: a learning rate of 1e-5 with adafactor for a full fine-tune
 (and no rate for automagic3, automagic4, keel, keel_fb, keel3 or keel3_fb, which set their own); LoRA for a character (it reached likeness sooner than
-LoKr in RulzTrainer's tests); no rank or alpha for LoKr or a fine-tune; the `logsnr` noise mode for a style; and a step count of about 100 epochs, counting repeats and crop images.
+LoKr in RulZ AI Trainer's tests); no rank or alpha for LoKr or a fine-tune; the `logsnr` noise mode for a style; and a step count of about 100 epochs, counting repeats and crop images.
 A fine-tune or block swap is recommended one GPU, since neither runs data parallel.
 
 ## Samples
@@ -506,7 +506,7 @@ AdamW, AdamW 8-bit, Adafactor, Muon, NorMuon, Automagic 3, Automagic 4, Keel, Ke
 update directions (the rate you enter is the start; **Automagic lr groups** `by_type` gives the text-side, attention,
 feed-forward and other layers their own rate). Automagic 4 also takes a smaller step for the most sensitive weights
 (**Sensitivity quantile**) and holds its rate on a noisy loss instead of drifting up: ai-toolkit's v4 raised the rate
-1.6% a step on gradient noise (doubling every 44 to 100 steps) until the LoRA turned to noise, which RulzTrainer's port
+1.6% a step on gradient noise (doubling every 44 to 100 steps) until the LoRA turned to noise, which RulZ AI Trainer's port
 fixes (**Vote** graded, **Max lr change** 5% a step). Since 3.24.0 **Automagic min lr**, the floor for both Automagics
 and Keel, is 2e-5 (it was 1e-8, low enough for the rate to sink until learning stopped, as ai-toolkit users reported on
 several models); a floor at or above the start rate drops to a fifth of it, and the log warns once when the rate has
@@ -530,7 +530,7 @@ Qwen-Image 2.1, rank-32 LoRA): level with AdamW 8-bit on every likeness score at
 Wizard still recommends AdamW 8-bit. In the same test **Keel** led both by 12-15 points, with the best FaceNet face
 score (one run; its copy score was the highest of the three, 0.61). Fizgig chose Muon for its fine detail by eye,
 so try it on your own photos if that is what you are after. Muon's authors and
-OneTrainer keep the layers outside the blocks (embedders, timestep modulation, text projection) on AdamW; RulzTrainer
+OneTrainer keep the layers outside the blocks (embedders, timestep modulation, text projection) on AdamW; RulZ AI Trainer
 only trains them when `lora_targets` names `embed`, `modulation` or `text_in`, and then warns in the log (v2.46.0).
 
 **NorMuon** (`optimizer: normuon`, v2.46.0, experimental, **never run in a real training here**): Muon's update still
