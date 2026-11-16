@@ -277,6 +277,10 @@ training. The log and the Monitor then say how many pictures are still on-prompt
   trigger word and the **Subject** you type (for example "a young woman with long dark brown hair"). There are eight:
   the two short ones the trainer always used, two headshots, three full-body prompts and one waist-up prompt. Your own
   prompts still work; the check guesses what they ask for from words such as "full-body" or "headshot", or you choose.
+- **Presets of your own** (since 3.25.0). The bookmark button beside each preset list saves the probe prompt above it
+  under a name you give, with what it should show. Your trigger word and subject are kept as placeholders, so a later
+  run fills in its own. Your presets are listed after the built-in ones, marked *(yours)*; the delete button beside the
+  list removes the picked one. They are kept on the machine running the WebUI, so every browser sees them.
 - **Extra prompts to check.** More presets can be rendered and checked at every probe without changing the likeness
   score. Each one adds render time to every probe.
 - **Compared with the untrained model.** A picture counts as drifted only if the base model drew the framing right
