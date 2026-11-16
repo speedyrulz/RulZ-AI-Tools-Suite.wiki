@@ -4,6 +4,24 @@ A guide to the options beyond the basics. Every one is on the Train tab (pick it
 the YAML config; the
 [README](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/blob/main/apps/RulzTrainer/README.md#readme) has the full detail.
 
+## Settings a model cannot use (3.26.0)
+
+Picking a model greys out the options it cannot use, on the Train tab and in the Wizard, with an orange line under each:
+*Not available for SDXL: ...*. Picking another model turns them back on.
+
+- **Refused** settings would make the run fail or train something else: they are put back to their default (once, with
+  a message naming them), and a list loses the values the model refuses. For SDXL these are training maps, activation
+  offload, block swap, model split, kept blocks above 0, the face and body losses, the keel_fb and hull optimizers, a
+  Keel face gain with a Keel optimizer, nvfp4, compile, loss types other than mse, sigma_sqrt weighting, fine-tuning,
+  network types other than lora, DoRA, the text embedder and the extra LoRA files. Clip frames above 1 are refused on
+  every model that is not a video model (only MiniMax H3 and PAN 2 are).
+- **Ignored** settings do nothing on that model: they are greyed out but keep their value. These are the sampling
+  **Shift** and skip-layer guidance (only MOSS-Image reads them), SDXL's prediction and zero-terminal-SNR options on
+  other models, the clip mode on still-image models, and text-encoder quantization on SDXL.
+
+A config file that sets a refused value still stops at the start with the same reason, and so does a race row (race
+rows are free text and are not greyed out).
+
 ## Adapter
 
 - **LoRA** (rank and alpha; rank 16 by default on the Train tab, 32 when the Wizard sets up a character).
