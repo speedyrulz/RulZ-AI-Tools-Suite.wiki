@@ -26,6 +26,18 @@ Open the NVIDIA Control Panel, *Manage 3D settings*, **Global Settings**, set *C
 fallback off, a run too large for the card stops with an out-of-memory error instead; see the section above.
 (From Fizgig's release notes of 11 November 2026; not measured with RulZ AI Trainer.)
 
+## SDXL trains slowly and the GPU load is low
+
+SDXL is a small model: at 512 to 1024 px each step is thousands of small GPU calls, and on many PCs (Windows in
+particular) the CPU takes longer to start each call than the GPU takes to run it. Task Manager then shows a low GPU
+load. What helps, measured on an RTX 5060 Ti at 512 px (since 3.31.0):
+
+- `transformer_quant: none` (bf16, about 5 GB). int8 and int8_convrot run extra calls per layer: 2.4 s per step
+  against 1.44 s in bf16.
+- `compile_model: auto` or `true`: 1.44 s to 0.83 s per step. The first steps are slow while it compiles.
+- `gradient_checkpointing: false` when the card has room (about 7 GB at 512 px): 0.83 s to 0.48 s.
+- One GPU. Data parallel feeds both GPUs from one process, so a CPU-bound SDXL run gets slower with two.
+
 ## A run stopped with an error
 
 The run saves its LoRA and a training state from its last finished step first, and the log names the folder to resume
