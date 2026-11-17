@@ -6,7 +6,7 @@ PC for a second opinion. It does not train anything and needs no graphics card.
 
 ![Recommend: a settings table with value, reason, confidence and sources](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/catalog/trainer-optimizer/screenshots/01-recommend.png)
 
-> **Version 0.1.0 has never been checked against a finished training run.** The recommendations come from a knowledge
+> **Version 0.2.0 has never been checked against a finished training run.** The recommendations come from a knowledge
 > base of community reports, model cards, the trainer's documentation and our own measured runs, not from experiments
 > this app ran. The export, queue and vast.ai steps are tested against the trainer's code, but have not been used on a
 > real run. Treat the result as a starting point, and tell us what you find.
@@ -82,4 +82,5 @@ It runs on your own computer and listens only to your own computer by default.
 
 | Version | Highlights |
 | --- | --- |
+| **0.2.0** | Starting settings for **FLUX.2 Klein 4B** (new in RulZ AI Trainer 3.33.0). Nothing is measured on 4B yet, so every setting is marked as a guess; samples use 50 steps at CFG 4.0 like the trainer. The FLUX.2 Klein 9B file no longer rules 4B out and points to the new file. |
 | **0.1.0** | First version. Recommend with reasons, confidence and sources for twelve models; export, validate, local and vast.ai queue; run analysis with proposed fixes and a corrected next config; Ask AI with Claude Code, Codex, Grok Build or Antigravity; a read-only Knowledge tab. Never checked against a finished training run. |
