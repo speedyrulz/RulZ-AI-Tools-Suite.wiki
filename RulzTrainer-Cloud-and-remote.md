@@ -164,6 +164,32 @@ two or more instances at once. Reading an instance, the run history and the down
 Not yet run on a real instance as of 3.17.0: Update, Reboot and Open WebUI (tested against fake instances and local
 git checkouts only).
 
+## Samples and probes on your PC (3.37.0)
+
+A run on a vast.ai instance can hand its sample pictures and likeness probes to a GPU in your own computer, so
+training on the instance does not pause for rendering. Open the Fleet tab of the WebUI **on your computer**, pick a
+GPU on the instance's card and turn on **Render on this PC**. A helper then connects to the instance over ssh, renders
+each round with the trainer's own renderer and sends the pictures back. Keep the local WebUI open for the run: the
+helper stops when it closes. The card's status line shows Connecting, Preparing, Ready, Rendering, Not ready, Stopped
+or Error, with the GPU, the rounds done and the last render time.
+
+- The instance never waits on your computer. It renders a round itself when the helper is late (90 seconds, or three
+  times its own render time for that many pictures, whichever is longer), when the helper's heartbeat is older than 30
+  seconds, after two misses in a row (then for the rest of the run), or when the two installs differ (**Not ready**).
+  Both must run the same RulZ AI Trainer version.
+- Probes are scored when their pictures come back, at most one probe interval late, and a best checkpoint saves the
+  weights that were scored. Step 0, the final samples and the final probe always render on the instance. The first
+  probe handed out renders on both machines, and probes stay on the instance if the two scores differ by more than
+  `likeness_noise_band`.
+- **Sampling model (samples only)** renders samples with another model, for example a distilled one. For probes on a
+  distilled model, set `sample_model_path` in the run itself.
+- The helper needs the run's model files on your computer: files the instance downloaded from Hugging Face are
+  downloaded the same way, other files are matched by name and size under the models folder. The text encoder is not
+  needed.
+- `remote_render: off` in a run turns it off. It is not used in a configuration race, a fine-tune or with `multi_gpu`.
+
+Not yet run on a real instance or GPU as of 3.37.0 (tested with fake renderers and connections only).
+
 ## From your phone or another computer (Tailscale)
 
 Start the WebUI with Tailscale: turn on *Tailscale remote access* on RulZ AI Trainer's page in the launcher (1.13.0 or

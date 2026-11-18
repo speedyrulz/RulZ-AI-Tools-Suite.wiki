@@ -82,6 +82,7 @@ It runs on your own computer and listens only to your own computer by default.
 
 | Version | Highlights |
 | --- | --- |
+| **0.3.3** | Knows RulZ AI Trainer 3.37.0's new `remote_render` setting. |
 | **0.3.2** | Knows RulZ AI Trainer 3.36.0's new settings (the `rex` and `cosine_restarts` schedules, *Final lr share*, *Warm-up share*, *Restart cycles*, the Adam betas and epsilon, and each dataset's *Loss weight* and *Per epoch* cap). |
 | **0.3.1** | Knows RulZ AI Trainer 3.35.0's new settings (*Repeats from folder names*, *One caption per line*). |
 | **0.3.0** | Starting settings for **Z-Image** Base and Turbo (new in RulZ AI Trainer 3.34.0): Turbo with the training adapter, Base without; every setting is marked as a guess. |
