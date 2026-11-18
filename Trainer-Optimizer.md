@@ -82,6 +82,7 @@ It runs on your own computer and listens only to your own computer by default.
 
 | Version | Highlights |
 | --- | --- |
+| **0.3.1** | Knows RulZ AI Trainer 3.35.0's new settings (*Repeats from folder names*, *One caption per line*). |
 | **0.3.0** | Starting settings for **Z-Image** Base and Turbo (new in RulZ AI Trainer 3.34.0): Turbo with the training adapter, Base without; every setting is marked as a guess. |
 | **0.2.0** | Starting settings for **FLUX.2 Klein 4B** (new in RulZ AI Trainer 3.33.0). Nothing is measured on 4B yet, so every setting is marked as a guess; samples use 50 steps at CFG 4.0 like the trainer. The FLUX.2 Klein 9B file no longer rules 4B out and points to the new file. |
 | **0.1.0** | First version. Recommend with reasons, confidence and sources for twelve models; export, validate, local and vast.ai queue; run analysis with proposed fixes and a corrected next config; Ask AI with Claude Code, Codex, Grok Build or Antigravity; a read-only Knowledge tab. Never checked against a finished training run. |

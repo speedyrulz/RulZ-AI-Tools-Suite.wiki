@@ -41,7 +41,8 @@ load. What helps, measured on an RTX 5060 Ti at 512 px (since 3.31.0):
 ## A run stopped with an error
 
 The run saves its LoRA and a training state from its last finished step first, and the log names the folder to resume
-from: put it in *Resume from training state folder*. A race saves the configurations that were training, without a
+from: put it in *Resume from training state folder*. Since 3.35.0 Start refuses a folder that is not a complete
+state, and names the newest state when you picked the job folder that holds them. A race saves the configurations that were training, without a
 state, so it cannot be resumed. A hard kill or a power cut skips this save, so resume from the last regular state.
 
 A failed sample, probe or self-training round does not stop the run: the log shows why, and training goes on without it.

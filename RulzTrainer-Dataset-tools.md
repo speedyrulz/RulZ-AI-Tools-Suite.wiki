@@ -21,6 +21,13 @@ dataset) takes it off the list again without touching its files. Open a dataset 
 Several datasets can train in one run, each with its own resolutions and repeats (how often each image comes up per
 epoch), and each can have its own trigger word (needed for LoRA Isolation).
 
+**Repeats from folder names** (`folder_repeats`, 3.35.0, off by default): a picture in a sub-folder named like
+`10_portraits` trains 10 times per epoch, times the dataset's own repeats; the nearest such folder counts, the
+dataset folder's own name never does. **One caption per line** (`caption_lines`, 3.35.0, off by default): each line
+of a caption file is its own caption and one is drawn each time the picture trains (video clips and JSON captions
+keep one). Caption files can be UTF-8, UTF-16 (PowerShell's `>`, Notepad's "Unicode") or Windows-1252, and
+pictures with a colour profile other than sRGB are converted to sRGB (3.35.0).
+
 Hidden files and folders inside a dataset never train (v2.46.0): any name starting with ".", such as a NAS's
 `.thumbnails` or `.@__thumb` folders, macOS's `._` copies or a tool's cache.
 
@@ -56,6 +63,9 @@ likeness unchanged. Turn on **LoRA Isolation** (Train tab) and RulZ AI Trainer a
   that the stranger stays a stranger.
 - **Several subjects**: one dataset each, each with its own trigger, balanced so they train equally often. A second
   person in the LoRA helps even if you only care about one.
+
+With an Automagic or Keel optimizer, Isolation trains with AdamW instead (3.35.0, after Fizgig): its pull-back
+every second step made Automagic lower its rate to the floor, so learning stopped. Start and the log say so.
 
 It takes about 1.5 to 2 times as long to train. Each dataset row has a **Kind**: a person gets everything, an animal or
 thing the fused trigger, a style keeps its trigger as written. Measured by Fizgig; not yet measured on RulZ AI Trainer's own

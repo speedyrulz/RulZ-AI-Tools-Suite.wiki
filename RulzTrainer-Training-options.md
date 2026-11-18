@@ -511,7 +511,7 @@ feed-forward and other layers their own rate). Automagic 4 also takes a smaller 
 fixes (**Vote** graded, **Max lr change** 5% a step). Since 3.24.0 **Automagic min lr**, the floor for both Automagics
 and Keel, is 2e-5 (it was 1e-8, low enough for the rate to sink until learning stopped, as ai-toolkit users reported on
 several models); a floor at or above the start rate drops to a fifth of it, and the log warns once when the rate has
-sat on its floor for 100 steps. Picking Automagic 4 logs that its ai-toolkit author advises Automagic 3 for now. On a rank-16 LoRA its step is as fast as AdamW 8-bit's (about 3x
+sat on its floor for 100 steps. Since 3.35.0 Automagic 4 and Keel also show their *working rate* (the rate times the mean brake their sensitivity balance applies, and the share of weights braked) in the log and on the Monitor's lr tile; with LoRA Isolation an Automagic or Keel pick trains with AdamW. Picking Automagic 4 logs that its ai-toolkit author advises Automagic 3 for now. On a rank-16 LoRA its step is as fast as AdamW 8-bit's (about 3x
 slower at rank 64; Automagic 3's is about 10x slower than Automagic 4's), its state 1 byte per weight at the default **Polarity history** 8, and a full fine-tune's step no longer
 needs gigabytes of scratch memory. LoRA+ trains the up matrices faster (AdamW-style optimizers only). The likeness controller
 can hill-climb a rate multiplier for you. See also the **per-image loss watch**, which flags images that stop teaching
