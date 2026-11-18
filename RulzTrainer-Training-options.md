@@ -519,6 +519,19 @@ the model and can throttle or exclude them. Since 3.7.1 a picture is only called
 dataset (`loss_watch_fence`, 1.5; 0 is the old rule) and the throttle stops at x0.25: late in a run few pictures
 still improve, and the old rule ended up throttling every hard picture. Which optimizer reaches likeness first is not measured yet: race them.
 
+**Schedules (3.36.0).** *LR schedule* is `constant` (the default), `cosine`, `linear`, `rex` or `cosine_restarts`.
+`rex` (Chen et al. 2021) stays near the full rate for longer and then drops fast; `cosine_restarts` runs the cosine
+fall *Restart cycles* times, jumping back to the full rate each time. **Final lr share** (`lr_min_factor`, 0 to 1)
+is where the falling schedules end, as a share of the learning rate (0 = down to 0, as before); the last update sits
+one step short of it. **Warm-up share** (`warmup_fraction`, 0 to 0.5) gives the warm-up as a share of the steps and
+replaces *Warmup steps* when above 0; *Warmup steps* is always a count, so 1 means one step. Automagic and Keel set
+their own rate and ignore the schedule.
+
+**Adam settings (3.36.0).** AdamW and AdamW 8-bit take **Adam beta 1**, **beta 2** and **epsilon** (`adam_beta1`,
+`adam_beta2`, `adam_eps`; 0.9, 0.99 and 1e-8, the values used before). RulZ AI Trainer's beta 2 of 0.99 forgets old
+gradients faster than PyTorch's and OneTrainer's 0.999; which is better on these models is not tested, so race the
+two. Other optimizers ignore these settings.
+
 **Muon** (`optimizer: muon`, v2.45.0) steps each weight matrix as a whole: its momentum is replaced by the nearest
 orthogonal matrix, so every direction of the update gets about the same step and fine detail does not wait behind
 the broad shapes. It is PyTorch's own Muon update (momentum 0.95, Nesterov, five Newton-Schulz steps, weight decay)
@@ -661,6 +674,12 @@ on a real model or a GPU. Treat it as something to try and compare.
 
 Train at several resolutions at once (the images are bucketed by shape), or step up from low to high resolution as the
 likeness plateaus. Each dataset can have its own resolutions and repeats.
+
+Since 3.36.0 each dataset row also has a **Loss weight** (`weight`, above 0; 0.5 trains that dataset's pictures half
+as firmly, its LoRA Isolation pairs included) and a **Per epoch** cap (`samples`; 0 = every picture times its repeats,
+N = at most N of them per epoch, crops counted, a different draw each epoch). The cap keeps a large side dataset from
+crowding out the main one; steps per epoch stay the same, the wizard's step estimate follows it, and sampling weights
+act inside the capped share. A resumed run draws a new subset from that point on.
 
 Buckets keep the pixel count of the selected resolution (like ai-toolkit): 0.25 MP is ~512x512 of area, 4 MP ~2048x2048, whatever the aspect ratio. `min_bucket_side` / `max_bucket_side` only bite on extreme aspect ratios; the minimum is capped at half the resolution and the maximum raised to twice it.
 
