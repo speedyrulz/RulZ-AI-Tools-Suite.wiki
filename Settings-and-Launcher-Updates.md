@@ -34,6 +34,7 @@ At startup (if the update check is on) the launcher checks its own latest GitHub
 
 | Version | What changed |
 | --- | --- |
+| 1.18.0 | The tiles of your installed apps can be re-arranged: drag one to a new place in the **Installed** section of the home page (or on the **Installed** filter), in the cards or the list view, or press Alt+Left / Alt+Right on a selected tile. The order is remembered, and **Previous** / **Next** on an app's page follow it. **Reset order** next to the Installed heading goes back to the standard order. |
 | 1.17.0 | Adds **RulZ AI Trainer Optimizer** to the catalog, under AI Training: starting settings for a character LoRA in RulZ AI Trainer, run analysis and a second opinion from an AI coding tool. It installs from source, like RulZ AI Trainer. |
 | 1.16.0 | The catalog shows the new app name **RulZ AI Trainer** (the app's folder and release tags keep the old one). When the launcher makes the new shortcut it removes the app's old desktop and Start menu shortcut, which was named RulzTrainer. Every app has its own icon in the catalog. The launcher keeps its R icon and has the same look as the apps. |
 | 1.15.3 | The README shown in the launcher describes Rulz Training Captioner 1.6.0 (caption check, find and replace in many captions, undo). |
