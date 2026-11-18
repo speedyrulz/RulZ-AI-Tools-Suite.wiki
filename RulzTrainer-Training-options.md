@@ -469,7 +469,7 @@ picture is then compared with its own first sweep.
 | `region_sweep_pictures` | How many training pictures each sweep takes: 0 = all, a number = that many in turn, -1 = none (only the held-out photos). |
 | `holdout_images` | Keeps this many photos out of training and sweeps them every time. |
 | `holdout_track_best` | Saves `<job>_holdout_best.safetensors` whenever the held-out photos' score for the person reaches a new best. |
-| `holdout_patience` | Stops training after this many sweeps without a better held-out score (0 = never). |
+| `holdout_patience` | Stops training after this many sweeps without the held-out score rising more than 0.5 points, counted from its last such rise (0 = never). Since 3.35.2 the best checkpoint and the chart's *best* marker follow every rise, however small; only the stop waits for 0.5 points. |
 | `region_steer_signal` | With region steering: `sweep` makes its per-picture rules use the sweeps instead of the training steps. |
 | `region_steer_holdout` | With region steering and held-out photos: a part that keeps improving on the training pictures but has stopped improving on the held-out ones is turned down in every picture. It may turn the face, hair or skin down. |
 | `region_steer_subject_ahead` | With region steering and sweeps of the training pictures (v2.53.0): if one picture's face, hair or skin is learned far ahead of the other pictures', it is turned down in that picture only. A value of 0.7 means "when it has less than 70% of the typical picture's error left". |
