@@ -20,6 +20,7 @@ trains as fast, under 1% error).
 | FLUX 3 Klein Base / distilled | black-forest-labs/flux-3-image-klein-comfy (gated) | int8 5.8 GB, nvfp4 5.3 GB, bf16 11.1 GB | Qwen3-VL-4B int8 4.9 GB |
 | FLUX.2 Klein 9B Base / distilled | black-forest-labs/FLUX.2-klein-base-9b-fp8, FLUX.2-klein-9b-fp8 (gated); text encoder from Comfy-Org/Flux-2-Klein-9B | fp8 8.9 GB, bf16 16.9 GB (no int8 release; *auto* quantizes on load: nvfp4 below 18 GB, int8 from 18 GB, bf16 from 30 GB) | Qwen3-8B fp8 or bf16 |
 | FLUX.2 Klein 4B Base / distilled | Comfy-Org/Flux-2-Klein-4B (not gated) | bf16 7.75 GB (*auto* quantizes on load: nvfp4 below 10 GB, int8 from 10 GB, bf16 from 20 GB; estimates, not measured) | Qwen3-4B bf16 8.0 GB |
+| Z-Image Base / Turbo | Comfy-Org/z_image, Comfy-Org/z_image_turbo (not gated) | bf16 12.3 GB, int8_convrot 6.2 GB, nvfp4 (Turbo only); *auto* quantizes on load: nvfp4 below 10 GB, int8 from 10 GB, bf16 from 22 GB (estimates from Fizgig's measured peaks) | Qwen3-4B bf16 8.0 GB, FLUX.1 VAE |
 | Ideogram 4 | Comfy-Org/Ideogram-4 | int8 9.6 GB, fp8 9.3 GB, nvfp4 5.5 GB (no bf16 release) | Qwen3-VL-8B (Qwen-Image 2.1's file) |
 | MiniMax H3 FL2VA | Comfy-Org/MiniMax-H3 | pruned int8 21.0 GB, pruned bf16 40.2 GB | Qwen3-VL-32B int8 27.1 GB, NVFP4 15.7 GB |
 | P-H3-Image | PrunaAI/P-H3-Image-Comfy | int8 21.2 GB, bf16 40.5 GB (both pruned; the w4a8 file loads if you set it yourself, untried) | Qwen3-VL-4B with its text connector, int8 5.1 GB, bf16 9.1 GB |

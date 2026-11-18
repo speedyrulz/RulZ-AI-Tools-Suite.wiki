@@ -5,7 +5,7 @@ tab shows exactly what a recommendation used, one model at a time, read-only.
 
 ![Knowledge: a model's facts, starting recipe and known flaws](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/catalog/trainer-optimizer/screenshots/05-knowledge.png)
 
-> **Recommendations are a starting point.** Version 0.2.0 has never been checked against a finished training run, and
+> **Recommendations are a starting point.** Version 0.3.0 has never been checked against a finished training run, and
 > the evidence behind each model differs a lot. Read the confidence rating on each setting.
 
 ## What it is built from
@@ -45,6 +45,7 @@ The knowledge files were last updated on 2026-11-16. This is how much they stand
 | **Ideogram 4** | **Moderate.** Many reports about captions (it was trained on structured JSON captions), but no character recipe newer than June. The starting numbers are partly borrowed. |
 | **FLUX.2 Klein 9B** | **Moderate.** A handful of reports. The best-supported start is a low learning rate, which differs from the trainer's default, so the file starts in between. |
 | **FLUX.2 Klein 4B** | **None.** New in the trainer, never measured. The file borrows the 9B's recipe with 4B's sampling defaults, and every setting is marked as a guess. One report says a 4B fine-tune lost its editing ability after about 20 epochs. |
+| **Z-Image** | **None** in RulZ AI Trainer. New in the trainer, never measured. The base and turbo recipes follow Fizgig's and ai-toolkit's published settings, and every setting is marked as a guess. |
 | **FLUX.3 Klein** | **Poor.** Several people got no likeness or a poor one on it where other models worked on the same photos. The file gives the vendor's recipe with one optimizer change. None of it is a verified character recipe. Pick another model if you can. |
 | **FIBO 2** | **Thin.** A vendor recipe for objects, one object test and a few likeness reports. Many numbers are reasoned defaults. |
 | **P-H3-Image** | **None.** No proven recipe for a person. Everything is borrowed from the MiniMax-H3 family and marked as a guess. |
