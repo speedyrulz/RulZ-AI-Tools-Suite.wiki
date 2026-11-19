@@ -16,6 +16,20 @@ It also keeps the run's name, start time, state, step count and the main setting
 weights, and so on). Runs from before the history existed are imported from their job folders when the tab first opens,
 or any time with **Import old runs**.
 
+## Runs on vast.ai
+
+Since 3.46.0 the runs on the vast.ai instances the **Fleet** tab watches are listed too. The **Where** column says
+*This PC* or *vast.ai* with the instance's GPU, and the count line says how many came from vast.ai.
+
+- **Charts and spreadsheet:** from the run's downloaded `status.json`, or, if nothing was downloaded, from the scores
+  the Fleet recorded while it watched the run.
+- **Probe images, Saved files and Make report:** once that run's probes or files are downloaded (Fleet tab).
+- **A run still training** is brought up to date whenever the Fleet records it.
+- **Remove from history** hides a vast.ai run from this list for good. The Fleet's record and the downloaded files
+  stay.
+
+Runs on instances the Fleet never watched are not listed.
+
 ## Comparing runs
 
 1. Tick any number of runs in the table. It lists each run's start, state, steps, adapter, learning rate, last face, body
