@@ -82,6 +82,7 @@ It runs on your own computer and listens only to your own computer by default.
 
 | Version | Highlights |
 | --- | --- |
+| **0.3.6** | Alpha-aware learning rates. Knowledge entries can say at which alpha and rank a quoted rate was trained, and the Optimizer converts it to RulZ AI Trainer's alpha = rank (OneTrainer's 3e-4 at rank 16, alpha 1 becomes 1.9e-5). Run analysis shows the rate a run with alpha unlike its rank acts like, and warns when it is more than 3x off the recommendation. Adds the OneTrainer alpha view and the Klein presets' 10x learning rate as community sources; the Optimizer's own Klein rates were checked and are not affected. |
 | **0.3.5** | Knows RulZ AI Trainer 3.40.0's `resolution_shift` and turns it on for Krea 2, Qwen-Image 2.1, FLUX.3 Klein, MOSS-Image, Ideogram 4 and FIBO 2, unless the suggested timestep sampling is *reference* (which already carries the shift). |
 | **0.3.4** | Knows RulZ AI Trainer 3.38.0's new block audit settings (`block_audit_every`, `block_audit_groups`, `block_audit_seeds`). |
 | **0.3.3** | Knows RulZ AI Trainer 3.37.0's new `remote_render` setting. |

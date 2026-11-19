@@ -25,6 +25,7 @@ rows are free text and are not greyed out).
 ## Adapter
 
 - **LoRA** (rank and alpha; rank 16 by default on the Train tab, 32 when the Wizard sets up a character).
+  Alpha only scales the learning rate: each update is multiplied by alpha / rank. RulZ AI Trainer keeps alpha = rank (scale 1), so its rates are "at alpha = rank". A rate from a tool that trains at another alpha converts as rate x alpha / rank: OneTrainer's presets, rank 16 with alpha 1 at 3e-4, act like 1.9e-5 here, and the community keeps alpha at 1 or the square root of the rank so one rate works across ranks. Since 3.42.0 a hint under Learning rate shows this equivalent whenever alpha differs from rank and warns when it is more than 3x off the model's recommendation. It applies to LoRA and DoRA, not to LoKr, OFT or a fine-tune, and gives no number for Automagic, Keel and Hull, which set their own rate. OneTrainer's Klein presets also had a learning rate 10x too high for a while, so check Klein rates copied from them.
 - **LoKr** (`network_type: lokr`): a Kronecker adapter with one dial, `lokr_factor` (8 is Fizgig's measured default: its
   best likeness and more natural skin, about 20% slower steps). Files load in ComfyUI.
 - **OFT** (`network_type: oft`): rotates each layer's output channels in blocks (`oft_block_size`, 32) instead of
