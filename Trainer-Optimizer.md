@@ -82,6 +82,7 @@ It runs on your own computer and listens only to your own computer by default.
 
 | Version | Highlights |
 | --- | --- |
+| **0.3.9** | Knows RulZ AI Trainer 3.50.0's `sweep_split` (split region sweeps with the training GPU). It is in the trainer key list with default off; the Optimizer never turns it on itself. |
 | **0.3.8** | Knows RulZ AI Trainer 3.48.0's `lr_alpha_scale` (Scale LR to alpha = rank). When a run had it on, run analysis counts the entered learning rate as the rate at alpha = rank and says the run was scaled. The Optimizer never turns it on itself. |
 | **0.3.7** | Knows RulZ AI Trainer 3.43.0's second-GPU switches (`sample_async`, `maps_async`, `sweep_async`); it does not turn them on. |
 | **0.3.6** | Alpha-aware learning rates. Knowledge entries can say at which alpha and rank a quoted rate was trained, and the Optimizer converts it to RulZ AI Trainer's alpha = rank (OneTrainer's 3e-4 at rank 16, alpha 1 becomes 1.9e-5). Run analysis shows the rate a run with alpha unlike its rank acts like, and warns when it is more than 3x off the recommendation. Adds the OneTrainer alpha view and the Klein presets' 10x learning rate as community sources; the Optimizer's own Klein rates were checked and are not affected. |
