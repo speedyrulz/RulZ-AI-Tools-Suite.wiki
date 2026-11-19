@@ -30,6 +30,21 @@ Since 3.46.0 the runs on the vast.ai instances the **Fleet** tab watches are lis
 
 Runs on instances the Fleet never watched are not listed.
 
+## Region sweeps and training maps
+
+Since 3.47.0 two more cards compare the ticked runs:
+
+- **Region sweeps**: pick a region (subject, face, hair, skin, clothes or background) to see how much of its
+  starting error each run removed, step by step. Training pictures are solid lines, held-out pictures dashed; each
+  run keeps its colour from the likeness charts.
+- **Training maps**: the runs' heatmaps over the same training picture, side by side. Pick the picture, map, noise
+  level and step; a run with no capture at that step shows its latest one before it. *Learned* is measured on the
+  same scale for every run by default, and all the pictures share one colour scale.
+
+A run's sweeps are kept in its record. Its training maps are copied to `output/_history/<run>/maps/` when the run
+ends (a few MB); while it trains they are read from the job folder. Runs saved earlier get both from **Import old
+runs** while their job folder still holds them, and vast.ai runs from their download folder.
+
 ## Comparing runs
 
 1. Tick any number of runs in the table. It lists each run's start, state, steps, adapter, learning rate, last face, body
