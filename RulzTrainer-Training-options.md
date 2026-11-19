@@ -73,6 +73,17 @@ that are nearly the same picture before training starts (v2.42.0; see
 
 `probe_async` (off by default; WebUI: *Render probes on the second GPU*) renders the likeness probes on the idle second GPU (`probe_device`, default the first of `devices` that is not the training GPU) in a separate process with its own copy of the model, while training goes on; each probe's decisions land when it is scored, up to `probe_every` steps later, and a best checkpoint still saves exactly the weights that were scored. The final probe renders on the training GPU. Measured on Qwen 2.1 (training on a 5060 Ti, probes on a 4060 Ti): 10% faster with small probes every 20 steps, 24% faster with 3 seeds at 1024 px every 80 steps; slower when a probe takes longer on the second GPU than `probe_every` steps take. Needs `multi_gpu: off`; not used in a race or a fine-tune.
 
+Since 3.43.0 three more switches use the same second GPU, each on its own (WebUI: next to *Render probes on the second GPU*):
+
+| Switch | Moves to the second GPU | What acts late |
+| --- | --- | --- |
+| `probe_async` | likeness probes | the controller, best checkpoint and stop |
+| `sample_async` | sample rounds (`sample_prompts`) | nothing; the pictures land under their step's name |
+| `maps_async` | training maps | nothing; each capture is written when it is in |
+| `sweep_async` | region sweeps | held-out best (saves the exact swept weights), `holdout_patience` stop, sweep steering |
+
+Samples before training and the final samples stay on the training GPU. Probes and samples use the sampling model; maps and sweeps need the model the run trains (same quantization, LoRA slots and training adapter, no sampling LoRAs). Without `sample_model_path` one model serves both; with it a second model is loaded, and if that does not fit, maps and sweeps run on the training GPU. If the second GPU's process fails, everything returns to the training GPU and outstanding samples, maps and sweeps are redone from the weights they were queued with. Unit-tested only; never run on real GPUs yet.
+
 ## Seed soup
 
 `soup_files` (2+ LoRA / LoKr files, with `steps: 0`) averages their weight changes into one LoRA instead of training,
