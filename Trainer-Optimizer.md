@@ -82,6 +82,7 @@ It runs on your own computer and listens only to your own computer by default.
 
 | Version | Highlights |
 | --- | --- |
+| **0.3.5** | Knows RulZ AI Trainer 3.40.0's `resolution_shift` and turns it on for Krea 2, Qwen-Image 2.1, FLUX.3 Klein, MOSS-Image, Ideogram 4 and FIBO 2, unless the suggested timestep sampling is *reference* (which already carries the shift). |
 | **0.3.4** | Knows RulZ AI Trainer 3.38.0's new block audit settings (`block_audit_every`, `block_audit_groups`, `block_audit_seeds`). |
 | **0.3.3** | Knows RulZ AI Trainer 3.37.0's new `remote_render` setting. |
 | **0.3.2** | Knows RulZ AI Trainer 3.36.0's new settings (the `rex` and `cosine_restarts` schedules, *Final lr share*, *Warm-up share*, *Restart cycles*, the Adam betas and epsilon, and each dataset's *Loss weight* and *Per epoch* cap). |
