@@ -43,7 +43,9 @@ Since 3.47.0 two more cards compare the ticked runs:
 
 A run's sweeps are kept in its record. Its training maps are copied to `output/_history/<run>/maps/` when the run
 ends (a few MB); while it trains they are read from the job folder. Runs saved earlier get both from **Import old
-runs** while their job folder still holds them, and vast.ai runs from their download folder.
+runs** while their job folder still holds them, and vast.ai runs from their download folder. vast.ai runs first
+listed under 3.46.0 get them since 3.49.1, the next time the page reads the Fleet's records (before that their
+sweeps showed only on the Fleet tab); a run whose download holds no sweep logs has none.
 
 ## Comparing runs
 
