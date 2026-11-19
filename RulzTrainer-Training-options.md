@@ -283,6 +283,22 @@ The **PDF** adds every setting that differs from the defaults, a table of every 
 pictures with their scores, the region sweeps, a race's configurations, 24 dataset photos with three captions, the
 maps at three points of the run, the saved files, and the warnings and errors from the log.
 
+**Region sweeps in the report** (3.41.0). When the run had [region sweeps](#region-sweeps-and-held-out-photos), the
+summary picture's sweep chart shows the gap between training and held-out photos (in points) for each region, and the
+PDF adds:
+
+- **Region sweeps:** the latest sweep in words, the gap chart, and one chart per region with the training photos solid
+  and the held-out photos dashed.
+- **Region sweep table:** every sweep's training and held-out numbers for each region.
+- **Region watch contrast:** with [region watch](#region-watch) on too, the region watch line and each picture's
+  background and clothes contrast against the subject, beside the sweep's values.
+
+The results list notes a region whose gap grew by 15 points or more and ends at 15 or more: the model may be
+memorising that region of the training photos rather than learning it. After a resume that had to take a new
+baseline, the gap is counted from the new baseline. Region files that are torn or edited by hand are left out.
+
+Since 3.41.0 the [Fleet tab](RulzTrainer-Cloud-and-remote#run-reports-on-the-fleet-tab-3410) makes reports too.
+
 A part whose files are missing is left out. The report holds your dataset photos and probe pictures; it is written
 next to the run and sent nowhere. An install from before v3.5.0 needs `pip install matplotlib` once.
 

@@ -134,6 +134,22 @@ it ends; every LoRA never (a LoRA is about 230 MB and a run keeps many).
   opens on the computer that runs the WebUI, not on the phone or other computer you browse from, so the path is
   shown too.
 
+### Run reports on the Fleet tab (3.41.0)
+
+**Run report** makes the same [run report](RulzTrainer-Training-options#run-report) as Previous Runs (a summary
+picture and a PDF) for a fleet run, and downloads both files to your browser.
+
+- **Where:** on an instance's card (its running run, else its newest; hidden when the card has no run), in a run's
+  details (that run), and under Past runs for every ticked run, one after another.
+- **Files first:** it downloads what the run's folder on this computer lacks: the logs and settings always, the
+  probe images when there are none yet, and the training maps when the run made them. The settings can arrive with
+  that first download, so it looks again afterwards and fetches the maps then too.
+- **When the download fails:** an instance that is gone, or a download that fails, still gives a report from the
+  files already here; the notice is a warning that says why, and which parts are missing. A run with no downloaded
+  folder at all gives no report.
+- One report per run is made at a time, also when the WebUI is open in more than one browser tab. The files are
+  written under `report/` in the run's folder in the downloads folder.
+
 **Something has to keep looking.** The queue, the downloads and the watches work while the WebUI on your computer runs.
 With it closed, run `python scripts/vast/rulz_fleet.py daemon` instead; without either, nothing moves. Only one of them
 looks at a time, the other shows what it sees.
