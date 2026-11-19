@@ -234,6 +234,13 @@ or Error, with the GPU, the rounds done and the last render time.
   downloaded the same way, other files are matched by name and size under the models folder. The text encoder is not
   needed.
 - `remote_render: off` in a run turns it off. It is not used in a configuration race, a fine-tune or with `multi_gpu`.
+- **Several GPUs** (3.52.0): pick more than one GPU in the card's list and each round's pictures are split between
+  them. The model loads once on each GPU, one GPU after another; the round's LoRA is fetched once. Probes go to the
+  GPUs in a fixed even split, samples by each GPU's measured speed, and the pictures go back in their own order. A
+  GPU that fails, runs out of memory or stops answering is left out for the rest of the run (the status line names
+  it), and its pictures go to the other GPUs once if that still fits the round's deadline; otherwise the instance
+  renders the round. A GPU that cannot load the model is skipped. If every GPU drops out, the helper loads the
+  model on all of them again. Not yet run on real GPUs as of 3.52.0.
 
 Not yet run on a real instance or GPU as of 3.37.0 (tested with fake renderers and connections only).
 
