@@ -133,6 +133,12 @@ it ends; every LoRA never (a LoRA is about 230 MB and a run keeps many).
 - **Open downloads folder** (header) and **Open folder** (a run's details) open the folder in your file browser. It
   opens on the computer that runs the WebUI, not on the phone or other computer you browse from, so the path is
   shown too.
+- **Remove (3.44.0).** Tick runs under Past runs and click **Remove**, or click **Remove and delete files** in one
+  run's details. A confirmation lists each run with the MB downloaded for it and the total. The runs leave the list
+  and their downloaded folders on this computer go to the Recycle Bin; nothing on the instance is touched. A run
+  that is still going or being downloaded is skipped. On a network drive Windows deletes the files for good, and
+  where there is no Recycle Bin (Linux) they are deleted outright. **Forget this run** still drops a run and keeps
+  its files.
 
 ### Run reports on the Fleet tab (3.41.0)
 
@@ -183,6 +189,7 @@ python scripts/vast/rulz_fleet.py download probes=during loras=end --every 300
 python scripts/vast/rulz_fleet.py watch add avg_loss above 0.5 --note "diverging?"
 python scripts/vast/rulz_fleet.py wait                     # blocks until a watch fires or a run ends
 python scripts/vast/rulz_fleet.py runs --last 20           # past runs; run NAME for one, group NAME for a split race
+python scripts/vast/rulz_fleet.py run NAME --delete        # drop a run, its downloaded files to the Recycle Bin
 python scripts/vast/rulz_fleet.py update 1234 --check      # installed and newest RulzTrainer; update 1234 installs it
 python scripts/vast/rulz_fleet.py reboot 1234              # --kill even while a run goes
 python scripts/vast/rulz_fleet.py webui 1234 --open        # its own WebUI in the browser here, signed in
