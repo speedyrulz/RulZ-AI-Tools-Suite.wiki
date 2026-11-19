@@ -82,7 +82,7 @@ Since 3.43.0 three more switches use the same second GPU, each on its own (WebUI
 | `maps_async` | training maps | nothing; each capture is written when it is in |
 | `sweep_async` | region sweeps | held-out best (saves the exact swept weights), `holdout_patience` stop, sweep steering |
 
-Samples before training and the final samples stay on the training GPU. Probes and samples use the sampling model; maps and sweeps need the model the run trains (same quantization, LoRA slots and training adapter, no sampling LoRAs). Without `sample_model_path` one model serves both; with it a second model is loaded, and if that does not fit, maps and sweeps run on the training GPU. If the second GPU's process fails, everything returns to the training GPU and outstanding samples, maps and sweeps are redone from the weights they were queued with. Unit-tested only; never run on real GPUs yet.
+Samples before training and the final samples stay on the training GPU. Probes and samples use the sampling model; maps and sweeps need the model the run trains (same quantization, LoRA slots and training adapter, no sampling LoRAs). Without `sample_model_path` one model serves both; with it a second model is loaded, and if that does not fit, maps and sweeps run on the training GPU. If the second GPU's process fails, everything returns to the training GPU and outstanding samples, maps and sweeps are redone from the weights they were queued with. Run on real GPUs since 3.43.1. Since 3.45.0 the Monitor's **Second GPU** tile shows the job the second GPU is on, the step whose weights it reads, what is queued next and how many of each kind it has done.
 
 ## Seed soup
 
