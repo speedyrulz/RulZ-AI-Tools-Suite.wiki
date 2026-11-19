@@ -26,7 +26,9 @@ Face only is also the quickest: each probe renders one picture instead of two.
 
 On the **Dataset** tab tick **Face ref** on pictures with a clear face, and **Body ref** on pictures that show the body
 from the neck to mid-thigh or lower (three-quarter and full-length shots; vary the outfits). Folders work too
-(`face_refs` / `body_refs`).
+(`face_refs` / `body_refs`). To use a whole dataset of the run, click **Add a training dataset** under the Face or Body
+references field (Likeness section or the wizard; since 3.49.0): it lists the datasets ticked for the run and adds the
+chosen one's folder as a new line, so you need not type its path.
 
 ## 2. Two scores
 
