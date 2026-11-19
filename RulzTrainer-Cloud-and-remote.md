@@ -101,16 +101,38 @@ account. The tab is not shown on an instance.
 
 | Part of the tab | What it does |
 |---|---|
-| Instance cards | One card per instance: its run, progress, loss, time left, cost so far, the last likeness probe, a small loss and likeness chart, disk and GPU, and the RulZ AI Trainer version it runs. **Find instances** asks vast.ai which instances are running: new RulZ AI Trainer ones join, stopped and destroyed ones are marked. **Stop run** is that instance's Stop. **Open WebUI** and the card's **⋮** menu: see below. **Takes queued runs** keeps the queue off an instance when switched off |
+| Instance cards | One card per instance: its run, progress, loss, time left, cost so far, the last likeness probe, a small loss and likeness chart, disk and GPU, and the RulZ AI Trainer version it runs. **Find instances** asks vast.ai which instances are running: new RulZ AI Trainer ones join, stopped and destroyed ones are marked. **Stop run** is that instance's Stop. **Open WebUI** and the card's **⋮** menu: see below. **Takes queued runs** keeps the queue off an instance when switched off. **Download files** (3.39.0) fetches files of the card's run now (its running run, else its newest), and **Region watch** folds out the run's region charts |
 | Fleet queue | A run added here goes to the first instance with nothing running and nothing waiting in its own queue; when an instance finishes its run, it takes the next one. The settings come from the Train tab, a config file or a past run, with changes like `steps=300` on top. You can tie a run to one instance |
 | Dataset folder to send first | A local dataset folder is copied to the instance's `datasets` folder when it is not there yet, and the settings' paths into that folder are pointed at it. Model files left empty in the settings are downloaded on the instance. Since 3.18.0 the copy is unpacked beside the datasets and moved into place only once it is whole, with a note of what was sent; a folder changed here since (captions fixed, pictures added), or another folder of the same name, goes beside the old copy as `datasets/<name>_<8 hex>`, since a run there may still read the old one |
 | Split a race over the instances | Deals a race's configurations over the instances, one part each (or the number of parts you give). A part with one configuration trains as a plain run with that row's settings, a part with several as a race among them. The parts are compared by best likeness in the run's details under Past runs. A relay (`race_follow`) cannot be split |
-| Automatic downloads | Logs and settings, probe images, sample images, training maps, the best LoRA and every LoRA / checkpoint each have their own rule: never, when the run ends, or while it runs (every 300 seconds by default). Files land in `~/.rulz_vast/runs/<instance>/<job>` |
+| Automatic downloads | Logs and settings, probe images, sample images, training maps, the best LoRA and every LoRA / checkpoint each have their own rule: never, when the run ends, or while it runs (every 300 seconds by default). Files land in `~/.rulz_vast/runs/<instance>/<job>`. Since 3.39.0 a run that had already ended when the fleet first saw it (say you opened RulZ AI Trainer after it finished) is downloaded by the same rules too |
 | Watches and events | A watch raises an event when a number goes above or below a value: the run's (loss, step, progress, cost, ...), its last probe's (face, body, combined, best, probes since the last improvement, ...) or the machine's (free disk, GPU temperature). Once per run, or with **Repeat** every time the number comes back to that side. Below it: what happened, newest first |
-| Past runs | Every run the fleet has seen on any instance, with settings, probe scores, loss, time and cost. It stays after the instance is destroyed. Tick a run for its details, to download its files now, or to drop it from the list |
+| Past runs | Every run the fleet has seen on any instance, with settings, probe scores, loss, time and cost. It stays after the instance is destroyed. Tick a run for its details, to download its files now, or to drop it from the list; tick two or more and click **Compare** to chart them together (3.39.0). The cloud icon on a row downloads that run's files without ticking it |
 
 Defaults for the downloads: logs and probe images while a run goes; sample images, training maps and the best LoRA when
 it ends; every LoRA never (a LoRA is about 230 MB and a run keeps many).
+
+### Downloads, region watch and compare (3.39.0)
+
+- **Download by hand.** The cloud icon on a row of Past runs and **Download files** on an instance's card open one
+  dialog (a run's details keep their own **Download** with the same choices): tick logs, probe images, sample
+  images, training maps, the best LoRA or every LoRA, and click **Download**. Only files not already on your computer at their size are fetched. A run that
+  is already being downloaded, by the WebUI or by the `daemon`, is not fetched a second time; an instance that is gone
+  says its files can no longer be downloaded.
+- **Download progress.** A *Downloads* strip under the header shows each download as it goes: a bar, MB and files done,
+  speed and time left, then the result for a few seconds. Downloads done by the `daemon` show too. A download that
+  stops answering for a minute is shown as failed, and a dropped ssh connection now ends a download as failed
+  instead of with an error.
+- **Region watch.** The Monitor's region block (the region line and table, the block audit line, the sweep gap chart
+  and one chart per region) is in a run's details and, folded, on an instance's card. It is read from the run's
+  downloaded logs, so on a card it can be up to one download interval behind, and a run whose logs are not
+  downloaded shows nothing yet.
+- **Compare.** Tick two or more past runs and click **Compare**: face, body, combined likeness and loss, one line per
+  run, with *Compare on one scale* as on Previous Runs, and the runs' downloaded probe images side by side at a step
+  you pick; tick two images for the two-image compare. A run whose probe images are not downloaded says so.
+- **Open downloads folder** (header) and **Open folder** (a run's details) open the folder in your file browser. It
+  opens on the computer that runs the WebUI, not on the phone or other computer you browse from, so the path is
+  shown too.
 
 **Something has to keep looking.** The queue, the downloads and the watches work while the WebUI on your computer runs.
 With it closed, run `python scripts/vast/rulz_fleet.py daemon` instead; without either, nothing moves. Only one of them
@@ -163,6 +185,8 @@ Not yet run on real instances as of 3.1.0: sending a queued run, a split race, s
 two or more instances at once. Reading an instance, the run history and the downloads were run on one real instance.
 Not yet run on a real instance as of 3.17.0: Update, Reboot and Open WebUI (tested against fake instances and local
 git checkouts only).
+Not yet run on a real instance as of 3.39.0: the download dialog, live download progress and the cut-off ssh
+copy (tested against fake instances and a fake tar stream only).
 
 ## Samples and probes on your PC (3.37.0)
 
