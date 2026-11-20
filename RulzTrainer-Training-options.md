@@ -526,14 +526,33 @@ The log gives both, per part, after every sweep.
 Click a name in a legend to hide or show its line. There is nothing to switch on: the charts appear once a run has
 made its second sweep.
 
-**Cost.** Each swept picture is three extra model calls. Sweeping every training picture every epoch about doubles
+**Cost.** Each swept picture is read at three noise levels. Sweeping every training picture every epoch about doubles
 the training time; every fourth epoch adds about a quarter; a few pictures in turn, or the held-out photos alone, add
-little.
+little. The cheapest settings that still keep the training-vs-held-out gap: *Pictures per sweep* 8 (the held-out
+photos are always all swept, so this is about an eighth of a full sweep on a set of 62), a sweep every 2 or 4 epochs,
+and, in a plain run, *Region sweeps on the second GPU*. The form shows this as a hint under the sweep fields.
+
+**Batched and cached (3.53.0, never timed on a real GPU).** The three noise levels of a picture, and pictures whose
+latents and text embeddings are the same size, go through the model together, up to 12 at a time. What that saves
+depends on the model: most when one picture at a time is held up by the CPU or by block swap, least when the GPU is
+already busy with one. If the GPU runs out of memory, the batch is halved and stays at that size for the rest of the
+run. The pictures (latents, text embeddings and the fixed noise) are kept in memory between sweeps, up to 4 GiB, so
+later sweeps read nothing from disk. Readings at another batch size can differ very slightly (bf16 rounding); the
+readings were checked against the old one-at-a-time code.
+
+**In a configuration race (3.53.0, never run on real GPUs yet).** Both race modes (taking turns, and one
+configuration per GPU) give each configuration its own sweep. Each one is measured against that configuration's own
+first sweep, follows its own step count and reads its own weights, and every configuration keeps the same photos out
+of training, so their gaps compare fairly. Race sweeps only report: they never stop the run, never save a held-out
+best, and never feed region steering (region watch and steering stay off in a race). A sweep that fails turns off
+only that configuration's sweeps. Race sweeps run on the training GPU, not the second one. The Monitor's Region watch
+section draws one gap line per configuration and has a configuration picker for the part charts; Fleet, the run
+report and Previous Runs show them too. The files are `region_sweep.race<N>.json` / `.jsonl`.
 
 **Limits.** A set needs at least 10 photos, and at most a fifth can be held out. The photos are chosen by file name,
 evenly through the set, so the same set always holds out the same ones. With two or three held-out photos the score
-rests on very few pictures. A held-out photo that nearly matches a training photo is not really unseen. Not in a
-configuration race, and not with the resolution step-up.
+rests on very few pictures. A held-out photo that nearly matches a training photo is not really unseen. Not with
+the resolution step-up.
 
 ## Block audit (`block_audit_every`, 3.38.0)
 
