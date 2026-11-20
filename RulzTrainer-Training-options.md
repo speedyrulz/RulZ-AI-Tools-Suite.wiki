@@ -165,6 +165,7 @@ can't outweigh the face; reward prompts like the body references, or body weight
   the new run's saves nor an earlier run's files.
 - **Training states** (`save_state`, on by default, keeps the newest 1) let you resume where a run stopped, with the best score, patience and likeness scale it had. Point *Resume from training state folder* at a `state_XXXXXX` folder in the job's output. Races and full fine-tunes keep no states.
 - **Out-of-memory retries** (3.9.0, default 3, 0 = off): a run that ends because GPU or system memory ran out is started again by itself from its newest training state, before the next queued run, and one step lighter if it runs out again at about the same point. See [Troubleshooting](RulzTrainer-Troubleshooting#out-of-gpu-memory).
+- **Weight noise** (`weight_noise`, since 3.55.0, off by default) adds small random noise to the LoRA weights after each step. Ported from ai-toolkit-perceptual, whose authors report better likeness and less overcooking on small datasets; not yet measured here. Try 0.0125 with mode *relative*; turn on *Keep weight norm* (`weight_noise_bound_norm`) if the weight norm in the train log keeps climbing after the loss has settled. Samples can look worse mid-run with it on, so keep frequent saves or the best-checkpoint marker. Not for OFT or a fine-tune.
 - **Weight average** (`lora_ema`) makes checkpoints and samples use a smoothed copy of the weights.
 
 ## Post-hoc EMA
