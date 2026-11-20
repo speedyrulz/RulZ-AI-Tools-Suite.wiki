@@ -82,6 +82,7 @@ It runs on your own computer and listens only to your own computer by default.
 
 | Version | Highlights |
 | --- | --- |
+| **0.4.0** | MOSS-Image recipe updated from the community channels up to 19 November 2026. It now sets weight decay 1e-4 (reported runs used 5e-5 to 2e-4; the trainer's default is 0.01) and EMA 0.98. Claims the newer reports contradict are softened: Base vs SFT, 512-only buckets, and judging with the DMD2 turbo LoRA at low strength. It adds the high-noise vs balanced timestep dispute, LoKr preferred over LoRA, and character LoKrs trained on the late blocks only. |
 | **0.3.9** | Knows RulZ AI Trainer 3.50.0's `sweep_split` (split region sweeps with the training GPU). It is in the trainer key list with default off; the Optimizer never turns it on itself. |
 | **0.3.8** | Knows RulZ AI Trainer 3.48.0's `lr_alpha_scale` (Scale LR to alpha = rank). When a run had it on, run analysis counts the entered learning rate as the rate at alpha = rank and says the run was scaled. The Optimizer never turns it on itself. |
 | **0.3.7** | Knows RulZ AI Trainer 3.43.0's second-GPU switches (`sample_async`, `maps_async`, `sweep_async`); it does not turn them on. |
