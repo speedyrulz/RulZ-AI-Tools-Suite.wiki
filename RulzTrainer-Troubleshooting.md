@@ -44,6 +44,9 @@ The run saves its LoRA and a training state from its last finished step first, a
 from: put it in *Resume from training state folder*. Since 3.35.0 Start refuses a folder that is not a complete
 state, and names the newest state when you picked the job folder that holds them. A race saves the configurations that were training, without a
 state, so it cannot be resumed. A hard kill or a power cut skips this save, so resume from the last regular state.
+Since 4.1.0 an error in the middle of an optimizer step saves the LoRA but no training state (resume from the last
+regular one), and resuming in the same job folder keeps the earlier `train.log` and `console.log` as
+`train_segment<N>.log` and `console_segment<N>.log`.
 
 A failed sample, probe or self-training round does not stop the run: the log shows why, and training goes on without it.
 
