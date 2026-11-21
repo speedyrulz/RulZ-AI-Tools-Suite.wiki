@@ -37,11 +37,12 @@ variable yourself for another number.
    is a `.txt` file with the same name as the image; you can also type captions in the grid. 20 to 60 varied images is
    a normal range for a person. Pictures with a transparent background (cut-out PNGs) are trained and scored on
    white, as a viewer shows them (v2.45.0).
-2. **Open the Wizard.** It sets up a character / person LoRA in six pages: Start (name, trigger word and whether the
+2. **Open the Wizard.** It sets up a character / person LoRA in seven pages: Start (name, trigger word and whether the
    face, the body or both should count, see [Character LoRAs](RulzTrainer-Character-LoRAs)), Model, Photos, Training,
-   Samples & probes, and Extras & start. It starts from rank/alpha 32, AdamW 8-bit and a learning rate of 1e-4, and
-   fills in the memory, resolution and sample settings from your GPUs and photos. The **Advanced** switch on the first
-   page (the same switch as on the Train tab) shows every setting on each page. The last page asks whether you want
+   Samples & probes, Extras, and Review & start. It starts from rank/alpha 32, AdamW 8-bit and a learning rate of 1e-4,
+   and fills in the memory, resolution and sample settings from your GPUs and photos. The **Advanced** switch on the
+   first page (the same switch as on the Train tab) shows every setting on each page. **Review & start** (also a button
+   at the top) lists any problems first; Start stays off until they are fixed. The Extras page asks whether you want
    experimental settings; *Yes* lists them with a badge for how well each is tested and a *What is this?* button that
    explains it and what testing found. A **race** of several setups is one of them (see
    [Character LoRAs](RulzTrainer-Character-LoRAs#4-race-setups-against-each-other)). Styles and concepts are set up on
