@@ -62,7 +62,8 @@ From the cheapest change to the most involved:
 ## The block swap plan from your own runs
 
 New in v3.22.0. The Wizard's block swap count was an estimate: the model's size, about 4.5 GB for a step, and the
-adapter's counted size. Every finished run now leaves a row in a small local record (`output/_vram_measured.json`):
+adapter's counted size. Since v4.1.1 the estimate also counts the 2 swapped blocks that sit on the GPU while they
+stream (swapping N blocks frees N - 2 blocks' memory), so it plans 2 more blocks than before. Every finished run now leaves a row in a small local record (`output/_vram_measured.json`):
 the settings that decide memory, and what the run measured. When the settings on the form match a finished run of
 yours, the Wizard picks the block count from that run, and its reason says so:
 
