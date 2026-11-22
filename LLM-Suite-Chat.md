@@ -86,6 +86,7 @@ To leave room for the summary, the model's reasoning is switched off while it wr
 | **Preset** | Save the chat's system prompt, sampling and thinking settings under a name, and apply or delete presets. |
 | **System prompt** | Instructions the model sees at the start of the chat. |
 | **Sampling** | Temperature, Top K, Top P, Min P, repeat, presence and frequency penalties, max response tokens, seed and stop strings. The reset button restores the defaults from **Settings → New chats**. |
+| **Repetition and variety** | DRY, XTC and **Avoid words** (see below). A badge shows how many are on. |
 | **Thinking** | Thinking on or off, reasoning effort, thinking budget and budget message. See [Thinking mode](#thinking-mode). |
 | **Tools (MCP)** | **Let the model use tools** switches tool use on or off, and in on-demand mode it lists the tools loaded in this chat (click one to unload it, or **Clear**). See [MCP Tools](LLM-Suite-MCP-Tools). |
 | **Adapters** (0.18.0+) | Shown when the chat's model was loaded with [LoRA adapters](LLM-Suite-Loading-Models#lora-adapters): an on/off switch and a 0–2 strength slider for each, starting from the strengths it was loaded with. Changes apply from the next message without reloading, but the model processes the chat again from the start. |
@@ -93,6 +94,16 @@ To leave room for the summary, the model's reasoning is switched off while it wr
 | **Context** | The overflow behaviour described above. |
 
 The preset, system prompt, sampling, thinking, adapter and structured output settings belong to each chat, so changing them doesn't affect your other chats. The **Let the model use tools** switch and the **Context** choice are app-wide: they apply to every chat.
+
+### Repetition and variety
+
+Three samplers that help with long creative writing. All are off by default, so chats you don't change send the same requests as before.
+
+- **DRY** penalises text that would repeat an earlier passage word for word, which works better for prose than **Repeat penalty** (that one also penalises common words and names). Turn it on with **DRY multiplier** (0.8 is typical). **Sequence breakers** reset the matching; add character names there so DRY doesn't steer away from them.
+- **XTC** now and then removes the most likely next words when several are likely, for less predictable prose. **XTC probability** turns it on (0.5 is typical); **XTC threshold** above 0.5 turns it off.
+- **Avoid words** discourages each word you list, one per line, at the **Strength** you set (100 means effectively never). It works on tokens, so list distinctive words such as *tapestry* or *testament*: in a phrase made of common words, every word of it would be avoided.
+
+DRY and XTC can also be set as a model's defaults in its load settings, and the [local API server](LLM-Suite-Local-API-Server) accepts them in a model's load config.
 
 ## Markdown and code
 
