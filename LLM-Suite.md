@@ -23,6 +23,7 @@ RulZ LLM Suite is a Windows desktop app for running large language models on you
 
 | Version | Highlights |
 | --- | --- |
+| **0.24.1** | Fix: with **DRY** on (it is on in the Writing defaults), some llama-server builds refused every reply with "dry_penalty_last_n ... got -1", so Writing actions, writing benchmark outputs and chats failed. -1 (the whole context) is the server's default, so it is no longer sent. |
 | **0.24.0** | **[Writing benchmark](LLM-Suite-Writing-Mode#writing-benchmark)**: **Adjust settings** on each candidate changes its sampling and its load settings (context, GPU layers, KV cache and more) for that run only, without touching your presets or the model's saved settings. Every candidate now loads with exactly its own settings. |
 | **0.23.1** | Fix: a model whose load settings had **DRY look-back** set to -1 (the whole context) failed to load with "invalid dry-penalty-last-n = -1". -1 is the server's default, so it is no longer passed when loading. |
 | **0.23.0** | **[Writing mode](LLM-Suite-Writing-Mode)** stage 4: **[Recording](LLM-Suite-Writing-Mode#recording-and-training-data)** of what you do with each AI suggestion, and **Export training data** as SFT and DPO files; adapter base-model hints; a blind **[Writing benchmark](LLM-Suite-Writing-Mode#writing-benchmark)** that ranks models, adapters and sampling settings by your votes. Not yet tried with a real model. |
