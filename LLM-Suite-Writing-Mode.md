@@ -2,7 +2,7 @@
 
 The **Writing** page (`Ctrl+7`, or **Writing** in the left rail) is for writing a novel with a local model. You write; the model drafts, continues and rewrites when you ask, and nothing it writes goes into your text until you accept it.
 
-New in 0.21.0; consistency check, tracked state, character interviews and voice notes added in 0.22.0. Not yet tried with a real model.
+New in 0.21.0; consistency check, tracked state, character interviews and voice notes added in 0.22.0; recording, training-data export, adapter hints and the writing benchmark added in 0.23.0. Not yet tried with a real model.
 
 ## Projects
 
@@ -107,6 +107,22 @@ A novel does not fit in a model's context, so each request is assembled, in this
 - If `project.json` or `outline.json` cannot be read, the project opens read-only with a message and **Show in folder**, and nothing is written until the file is fixed.
 - Closing the window or quitting first saves or journals the open text.
 
-## Coming next
+## Recording and training data
 
-Recording of your choices for fine-tuning data, per-project style adapters, and a writing benchmark.
+Recording is on by default and can be turned off in the **Project** panel. Every AI action is written to `.rulz\records\<day>.jsonl` in the project: the request, the alternatives you looked at, what you did with the result (accepted, mixed, rejected, abandoned, or edited cards) and, once you stop editing for a few seconds or leave the scene, the final text. Recording never makes your writing wait, and a project opened read-only is never written. The panel shows how much has been recorded; **Delete records…** moves the files to the Recycle Bin.
+
+**Export training data…** writes a new folder outside the project with:
+
+- `train.jsonl`: prompt and final text pairs for supervised fine-tuning (SFT).
+- `pairs.jsonl`: preference pairs for DPO, the alternative you accepted over the ones you viewed, and optionally your edited text over the model's.
+- `manifest.json`: what was exported and what was left out.
+
+Cut-off, rejected, abandoned and very short outputs are left out, and a damaged line is counted and skipped rather than stopping the export.
+
+## Adapters
+
+When a project uses a LoRA adapter, the **Project** panel shows the base model it was trained on and warns if the project's model is a different one. The PEFT converter on **My Models** says where a converted adapter can be used.
+
+## Writing benchmark
+
+**Benchmark** on the Writing start page compares 2 to 6 candidates (a model, its adapters and sampling settings). Each writes the same prompts with the same seeds; you then vote on pairs without seeing which candidate wrote which (**A**, **B**, **Tie** or **Skip**, keys 1, 2, 3 and S), and an Elo scoreboard ranks them once the run is over (**Show scores** shows them earlier). Use the bundled prompts or your own. Each run is one file you can stop and resume; a damaged file is listed but never rewritten. While a benchmark runs, chat, batch runs, the hardware benchmark and loading or unloading models wait for it.
