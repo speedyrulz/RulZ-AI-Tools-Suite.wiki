@@ -117,6 +117,18 @@ With speculative decoding on, a box of settings appears below the switch. Anythi
 | **Draft head placement** | **GPU**, **CPU** or **Auto**. CPU frees its VRAM (and removes it from the estimate) but drafts more slowly. | `--spec-draft-ngl` |
 | **Draft K cache / V cache** | Numeric type of the draft head's own KV cache. Default `Q8_0`. | `--spec-draft-type-k` / `-v` |
 
+## LoRA adapters
+
+Since **0.18.0**, a model can be loaded with one or more **LoRA adapters**: small add-on files made by fine-tuning, which change how the model answers without a new copy of the whole model.
+
+- **Which adapters are offered.** Every adapter GGUF anywhere in your models folder whose architecture matches the model (see [Model Library](LLM-Suite-Model-Library#adapters)). When an adapter records the base model it was trained on and that name doesn't match, a warning is shown. The check compares names, so a fine-tune of a fine-tune can show the warning even when the adapter is right.
+- **Picking them.** Tick each adapter in the **LoRA adapters** section of the load panel and set its **default strength** (1 is the strength it was trained at; 0 switches it off; the range is -4 to 4).
+- **How they are passed.** Each adapter goes to `llama-server` with its own `--lora` flag, and the default strengths are set right after the model is ready. If setting them fails, the app shows strength 1, which is what llama.cpp then uses.
+- **Memory.** Adapter sizes count toward the [memory estimate](#memory-estimate).
+- **Paths with a comma.** llama.cpp splits the flag on commas, so an adapter whose path contains one is greyed out. Rename the file or folder.
+- **Per chat.** Each chat can change the strengths without a reload: see [Chat settings](LLM-Suite-Chat#chat-settings-right-panel).
+- **From other apps.** `adapters` and `adapter_choices` in the [load-config API](LLM-Suite-Local-API-Server#load-settings-from-other-apps).
+
 ## Remember settings
 
 **Remember settings for this model** (bottom of the load panel) saves what you chose as that model's defaults. **Reset** next to it forgets them.

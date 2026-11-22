@@ -88,10 +88,11 @@ To leave room for the summary, the model's reasoning is switched off while it wr
 | **Sampling** | Temperature, Top K, Top P, Min P, repeat, presence and frequency penalties, max response tokens, seed and stop strings. The reset button restores the defaults from **Settings → New chats**. |
 | **Thinking** | Thinking on or off, reasoning effort, thinking budget and budget message. See [Thinking mode](#thinking-mode). |
 | **Tools (MCP)** | **Let the model use tools** switches tool use on or off, and in on-demand mode it lists the tools loaded in this chat (click one to unload it, or **Clear**). See [MCP Tools](LLM-Suite-MCP-Tools). |
+| **Adapters** (0.18.0+) | Shown when the chat's model was loaded with [LoRA adapters](LLM-Suite-Loading-Models#lora-adapters): an on/off switch and a 0–2 strength slider for each, starting from the strengths it was loaded with. Changes apply from the next message without reloading, but the model processes the chat again from the start. |
 | **Structured output** | Constrain replies to a JSON schema. The schema must be valid JSON. |
 | **Context** | The overflow behaviour described above. |
 
-The preset, system prompt, sampling, thinking and structured output settings belong to each chat, so changing them doesn't affect your other chats. The **Let the model use tools** switch and the **Context** choice are app-wide: they apply to every chat.
+The preset, system prompt, sampling, thinking, adapter and structured output settings belong to each chat, so changing them doesn't affect your other chats. The **Let the model use tools** switch and the **Context** choice are app-wide: they apply to every chat.
 
 ## Markdown and code
 

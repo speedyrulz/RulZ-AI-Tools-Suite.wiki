@@ -30,6 +30,20 @@ Keeping each model, with its own projector and draft head, **in its own folder**
 
 A model whose name merely contains "MTP" (for example `Some-Model-MTP-Q4_K_M.gguf`) is still treated as a model; draft heads are the small files that *start* with `mtp`.
 
+## Adapters
+
+Since **0.18.0**, LoRA adapter GGUFs (files whose type is `adapter`) are listed in their own **Adapters** section instead of as models. Each row shows the adapter's name, architecture, size, LoRA alpha and the base model it was trained on, when the file records one. Each model's details list the adapters that go with it: every adapter with the same architecture, anywhere in the models folder. How to load them is on [Loading Models](LLM-Suite-Loading-Models#lora-adapters).
+
+**Move to Recycle Bin** works as for models, but is refused while a loaded model is using the adapter.
+
+### Converting a PEFT adapter
+
+Fine-tuning tools usually save adapters in Hugging Face's PEFT format: a folder with `adapter_config.json` and `adapter_model.safetensors`. **Convert PEFT adapter** turns one into a GGUF in your models folder, using llama.cpp's `convert_lora_to_gguf.py`, which RulZ looks for next to the llama.cpp build it uses.
+
+- **Needs** Python with `torch`, `safetensors` and `transformers` installed.
+- **Base model.** Give the base model's folder (only its `config.json` is read) or its Hugging Face model id. With neither, the converter downloads the base model's config from Hugging Face, using the base named in `adapter_config.json`.
+- **Output.** Pick the type (`f16`, `bf16`, `q8_0`, `f32` or `auto`) and a file name. The converter's output is shown as it runs, and **Cancel** stops it. An existing file is never overwritten: if the name is taken, the conversion fails and says so. Commas and characters Windows doesn't allow are removed from the name.
+
 ## Model details and defaults
 
 Click a row to open the details panel: architecture, layers, attention heads, experts, sliding window, whether a chat template is included, the sidecar files, and the file path.

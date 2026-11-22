@@ -93,7 +93,9 @@ Each task is a normal recorded practice session in its own chat. A tool call tha
 
 **Stop after this task** lets the current task finish; **Stop now** ends it at once. Either way the play button on the run's row carries on later with the tasks not run yet, including the one Stop now interrupted. A run that was going when the app closed shows as stopped.
 
-The **Batch runs** list shows every run: solved tries out of the tries that ran to an end (errors and tasks you stopped don't count), median tool rounds and time of the solved ones, and the limits used. Expand a run for a score per family and each task's result, rounds, time, largest prompt and refused tools, with a button to open its chat. Runs are kept in `%APPDATA%\RulZ LLM Suite\re-batches.json` (newest 200); removing a run keeps its chats. The chat being used is busy while a run is going, so other replies wait until the run ends or is stopped.
+The **Batch runs** list shows every run: solved tries out of the tries that ran to an end (errors and tasks you stopped don't count), median tool rounds and time of the solved ones, and the limits used. Expand a run for a score per family and each task's result, rounds, time, largest prompt and refused tools, with a button to open its chat. Runs are kept in `%APPDATA%\RulZ LLM Suite\re-batches.json` (newest 200); removing a run keeps its chats.
+
+Since **0.18.0**, a run records the [LoRA adapters](LLM-Suite-Loading-Models#lora-adapters) the model had loaded and their strengths, shown next to the model name, so a base model and its fine-tune can be told apart on the scoreboard. A stopped run can't be carried on once the model has other adapters, because its earlier results would then carry the wrong label; load the same adapters again, or start a new run. The chat being used is busy while a run is going, so other replies wait until the run ends or is stopped.
 
 ## Recording and exporting training data
 
