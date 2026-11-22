@@ -11,8 +11,9 @@
 | **Ctrl+4** | Developer (local API server) |
 | **Ctrl+5** | Settings |
 | **Ctrl+6** | Reverse Engineering |
+| **Ctrl+7** | Writing |
 | **Ctrl+E** | Eject all models |
-| **Ctrl+B** | Show or hide the chat settings panel |
+| **Ctrl+B** | Show or hide the chat settings panel (on the Writing page: the side panel) |
 | **Enter** | Send the message; while a reply is being written, stop it and send your note now |
 | **Ctrl+Enter** | While a reply is being written, send your note after the reply finishes |
 | **Shift+Enter** | New line in the message box |
