@@ -2,7 +2,7 @@
 
 The **Writing** page (`Ctrl+7`, or **Writing** in the left rail) is for writing a novel with a local model. You write; the model drafts, continues and rewrites when you ask, and nothing it writes goes into your text until you accept it.
 
-New in 0.21.0. Not yet tried with a real model.
+New in 0.21.0; consistency check, tracked state, character interviews and voice notes added in 0.22.0. Not yet tried with a real model.
 
 ## Projects
 
@@ -14,7 +14,8 @@ A project is a plain folder of Markdown files, so you can also open it in Obsidi
 | `bible/` | One Markdown file per story-bible entry. |
 | `style.md` | Your style notes; they go into every request. |
 | `outline.json`, `project.json` | The outline and the project settings. LLM Suite keeps these; edit them by hand only if you know the format. |
-| `.rulz/` | History snapshots, the unsaved-text journal and the trash. |
+| `state.json` | Tracked state: facts per character or thing, scene by scene (see [Tracked state](#tracked-state)). |
+| `.rulz/` | History snapshots, the unsaved-text journal, the trash, and `checks.json` (dismissed check findings). |
 
 Projects live in `Documents\RulZ Novels` unless you pick another folder in **Settings → Writing**. Use **New project**, a recent project, or **Open folder…** on the left of the page.
 
@@ -47,6 +48,8 @@ Scene text is Markdown with soft wrap. `Ctrl+F` searches. The toolbar has:
 | **Rewrite** | Rewrites the selection: **Tighter**, **More vivid**, **Different tone…**, **Show, don't tell** or **Custom…** with your own note. |
 | **Expand** / **Condense** | Makes the selection longer or shorter. |
 | **Dialogue** | Writes dialogue for the current beat. |
+| **Check** | Reads the scene for problems (see [Consistency check](#consistency-check)). |
+| **Update state** | Asks what changed in the scene (see [Tracked state](#tracked-state)). |
 
 Add a note for the model, and ask for up to four alternatives. The result shows as a pending change, with **Accept** or **Reject** for each change, **Accept all** and **Reject all**, and a tab for each alternative. The text cannot be edited while a change is pending; if it changed some other way since the request was sent, **Accept** is refused and you can regenerate. **Stop** ends a request.
 
@@ -56,11 +59,43 @@ Add a note for the model, and ask for up to four alternatives. The result shows 
 
 - **Scene**: the scene's title, beats, POV, present, target words, status and summary.
 - **Context**: what the last request was made of: each part's tokens against its share of the context, the bible entries included and why, and what was shortened or left out to fit. A request that does not fit is not sent.
+- **Checks**: findings of the last check for this scene.
+- **State**: the tracked state at this scene.
+- **Interview**: chat with a character (see [Character interview](#character-interview)).
 - **Project**: title, a point-of-view and tense line, the model (the active chat model or a loaded one), sampling (including [Repetition and variety](LLM-Suite-Chat#repetition-and-variety)), adapters, the token budget and `style.md`.
+
+## Consistency check
+
+**Check** in the scene toolbar, or **Check chapter** in a chapter's menu (one scene after another, with progress and **Stop**), asks the model to read the scene against the story bible, the story so far and the tracked state, and list problems: continuity, character, timeline, point of view and tense. The whole scene must fit in the context; if it does not, the check is not sent.
+
+Each finding quotes the scene and is underlined there, with a dot in the margin. In the **Checks** tab:
+
+- **Jump** selects the quoted text.
+- **Fix** asks for a Rewrite of that text with the problem as the note; it comes back as a pending change you accept or reject.
+- **Dismiss** hides the finding for this scene; it stays dismissed after later checks. **Bring back** shows dismissed findings again.
+
+A finding whose quote is no longer in the text is listed without a mark. Findings are kept until the project is closed.
+
+## Tracked state
+
+`state.json` holds facts about characters and things: where they are, what they know, what they carry, their condition, their relationships, or anything else. Each fact is true from one scene until another, in reading order, so the outline decides what is true where.
+
+- **Update state** asks the model what changed in the current scene. The changes come back as a card above the side panel; accept or reject each one, then **Apply**. Nothing is written before that, and the card is refused if the scene text changed since.
+- The **State** tab shows the state **before** or **after** the current scene, or **All** facts. Add, edit, end (from this scene) or remove facts.
+- Facts whose scene or entry was deleted, or that end before they start after a scene move, are listed for repair. Lines of `state.json` that cannot be read are kept as they are and listed, with **Remove**.
+- If `state.json` itself cannot be read, the state is read-only until the file is fixed (or, when it is missing or empty, **Start empty state**).
+
+The state before the scene goes into every request: for always-included characters in its own part after the story so far, for matched entries inside their entry. It takes at most 8% of the context; when it does not fit, whole characters are left out, the POV character last.
+
+## Character interview
+
+The **Interview** tab is a chat with a character, in their voice, who knows only what they know by the current scene: their bible entry, their tracked state, and summaries of earlier scenes where they were the POV or present. Each character has a separate conversation per scene; **Clear** starts it again. Conversations are not saved.
+
+**Add to voice notes** appends an answer (or the selected part of it) to a `## Voice` section in the character's entry, through the entry's normal save. For **Dialogue**, or a selection that names a character, that character's voice notes come first in the request.
 
 ## How a request is put together
 
-A novel does not fit in a model's context, so each request is assembled, in this order: system text with your style notes, always-included entries, the story so far (summaries of earlier chapters and scenes), this scene, the other entries that matched, the latest text, and the task. The parts at the start change least, so llama-server can reuse its prompt cache between requests. The latest text is taken in steps, so it does not shift with every new paragraph.
+A novel does not fit in a model's context, so each request is assembled, in this order: system text with your style notes, always-included entries, the story so far (summaries of earlier chapters and scenes), the tracked state, this scene, the other entries that matched, the latest text, and the task. The parts at the start change least, so llama-server can reuse its prompt cache between requests. The latest text is taken in steps, so it does not shift with every new paragraph.
 
 ## Your text is kept safe
 
@@ -74,4 +109,4 @@ A novel does not fit in a model's context, so each request is assembled, in this
 
 ## Coming next
 
-A consistency check, tracked state per scene (who knows what, where things are), character interviews and voice notes; then recording of your choices for fine-tuning data and a writing benchmark.
+Recording of your choices for fine-tuning data, per-project style adapters, and a writing benchmark.
