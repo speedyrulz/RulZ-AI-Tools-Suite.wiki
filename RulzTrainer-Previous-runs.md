@@ -16,6 +16,15 @@ It also keeps the run's name, start time, state, step count and the main setting
 weights, and so on). Runs from before the history existed are imported from their job folders when the tab first opens,
 or any time with **Import old runs**.
 
+## Save folder
+
+Since 4.2.0, **Change save folder** on this tab moves the run history out of `output/_history/` to a folder you choose
+(another drive, say). The Fleet tab has the same button for its downloads (`~/.rulz_vast/runs` by default). If the old
+folder holds data, pick **Move it there** (copied, checked file by file, then the old copy is deleted; a move that stops
+picks up where it left off, and can be cancelled only before it switches over) or **Start fresh there**. The new folder
+must be empty, new, or an earlier save folder of the same kind: a file that differs is never overwritten. If the chosen
+folder goes missing, for example an unplugged drive, the tab shows a banner instead of making a new empty one.
+
 ## Runs on vast.ai
 
 Since 3.46.0 the runs on the vast.ai instances the **Fleet** tab watches are listed too. The **Where** column says
