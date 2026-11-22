@@ -50,8 +50,20 @@ Click a row to open the details panel: architecture, layers, attention heads, ex
 
 At the bottom of the panel you can edit the model's **default load settings** and press **Save as default**. These are used whenever the model is loaded without opening the load panel, for example by a chat or by the [API server](LLM-Suite-Local-API-Server). **Reset** goes back to the app defaults from **Settings → Default load settings**.
 
+## Benchmarking load settings
+
+**Benchmark** in the details panel, or **Benchmark load settings…** in the row's **⋯** menu, opens a benchmark page for that model. It loads the model once for each combination of the settings you choose, sends the same prompt each time, and shows which combination is fastest on your hardware.
+
+- **Setup.** It starts from the model's saved default load settings. For each setting you want to vary, enter the values to try: GPU layers, MoE offload (mixture-of-experts models only), KV cache type, draft tokens (models with a draft model only), context length, batch size and micro-batch size. Every combination is run, up to 48. Pick the prompt length (512, 2048 or 8192 tokens), how many tokens to generate, and how many timed repeats to run. **Skip combinations the estimate says won't fit** leaves out the combinations the [memory estimate](LLM-Suite-Loading-Models) says won't fit.
+- **For each combination**, the model is loaded, one untimed warm-up request is sent, and then the timed requests. The table shows the load time, time to first token, prompt and generation speed (tokens per second, middle value of the repeats), draft acceptance, and peak VRAM per GPU next to the estimate. VRAM is read with `nvidia-smi` about every half second, minus what was already in use before loading.
+- **Results.** The fastest row is marked. The save button on a finished row (after a confirmation, **Save as default**) saves that combination as the model's default load settings. Failed and skipped rows say why. Past runs for the model are listed below, and can be deleted.
+- **While it runs**, every loaded model is unloaded first, and nothing is left loaded when the run ends, however it ends. **Stop** cancels the current load or request. Don't use the app for other chats during a run, or the numbers will be off.
+- Runs are saved in `benchmarks.json` in the app's data folder (the newest 100).
+
+Not yet tried on a real GPU.
+
 ## Other actions
 
 - **Load** opens the load panel with that model selected.
-- The row's **⋯** menu has **Show in Explorer**, which reveals the file, and **Move to Recycle Bin**.
+- The row's **⋯** menu has **Benchmark load settings…** (see above), **Show in Explorer**, which reveals the file, and **Move to Recycle Bin**.
 - **Move to Recycle Bin** removes the model's files after a confirmation, and they can be restored from the Recycle Bin. A model that is currently loaded must be ejected first.

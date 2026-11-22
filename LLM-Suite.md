@@ -10,7 +10,7 @@ RulZ LLM Suite is a Windows desktop app for running large language models on you
 
 ## What you can do
 
-- **Manage models** — point the app at a folder; it finds every `.gguf`, reads its metadata, and pairs vision projectors and draft heads with the right model. → [Model Library](LLM-Suite-Model-Library)
+- **Manage models** — point the app at a folder; it finds every `.gguf`, reads its metadata, and pairs vision projectors and draft heads with the right model. You can also benchmark load settings to find the fastest for your hardware. → [Model Library](LLM-Suite-Model-Library)
 - **Load models your way** — context length, GPU offload and split, flash attention, KV-cache quantization, speculative decoding, LoRA adapters and more, with a memory estimate before you load. → [Loading Models](LLM-Suite-Loading-Models)
 - **Chat** — streaming replies, reasoning blocks, Markdown and code, image and file attachments, editing and branching, presets, and a context meter. → [Chat](LLM-Suite-Chat)
 - **Hand off long chats** — when a chat nears the context limit, the model writes a summary and a new chat carries on from it. → [Chat](LLM-Suite-Chat#handoff-to-a-new-chat)
@@ -22,6 +22,7 @@ RulZ LLM Suite is a Windows desktop app for running large language models on you
 
 | Version | Highlights |
 | --- | --- |
+| **0.19.0** | **[Benchmark load settings](LLM-Suite-Model-Library#benchmarking-load-settings)** from My Models: pick values for GPU layers, MoE offload, KV cache type, draft tokens, context and batch sizes, and the app loads the model with every combination (up to 48), runs the same prompt, and shows load time, time to first token, prompt and generation speed, draft acceptance and peak VRAM next to the memory estimate. The fastest row is marked, and any row can be saved as the model's defaults. Not yet tried on a real GPU. |
 | **0.18.0** | **[LoRA adapters](LLM-Suite-Loading-Models#lora-adapters).** Load a model with one or more adapters from your models folder, each with a default strength, and change the strengths [per chat](LLM-Suite-Chat#chat-settings-right-panel) without reloading. **My Models** lists the [adapters](LLM-Suite-Model-Library#adapters) and can **convert a Hugging Face PEFT adapter** to GGUF. Other apps can pick adapters through the [load-config API](LLM-Suite-Local-API-Server#load-settings-from-other-apps), and [batch runs](LLM-Suite-Reverse-Engineering#batch-runs) record which adapters a model had. Not yet tried with a real adapter. |
 | **0.17.0** | **New look and icon.** The same dark and light colours, fonts, buttons and keyboard focus outline as the launcher. The app has its own icon, a brain circuit. |
 | **0.16.0** | **[Batch runs](LLM-Suite-Reverse-Engineering#batch-runs)** on the Reverse Engineering page: run the practice tasks one after another without you (family, task cap, tries per task, a time limit per task, only unsolved) and compare models on a scoreboard with a score per family and each task's result. Tool calls that would ask are refused instead of waiting, and a stopped run can be carried on later. Not yet tried on a real model. |
