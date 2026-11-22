@@ -26,7 +26,7 @@ Chapters hold scenes. Each scene has a title, **beats** (what happens), a **POV*
 - **Plan chapters** asks the model for a chapter plan of the book; **Plan scenes** asks for the scenes of one chapter.
 - **Summarize** writes a scene's summary from its text, or a chapter's from its scene summaries. A summary is marked out of date when the scene's text changes.
 
-Each of these comes back as a card with **Accept**, **Edit** and **Reject**; only **Accept** changes the outline. Names the model gives that are not in your story bible are shown on the card and left out.
+Each of these comes back as a card with **Accept**, **Edit** and **Reject**; only **Accept** changes the outline. On a chapter or scene plan, the **X** on an item leaves out just that chapter or scene and **Accept** adds the rest; **Reject all** throws the whole plan away (since 0.26.1). Names the model gives that are not in your story bible are shown on the card and left out.
 
 ## Story bible
 
