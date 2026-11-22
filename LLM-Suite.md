@@ -23,6 +23,7 @@ RulZ LLM Suite is a Windows desktop app for running large language models on you
 
 | Version | Highlights |
 | --- | --- |
+| **0.25.1** | A model whose type your llama.cpp build doesn't know now fails with a plain explanation (*"This llama.cpp build does not support the model type '…'"*) and what to do, instead of six lines of server log. See [Troubleshooting](LLM-Suite-Troubleshooting#a-model-fails-with-unknown-model-architecture). |
 | **0.25.0** | **[Writing benchmark](LLM-Suite-Writing-Mode#writing-benchmark)**: **Settings for all candidates** sets sampling and load settings for every candidate in a run (a candidate's own changes still win), and every output's generation and prompt speed is saved, with each candidate's average tokens/s in the scoreboard. |
 | **0.24.1** | Fix: with **DRY** on (it is on in the Writing defaults), some llama-server builds refused every reply with "dry_penalty_last_n ... got -1", so Writing actions, writing benchmark outputs and chats failed. -1 (the whole context) is the server's default, so it is no longer sent. |
 | **0.24.0** | **[Writing benchmark](LLM-Suite-Writing-Mode#writing-benchmark)**: **Adjust settings** on each candidate changes its sampling and its load settings (context, GPU layers, KV cache and more) for that run only, without touching your presets or the model's saved settings. Every candidate now loads with exactly its own settings. |

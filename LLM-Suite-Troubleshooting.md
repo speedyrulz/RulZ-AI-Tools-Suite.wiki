@@ -24,7 +24,10 @@ The card says *No GPU devices reported*. Your llama.cpp build was probably made 
 
 ### A model fails with "unknown model architecture"
 
-Your llama.cpp is too old for that model. Update and rebuild llama.cpp, then press **Test**.
+Since **0.25.1** the error says it plainly: *"This llama.cpp build does not support the model type '…'"*. Every GGUF records a model type, and `llama-server` only loads the types it was built with.
+
+1. Update and rebuild llama.cpp (see [Building the Engine](LLM-Suite-Building-the-Engine)), then press **Test**. New model types are added to llama.cpp all the time.
+2. If the newest llama.cpp still doesn't list the type, the model was made for a llama.cpp fork or for support that hasn't been added yet. No rebuild helps then: use another model, or the fork the model's page names.
 
 ## Loading models
 
