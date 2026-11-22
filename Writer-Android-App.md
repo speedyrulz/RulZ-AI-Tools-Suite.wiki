@@ -1,0 +1,53 @@
+# Writer for Android
+
+**RulZ Writer for Android** lets you work in RulZ LLM Suite's [Writing mode](LLM-Suite-Writing-Mode) from your phone: open a project, read and edit scenes, let the AI continue, rewrite or draft, keep your story bible and tracked state, run consistency checks and interview your characters. The AI and your files stay on the computer; the phone is the screen.
+
+The phone reaches the computer over [Tailscale](https://tailscale.com), so it works from anywhere without opening anything to the internet.
+
+## What you need
+
+- An Android phone with Android 7.0 or later.
+- RulZ LLM Suite **0.26.0** or later on the computer, running (its window may be in the tray).
+- Tailscale on the computer and on the phone, signed in to the same account.
+
+## Install the app
+
+1. Open the RulZ AI Tools Suite launcher on the computer (1.19.0 or later). On the home page press **Writer for Android**, or open the RulZ LLM Suite page: its **Phone app** card shows the QR code.
+2. Scan the code with the phone's camera and open the link. It downloads the APK.
+3. Open the APK to install it. Android asks you to allow installing apps from that source the first time.
+
+The APKs are also on the suite's [Releases](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/releases) page as `RulZ-Writer-<version>.apk`, in releases tagged `writer-android-v<version>`. The app doesn't update itself; install the newest APK the same way.
+
+## Pair with the computer
+
+1. In RulZ LLM Suite open **Settings → Phone access** and turn on **Let my phone connect**. The first time, Windows may ask whether RulZ LLM Suite may use your networks: allow it.
+2. Settings shows a QR code with the computer's Tailscale address, the port (7421 by default) and a pairing code (the eye button shows it).
+3. Scan the QR code with the phone's camera and tap the link. The app opens, saves the computer and connects.
+
+No camera? In the app tap **Add computer**, then **No camera? Type it in instead**, and paste the pairing link or type the address, port and pairing code.
+
+The computer listens only on its Tailscale address, and every phone must show the pairing code. After 10 wrong codes from one address the computer stops listening to it for a while. **New pairing code** in Settings signs out every paired phone; **Disconnect** drops one. The app keeps the computer's address and code in its private storage, left out of Android backups.
+
+## What you can do
+
+- **Projects**: the projects in the computer's Writing folder; open one or start a new one. The phone can only open projects in that folder.
+- **Write**: pick a scene and write. Your text is saved on the computer about a second after you stop typing, with the same safety rules as the desktop: a save on top of a file that changed on the computer is a conflict, and you choose which text to keep (the replaced text is kept in the file's history). Text that couldn't be saved yet stays on the phone and is offered back later.
+- **Chapters and scenes**: status, rename, reorder, add, delete (to the project's trash on the computer) and restore, scene beats.
+- **AI actions**: Continue, Draft scene, Dialogue, Expand, Condense and the Rewrite variants, with a note and 1 to 4 alternatives. They run on the computer, so a result is kept while the phone sleeps. You see the change before you accept it, and a result written for text that has changed since is refused.
+- **Summaries and outline proposals**: scene and chapter summaries, proposed chapters and scenes, accepted into the outline.
+- **Story bible**: list, edit, create and delete entries.
+- **Tracked state**: the facts before, in and after a scene; **Update state** proposals you tick and apply; add, end and remove facts.
+- **Consistency check**: findings for a scene; tap one to select the quote; dismiss or bring back.
+- **Interview**: talk with a character, and add answers to their voice notes.
+- **Settings**: theme, computers, device name, notifications, and the project's model.
+
+## Good to know
+
+- The phone can't start an AI job while the computer is generating (chat, a Writing action or a benchmark). One phone job runs at a time.
+- An AI job started on the phone shows only on the phone, and is not recorded as training data.
+- Edits made on the phone show up in the desktop's Writing page, and the other way round. If both change the same file, the second save is a conflict, never an overwrite.
+- History, export, recording and the Writing benchmark stay on the computer.
+
+## Status
+
+0.1.0 (2026-11-22) is the first version. It has been tested with unit tests only, not yet with a real phone, computer and model together.

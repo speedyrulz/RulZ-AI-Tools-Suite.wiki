@@ -83,6 +83,7 @@
 - [Chat](LLM-Suite-Chat)
 - [MCP Tools](LLM-Suite-MCP-Tools)
 - [Writing Mode](LLM-Suite-Writing-Mode)
+- [Writer for Android](Writer-Android-App)
 - [Reverse Engineering](LLM-Suite-Reverse-Engineering)
 - [Local API Server](LLM-Suite-Local-API-Server)
 

@@ -107,6 +107,10 @@ A novel does not fit in a model's context, so each request is assembled, in this
 - If `project.json` or `outline.json` cannot be read, the project opens read-only with a message and **Show in folder**, and nothing is written until the file is fixed.
 - Closing the window or quitting first saves or journals the open text.
 
+## Writing from your phone
+
+Since 0.26.0 you can write from an Android phone with [RulZ Writer for Android](Writer-Android-App): turn on **Settings → Phone access → Let my phone connect** and scan the QR code. The phone opens projects in the Writing folder and edits them with the same save rules; its AI actions run here on the computer and are not recorded.
+
 ## Recording and training data
 
 Recording is on by default and can be turned off in the **Project** panel. Every AI action is written to `.rulz\records\<day>.jsonl` in the project: the request, the alternatives you looked at, what you did with the result (accepted, mixed, rejected, abandoned, or edited cards) and, once you stop editing for a few seconds or leave the scene, the final text. Recording never makes your writing wait, and a project opened read-only is never written. The panel shows how much has been recorded; **Delete records…** moves the files to the Recycle Bin.
