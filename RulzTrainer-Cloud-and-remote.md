@@ -130,6 +130,8 @@ it ends; every LoRA never (a LoRA is about 230 MB and a run keeps many).
 - **Compare.** Tick two or more past runs and click **Compare**: face, body, combined likeness and loss, one line per
   run, with *Compare on one scale* as on Previous Runs, and the runs' downloaded probe images side by side at a step
   you pick; tick two images for the two-image compare. A run whose probe images are not downloaded says so.
+  Since 4.3.0 a **Region sweeps** chart follows: a region picker and Training / Held-out switches, held-out dashed,
+  from each run's downloaded logs (the same chart as on Previous Runs). Runs with no downloaded sweeps are named.
 - **Open downloads folder** (header) and **Open folder** (a run's details) open the folder in your file browser. It
   opens on the computer that runs the WebUI, not on the phone or other computer you browse from, so the path is
   shown too.
