@@ -16,6 +16,7 @@ A LoRA / LoKr trainer with a WebUI for **Krea 2**, **MOSS-Image**, **Bria FIBO 2
 | Fit a model on a 12-16 GB card, or use two GPUs | [Models and memory](RulzTrainer-Models-and-memory) |
 | Train a person and measure how well it looks like them | [Character LoRAs](RulzTrainer-Character-LoRAs) |
 | Compare my past runs' likeness scores side by side | [Previous runs](RulzTrainer-Previous-runs) |
+| Find which finished LoRA, at which strength, looks most like my subject | [Test LoRAs](RulzTrainer-Previous-runs#test-loras) |
 | Clean up a dataset, or keep my subject off other people | [Dataset tools](RulzTrainer-Dataset-tools) |
 | Compare settings, schedules, fine-tune, keep fewer saves | [Training options](RulzTrainer-Training-options) |
 | Use the LoRA, or score images, in ComfyUI | [ComfyUI](RulzTrainer-ComfyUI) |
@@ -26,6 +27,7 @@ A LoRA / LoKr trainer with a WebUI for **Krea 2**, **MOSS-Image**, **Bria FIBO 2
 
 | Version | What changed |
 | --- | --- |
+| 4.4.0 | **Test LoRAs tab.** Renders finished LoRAs from your runs side by side on the same prompts and seeds, at several strengths, scores every picture on the trainer's likeness scale and names the best strength per LoRA and the winner; optional seed soups join as one more LoRA. Runs on this PC's GPUs or on a vast.ai instance (downloaded when it ends); exports the grid, a spreadsheet and a PDF. See [Test LoRAs](RulzTrainer-Previous-runs#test-loras). Unit-tested only: not yet run on a real GPU or a real instance. |
 | 4.3.0 | **Region sweeps in the Fleet's Compare.** Ticking two or more Fleet past runs and clicking **Compare** now also charts their region sweeps: pick a region (subject, face, hair, skin, clothes, background) and switch training and held-out pictures on or off, held-out dashed, one colour per run, from each run's downloaded logs. Runs with no downloaded sweeps are named. Light mode and phone width of the new chart not looked at yet. |
 | 4.2.0 | **Change save folder.** The [Previous Runs](RulzTrainer-Previous-runs#save-folder) and Fleet tabs each have **Change save folder**, so run history and Fleet downloads can live in another folder, on another drive for example. When the old folder holds data you pick **Move it there** or **Start fresh there**. A move is journaled: it renames in one step when it can, else copies, checks every file's size, switches over, then deletes the old copy; a move that stops resumes. A folder that goes missing (an unplugged drive) is never quietly recreated; the page says so. Not tried yet on a large real history, a network share, or a move across drives. |
 | 4.1.1 | **Block swap estimate fix.** Block swap keeps two swapped blocks on the GPU while it streams them, so swapping N blocks frees only N - 2 blocks' worth of memory. The Wizard's estimate (and MiniMax H3's own count) assumed all N, so a card a little short got 1-2 swapped blocks that freed nothing; it now plans 2 more. The plan from your own finished runs already counted this. A count, not a measurement. |

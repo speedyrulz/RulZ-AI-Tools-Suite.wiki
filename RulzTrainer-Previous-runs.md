@@ -79,6 +79,33 @@ sweeps showed only on the Fleet tab); a run whose download holds no sweep logs h
 
 A run that is still training updates on the page by itself.
 
+## Test LoRAs
+
+Since 4.4.0 the **Test LoRAs** tab answers "which of my finished LoRAs is best, and at what strength?". It renders LoRA
+files from your runs side by side on the same prompts and seeds, with the renderer the run's probes use, and scores
+every picture the way the probes are scored. Not yet run on a real GPU: compare by eye too.
+
+1. **LoRAs.** Tick files (final, best and step saves) from the runs listed. vast.ai runs count when their files are in
+   the Fleet downloads folder. Runs whose files are gone are listed apart. All LoRAs in one test must come from the same
+   base model and LoRA layout; the tab says why when they do not.
+2. **Prompts, seeds, strengths.** Probe presets or typed prompts, each marked face, body or both; a seed list; strengths
+   from 0 to 2 (0.8, 1.0, 1.2 by default). Size, steps, guidance and negative are the first run's sample settings, the
+   same for every LoRA. Strength scales the LoRA while rendering; 1.0 is exactly the probes' picture, and no file is
+   changed.
+3. **Seed soups (optional).** Average two or more of the ticked LoRA or LoKr files into one more contestant.
+4. **Where.** This PC's GPUs (a GPU a training job uses cannot be picked, and the training queue waits while a test
+   runs), or a vast.ai instance in **Run on**, which uses the instance's own files and GPUs and is downloaded when it
+   ends. A test runs as its own process: reloading the page does not stop it, and **Stop** keeps what is finished.
+
+**Results:** a grid (rows prompt and seed, columns LoRA and strength) with each picture's score, a table of column means
+(face, body, gold, combined), the best strength per LoRA and the winner. When the LoRAs come from runs scored the same
+way, the numbers are on the run's own scale; otherwise on the references' scale, and the page says so. **Pick** puts a
+label on that run here in Previous Runs. Tests are kept and reopen without rendering again; **Export** saves the grid as
+pictures (8 x 8 per page), a spreadsheet and a PDF.
+
+Limits: clip models cannot be tested; two or more GPUs need plain LoRA or LoKr files covering the same layers; large
+models may not fit a 16 GB card (use an instance).
+
 ## Scoring sample folders
 
 The **Score sample folders** section of this tab compares finished runs from any trainer (ai-toolkit, Fizgig,
