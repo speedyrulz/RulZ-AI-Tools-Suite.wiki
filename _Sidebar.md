@@ -84,6 +84,7 @@
 - [MCP Tools](LLM-Suite-MCP-Tools)
 - [Writing Mode](LLM-Suite-Writing-Mode)
 - [Writer for Android](Writer-Android-App)
+- [Adventure Mode](LLM-Suite-Adventure-Mode)
 - [Reverse Engineering](LLM-Suite-Reverse-Engineering)
 - [Local API Server](LLM-Suite-Local-API-Server)
 

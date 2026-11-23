@@ -16,6 +16,7 @@ RulZ LLM Suite is a Windows desktop app for running large language models on you
 - **Hand off long chats** — when a chat nears the context limit, the model writes a summary and a new chat carries on from it. → [Chat](LLM-Suite-Chat#handoff-to-a-new-chat)
 - **Use tools through MCP** — connect MCP servers, approve each call, and let the model load only the tools it needs from large servers. → [MCP Tools](LLM-Suite-MCP-Tools)
 - **Write a novel** — an outline of chapters and scenes, a story bible pulled in by keyword, and a scene editor where the model drafts, continues and rewrites as changes you accept or reject. → [Writing Mode](LLM-Suite-Writing-Mode)
+- **Play an adventure** — choose-your-own-adventure stories the model writes as you go: pick a choice or type what you do, go back and take other paths, with inventory and stats kept per passage. → [Adventure Mode](LLM-Suite-Adventure-Mode)
 - **Reverse engineer programs** — a local model takes a program apart with the REA tools, and each session can be recorded and graded to build fine-tuning data. → [Reverse Engineering](LLM-Suite-Reverse-Engineering)
 - **Serve a local API** — OpenAI- and Anthropic-compatible endpoints that load models on request and unload them when idle. → [Local API Server](LLM-Suite-Local-API-Server)
 
@@ -23,6 +24,7 @@ RulZ LLM Suite is a Windows desktop app for running large language models on you
 
 | Version | Highlights |
 | --- | --- |
+| **0.28.0** | New **[Adventure mode](LLM-Suite-Adventure-Mode)** (`Ctrl+8`): choose-your-own-adventure stories played with the loaded model. Start from your own idea or a Writing project's characters and places; pick a choice (keys 1 to 4) or type what you do; every step is kept as a tree you can go back into, with **Try again**, **New choices**, **Edit**, tracked inventory, stats and facts, a Map and Markdown export. Also playable from [RulZ Writer for Android](Writer-Android-App) 0.2.0. One model job now runs at a time across adventures, phone Writing runs and chats. Not yet tried with a real model. |
 | **0.27.0** | RulZ Coding Agent 0.22.0 can change the **[Reverse Engineering](LLM-Suite-Reverse-Engineering#practice-tasks)** page's practice kit folder through the new `POST /v1/re/kit`, so both apps use one kit; this window follows the change. Reverse-engineering calls to the [API server](LLM-Suite-Local-API-Server) are now refused when they come from a web page. |
 | **0.26.2** | Fix: on the **[Reverse Engineering](LLM-Suite-Reverse-Engineering#practice-tasks)** page, practice tasks run by RulZ Coding Agent were listed under the sessions but not counted in the family tiles (solved / tried). They now count there too, and **Start next task** and the batch run's **Only unsolved** skip the tasks they solved. |
 | **0.26.1** | Fix: on the **[Writing](LLM-Suite-Writing-Mode#outline)** page, rejecting one chapter of a **Plan chapters** card threw the whole plan away. Each planned chapter and scene now has its own **X**; **Reject all** still drops the lot. |

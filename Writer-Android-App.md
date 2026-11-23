@@ -1,13 +1,13 @@
 # Writer for Android
 
-**RulZ Writer for Android** lets you work in RulZ LLM Suite's [Writing mode](LLM-Suite-Writing-Mode) from your phone: open a project, read and edit scenes, let the AI continue, rewrite or draft, keep your story bible and tracked state, run consistency checks and interview your characters. The AI and your files stay on the computer; the phone is the screen.
+**RulZ Writer for Android** lets you work in RulZ LLM Suite's [Writing mode](LLM-Suite-Writing-Mode) from your phone: open a project, read and edit scenes, let the AI continue, rewrite or draft, keep your story bible and tracked state, run consistency checks and interview your characters. Since 0.2.0 it also plays [Adventure mode](LLM-Suite-Adventure-Mode) stories. The AI and your files stay on the computer; the phone is the screen.
 
 The phone reaches the computer over [Tailscale](https://tailscale.com), so it works from anywhere without opening anything to the internet.
 
 ## What you need
 
 - An Android phone with Android 7.0 or later.
-- RulZ LLM Suite **0.26.0** or later on the computer, running (its window may be in the tray).
+- RulZ LLM Suite **0.26.0** or later on the computer, running (its window may be in the tray). Adventures need **0.28.0** or later; with an older version the Adventures screen says the computer needs an update.
 - Tailscale on the computer and on the phone, signed in to the same account.
 
 ## Install the app
@@ -39,15 +39,21 @@ The computer listens only on its Tailscale address, and every phone must show th
 - **Tracked state**: the facts before, in and after a scene; **Update state** proposals you tick and apply; add, end and remove facts.
 - **Consistency check**: findings for a scene; tap one to select the quote; dismiss or bring back.
 - **Interview**: talk with a character, and add answers to their voice notes.
+- **Adventures** (0.2.0): the list next to Projects. Start a new adventure (your own idea or from a Writing project), tap a choice or type what you do, go back to any passage and take another path, **Try again**, **New choices**, **Edit** (text, choices, inventory, stats, facts), change the adventure's settings, and share or copy the story as Markdown. Passages are written on the computer, so one is kept while the phone sleeps. The phone keeps its own place in the story. Deleting an adventure or a branch is done on the computer.
 - **Settings**: theme, computers, device name, notifications, and the project's model.
 
 ## Good to know
 
-- The phone can't start an AI job while the computer is generating (chat, a Writing action or a benchmark). One phone job runs at a time.
+- The phone can't start an AI job while the computer is generating (chat, a Writing action, an adventure passage or a benchmark). One model job runs at a time.
 - An AI job started on the phone shows only on the phone, and is not recorded as training data.
 - Edits made on the phone show up in the desktop's Writing page, and the other way round. If both change the same file, the second save is a conflict, never an overwrite.
 - History, export, recording and the Writing benchmark stay on the computer.
 
 ## Status
 
-0.1.0 (2026-11-22) is the first version. It has been tested with unit tests only, not yet with a real phone, computer and model together.
+| Version | Highlights |
+| --- | --- |
+| **0.2.0** (2026-11-22) | **Adventures**: play LLM Suite 0.28.0's [Adventure mode](LLM-Suite-Adventure-Mode) from the phone (everything but deleting). Installs over 0.1.0. |
+| **0.1.0** (2026-11-22) | The first version: projects, scenes, story bible, AI actions, summaries, checks, tracked state and interviews. |
+
+Both have been tested with unit tests only, not yet with a real phone, computer and model together.

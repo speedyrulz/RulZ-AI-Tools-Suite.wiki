@@ -12,6 +12,8 @@
 | **Ctrl+5** | Settings |
 | **Ctrl+6** | Reverse Engineering |
 | **Ctrl+7** | Writing |
+| **Ctrl+8** | Adventure |
+| **1** … **4** | On the Adventure page: take that choice (Shift writes it again as a new path); not while typing in a field |
 | **Ctrl+E** | Eject all models |
 | **Ctrl+B** | Show or hide the chat settings panel (on the Writing page: the side panel) |
 | **Enter** | Send the message; while a reply is being written, stop it and send your note now |
