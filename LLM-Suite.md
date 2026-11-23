@@ -23,6 +23,7 @@ RulZ LLM Suite is a Windows desktop app for running large language models on you
 
 | Version | Highlights |
 | --- | --- |
+| **0.27.0** | RulZ Coding Agent 0.22.0 can change the **[Reverse Engineering](LLM-Suite-Reverse-Engineering#practice-tasks)** page's practice kit folder through the new `POST /v1/re/kit`, so both apps use one kit; this window follows the change. Reverse-engineering calls to the [API server](LLM-Suite-Local-API-Server) are now refused when they come from a web page. |
 | **0.26.2** | Fix: on the **[Reverse Engineering](LLM-Suite-Reverse-Engineering#practice-tasks)** page, practice tasks run by RulZ Coding Agent were listed under the sessions but not counted in the family tiles (solved / tried). They now count there too, and **Start next task** and the batch run's **Only unsolved** skip the tasks they solved. |
 | **0.26.1** | Fix: on the **[Writing](LLM-Suite-Writing-Mode#outline)** page, rejecting one chapter of a **Plan chapters** card threw the whole plan away. Each planned chapter and scene now has its own **X**; **Reject all** still drops the lot. |
 | **0.26.0** | **Phone access**: write from an Android phone with [RulZ Writer for Android](Writer-Android-App). Turn on **Settings → Phone access → Let my phone connect** and scan the QR code. Needs Tailscale on both; the phone edits scenes and the story bible with the same save rules and runs the AI actions, summaries, checks, Update state and interviews here on the computer. |

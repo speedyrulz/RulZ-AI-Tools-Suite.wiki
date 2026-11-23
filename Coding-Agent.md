@@ -19,6 +19,8 @@ Everything runs on your computer. [RulZ LLM Suite](https://github.com/speedyrulz
 
 | Version | Highlights |
 | --- | --- |
+| Android 0.9.0 | The [Android app](Coding-Agent-Android-App)'s **Reverse engineering** sheet gets the same Practice features as the computer: kit folder, family tiles, **Start next task**, batch runs with live progress and Stop, and the scoreboard. Needs this app's 0.22.0 on the computer. |
+| **0.22.0** | **[Practice](Coding-Agent-Extra-Tools-MCP#practice-tasks-and-batch-runs)** in the Reverse engineering window works like RulZ LLM Suite's: change the kit folder (both apps use one), family tiles with solved / tried, **Start next task**, **batch runs** that work through practice tasks one after another (tools are approved automatically in them) and a scoreboard of saved runs. Needs RulZ LLM Suite 0.27.0. |
 | Android 0.8.0 | The [Android app](Coding-Agent-Android-App) has the new look of the suite (the launcher's colours, fonts and buttons) and its own icon, code in a phone. |
 | **0.21.0** | New look: the same dark and light colours, fonts, buttons and keyboard focus outline as the launcher. The app has its own icon, code brackets. |
 | Android 0.7.0 | The [Android app](Coding-Agent-Android-App) shows the agent's [Plan](Coding-Agent-Projects-and-Tasks#the-plan) at the top of the **Steps** tab, ticked off as the agent works. Needs this app's 0.20.0 on the computer; with older versions nothing changes. |

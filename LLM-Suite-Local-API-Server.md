@@ -64,7 +64,7 @@ The [request log](#request-log) shows "(asked for …)" next to the model when t
 | `POST /v1/models/{id}/unload` | Unloads every running copy of that model, including one you loaded from the app, and replies with the model's entry plus `unloaded` (how many it stopped). (0.8.0+) |
 | `GET /v1/models/{id}/load-config`, `POST` the same | Read or change a model's saved load settings. See [below](#load-settings-from-other-apps). (0.3.5+) |
 | `GET /props`, `/slots`, `/metrics`, `/lora-adapters` | llama.cpp status endpoints; pass `?model=` to say which model. |
-| `GET` / `POST /v1/re/sessions/{id}` (0.13.0+), `GET /v1/re/overview`, `POST /v1/re/practice/{task}/prepare` and `/grade` (0.15.0+) | Reverse Engineering sessions and practice tasks for other apps. See [Sessions from other apps](LLM-Suite-Reverse-Engineering#sessions-from-other-apps). |
+| `GET` / `POST /v1/re/sessions/{id}` (0.13.0+), `GET /v1/re/overview`, `POST /v1/re/practice/{task}/prepare` and `/grade` (0.15.0+), `POST /v1/re/kit` (0.27.0+) | Reverse Engineering sessions and practice tasks for other apps; `/v1/re/kit` with `{"kitDir": "<folder>"}` (as `application/json`, a folder on this computer) changes the practice kit folder. Since 0.27.0 every reverse-engineering `POST` from a web page (a request with an `Origin` header) is refused. See [Sessions from other apps](LLM-Suite-Reverse-Engineering#sessions-from-other-apps). |
 | `GET /health` | Returns `{"status":"ok","app":"RulZ LLM Suite"}`. |
 
 Requests are forwarded to that model's `llama-server`, so behaviour, parameters and response formats are llama.cpp's. If a client disconnects mid-stream, generation stops.
