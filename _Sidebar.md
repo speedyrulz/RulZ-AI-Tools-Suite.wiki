@@ -87,6 +87,7 @@
 - [Adventure Mode](LLM-Suite-Adventure-Mode)
 - [Reverse Engineering](LLM-Suite-Reverse-Engineering)
 - [Local API Server](LLM-Suite-Local-API-Server)
+- [vast.ai](LLM-Suite-vast-ai)
 
 **Reference**
 - [Keyboard Shortcuts](LLM-Suite-Keyboard-Shortcuts)

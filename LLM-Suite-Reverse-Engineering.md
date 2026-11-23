@@ -78,7 +78,7 @@ The chat list marks RE chats with an **RE** badge in the grade's color.
 
 ### Batch runs
 
-**Start batch run** (0.16.0+) under the practice tasks runs them one after another without you and keeps a score, so you can compare two models, or one model before and after fine-tuning, on the same tasks.
+**Start batch run** (0.16.0+) under the practice tasks runs them without you and keeps a score, so you can compare two models, or one model before and after fine-tuning, on the same tasks.
 
 | Option | What it does |
 | --- | --- |
@@ -88,14 +88,18 @@ The chat list marks RE chats with an **RE** badge in the grade's color.
 | Minutes per task | Counted from the task's first reply, so loading the model isn't counted |
 | Only unsolved | Skip tasks an earlier session already solved |
 | Label | A name for the run on the scoreboard |
+| Hosts and tasks at once | Which hosts run the tasks (this PC, or one or more [vast.ai](LLM-Suite-vast-ai) rentals with the model set up) and how many tasks side by side on each (0.29.0+) |
+| Stop the rentals when the run ends | Stops the rentals the run used when it is done (0.29.0+) |
+
+With several tasks at once (0.29.0+), each task has its own REA process on this PC, about 1.3 GB of RAM each, and stays on one model server. The targets and the recordings stay on this PC, whichever host runs the model. A task cut off by a lost connection goes back to the queue instead of counting as failed, and the run's row shows its hosts and, for rentals, the cost and the cost per solved task.
 
 Each task is a normal recorded practice session in its own chat. A tool call that would ask for approval is **refused** instead of waiting for you; the model is told why and carries on, and the refusals are counted. The form warns when a tool every session starts with, such as `rea__open_binary`, still asks, and offers **Always allow**. A task still calling tools at the round limit or the time limit is graded **Failed**; a final reply that is already being checked is allowed to finish. If the loaded model is changed during a run, that task is marked **Not counted**.
 
-**Stop after this task** lets the current task finish; **Stop now** ends it at once. Either way the play button on the run's row carries on later with the tasks not run yet, including the one Stop now interrupted. A run that was going when the app closed shows as stopped.
+**Stop after these tasks** lets the tasks that are running finish; **Stop now** ends it at once. Either way the play button on the run's row carries on later with the tasks not run yet, including the one Stop now interrupted. A run that was going when the app closed shows as stopped.
 
 The **Batch runs** list shows every run: solved tries out of the tries that ran to an end (errors and tasks you stopped don't count), median tool rounds and time of the solved ones, and the limits used. Expand a run for a score per family and each task's result, rounds, time, largest prompt and refused tools, with a button to open its chat. Runs are kept in `%APPDATA%\RulZ LLM Suite\re-batches.json` (newest 200); removing a run keeps its chats.
 
-Since **0.18.0**, a run records the [LoRA adapters](LLM-Suite-Loading-Models#lora-adapters) the model had loaded and their strengths, shown next to the model name, so a base model and its fine-tune can be told apart on the scoreboard. A stopped run can't be carried on once the model has other adapters, because its earlier results would then carry the wrong label; load the same adapters again, or start a new run. The chat being used is busy while a run is going, so other replies wait until the run ends or is stopped.
+Since **0.18.0**, a run records the [LoRA adapters](LLM-Suite-Loading-Models#lora-adapters) the model had loaded and their strengths, shown next to the model name, so a base model and its fine-tune can be told apart on the scoreboard. A stopped run can't be carried on once the model has other adapters, because its earlier results would then carry the wrong label; load the same adapters again, or start a new run. Since 0.29.0, only the chats that belong to the run are busy: they can be watched but not changed while their task runs, and other chats can be used meanwhile.
 
 ## Recording and exporting training data
 

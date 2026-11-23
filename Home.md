@@ -26,7 +26,7 @@ launcher keeps itself up to date (see [Settings and Launcher Updates](Settings-a
 | [RulZ AI Trainer](RulzTrainer) | AI Training | LoRA trainer for nine image models (MOSS-Image, FIBO 2.0, Krea 2, Qwen-Image 2.1, FLUX 3 Klein, FLUX.2 Klein 9B, Ideogram 4, P-H3-Image, MiniMax-H3-Image) and two video models (MiniMax H3, PAN 2), with a guided WebUI |
 | [RulZ AI Trainer Optimizer](Trainer-Optimizer) | AI Training | Recommends starting settings for a character LoRA in RulZ AI Trainer, queues the run locally or on vast.ai, analyses finished runs and asks Claude Code, Codex, Grok Build or Antigravity for a second opinion |
 | [Rulz Training Captioner](Training-Captioner) | AI Training | Captions image datasets with a local vision LLM |
-| [RulZ LLM Suite](LLM-Suite) | LLM | Local LLMs with llama.cpp: models, chat, MCP tools, API server, reverse engineering |
+| [RulZ LLM Suite](LLM-Suite) | LLM | Local LLMs with llama.cpp: models, chat, MCP tools, API server, reverse engineering, models on rented vast.ai GPUs |
 | [RulZ Coding Agent](Coding-Agent) | LLM | Describe an app in plain English and a local model builds it |
 | [RulZ Coding Agent for Android](Coding-Agent-Android-App) | LLM | Watch and control RulZ Coding Agent from your phone, over Tailscale. Not installed by the launcher: press **Coding Agent for Android** on its home page and scan the QR code with the phone |
 | [RulZ Image Organizer](Image-Organizer) | Images | Offline face grouping and search for your photo library |
