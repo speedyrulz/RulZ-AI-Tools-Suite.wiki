@@ -40,7 +40,7 @@ The app does not stop an idle instance while a GPU on it is busy with something 
 Under **Remote models**, add a model:
 
 - **From this PC** — its files are uploaded over ssh, with resume and checksums, including its vision projector and draft model.
-- **From Hugging Face** — the file is downloaded on the instance. Give the repository, revision and file name; split files are found from any part. A bucket works too.
+- **From Hugging Face** — the file is downloaded on the instance, from 0.31.0 over 16 connections for files of 64 MB and more, with the speed shown while it runs. A download that was cut off goes on where it stopped, and its checksum is checked. Give the repository, revision and file name; split files are found from any part. A bucket works too.
 
 **Set up** on the instance's card installs the llama.cpp Linux CUDA build with the same build number as the one on this PC, checked against the checksums GitHub publishes, and then the model's files. If a file on this PC changes later, the app asks for Set up again; only what changed is sent.
 
