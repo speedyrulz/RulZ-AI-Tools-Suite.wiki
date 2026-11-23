@@ -14,7 +14,7 @@ Only the model server (`llama-server`) runs on the rental. Chats, the REA tools,
 
 ## Rent, start, stop, destroy
 
-1. **Rent an instance** searches on-demand offers by video memory, price, reliability, download speed and GPU name.
+1. **Rent an instance** searches on-demand offers by video memory, price, reliability, download speed and GPU name. Click a column heading to sort by it; **DLPerf/$/hr** (0.30.0+) is vast.ai's speed score per dollar and hour. vast.ai returns at most 64 offers, a different selection each time, so a new sort column searches again. The window keeps the last used settings (0.30.0+); auto-stop itself is on again for every new rental.
 2. Choose an offer. The confirmation shows the price per hour, the disk and traffic costs and your balance. Nothing is rented before you confirm; if the price rose in the meantime, the app refuses instead of paying more.
 3. The instance appears as a card with its state, cost so far, GPUs, connection and the models on it.
 
@@ -56,6 +56,7 @@ The machine belongs to someone else, who could read what is sent to the model an
 
 ## If something goes wrong
 
+- **"That offer is not available any more" for nearly every offer** — a bug in 0.29.0. Update to 0.30.0.
 - **The card says the watchdog is not armed** — the instance cannot stop itself when the app is closed. Stop it from the app or the website when you are done.
 - **A rent is shown as being checked** — vast.ai did not answer. The app keeps looking for the instance for about ten minutes. Check the website before renting again.
 - **The connection is lost** — loaded models reconnect by themselves. If that fails for two minutes the model is unloaded; load it again, and a server that kept running is used again.
