@@ -50,6 +50,8 @@ Click a row to open the details panel: architecture, layers, attention heads, ex
 
 At the bottom of the panel you can edit the model's **default load settings** and press **Save as default**. These are used whenever the model is loaded without opening the load panel, for example by a chat or by the [API server](LLM-Suite-Local-API-Server). **Reset** goes back to the app defaults from **Settings → Default load settings**.
 
+**Settings for** above them switches to one mode (Chat, Reverse engineering, Adventure or Writing), which can have its own load settings, sampling and system prompt. See [Settings per mode](LLM-Suite-Loading-Models#settings-per-mode).
+
 ## Benchmarking load settings
 
 **Benchmark** in the details panel, or **Benchmark load settings…** in the row's **⋯** menu, opens a benchmark page for that model. It loads the model once for each combination of the settings you choose, sends the same prompt each time, and shows which combination is fastest on your hardware.

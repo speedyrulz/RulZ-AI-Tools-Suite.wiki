@@ -6,7 +6,7 @@ The Chat page (Ctrl+1) has your chats on the left, the conversation in the middl
 
 ## Chats
 
-- **New chat** (Ctrl+N) starts an empty chat with your default system prompt and sampling settings. A chat is saved as you go.
+- **New chat** (Ctrl+N) starts an empty chat with your default system prompt and sampling settings, or the selected model's own [Chat settings](LLM-Suite-Loading-Models#settings-per-mode). A chat is saved as you go.
 - Each chat has a **⋯** button with rename (double-clicking the chat also renames it), pin, move to a folder, duplicate and delete. **Delete moves the chat to the Recycle Bin.**
 - Use **New folder** to group chats, and the search box to filter by title. Pinned chats stay at the top. A folder's **⋯** menu has **Delete folder (keeps chats)**.
 - Click the chat's title above the conversation to rename it.
@@ -86,7 +86,7 @@ To leave room for the summary, the model's reasoning is switched off while it wr
 | --- | --- |
 | **Preset** | Save the chat's system prompt, sampling and thinking settings under a name, and apply or delete presets. |
 | **System prompt** | Instructions the model sees at the start of the chat. |
-| **Sampling** | Temperature, Top K, Top P, Min P, repeat, presence and frequency penalties, max response tokens, seed and stop strings. The reset button restores the defaults from **Settings → New chats**. |
+| **Sampling** | Temperature, Top K, Top P, Min P, repeat, presence and frequency penalties, max response tokens, seed and stop strings. The reset button restores the model's own defaults for the chat's mode, or those from **Settings → New chats**. |
 | **Repetition and variety** | DRY, XTC and **Avoid words** (see below). A badge shows how many are on. |
 | **Thinking** | Thinking on or off, reasoning effort, thinking budget and budget message. See [Thinking mode](#thinking-mode). |
 | **Tools (MCP)** | **Let the model use tools** switches tool use on or off, and in on-demand mode it lists the tools loaded in this chat (click one to unload it, or **Clear**). See [MCP Tools](LLM-Suite-MCP-Tools). |

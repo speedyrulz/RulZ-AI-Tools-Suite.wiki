@@ -46,6 +46,7 @@ Each passage keeps its own state, so going back to an earlier passage also goes 
 - One model job runs at a time on the computer: an adventure passage, a phone [Writing](Writer-Android-App) run, or a chat waits until the other is done, and the app says why.
 - Long stories are fitted to the model's context: older passages are left out (the opening is kept as long as possible), and the app tells you when that happens.
 - Settings (genre, tone, length, choices, model, temperature) can be changed in the side panel's **Settings** tab at any time; they apply from the next passage.
+- A model can have its own sampling, load settings and extra prompt for Adventure: see [Settings per mode](LLM-Suite-Loading-Models#settings-per-mode).
 - If the desktop and the phone change the same passage at once, the second save is refused and you are asked to look again, never overwritten. Each device keeps its own place in the story.
 
 ## Status

@@ -137,6 +137,29 @@ If the model is already loaded, the panel opens with the settings it is running 
 
 Other apps can change these saved defaults through the [API server](LLM-Suite-Local-API-Server#load-settings-from-other-apps). RulZ Coding Agent's **Model settings** does this, for example. Changes made there show up here the next time you open the load panel.
 
+## Settings per mode
+
+Since **0.33.0** each model can have its own settings for **Chat**, **Reverse engineering**, **Adventure** and **Writing**. Open the model in **My Models** (or the settings of a model on the [vast.ai](LLM-Suite-vast-ai) page) and pick a mode under **Settings for**. Each part is optional:
+
+| Part | What a mode does without it |
+| --- | --- |
+| **Own load settings** | Uses the model's default load settings. |
+| **Own sampling** | Chat: the sampling in **Settings → New chats**. Reverse engineering, Adventure and Writing: their built-in values. |
+| **System prompt** | Chat: the app's default system prompt. The other modes: nothing is added. In Chat your text replaces the app's default for new chats; in the other modes it is added after the built-in prompt. |
+
+When they apply:
+
+- **Chat and Reverse engineering**: new chats and sessions, [practice tasks](LLM-Suite-Reverse-Engineering#practice-tasks) and batch runs included. Existing ones keep their settings. An empty chat you have not changed follows the model you select.
+- **Adventure**: from the next passage. A temperature set on the adventure wins. The choices are always written without stop strings, avoid words, DRY and XTC, so they stay readable.
+- **Writing**: new projects start with the sampling; open projects keep theirs (the reset button in the **Project** panel takes over the model's Writing sampling). The prompt is used for every request.
+- **Load settings**: when the model is loaded for that mode. A mode's own load settings are a full copy, so later changes to the model's default load settings do not reach it.
+
+The load panel has **Load for**: it opens on the mode of the page you are on when the model has load settings for it, else on **All modes**. **Remember** and **Reset** there are about the choice shown.
+
+If the model is already loaded with other settings than the mode wants, a bar on the page offers **Reload with … settings**. Nothing reloads by itself; **Keep as is** hides the bar until the model is loaded again. A model you loaded with settings of your own is left alone in a mode that has no load settings.
+
+The [API server](LLM-Suite-Local-API-Server), the load benchmark and the writing benchmark use the model's default settings, not a mode's. Phones cannot read or change these settings.
+
 ## Several models at once
 
 By default, loading a model **unloads the previous one**. Turn that off in **Settings → Models** to keep several loaded; each is a separate process with its own memory. The top bar shows every loaded model with its progress, a log button and an eject button; **Ctrl+E** ejects them all.

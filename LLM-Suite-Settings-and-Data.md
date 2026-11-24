@@ -23,7 +23,7 @@ Some settings live on the page they belong to rather than here:
 - **Reverse Engineering page** — the model and kit folder for RE sessions, recording, which tools run without asking, tool rounds and the tool budget. See [Reverse Engineering](LLM-Suite-Reverse-Engineering#options).
 - **vast.ai page** — the vast.ai key, the Hugging Face token, the llama.cpp build for instances, and the auto-stop limits. See [vast.ai](LLM-Suite-vast-ai).
 - **Chat settings panel** — system prompt, sampling, thinking, presets and structured output for the current chat, plus two app-wide choices: tool use on or off, and what to do when the context fills up. See [Chat](LLM-Suite-Chat).
-- **Load panel and My Models** — per-model load settings. See [Loading Models](LLM-Suite-Loading-Models).
+- **Load panel and My Models** — per-model load settings, and per-model [settings per mode](LLM-Suite-Loading-Models#settings-per-mode). See [Loading Models](LLM-Suite-Loading-Models).
 
 ## Running in the system tray
 
@@ -49,6 +49,7 @@ Everything the app saves is in `%APPDATA%\RulZ LLM Suite` (usually `C:\Users\<yo
 | --- | --- |
 | `settings.json` | App settings, including the Developer page's API server settings and the Reverse Engineering page's options |
 | `model-defaults.json` | Saved load settings for individual models |
+| `model-mode-defaults.json` | Saved settings per mode for individual models (load settings, sampling, system prompt) |
 | `presets.json` | Chat presets |
 | `conversations\` | One JSON file per chat |
 | `conversations-index.json` | A summary of each chat, so the chat list opens quickly; safe to delete, it is rebuilt |
