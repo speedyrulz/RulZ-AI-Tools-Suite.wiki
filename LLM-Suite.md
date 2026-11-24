@@ -25,6 +25,7 @@ RulZ LLM Suite is a Windows desktop app for running large language models on you
 
 | Version | Highlights |
 | --- | --- |
+| **0.32.1** | A PDF that claims a made-up number of pages could freeze the app for seconds. PDFs that claim more than 100,000 pages are now refused. |
 | **0.32.0** | Models can read PDFs: the built-in [`read_pdf` tool](LLM-Suite-MCP-Tools#reading-pdfs) reads pages or searches a PDF, and PDFs can be [attached to a chat](LLM-Suite-Chat#attachments). Text only, no OCR. |
 | **0.31.1** | A model on a [vast.ai rental](LLM-Suite-vast-ai) whose type the rental's llama.cpp build doesn't know now fails with a plain explanation and the fix, instead of the server log. |
 | **0.31.0** | Models from Hugging Face are downloaded onto a rental over 16 connections, with the speed shown, on the **[vast.ai page](LLM-Suite-vast-ai)**. Cancelling a setup stops the download on the instance. |

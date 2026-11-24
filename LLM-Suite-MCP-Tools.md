@@ -65,7 +65,7 @@ All three work anywhere your Windows account can read, take absolute paths (`%VA
 | `query` | Searches for plain text and returns the pages it is on, with short snippets. |
 | `offset` | Continues inside a very long page. |
 
-A result holds about 20,000 characters and ends with what to ask for next. Only real text is read: a scanned page is reported as having no readable text (no OCR), and password-protected PDFs can't be read. Files can be up to 200 MB, and a read is stopped after 60 seconds.
+A result holds about 20,000 characters and ends with what to ask for next. Only real text is read: a scanned page is reported as having no readable text (no OCR), and password-protected PDFs can't be read. Files can be up to 200 MB and 100,000 pages (since 0.32.1), and a read is stopped after 60 seconds.
 
 Since it reads what is in a file, `read_pdf` always follows your approval settings. Reverse Engineering sessions don't run it unasked like their other read-only tools, and practice sessions don't get it at all. With a model on a [vast.ai rental](LLM-Suite-vast-ai), the PDF is read on this PC and its text is sent to the rented machine as part of the chat.
 
