@@ -69,6 +69,8 @@ A result holds about 20,000 characters and ends with what to ask for next. Only 
 
 Since it reads what is in a file, `read_pdf` always follows your approval settings. Reverse Engineering sessions don't run it unasked like their other read-only tools, and practice sessions don't get it at all. With a model on a [vast.ai rental](LLM-Suite-vast-ai), the PDF is read on this PC and its text is sent to the rented machine as part of the chat.
 
+### Calculator
+
 If Python 3.8 or later is installed, the page also shows a **calc** server: the calculator the [Reverse Engineering](LLM-Suite-Reverse-Engineering) mode uses for exact arithmetic. A server named `calc` in your `mcp.json` takes its place.
 
 ## Approving tool calls
