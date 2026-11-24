@@ -41,18 +41,33 @@ Each server card shows its state (connecting, connected, error or disabled), the
 
 ## Built-in file tools
 
-Besides your own servers, the page always shows a built-in server called **rulz** with two read-only tools:
+Besides your own servers, the page always shows a built-in server called **rulz** with three read-only tools:
 
 | Tool | What it does |
 | --- | --- |
 | `list_directory` | Lists a folder's files and subfolders with sizes, up to three levels deep. |
 | `find_files` | Finds files or folders by name under a folder, using a wildcard such as `*.exe` or plain text. |
+| `read_pdf` | Reads the text of a PDF, or searches it. See [Reading PDFs](#reading-pdfs). |
 
 The card also lists `write_file` and `read_file`. Those two are only offered in [clone sessions](LLM-Suite-Reverse-Engineering#cloning-a-program), where they work inside the session's output folder; ordinary chats never get them. The name `rulz` is reserved, so a server of that name in `mcp.json` shows an error.
 
-They let the model find exact paths before it uses other tools. For example, given only `C:\Program Files\Some App`, it can look inside and pass the program's `.exe` to [REA](https://github.com/morluto/rea) instead of guessing the name. They show names and sizes only: they can't read or change files.
+`list_directory` and `find_files` let the model find exact paths before it uses other tools. For example, given only `C:\Program Files\Some App`, it can look inside and pass the program's `.exe` to [REA](https://github.com/morluto/rea) instead of guessing the name. They show names and sizes only: they can't read or change files.
 
-They work anywhere your Windows account can read, take absolute paths (`%VARIABLES%` such as `%ProgramData%` are expanded), and ask for approval like any other tool. Network paths (`\\server\share`) are refused, so a tool call can't make Windows send your sign-in to another computer. In on-demand mode they stay loaded, since they are small. Switch them off on their card if you don't want them.
+All three work anywhere your Windows account can read, take absolute paths (`%VARIABLES%` such as `%ProgramData%` are expanded), and ask for approval like any other tool. Network paths (`\\server\share`) are refused, so a tool call can't make Windows send your sign-in to another computer. In on-demand mode they stay loaded, since they are small. Switch them off on their card if you don't want them.
+
+### Reading PDFs
+
+`read_pdf` (since 0.32.0) takes the PDF's path and, optionally:
+
+| Option | What it does |
+| --- | --- |
+| `pages` | Pages to read, such as `3`, `2-5` or `1,4-6`. Without it, reading starts at page 1. |
+| `query` | Searches for plain text and returns the pages it is on, with short snippets. |
+| `offset` | Continues inside a very long page. |
+
+A result holds about 20,000 characters and ends with what to ask for next. Only real text is read: a scanned page is reported as having no readable text (no OCR), and password-protected PDFs can't be read. Files can be up to 200 MB, and a read is stopped after 60 seconds.
+
+Since it reads what is in a file, `read_pdf` always follows your approval settings. Reverse Engineering sessions don't run it unasked like their other read-only tools, and practice sessions don't get it at all. With a model on a [vast.ai rental](LLM-Suite-vast-ai), the PDF is read on this PC and its text is sent to the rented machine as part of the chat.
 
 If Python 3.8 or later is installed, the page also shows a **calc** server: the calculator the [Reverse Engineering](LLM-Suite-Reverse-Engineering) mode uses for exact arithmetic. A server named `calc` in your `mcp.json` takes its place.
 

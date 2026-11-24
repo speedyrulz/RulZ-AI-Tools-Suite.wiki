@@ -51,6 +51,7 @@ Click the paperclip, drag files onto the window, or paste.
 
 - **Images** (up to 20 MB) are sent to the model **if it was loaded with a vision projector**. Otherwise you get a warning and the images are ignored. See [Model Library](LLM-Suite-Model-Library#sidecar-files).
 - **Text and code files** (up to 2 MB) are inserted into your message as fenced code blocks.
+- **PDFs** (up to 50 MB, since 0.32.0): their text is inserted the same way, with a marker for each page, so it works with any model. It is cut at 400,000 characters, with a note. A scanned PDF has no text to read, so nothing is attached (there is no OCR). A long PDF fills the context quickly; let the model read parts of it with the [`read_pdf` tool](LLM-Suite-MCP-Tools#reading-pdfs) instead.
 
 ### Working with messages
 
