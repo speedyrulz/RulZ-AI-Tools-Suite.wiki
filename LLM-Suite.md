@@ -25,6 +25,7 @@ RulZ LLM Suite is a Windows desktop app for running large language models on you
 
 | Version | Highlights |
 | --- | --- |
+| **0.31.1** | A model on a [vast.ai rental](LLM-Suite-vast-ai) whose type the rental's llama.cpp build doesn't know now fails with a plain explanation and the fix, instead of the server log. |
 | **0.31.0** | Models from Hugging Face are downloaded onto a rental over 16 connections, with the speed shown, on the **[vast.ai page](LLM-Suite-vast-ai)**. Cancelling a setup stops the download on the instance. |
 | 0.30.0 | Fix: on the **[vast.ai page](LLM-Suite-vast-ai)** renting was mostly refused with *"That offer is not available any more"*. The offers can be sorted by **DLPerf/$/hr**, and the rent window keeps the last used settings. |
 | 0.29.0 | New **[vast.ai page](LLM-Suite-vast-ai)** (`Ctrl+9`): rent a GPU and run the model on it, with everything else staying on this PC. Rent, start, stop and destroy from the app with the price shown first, several instances at once, models from Hugging Face or uploaded from this PC, auto-stop with a watchdog on the instance. Remote models work in chat, Reverse Engineering, Writing, Adventure and the API server. **[Batch runs](LLM-Suite-Reverse-Engineering#batch-runs)** can work on several practice tasks at once, on one or more hosts. Not yet tried on a real rental. |

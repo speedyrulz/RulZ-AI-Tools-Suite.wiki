@@ -56,6 +56,7 @@ The machine belongs to someone else, who could read what is sent to the model an
 
 ## If something goes wrong
 
+- **"The llama.cpp build on … does not support the model type"** (before 0.31.1: *unknown model architecture* in the log) — the model is newer than the build on the rental, which is by default the same build as this PC's `llama-server`. Open **Advanced** on the vast.ai page, set **llama.cpp build for instances** to a newer tag from the [llama.cpp releases](https://github.com/ggml-org/llama.cpp/releases) and save. Within about a minute **Install the engine** appears on the rental's card; press it, then load again. The model files stay. This does not change the build on this PC: a copy of the model in your own library still needs [llama.cpp on this PC updated](LLM-Suite-Building-the-Engine).
 - **"That offer is not available any more" for nearly every offer** — a bug in 0.29.0. Update to 0.30.0.
 - **The card says the watchdog is not armed** — the instance cannot stop itself when the app is closed. Stop it from the app or the website when you are done.
 - **A rent is shown as being checked** — vast.ai did not answer. The app keeps looking for the instance for about ten minutes. Check the website before renting again.

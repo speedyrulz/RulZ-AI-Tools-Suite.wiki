@@ -28,6 +28,7 @@ Since **0.25.1** the error says it plainly: *"This llama.cpp build does not supp
 
 1. Update and rebuild llama.cpp (see [Building the Engine](LLM-Suite-Building-the-Engine)), then press **Test**. New model types are added to llama.cpp all the time.
 2. If the newest llama.cpp still doesn't list the type, the model was made for a llama.cpp fork or for support that hasn't been added yet. No rebuild helps then: use another model, or the fork the model's page names.
+3. On a vast.ai rental the build is a setting, so nothing is rebuilt: see [vast.ai, If something goes wrong](LLM-Suite-vast-ai#if-something-goes-wrong).
 
 ## Loading models
 
