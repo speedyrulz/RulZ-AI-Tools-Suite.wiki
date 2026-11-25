@@ -40,6 +40,20 @@ Before each request the app books the most it could cost (its text, the longest 
 
 Sampling settings a model does not take are greyed out. Load settings, adapters, memory estimates and benchmarks do not apply. Router models, batch variants and models that answer with images or sound are not in the list, because their cost cannot be limited beforehand.
 
+## Sampling settings
+
+Temperature, top P and the rest can be set where they are set for local models. What the model does not take is greyed out with **Not supported by this model**; some models take no temperature at all.
+
+| Where | What it changes |
+| --- | --- |
+| Model picker (**Ctrl+L**), **Settings for** and **Own sampling** (0.36.1+) | The model's sampling in one mode. Saved with **Connect** or **Use this model**. Chats that already have messages keep their own. |
+| **My Models**, the model's details | The same, and the system prompt per mode. |
+| The right-hand panel in Chat | The open chat. |
+| The project panel in Writing, and an adventure's settings | That project, or the adventure's temperature. |
+
+- DRY, XTC, Avoid words and adapters never apply to OpenRouter models.
+- The app sends its own values where the model takes them, not the provider's defaults. Set repeat penalty to 1 and top K and min P to 0 to leave those three out.
+
 ## Privacy
 
 Requests only go to providers that say they do not keep or train on prompts. **Allow providers that may keep or train on prompts** lifts that; some free models need it.
