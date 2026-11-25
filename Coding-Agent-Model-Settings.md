@@ -92,6 +92,26 @@ The line next to the button shows whether the model is loaded and with how much 
 
 **Requirement:** load settings need **RulZ LLM Suite 0.3.5 or later**, the GPU split, draft tuning and memory estimate need **0.3.7 or later**, and expert offload needs **0.14.0 or later**. With 0.3.5 or 0.3.6 those controls are hidden, and only the settings you change are sent. With an older version, this section says to update it. You can still change these settings on RulZ LLM Suite's My Models page. (Technical details: [load-config endpoint](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/wiki/LLM-Suite-Local-API-Server#load-settings-from-other-apps).)
 
+## Settings per mode
+
+Since **0.23.0**, with RulZ LLM Suite 0.35.0 or later, the agent uses the [settings per mode](LLM-Suite-Loading-Models#settings-per-mode) you gave the model there:
+
+- A normal task uses **Coding**; a reverse-engineering, practice or batch task uses **Reverse engineering**.
+- **Sampling**: for Coding, values you set under *How it writes* win over the Suite's. For Reverse engineering the Suite's are used as they are. The longest answer is always this app's.
+- **System prompt**: the mode's prompt is added after the agent's own instructions. The safety rules come first.
+- **Load settings**: **Settings for** (under *How it loads*) shows and changes each mode's. When the model is loaded with other settings than the mode has, a bar above the message box offers **Reload with ... settings**. **Keep as is** hides it until the model is loaded again. Nothing reloads by itself, and not while a task or a batch run goes.
+
+The settings are read once when a task starts, and the conversation says in one line what was used.
+
+## Models on a rented computer
+
+Models that RulZ LLM Suite runs on [vast.ai](LLM-Suite-vast-ai) are marked **on a rental** in the model lists. Your messages, the PDFs you attach, the files the agent reads and what its tools return are sent to that computer.
+
+- A rental's model is used only when you choose it yourself, never as a stand-in. Every other request tells LLM Suite not to answer on a rental.
+- If it is gone, or a model you chose as a local one runs on a rental now, the app says so and waits until you choose.
+- Its load settings are read-only here. Loading and unloading stay on LLM Suite's vast.ai page.
+- A [batch run](Coding-Agent-Extra-Tools-MCP#practice-tasks-and-batch-runs) there asks first, for every run.
+
 ## From the phone
 
 Since [RulZ Coding Agent for Android](Coding-Agent-Android-App#model-and-settings) 0.3.0, the phone has the same Model settings (**Settings → AI model → Model settings**), except **Expert offload (MoE)**, which is only here; a value set here is kept when the phone saves other changes. Tapping the model under the project name opens a quick switch. Changes made there are saved on the computer, so both stay in sync. Older phone versions can only pick the model; their tasks still use the settings saved here.

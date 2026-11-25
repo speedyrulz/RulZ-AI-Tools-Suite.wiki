@@ -40,6 +40,7 @@ The computer listens only on its Tailscale address, and every phone must show th
 - **Consistency check**: findings for a scene; tap one to select the quote; dismiss or bring back.
 - **Interview**: talk with a character, and add answers to their voice notes.
 - **Adventures** (0.2.0): the list next to Projects. Start a new adventure (your own idea or from a Writing project), tap a choice or type what you do, go back to any passage and take another path, **Try again**, **New choices**, **Edit** (text, choices, inventory, stats, facts), change the adventure's settings, and share or copy the story as Markdown. Passages are written on the computer, so one is kept while the phone sleeps. The phone keeps its own place in the story. Deleting an adventure or a branch is done on the computer.
+- **The model's settings** (0.3.0, LLM Suite 0.35.0): the line under the title. **Reload** loads the model again with its [Writing or Adventure settings](LLM-Suite-Loading-Models#settings-per-mode); **Keep as is** hides the offer. They are changed on the computer. A model on a [rented computer](LLM-Suite-vast-ai) is marked **Rental**: your text is sent there, and it is loaded on the computer only.
 - **Settings**: theme, computers, device name, notifications, and the project's model.
 
 ## Good to know
@@ -53,7 +54,8 @@ The computer listens only on its Tailscale address, and every phone must show th
 
 | Version | Highlights |
 | --- | --- |
+| **0.3.0** (2026-11-25) | A line under the title names the model and which of its Writing or Adventure settings apply, with **Reload** when it is loaded with others. Models on a rented computer are marked. Needs LLM Suite 0.35.0; installs over 0.2.0. |
 | **0.2.0** (2026-11-22) | **Adventures**: play LLM Suite 0.28.0's [Adventure mode](LLM-Suite-Adventure-Mode) from the phone (everything but deleting). Installs over 0.1.0. |
 | **0.1.0** (2026-11-22) | The first version: projects, scenes, story bible, AI actions, summaries, checks, tracked state and interviews. |
 
-Both have been tested with unit tests only, not yet with a real phone, computer and model together.
+0.3.0 was also run in a browser window against LLM Suite with a stand-in model. None has been tried with a real phone, computer and model together.

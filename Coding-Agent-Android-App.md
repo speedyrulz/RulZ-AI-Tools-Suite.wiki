@@ -56,6 +56,10 @@ The project's name is at the top, with the model in use underneath it. Tap the m
 | **Files** | Every file the task created, changed or deleted, as a diff. Long diffs show the first 2,000 lines. |
 | **App** | **Run my app** on the computer and watch what it prints. **Fix this** hands an error to the agent. For a web app, **Open on this phone** opens it in the phone's browser through the computer's Tailscale address; the app's server must accept visits from other devices (for Vite, start it with `--host`). If the agent doesn't know how to start the app yet, **Ask the AI to work it out** or type the command yourself. |
 
+**PDFs** (0.10.0): the paperclip next to the arrow attaches up to 10 PDFs of 50 MB each to the next task. They are sent to the computer in pieces; each shows its progress and can be cancelled or tried again. See [PDFs](Coding-Agent-Projects-and-Tasks#pdfs).
+
+Above the message box a bar offers a [reload](Coding-Agent-Model-Settings#settings-per-mode) when the model runs with other settings than its Coding settings. Models on a rented computer are marked **On a rental**.
+
 ### Is this OK?
 
 When the agent wants your OK, an **Is this OK?** sheet comes up over whatever you're looking at, with what it wants to do, any risks, its reason and **Show details**. Choose **Allow**, **Allow for this task** or **Don't allow**, as on the computer (see [Approvals and Safety](Coding-Agent-Approvals-and-Safety)). The back button or a swipe doesn't refuse by accident: the question stays open, here and on the computer, until someone answers it.
@@ -112,5 +116,6 @@ Most of the app works with RulZ Coding Agent 0.6.0 or later on the computer. The
 | Reverse engineering | RulZ Coding Agent 0.18.0 and RulZ LLM Suite 0.15.0 |
 | The agent's Plan (phone app 0.7.0) | RulZ Coding Agent 0.20.0 |
 | Practice kit folder, tiles, batch runs and scoreboard (phone app 0.9.0) | RulZ Coding Agent 0.22.0; changing the kit folder also needs RulZ LLM Suite 0.27.0 |
+| PDFs from the phone, settings per mode, reload bar, rentals, practice per model (phone app 0.10.0) | RulZ Coding Agent 0.23.0; the mode settings also need RulZ LLM Suite 0.35.0 |
 
 What changed in each version of the phone app is listed under [What's new](Coding-Agent#whats-new), in the rows marked *Android*.

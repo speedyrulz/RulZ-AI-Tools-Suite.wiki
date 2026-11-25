@@ -50,6 +50,16 @@ The time saved is an estimate. Until the Coding Agent has seen this model write 
 
 ![A changed file as a diff](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/apps/rulz-coding-agent/docs/screenshots/file-diff.png)
 
+## PDFs
+
+Since **0.23.0** you can attach PDFs to the message that starts a task: the paperclip in the message box, or drop them on it. Up to 10 per message, 50 MB each. The text may be empty.
+
+- The agent reads them with its `read_pdf` tool, in parts for long ones, and can search them. It reads PDFs in the project the same way.
+- Text only: scanned pages without text can't be read.
+- Attached PDFs are copied into the app's data folder. Deleting the message removes them, and **Run again** keeps them. PDFs you attached but never sent are cleared after a day.
+- Practice tasks don't get the tool.
+- With a model on a [rented computer](Coding-Agent-Model-Settings#models-on-a-rented-computer), what is read goes there.
+
 ## Thinking
 
 Models that reason before they answer (such as Qwen3, Gemma 4, gpt-oss or DeepSeek-R1) get a **Thinking…** box above each of their replies in the conversation:

@@ -145,12 +145,13 @@ Since **0.33.0** each model can have its own settings for **Chat**, **Reverse en
 | Part | What a mode does without it |
 | --- | --- |
 | **Own load settings** | Uses the model's default load settings. |
-| **Own sampling** | Chat: the sampling in **Settings → New chats**. Reverse engineering, Adventure and Writing: their built-in values. |
+| **Own sampling** | Chat: the sampling in **Settings → New chats**. Reverse engineering, Adventure and Writing: their built-in values. Coding: RulZ Coding Agent's own. |
 | **System prompt** | Chat: the app's default system prompt. The other modes: nothing is added. In Chat your text replaces the app's default for new chats; in the other modes it is added after the built-in prompt. |
 
 When they apply:
 
 - **Chat and Reverse engineering**: new chats and sessions, [practice tasks](LLM-Suite-Reverse-Engineering#practice-tasks) and batch runs included. Existing ones keep their settings. An empty chat you have not changed follows the model you select.
+- **Coding** (0.35.0): the tasks of [RulZ Coding Agent](Coding-Agent-Model-Settings#settings-per-mode) 0.23.0 or later. Its reverse-engineering, practice and batch tasks use Reverse engineering. LLM Suite itself has no Coding page.
 - **Adventure**: from the next passage. A temperature set on the adventure wins. The choices are always written without stop strings, avoid words, DRY and XTC, so they stay readable.
 - **Writing**: new projects start with the sampling; open projects keep theirs (the reset button in the **Project** panel takes over the model's Writing sampling). The prompt is used for every request.
 - **Load settings**: when the model is loaded for that mode. A mode's own load settings are a full copy, so later changes to the model's default load settings do not reach it.

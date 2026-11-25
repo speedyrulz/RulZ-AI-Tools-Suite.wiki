@@ -124,6 +124,26 @@ A chat-completions request may also carry llama.cpp's own `lora` field, `[{ "id"
 - Bad values and any other fields are refused with `400`. File paths (chat template), tensor overrides and extra llama-server arguments can only be changed in the app, because the server may be reachable from your network.
 - The API key setting applies here like everywhere else.
 
+## Settings per mode for other apps
+
+Since **0.35.0** other apps can use a model's [settings per mode](LLM-Suite-Loading-Models#settings-per-mode). Only **Coding** and **Reverse engineering** (`re`) are offered; the other modes' prompts stay in the app.
+
+| Request | What it does |
+| --- | --- |
+| `GET /v1/models/{id}/modes` | Each mode's sampling, thinking and system prompt, and whether the loaded model runs with its load settings |
+| `GET /v1/models/{id}/modes/{mode}/load-config` | The mode's load settings, in the same form as `load-config` |
+| `POST` to the same address | Changes them (`{ "config": { ... } }`; `null` removes the mode's own). The model is only reloaded with `"reload": true` |
+| `POST /v1/models/{id}/reload` with `{ "mode": "coding" }` | Loads the model again with the mode's settings |
+
+A reload is refused (409, with the reason) while a chat, a benchmark, a batch run or another request uses the model, and for a model on a rental. Web pages can't use these requests.
+
+Two headers on any request:
+
+- `X-RulZ-Mode: coding` (or `re`): a model that is not loaded is loaded with that mode's settings. A loaded one is used as it is.
+- `X-RulZ-Rental: deny`: the request is refused (409) instead of being answered by a model on a [rented computer](LLM-Suite-vast-ai).
+
+Every answer names the model in `X-RulZ-Model` and has `X-RulZ-Rental: 1` when it ran on a rental.
+
 ## Using Claude Code with your local models
 
 Claude Code can send its requests to LLM Suite instead of to Anthropic. How you set it up depends on which Claude Code you use:
