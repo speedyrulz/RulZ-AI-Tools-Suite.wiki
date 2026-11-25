@@ -144,6 +144,15 @@ Two headers on any request:
 
 Every answer names the model in `X-RulZ-Model` and has `X-RulZ-Rental: 1` when it ran on a rental.
 
+## OpenRouter models
+
+A model ticked **Allow other apps** on the [OpenRouter page](LLM-Suite-OpenRouter) (0.36.0+) is listed as `openrouter/<name>` with `"cloud": {"provider": "openrouter", "free": false}`. It spends your money, so:
+
+- It is used only when a request names exactly that id. **Answer any model name**, the default model and partial names never pick one. Naming one that is not available answers 403 with code `cloud_not_allowed`, and never another model.
+- Only chat completions, token counting, `/tokenize`, `/apply-template` and `/props` work. Loading, unloading and load settings answer 409.
+- Requests must be `application/json` and not come from a web page. When the server is reachable from other computers, its API key must be set.
+- Answers have `X-RulZ-Cloud: 1`. Errors have a code: `cloud_limit` (402, the daily limit), `cloud_key`, `cloud_credits`, `cloud_rate`, `cloud_policy`, `cloud_request`, `cloud_error`.
+
 ## Using Claude Code with your local models
 
 Claude Code can send its requests to LLM Suite instead of to Anthropic. How you set it up depends on which Claude Code you use:

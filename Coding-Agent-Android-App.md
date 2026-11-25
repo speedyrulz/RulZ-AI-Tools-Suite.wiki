@@ -60,6 +60,8 @@ The project's name is at the top, with the model in use underneath it. Tap the m
 
 Above the message box a bar offers a [reload](Coding-Agent-Model-Settings#settings-per-mode) when the model runs with other settings than its Coding settings. Models on a rented computer are marked **On a rental**.
 
+[OpenRouter](LLM-Suite-OpenRouter) models (0.11.0) are marked **OpenRouter, Free** or **Paid**. They are only used when you choose one, and your code and messages then go to OpenRouter. **Steps** shows what a task cost.
+
 ### Is this OK?
 
 When the agent wants your OK, an **Is this OK?** sheet comes up over whatever you're looking at, with what it wants to do, any risks, its reason and **Show details**. Choose **Allow**, **Allow for this task** or **Don't allow**, as on the computer (see [Approvals and Safety](Coding-Agent-Approvals-and-Safety)). The back button or a swipe doesn't refuse by accident: the question stays open, here and on the computer, until someone answers it.
@@ -117,5 +119,6 @@ Most of the app works with RulZ Coding Agent 0.6.0 or later on the computer. The
 | The agent's Plan (phone app 0.7.0) | RulZ Coding Agent 0.20.0 |
 | Practice kit folder, tiles, batch runs and scoreboard (phone app 0.9.0) | RulZ Coding Agent 0.22.0; changing the kit folder also needs RulZ LLM Suite 0.27.0 |
 | PDFs from the phone, settings per mode, reload bar, rentals, practice per model (phone app 0.10.0) | RulZ Coding Agent 0.23.0; the mode settings also need RulZ LLM Suite 0.35.0 |
+| OpenRouter models and the cost of a task (phone app 0.11.0) | RulZ Coding Agent 0.24.0 and RulZ LLM Suite 0.36.0 |
 
 What changed in each version of the phone app is listed under [What's new](Coding-Agent#whats-new), in the rows marked *Android*.

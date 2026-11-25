@@ -20,11 +20,13 @@ RulZ LLM Suite is a Windows desktop app for running large language models on you
 - **Reverse engineer programs** — a local model takes a program apart with the REA tools, and each session can be recorded and graded to build fine-tuning data. → [Reverse Engineering](LLM-Suite-Reverse-Engineering)
 - **Serve a local API** — OpenAI- and Anthropic-compatible endpoints that load models on request and unload them when idle. → [Local API Server](LLM-Suite-Local-API-Server)
 - **Run bigger models on a rented GPU** — rent a vast.ai instance, set a model up on it and use it like a local one, with auto-stop so it does not keep billing. → [vast.ai](LLM-Suite-vast-ai)
+- **Use OpenRouter models** — chat, write and practise with models at OpenRouter, with a daily spending limit. → [OpenRouter](LLM-Suite-OpenRouter)
 
 ## What's new
 
 | Version | Highlights |
 | --- | --- |
+| **0.36.0** | New **[OpenRouter page](LLM-Suite-OpenRouter)** (`Ctrl+0`): models at OpenRouter in Chat, MCP tools, Writing, Adventure, Reverse Engineering and batch practice, with an encrypted key, a daily spending limit ($1 to start with) and the cost per reply. Other apps may use only the models ticked **Allow other apps**. Not yet tried with a real key. |
 | **0.35.0** | A **Coding** mode next to Chat, Reverse engineering, Adventure and Writing, used by [RulZ Coding Agent](Coding-Agent) ([Settings per mode](LLM-Suite-Loading-Models#settings-per-mode)). The [local API](LLM-Suite-Local-API-Server#settings-per-mode-for-other-apps) lets other apps read a model's Coding and Reverse engineering settings, ask for a reload, and refuse to be answered on a rental. [Writer for Android](Writer-Android-App) can see and reload a model's Writing and Adventure settings. |
 | **0.34.1** | The load panel has each mode's own sampling, and the sampling that only other programs use is now called [API server sampling](LLM-Suite-Loading-Models#api-server-sampling) and set for all modes; values entered there for a mode can be taken over with one button. A batch run's [context per session](LLM-Suite-Reverse-Engineering#batch-runs) starts from the model's saved Reverse engineering context. |
 | **0.34.0** | The [practice tasks](LLM-Suite-Reverse-Engineering#practice-tasks) show what the chosen model has solved and failed, and **Only unsolved** goes by that model. The [training data export](LLM-Suite-Reverse-Engineering#recording-and-exporting-training-data) can leave out models. |

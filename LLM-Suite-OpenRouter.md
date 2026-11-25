@@ -1,0 +1,56 @@
+# OpenRouter
+
+Use models that run at [OpenRouter](https://openrouter.ai) next to your own (0.36.0+): in Chat with MCP tools, Writing, Adventure, Reverse Engineering and batch practice, and from other apps if you allow it. Open the page with **Ctrl+0**.
+
+Text, images and tool results of chats with these models go to OpenRouter and to the provider that answers. Models on this PC and on [vast.ai](LLM-Suite-vast-ai) rentals never send anything there.
+
+> **Not yet tried with a real key.** It was tested with a stand-in for OpenRouter and with OpenRouter's public model list. Start with a small daily limit, set a credit limit on the key at OpenRouter too, and [open an issue](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/issues) if something goes wrong.
+
+## Set it up
+
+1. Create a key at [openrouter.ai/keys](https://openrouter.ai/keys) and set a credit limit on it.
+2. Paste it under **Account** and press **Save**. The app checks it with OpenRouter first, and keeps it encrypted for your Windows account. It is never read from an environment variable or another file, and only sent to openrouter.ai.
+3. Under **Add models**, search OpenRouter's list and press **Add**. The list can be read without a key.
+4. Press **Use**, or choose the model in the model picker (**Ctrl+L**) and press **Connect**. Nothing is loaded on this PC, and your loaded models stay loaded.
+
+A cloud model is only used when you choose it. Closing your local model does not switch the window to one.
+
+## Spending
+
+| Setting | What it does |
+| --- | --- |
+| **Daily limit** | $1.00 to start with. Change it (at least $0.01) or switch it off. The day is this PC's calendar day. |
+| **Spent today** | What OpenRouter charged, in total and by model, with the last days below. The top bar shows today's total. |
+| **Reserved** | The most that requests still running could cost. |
+
+Before each request the app books the most it could cost (its text, the longest allowed reply, and the dearest price the model lists) and refuses it when that would pass the limit. Afterwards the booking is replaced by what OpenRouter charged. If that is not known, because a reply was cut off, the app asks OpenRouter; with no answer it counts the whole booking.
+
+- The size of the text is an estimate, so one request can end slightly above the limit.
+- A request that may already have been billed is never sent again by itself.
+- If the spending record cannot be read or written, requests are refused instead of going out uncounted.
+- A few very dear models cannot answer within $1 at all. Lower the model's reply limit, or raise the daily limit.
+
+## Per model
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| **Context limit** | 32,768 tokens | What the app believes the context is. Chat and Writing fill the context they are given, so a bigger one makes every message dearer. |
+| **Reply limit** | 8,192 tokens | The most one reply may write, thinking included. |
+| **Allow other apps** | Off | The [API server](LLM-Suite-Local-API-Server#openrouter-models), [RulZ Coding Agent](Coding-Agent) and the phone apps may use the model and spend money on it. |
+
+Sampling settings a model does not take are greyed out. Load settings, adapters, memory estimates and benchmarks do not apply. Router models, batch variants and models that answer with images or sound are not in the list, because their cost cannot be limited beforehand.
+
+## Privacy
+
+Requests only go to providers that say they do not keep or train on prompts. **Allow providers that may keep or train on prompts** lifts that; some free models need it.
+
+## Practice and Reverse Engineering
+
+- A run on an OpenRouter model uses OpenRouter only, with 1 to 4 tasks at once (1 to start with).
+- Tools are limited as on a rental: static analysis in the task's own folder, with a private REA per task (a stdio REA server is needed).
+- When the limit, the key, the credits or a rate limit refuses a request, the run ends with that reason. The tasks not done can be run later with the play button.
+- Recorded sessions carry the model's id (`openrouter/...`). Practice results of an OpenRouter model and of a local model with a similar name are counted apart.
+
+## Adventure
+
+**Loaded model** in an adventure's settings never means an OpenRouter model. Choose one there to use it.

@@ -22,6 +22,7 @@ Some settings live on the page they belong to rather than here:
 - **Developer page** — starting the server with the app, port, who can reach it, API key, CORS, idle unload, **Answer any model name** and the default model. See [Local API Server](LLM-Suite-Local-API-Server).
 - **Reverse Engineering page** — the model and kit folder for RE sessions, recording, which tools run without asking, tool rounds and the tool budget. See [Reverse Engineering](LLM-Suite-Reverse-Engineering#options).
 - **vast.ai page** — the vast.ai key, the Hugging Face token, the llama.cpp build for instances, and the auto-stop limits. See [vast.ai](LLM-Suite-vast-ai).
+- **OpenRouter page** — the OpenRouter key, the daily limit, the privacy switch and the models with their limits. See [OpenRouter](LLM-Suite-OpenRouter).
 - **Chat settings panel** — system prompt, sampling, thinking, presets and structured output for the current chat, plus two app-wide choices: tool use on or off, and what to do when the context fills up. See [Chat](LLM-Suite-Chat).
 - **Load panel and My Models** — per-model load settings, and per-model [settings per mode](LLM-Suite-Loading-Models#settings-per-mode). See [Loading Models](LLM-Suite-Loading-Models).
 
@@ -60,6 +61,8 @@ Everything the app saves is in `%APPDATA%\RulZ LLM Suite` (usually `C:\Users\<yo
 | `re-batches.json` | [Batch runs](LLM-Suite-Reverse-Engineering#batch-runs) and their results (0.16.0+) |
 | `remote.json`, `remote-models.json` | The [vast.ai](LLM-Suite-vast-ai) rentals and remote models (0.29.0+) |
 | `remote-secrets.json` | A vast.ai key and Hugging Face token saved in the app, encrypted for your Windows account (0.29.0+) |
+| `cloud.json`, `cloud-spend.json`, `cloud-catalog.json` | The [OpenRouter](LLM-Suite-OpenRouter) options and models, the spending record, and the saved model list (0.36.0+) |
+| `cloud-secrets.json` | The OpenRouter key, encrypted for your Windows account (0.36.0+) |
 | `ssh\` | The host keys of the rentals (0.29.0+) |
 | `gguf-cache.json` | Cached model metadata; safe to delete, it is rebuilt on the next scan |
 | `running-pids.json` | Which `llama-server` processes the app started, so it can clean up after a crash |
