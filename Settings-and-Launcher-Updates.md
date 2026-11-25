@@ -34,6 +34,7 @@ At startup (if the update check is on) the launcher checks its own latest GitHub
 
 | Version | What changed |
 | --- | --- |
+| 1.20.0 | Adds [RulZ ComfyUI Launcher](ComfyUI-Launcher) to the catalog, in a new **ComfyUI** category: start and manage ComfyUI servers that run inside WSL. |
 | 1.19.0 | RulZ LLM Suite's page has a **Phone app** card with the QR code for the new [RulZ Writer for Android](Writer-Android-App), and the home page has a **Writer for Android** button next to **Coding Agent for Android**. |
 | 1.18.1 | An app updated just before its new version was tagged kept a label such as "v3.42.0 + 1 commit" while the same code showed as the latest "v3.43.0", which looked like a missing Update button. Each update check now gives such an install the latest version's name. |
 | 1.18.0 | The tiles of your installed apps can be re-arranged: drag one to a new place in the **Installed** section of the home page (or on the **Installed** filter), in the cards or the list view, or press Alt+Left / Alt+Right on a selected tile. The order is remembered, and **Previous** / **Next** on an app's page follow it. **Reset order** next to the Installed heading goes back to the standard order. |

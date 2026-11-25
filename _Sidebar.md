@@ -250,6 +250,22 @@
 </details>
 
 <details>
+<summary>RulZ ComfyUI Launcher</summary>
+
+- [[Overview|ComfyUI-Launcher]]
+
+**Using the app**
+- [Getting Started](ComfyUI-Launcher-Getting-Started)
+- [Configurations](ComfyUI-Launcher-Configurations)
+
+**Help**
+- [Settings and Troubleshooting](ComfyUI-Launcher-Settings-and-Troubleshooting)
+
+[README (full reference)](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/blob/main/apps/RulZ-ComfyUI-Launcher/README.md#readme)
+
+</details>
+
+<details>
 <summary>RulZ Simple Video Clip Extractor</summary>
 
 - [[Overview|Clip-Extractor]]
