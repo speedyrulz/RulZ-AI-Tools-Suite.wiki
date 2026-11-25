@@ -25,6 +25,7 @@ RulZ LLM Suite is a Windows desktop app for running large language models on you
 
 | Version | Highlights |
 | --- | --- |
+| **0.34.0** | The [practice tasks](LLM-Suite-Reverse-Engineering#practice-tasks) show what the chosen model has solved and failed, and **Only unsolved** goes by that model. The [training data export](LLM-Suite-Reverse-Engineering#recording-and-exporting-training-data) can leave out models. |
 | **0.33.0** | Each model can have its own load settings, sampling and system prompt for Chat, Reverse engineering, Adventure and Writing: [Settings per mode](LLM-Suite-Loading-Models#settings-per-mode). A bar offers a reload when a model is loaded with other settings than the mode wants. |
 | **0.32.1** | A PDF that claims a made-up number of pages could freeze the app for seconds. PDFs that claim more than 100,000 pages are now refused. |
 | **0.32.0** | Models can read PDFs: the built-in [`read_pdf` tool](LLM-Suite-MCP-Tools#reading-pdfs) reads pages or searches a PDF, and PDFs can be [attached to a chat](LLM-Suite-Chat#attachments). Text only, no OCR. |

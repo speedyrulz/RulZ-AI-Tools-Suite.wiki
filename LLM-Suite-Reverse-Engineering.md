@@ -72,7 +72,13 @@ The chat list marks RE chats with an **RE** badge in the grade's color.
 
 ## Practice tasks
 
-**Practice tasks** uses the tasks from the RE training kit (`build/tasks.jsonl` in the **Kit folder** you set, `C:\coding\Trainers\re-training-kit` by default). Each family shows how many of its tasks are solved and how many have been tried, counting the practice sessions other apps such as RulZ Coding Agent ran through the API server too (0.26.2+); click a family to practise only that one, and click it again to go back to all.
+**Practice tasks** uses the tasks from the RE training kit (`build/tasks.jsonl` in the **Kit folder** you set, `C:\coding\Trainers\re-training-kit` by default). Each family shows how many of its tasks the model has solved and failed, counting the practice sessions other apps such as RulZ Coding Agent ran through the API server too (0.26.2+); click a family to practise only that one and see each of its tasks (green solved, red failed, yellow tried but not graded, gray not tried), and click it again to go back to all.
+
+Since **0.34.0** the results are those of the **Model** chosen under **New session** (or of the loaded model); the line under the families names it. With no model chosen or loaded, all models count together. **Start next task** and a batch run's **Only unsolved** go by the same results, so a new model gets every task, and a task the model failed is offered again.
+
+- Models are told apart by name: a model on this PC, its copy on a [vast.ai](LLM-Suite-vast-ai) rental and a model file you moved count as one. Different quantizations count as different models; [LoRA adapters](LLM-Suite-Loading-Models#lora-adapters) are not told apart from their base model.
+- Batch results count even when you deleted their chats, until you remove the run from **Batch runs**. Errors and tasks you stopped don't count.
+- In a batch run's chat the result belongs to the run's model, also when another model answers a follow-up there.
 
 **Start next task** picks an unsolved task (the one tried the fewest times first) and copies its program into a fresh work folder under `%APPDATA%\RulZ LLM Suite\re-practice\`. When the model finishes, its last `ANSWER:` line is checked against the task automatically and the session is graded **Solved** or **Failed**. The strip then shows the answer, and the expected answer if it was wrong. The model never sees the expected answers. Once graded, only a reply with a new `ANSWER:` line changes the grade, so you can ask follow-up questions without losing it (0.15.1+); a grade you set by hand is never changed.
 
@@ -86,7 +92,7 @@ The chat list marks RE chats with an **RE** badge in the grade's color.
 | At most N tasks | Tasks are taken family by family in turn, so a short run still covers every family. 0 = all |
 | Tries per task | Every task gets its first try before any task gets a second |
 | Minutes per task | Counted from the task's first reply, so loading the model isn't counted |
-| Only unsolved | Skip tasks an earlier session already solved |
+| Only unsolved | Skip tasks this model already solved; the ones it failed or never tried run (since 0.34.0 per model) |
 | Label | A name for the run on the scoreboard |
 | Hosts and tasks at once | Which hosts run the tasks (this PC, or one or more [vast.ai](LLM-Suite-vast-ai) rentals with the model set up) and how many tasks side by side on each (0.29.0+) |
 | Stop the rentals when the run ends | Stops the rentals the run used when it is done (0.29.0+) |
@@ -113,6 +119,8 @@ While a session is recording (**Record for training** when you start it, or **Re
 - `manifest.json`, saying what was included and why the rest was left out.
 
 By default only **Solved** sessions go in (tick **Partial** to add those), at most **2 per practice task** (**Per practice task, at most**; fewest tool rounds first), and sessions whose context was trimmed are left out (**Leave out trimmed sessions**). Email addresses are replaced.
+
+When sessions of several models could be exported, **Models** (0.34.0+) lists them with their session counts. Untick a model to leave its sessions out; that happens before the per-task limit, so another model's sessions don't take up a task's places. A session in which several models replied is exported only when all of them are ticked, and its sample lists them in `meta.models` (recorded since 0.34.0; `meta.model` is the model of the last reply). `manifest.json` says which models were left out and how many samples each model gave.
 
 ## Sessions from other apps
 
