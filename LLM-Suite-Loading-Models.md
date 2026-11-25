@@ -35,14 +35,15 @@ The same settings appear in **My Models** (as that model's saved defaults) and i
 
 RulZ always starts `llama-server` with `--jinja` (use the model's own chat template), `--reasoning-format deepseek` (so reasoning arrives separately from the answer), `--no-webui` and a localhost-only host.
 
-### Sampling defaults
+### API server sampling
 
-Since **0.9.0**, the **Sampling defaults** section (next to **Advanced**) sets how this model picks its words when **other programs** use it through the [Local API Server](LLM-Suite-Local-API-Server): **Temperature**, **Top K**, **Top P**, **Min P**, **Repeat penalty** and **Presence penalty**. Model makers often publish recommended values; this is where they go. Leave a box empty to keep llama.cpp's default.
+Since **0.9.0**, the **API server sampling** section (called **Sampling defaults** before 0.34.1; next to **Advanced**) sets how this model picks its words when **other programs** use it through the [Local API Server](LLM-Suite-Local-API-Server): **Temperature**, **Top K**, **Top P**, **Min P**, **Repeat penalty** and **Presence penalty**. Model makers often publish recommended values; this is where they go. Leave a box empty to keep llama.cpp's default.
 
 - The values are passed to `llama-server` when the model loads (`--temp`, `--top-k`, `--top-p`, `--min-p`, `--repeat-penalty`, `--presence-penalty`), so a request that leaves a value out gets yours. Reload the model after changing them.
 - **Override what programs send** also replaces the values a request sets. Turn it on for programs that always send their own, such as Claude Code with its temperature. Boxes you leave empty still keep the request's value.
 - **Save as default** so models the API server loads on its own use them too.
-- The chat in this app is not affected: it sends its own [sampling settings](LLM-Suite-Chat).
+- Chats and the app's modes are not affected: they use their own [sampling settings](LLM-Suite-Chat), see **Own sampling** under [Settings per mode](#settings-per-mode).
+- Since **0.34.1** it is set under **All modes** only. It is the same whichever mode the model is loaded for.
 
 ## Memory estimate
 
@@ -154,7 +155,9 @@ When they apply:
 - **Writing**: new projects start with the sampling; open projects keep theirs (the reset button in the **Project** panel takes over the model's Writing sampling). The prompt is used for every request.
 - **Load settings**: when the model is loaded for that mode. A mode's own load settings are a full copy, so later changes to the model's default load settings do not reach it.
 
-The load panel has **Load for**: it opens on the mode of the page you are on when the model has load settings for it, else on **All modes**. **Remember** and **Reset** there are about the choice shown.
+The load panel has **Load for**: it opens on the mode of the page you are on when the model has load settings for it, else on **All modes**. **Remember** and **Reset** there are about the load settings of the choice shown.
+
+Since **0.34.1** the load panel also has the mode's **Own sampling**. Changes to it are saved for the model when you load it, whether **Remember** is on or not. Before 0.34.1 a mode's load settings had their own **Sampling defaults**, which chats and practice never used. If you entered values there, a notice offers **Use these for** that mode: it fills them in as the mode's own sampling, and they are saved when you save or load.
 
 If the model is already loaded with other settings than the mode wants, a bar on the page offers **Reload with … settings**. Nothing reloads by itself; **Keep as is** hides the bar until the model is loaded again. A model you loaded with settings of your own is left alone in a mode that has no load settings.
 

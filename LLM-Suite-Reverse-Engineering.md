@@ -95,6 +95,7 @@ Since **0.34.0** the results are those of the **Model** chosen under **New sessi
 | Only unsolved | Skip tasks this model already solved; the ones it failed or never tried run (since 0.34.0 per model) |
 | Label | A name for the run on the scoreboard |
 | Hosts and tasks at once | Which hosts run the tasks (this PC, or one or more [vast.ai](LLM-Suite-vast-ai) rentals with the model set up) and how many tasks side by side on each (0.29.0+) |
+| Context per session | How much context each task gets. Since 0.34.1 it starts from the context saved in the model's Reverse engineering load settings (else its saved default load settings, when that is 65,536 or more), shared out over the tasks at once. On a rental, tasks at once then starts at the most (up to 4) that still get 65,536 each. Without a saved context: 65,536 and 4 tasks on a rental, the loaded model's context for one task on this PC. A number you type wins; below 65,536 the form warns you |
 | Stop the rentals when the run ends | Stops the rentals the run used when it is done (0.29.0+) |
 
 With several tasks at once (0.29.0+), each task has its own REA process on this PC, about 1.3 GB of RAM each, and stays on one model server. The targets and the recordings stay on this PC, whichever host runs the model. A task cut off by a lost connection goes back to the queue instead of counting as failed, and the run's row shows its hosts and, for rentals, the cost and the cost per solved task.

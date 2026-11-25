@@ -114,7 +114,7 @@ curl http://127.0.0.1:1234/v1/models/YOUR-MODEL-NAME/load-config -H "Content-Typ
 | `draftGpu` (0.3.7+) | `"auto"`, `"gpu"`, `"cpu"` |
 | `draftFile` (0.3.9+) | `null` for automatic, `"builtin"`, or the `id` of one of `draft_choices`. Anything else is refused, so a client can't point llama-server at an arbitrary file. |
 | `draftCacheTypeK`, `draftCacheTypeV` (0.3.7+) | the KV cache types above |
-| `sampling` (0.9.0+) | The model's [sampling defaults](LLM-Suite-Loading-Models#sampling-defaults): any of `temperature` (0 to 5), `topK` (0 to 1000), `topP`, `minP` (0 to 1), `repeatPenalty` (0 to 5), `presencePenalty` (-2 to 2), each `null` to clear it, and `override` (`true`/`false`). Only the values you send change. |
+| `sampling` (0.9.0+) | The model's [sampling defaults](LLM-Suite-Loading-Models#api-server-sampling): any of `temperature` (0 to 5), `topK` (0 to 1000), `topP`, `minP` (0 to 1), `repeatPenalty` (0 to 5), `presencePenalty` (-2 to 2), each `null` to clear it, and `override` (`true`/`false`). Only the values you send change. |
 | `adapters` (0.18.0+) | A list of `{ "id", "scale" }`, with ids from `adapter_choices` and a strength from -4 to 4 (at most 16). `[]` removes them. Unknown or repeated ids are refused. |
 
 A chat-completions request may also carry llama.cpp's own `lora` field, `[{ "id": 0, "scale": 0.5 }]`, to set adapter strengths for that request only. Its ids are the adapters' positions in load order, starting at 0; adapters it leaves out run at strength 0.
@@ -153,7 +153,7 @@ Inside Claude Code, `/status` shows which address it is using. To switch to a di
 
 Claude Code also sends part of its instructions as a system message partway through the conversation, which some chat templates (Qwen 3.5's, for example) refuse with *System message must be at the beginning*. Since **0.9.1** the server moves those messages into the request's system prompt on `/v1/messages`, so those models work too.
 
-Claude Code sends its own temperature with every request. To use the model's recommended settings instead, set its [sampling defaults](LLM-Suite-Loading-Models#sampling-defaults) and turn on **Override what programs send**.
+Claude Code sends its own temperature with every request. To use the model's recommended settings instead, set its [sampling defaults](LLM-Suite-Loading-Models#api-server-sampling) and turn on **Override what programs send**.
 
 ## Access and security
 
