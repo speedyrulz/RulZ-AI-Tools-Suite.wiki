@@ -57,7 +57,7 @@ Everything the app saves is in `%APPDATA%\RulZ LLM Suite` (usually `C:\Users\<yo
 | `folders.json` | The names of your chat folders |
 | `mcp.json` | MCP server configuration |
 | `re-data\` | Recorded [Reverse Engineering](LLM-Suite-Reverse-Engineering) sessions, one folder per chat (`api-<id>` for sessions from other apps) |
-| `re-practice\` | Work copies of practice-task programs |
+| `re-practice\` | Work copies of practice-task programs; folders older than 30 days are removed at start (0.38.0+) |
 | `re-batches.json` | [Batch runs](LLM-Suite-Reverse-Engineering#batch-runs) and their results (0.16.0+) |
 | `remote.json`, `remote-models.json` | The [vast.ai](LLM-Suite-vast-ai) rentals and remote models (0.29.0+) |
 | `remote-secrets.json` | A vast.ai key and Hugging Face token saved in the app, encrypted for your Windows account (0.29.0+) |

@@ -99,7 +99,7 @@ Since **0.34.0** the results are those of the **Model** chosen under **New sessi
 - Batch results count even when you deleted their chats, until you remove the run from **Batch runs**. Errors and tasks you stopped don't count.
 - In a batch run's chat the result belongs to the run's model, also when another model answers a follow-up there.
 
-**Start next task** picks an unsolved task (the one tried the fewest times first) and copies its program into a fresh work folder under `%APPDATA%\RulZ LLM Suite\re-practice\`. When the model finishes, its last `ANSWER:` line is checked against the task automatically and the session is graded **Solved** or **Failed**. The strip then shows the answer, and the expected answer if it was wrong. The model never sees the expected answers. Once graded, only a reply with a new `ANSWER:` line changes the grade, so you can ask follow-up questions without losing it (0.15.1+); a grade you set by hand is never changed.
+**Start next task** picks an unsolved task (the one tried the fewest times first) and copies its program into a fresh work folder under `%APPDATA%\RulZ LLM Suite\re-practice\`. When the model finishes, its last `ANSWER:` line is checked against the task automatically and the session is graded **Solved** or **Failed**. The strip then shows the answer, and the expected answer if it was wrong. The model never sees the expected answers. Once graded, only a reply with a new `ANSWER:` line changes the grade, so you can ask follow-up questions without losing it (0.15.1+); a grade you set by hand is never changed. Work folders older than 30 days are removed when the app starts; grading an older session copies the program again (0.38.0+).
 
 ### Batch runs
 
