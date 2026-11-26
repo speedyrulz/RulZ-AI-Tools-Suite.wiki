@@ -26,6 +26,7 @@ RulZ LLM Suite is a Windows desktop app for running large language models on you
 
 | Version | Highlights |
 | --- | --- |
+| **0.37.0** | [Practice task sets](LLM-Suite-Reverse-Engineering#task-sets) on the Reverse Engineering page: generate a new labelled set of practice tasks with **New set…**, pick a set from the **Set** list, remove a set. Four new task types: hidden environment variable, obfuscated string, bytecode VM crackme and file header magic. Not yet tried with a real model. |
 | **0.36.1** | The model picker (`Ctrl+L`) has the sampling and thinking settings of [OpenRouter models](LLM-Suite-OpenRouter#sampling-settings), per mode, as it has for local models. |
 | **0.36.0** | New **[OpenRouter page](LLM-Suite-OpenRouter)** (`Ctrl+0`): models at OpenRouter in Chat, MCP tools, Writing, Adventure, Reverse Engineering and batch practice, with an encrypted key, a daily spending limit ($1 to start with) and the cost per reply. Other apps may use only the models ticked **Allow other apps**. Not yet tried with a real key. |
 | **0.35.0** | A **Coding** mode next to Chat, Reverse engineering, Adventure and Writing, used by [RulZ Coding Agent](Coding-Agent) ([Settings per mode](LLM-Suite-Loading-Models#settings-per-mode)). The [local API](LLM-Suite-Local-API-Server#settings-per-mode-for-other-apps) lets other apps read a model's Coding and Reverse engineering settings, ask for a reload, and refuse to be answered on a rental. [Writer for Android](Writer-Android-App) can see and reload a model's Writing and Adventure settings. |

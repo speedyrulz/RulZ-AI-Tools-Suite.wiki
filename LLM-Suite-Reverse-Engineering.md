@@ -74,6 +74,25 @@ The chat list marks RE chats with an **RE** badge in the grade's color.
 
 **Practice tasks** uses the tasks from the RE training kit (`build/tasks.jsonl` in the **Kit folder** you set, `C:\coding\Trainers\re-training-kit` by default). Each family shows how many of its tasks the model has solved and failed, counting the practice sessions other apps such as RulZ Coding Agent ran through the API server too (0.26.2+); click a family to practise only that one and see each of its tasks (green solved, red failed, yellow tried but not graded, gray not tried), and click it again to go back to all.
 
+### Task sets
+
+Since **0.37.0** the tasks come in **sets**, each with its own folder and label. The kit's original `build/` folder is the set **Original**; every set you generate goes to `sets/<id>/` in the kit folder, with its label, seed and families in `set.json`. Pick a set from the **Set** list: the families, **Start next task** and batch runs then use only that set's tasks.
+
+- **New set…** opens a form: a label, tasks per family (tiers rotate easy, medium, hard), the families to include, and a seed (random, or your own to repeat a set). **Generate** runs the kit's generator (`python -m kit.generate`), which compiles every task program with the C compiler and checks that its known answer passes and a wrong one fails. A progress bar counts the tasks; **Cancel** stops it and removes the unfinished set. It needs Python 3 and Visual Studio Build Tools (the C compiler) on this PC. A kit folder with no tasks yet can get its first set here.
+- **Remove set** moves a generated set's folder to the Recycle Bin (never the Original). Results already recorded for its tasks stay in the scores.
+- Task ids carry the set's id, so results from different sets never mix. The API server's prepare and grade calls find a task in any set, so other apps work unchanged.
+
+The task families:
+
+| Family | The model finds | Checked by |
+| --- | --- | --- |
+| keygen, password, stack_switch, config_key, endpoint | a key, password, hidden switch, config setting or server address | running the program with the answer |
+| hash_id, transform | the hash algorithm or transformation the program uses | the answer's words |
+| **env_var** (0.37.0) | the environment variable and value that unlock a hidden mode (`NAME=value`) | running the program with only that variable added to a minimal environment; names such as `PATH` that could change what the program loads are refused |
+| **obfuscated_string** (0.37.0) | a secret string stored encoded and decoded only at run time | the exact string |
+| **vm_crackme** (0.37.0) | the input a small embedded bytecode virtual machine accepts | running the program with the answer |
+| **file_magic** (0.37.0) | the header bytes a file must start with (as hex) | writing those bytes to a file and running the program on it |
+
 Since **0.34.0** the results are those of the **Model** chosen under **New session** (or of the loaded model); the line under the families names it. With no model chosen or loaded, all models count together. **Start next task** and a batch run's **Only unsolved** go by the same results, so a new model gets every task, and a task the model failed is offered again.
 
 - Models are told apart by name: a model on this PC, its copy on a [vast.ai](LLM-Suite-vast-ai) rental and a model file you moved count as one. Different quantizations count as different models; [LoRA adapters](LLM-Suite-Loading-Models#lora-adapters) are not told apart from their base model.
