@@ -106,6 +106,15 @@ a body that differs from the body references only in clothing or framing (clothe
 can't outweigh the face; reward prompts like the body references, or body weight 0, let the body count. See
 [Character LoRAs](RulzTrainer-Character-LoRAs).
 
+**Probe every (reward steps)** (`reward_probe_every`, since 4.6.0) gives the stage its own probe cadence: 0 keeps it on
+`probe_every`; N probes after every N reward steps (1 = after each step), even with `probe_every` 0 (it needs face or
+body references). These probes only watch: they never end the stage, while the best checkpoint is still kept. The stage
+takes a baseline probe as it starts (the last probe is reused when it scored the same weights), and after each probe
+the log and the Monitor's likeness chips show **Likeness since reward stage began** (points, with face and body) and
+**Pictures changed** (the mean pixel difference between each probe picture and the baseline picture of the same prompt
+and seed, in % of 0-255). `status.json` keeps them as `reward_change`. To reward-tune a finished LoRA and watch every
+step: Steps 0, the LoRA in **Resume from**, **Reward steps** above 0 and **Probe every (reward steps)** 1.
+
 ## Training-only losses inside the model
 
 - **Trigger attention on the subject** (`attn_localize`, weight 0.05): in a few attention layers, the share of each
