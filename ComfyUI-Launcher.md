@@ -40,5 +40,6 @@ options, environment), then start one or several with a click and watch their lo
 
 | Version | Highlights |
 | --- | --- |
+| **1.1.1** | The buttons of the question shown when you close the launcher with instances still running (**Keep running in the tray**, **Stop all and exit**) are no longer cut off; every dialog's buttons are now as wide as their labels. |
 | **1.1.0** | First version in the RulZ AI Tools Suite. A configuration can open the **RulZFlow page** instead of ComfyUI's own. Dark and light look, with the same colours, buttons and keyboard focus outline as the launcher, and its own icon. The current **Open the browser when the server is ready** setting is used when a server becomes ready, also if you changed it after pressing Start. Only one button per view is red: **Start**, or **Open in browser** while the server runs. |
 | **1.0.0** | Before the suite: configurations, GPU selection, options from your own ComfyUI, environment, logs and close to tray. |
