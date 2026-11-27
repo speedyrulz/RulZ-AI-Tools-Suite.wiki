@@ -3,7 +3,7 @@
 Merges image models with ComfyUI: checkpoint with checkpoint, LoRA with LoRA, and LoRA into a checkpoint, with sample
 grids at different mixes so you can compare results before you save one.
 
-**Version 0.1 sets up the ComfyUI connection.** Merging and sample grids come in the next versions.
+**Version 0.2 merges checkpoints and diffusion models.** LoRA merges and sample grids come in the next versions.
 
 ![The Server page](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/catalog/model-merger/screenshots/01-server-dark.png)
 
@@ -29,6 +29,35 @@ grids at different mixes so you can compare results before you save one.
 
 To use a server you already run instead, choose **Server URL**, enter its address and click **Check connection**.
 
+## Merging
+
+The **Merge** page merges two models through the connected ComfyUI and saves the result. It takes diffusion-model files
+(`models/diffusion_models`) or full checkpoints (`models/checkpoints`, with text encoder and VAE).
+
+| Mode | What it computes |
+| --- | --- |
+| Weighted | `A x r + B x (1 - r)`. The slider is the share of A. |
+| Add difference | `A + (B - C) x m`: adds what C changed to make B (for example a fine-tune) onto A. |
+| Per block | A different share of A per block, through ComfyUI's block merge node for that model type. The app picks the node that fits model A and shows only the blocks the model has. |
+
+1. Pick the source type, then A and B (and C for add difference).
+2. The check panel reads the files' headers (the weights are not loaded) and blocks the merge if A and B are different
+   model types or have layers of different shapes. It also shows whether the files are quantized and how much memory
+   the merge needs against what is free in WSL.
+3. Set the mix, name the result and click **Merge and save**. The jobs list shows progress; **Cancel** removes or stops
+   only this merge, also on a server you share.
+4. On the own server, **Move into models** puts the file into `models/diffusion_models/merged/` or
+   `models/checkpoints/merged/` so ComfyUI lists it. An existing file is never overwritten; the new one is named `-2`,
+   `-3`... instead.
+
+- **Quantized files** (int8, fp8, nvfp4) can be merged: ComfyUI unpacks the weights, merges them and saves the result in
+  A's format again, which adds a little loss. Merging the bf16 originals is best when you have them.
+- **Full checkpoints:** the text encoder is merged with the same share or taken from A or B; the VAE is taken from A or
+  B, never merged.
+- **The recipe** (sources, mode, numbers, app version) is stored in the saved file's header and, on the own server, in a
+  `.recipe.json` next to it. The app then checks that the saved file is this merge's and has the same layers as A.
+- One merge runs at a time. On the CPU, two 5 GB models take about three minutes.
+
 ## Good to know
 
 - **GPU numbers** are the ones `nvidia-smi` shows. The app starts its server with `CUDA_DEVICE_ORDER=PCI_BUS_ID`, so the
@@ -49,6 +78,8 @@ To use a server you already run instead, choose **Server URL**, enter its addres
 
 ## Recent versions
 
+- **0.2.0:** the Merge page: weighted, add-difference and per-block merges of diffusion models and checkpoints,
+  header checks before merging, recipe saved with the file, move into models without overwriting.
 - **0.1.0:** first version: own ComfyUI server in WSL or a running server by URL, checks before starting, GPU picker,
   live log, server capabilities, dark and light theme.
 
