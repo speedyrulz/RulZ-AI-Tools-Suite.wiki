@@ -3,7 +3,8 @@
 Merges image models with ComfyUI: checkpoint with checkpoint, LoRA with LoRA, and LoRA into a checkpoint, with sample
 grids at different mixes so you can compare results before you save one.
 
-**Version 0.2 merges checkpoints and diffusion models.** LoRA merges and sample grids come in the next versions.
+**Version 0.3 merges checkpoints and diffusion models and bakes LoRAs into them.** LoRA+LoRA merges and sample grids
+come in the next versions.
 
 ![The Server page](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/catalog/model-merger/screenshots/01-server-dark.png)
 
@@ -58,6 +59,19 @@ The **Merge** page merges two models through the connected ComfyUI and saves the
   `.recipe.json` next to it. The app then checks that the saved file is this merge's and has the same layers as A.
 - One merge runs at a time. On the CPU, two 5 GB models take about three minutes.
 
+## Baking LoRAs
+
+**Bake LoRAs** applies up to 10 LoRAs to model A, in list order, each with its own strength (and a text-encoder
+strength for full checkpoints), and saves the result as a new model. LoRAs can also be added in the other modes; they
+are then applied to the merge result.
+
+- **Before baking** the app reads each LoRA's header: format (LoRA, LoKr, LoHa, DoRA), rank, and how many of its layers
+  are in model A. A LoRA made for another model type (none of its layers in A) blocks the bake. LoRAs with diffusers
+  layer names (`transformer.…`) are mapped by ComfyUI itself, so the app cannot check them beforehand and says so.
+- **After baking** (own server) the app counts the LoRA weights ComfyUI could not place (`lora key not loaded` in its
+  log). If any were skipped, the result is marked as failed, with a few of the names.
+- The LoRA names and their header hashes are stored in the recipe with the saved file.
+
 ## Good to know
 
 - **GPU numbers** are the ones `nvidia-smi` shows. The app starts its server with `CUDA_DEVICE_ORDER=PCI_BUS_ID`, so the
@@ -78,6 +92,8 @@ The **Merge** page merges two models through the connected ComfyUI and saves the
 
 ## Recent versions
 
+- **0.3.0:** Bake LoRAs: up to 10 LoRAs into a model or on top of a merge, fit check before and skipped-weight
+  check after the bake.
 - **0.2.0:** the Merge page: weighted, add-difference and per-block merges of diffusion models and checkpoints,
   header checks before merging, recipe saved with the file, move into models without overwriting.
 - **0.1.0:** first version: own ComfyUI server in WSL or a running server by URL, checks before starting, GPU picker,
