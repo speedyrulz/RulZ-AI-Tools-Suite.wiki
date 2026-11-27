@@ -3,8 +3,8 @@
 Merges image models with ComfyUI: checkpoint with checkpoint, LoRA with LoRA, and LoRA into a checkpoint, with sample
 grids at different mixes so you can compare results before you save one.
 
-**Version 0.5 merges checkpoints and diffusion models, bakes LoRAs into them, merges LoRAs with LoRAs, and renders
-sample grids of a merge at several values with your own ComfyUI workflow.**
+**Version 0.6 merges checkpoints and diffusion models, bakes LoRAs into them, merges LoRAs with LoRAs, renders
+sweeps of a merge with your own ComfyUI workflow, compares them on a Results page, and keeps a history.**
 
 ![The Server page](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/catalog/model-merger/screenshots/01-server-dark.png)
 
@@ -99,11 +99,12 @@ Each LoRA gets a weight (the slider covers −2 to 2, the number box takes −10
 
 ![The LoRA merge page (made-up files)](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/apps/rulz-model-merger/docs/screenshots/06-lora-merge-dark.png)
 
-## Sample grids
+## Sweeps
 
-The **Grids** page renders the merge set up on the Merge page at 2 to 8 values of one setting (the columns) for 1 to 4
-prompts (the rows), with the same seed in every image. No model file is saved: each image builds the merge inside its
-own ComfyUI job.
+The **Sweep** page renders the merge set up on the Merge page at 2 to 8 values of one setting (the columns) as a grid of
+sample images. No model file is saved: each image builds the merge inside its own ComfyUI job. The rows are either
+**prompts** (1 to 4, the same seed everywhere) or **seeds** (one prompt, 1 to 4 seeds, to see whether a difference holds
+for other seeds).
 
 | Setting to vary | Mode on the Merge page |
 | --- | --- |
@@ -117,18 +118,43 @@ own ComfyUI job.
   workflow with a UNETLoader, a checkpoint merge one with a CheckpointLoaderSimple.
 - **Only what the image needs runs.** The app picks one image output (a SaveImage first) and leaves out everything that
   output does not need: other outputs and previews, comparers, and prompt generators such as LLM or vision-API nodes,
-  because the grid's prompt replaces their text. A model loader on a side branch (for example a SAM 3 mask loader) is
+  because the sweep's prompt replaces their text. A model loader on a side branch (for example a SAM 3 mask loader) is
   left as it is.
 - **Warnings** say what the app found and changed, for example where the prompt came from or that the workflow's own
   LoRA loaders are applied on top of the merge.
-- The images run one at a time, column by column. **Cancel** removes only this grid's job (on a server you share, a job
+- The images run one at a time, column by column. **Cancel** removes only this sweep's job (on a server you share, a job
   that is already running finishes and its image is dropped).
-- **Results:** each grid is kept with its images, the workflow it used and its recipe. **Save grid image** saves one
-  labelled PNG; **Use this value** sets the Merge page to that column. **Earlier grids** lists the saved ones.
 - Speed on an RTX 4060 Ti, Krea 2 int8 at 1 megapixel and 8 steps: about 60 s for the first image with model loading,
   about 40 s for each of the others.
 
-![A finished 4 x 2 ratio grid (made-up files, drawn sample images)](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/apps/rulz-model-merger/docs/screenshots/07-grid-dark.png)
+![The Sweep page with seed rows (made-up files, drawn sample images)](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/apps/rulz-model-merger/docs/screenshots/09-sweep-seeds-dark.png)
+
+## Results
+
+The **Results** page shows any finished sweep for a close look.
+
+- **Full size:** click a cell. Arrow keys move along the row and the column, Esc closes.
+- **Compare two cells:** pick them with their **A/B** button (or Ctrl+click). **Flip** shows one at a time and swaps on
+  Space or a click; **Side by side** shows both, and the mouse wheel zooms and dragging pans both pictures together.
+- **Stars** mark the cells you like and are saved with the sweep; **Starred only** shows just those.
+- **Save this mix** sends the picked cell's value to the Merge page. **Save grid image** saves one labelled PNG of the
+  grid; **Save image** in the full-size view saves one cell.
+
+![Results with two cells side by side (made-up files, drawn sample images)](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/apps/rulz-model-merger/docs/screenshots/10-results-dark.png)
+
+## History
+
+The **History** page lists every merge, bake, LoRA merge and sweep, newest first, and keeps them after the app closes.
+Filter by kind or search by name.
+
+- **Reopen** fills the entry's page with its recipe; for a sweep it also sets the Merge page to the sweep's merge and
+  loads its workflow again.
+- **Re-run** reopens the entry and starts it with the same checks as that page's start button; if a check fails, or you
+  change the recipe while it checks, it stops and says why.
+- **Remove from history** forgets a merge entry (the saved file stays). **Delete grid** moves a sweep's folder to the
+  Recycle Bin.
+
+![The History page (made-up files)](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/apps/rulz-model-merger/docs/screenshots/12-history-dark.png)
 
 ## Good to know
 
@@ -150,6 +176,8 @@ own ComfyUI job.
 
 ## Recent versions
 
+- **0.6.0:** Sweep, Results and History pages: seed rows, a full-size and A/B viewer with synced zoom, stars,
+  and a history of every merge and sweep with Reopen and Re-run.
 - **0.5.0:** Sample grids: render a merge at 2 to 8 values of the ratio, multiplier or one LoRA's strength for 1 to 4
   prompts, with your own ComfyUI workflow and no model saved.
 - **0.4.0:** Merge LoRAs with LoRAs: two to ten LoRAs into one, exact or shrunk to a smaller rank, computed
