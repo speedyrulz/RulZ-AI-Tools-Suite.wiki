@@ -97,6 +97,8 @@ Each LoRA gets a weight (the slider covers −2 to 2, the number box takes −10
 - LoRA files reached through a symbolic link with an absolute target cannot be read from Windows; use a hard link or a
   copy in the models folder.
 
+![The LoRA merge page (made-up files)](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/apps/rulz-model-merger/docs/screenshots/06-lora-merge-dark.png)
+
 ## Sample grids
 
 The **Grids** page renders the merge set up on the Merge page at 2 to 8 values of one setting (the columns) for 1 to 4
@@ -125,6 +127,8 @@ own ComfyUI job.
   labelled PNG; **Use this value** sets the Merge page to that column. **Earlier grids** lists the saved ones.
 - Speed on an RTX 4060 Ti, Krea 2 int8 at 1 megapixel and 8 steps: about 60 s for the first image with model loading,
   about 40 s for each of the others.
+
+![A finished 4 x 2 ratio grid (made-up files, drawn sample images)](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/apps/rulz-model-merger/docs/screenshots/07-grid-dark.png)
 
 ## Good to know
 
