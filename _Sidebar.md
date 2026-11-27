@@ -267,6 +267,15 @@
 </details>
 
 <details>
+<summary>RulZ Model Merger</summary>
+
+- [[Overview|Model-Merger]]
+
+[README (full reference)](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/blob/main/apps/rulz-model-merger/README.md#readme)
+
+</details>
+
+<details>
 <summary>RulZ Simple Video Clip Extractor</summary>
 
 - [[Overview|Clip-Extractor]]

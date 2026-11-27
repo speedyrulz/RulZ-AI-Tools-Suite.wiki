@@ -5,7 +5,7 @@ keep it updated, and launch it, all from one window.
 
 ![The launcher's home page](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/docs/screenshots/home-dark.png)
 
-**Latest version: 1.20.1**, with fixes that keep your installed apps and settings safe when an update or a locked file goes wrong. 1.20.0 adds [RulZ ComfyUI Launcher](ComfyUI-Launcher), which starts and manages ComfyUI servers inside WSL, in a new **ComfyUI** category. 1.18.0 lets you drag the tiles of your installed apps into the order you like (or move a selected tile with Alt+arrow keys); the launcher remembers it. 1.17.0 added [RulZ AI Trainer Optimizer](Trainer-Optimizer), which recommends starting settings for a character LoRA in RulZ AI Trainer. 1.16.0 gave every app the same RulZ look and new icons. READMEs and screenshots update from GitHub on their own, without a launcher update. 1.14.0 brought a home page that fits more apps on screen: installed apps first, the others by
+**Latest version: 1.21.0**, which adds [RulZ Model Merger](Model-Merger) to the **ComfyUI** category: it will merge checkpoints and LoRAs through ComfyUI, and its first version sets up the connection (its own ComfyUI in WSL, or a server you already run). 1.20.1 has fixes that keep your installed apps and settings safe when an update or a locked file goes wrong. 1.20.0 adds [RulZ ComfyUI Launcher](ComfyUI-Launcher), which starts and manages ComfyUI servers inside WSL, in a new **ComfyUI** category. 1.18.0 lets you drag the tiles of your installed apps into the order you like (or move a selected tile with Alt+arrow keys); the launcher remembers it. 1.17.0 added [RulZ AI Trainer Optimizer](Trainer-Optimizer), which recommends starting settings for a character LoRA in RulZ AI Trainer. 1.16.0 gave every app the same RulZ look and new icons. READMEs and screenshots update from GitHub on their own, without a launcher update. 1.14.0 brought a home page that fits more apps on screen: installed apps first, the others by
 category, filter buttons with counts, and a compact list view. An app's page keeps its Launch button in view and
 lists its README's sections. What changed in earlier versions is in the
 [release history](Settings-and-Launcher-Updates#release-history).
@@ -37,6 +37,7 @@ launcher keeps itself up to date (see [Settings and Launcher Updates](Settings-a
 | [RulZ Image Grid](Image-Grid) | Images | Arranges pictures into a labelled grid and saves it as one PNG or JPG |
 | [RulZ Huggingface Manager](HF-Manager) | AI Training | Manages your Hugging Face models, datasets, spaces and buckets: browse, upload, download, move, copy and rename files, and send models straight to a vast.ai instance |
 | [RulZ ComfyUI Launcher](ComfyUI-Launcher) | ComfyUI | Starts and stops ComfyUI servers inside WSL, one saved configuration per server, and opens ComfyUI or the RulZFlow page |
+| [RulZ Model Merger](Model-Merger) | ComfyUI | Merges checkpoints and LoRAs through ComfyUI; version 0.1 sets up the connection (its own ComfyUI in WSL or a running server) |
 
 Every app's source is in [apps/](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/tree/main/apps) in this repository, and its downloads are on the [Releases page](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/releases) (tagged with the app's name).
 
