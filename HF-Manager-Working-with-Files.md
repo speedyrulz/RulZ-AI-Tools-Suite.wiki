@@ -60,7 +60,7 @@ instead of committing directly** to propose the change instead. In a **bucket** 
 ## Preview and edit
 
 Click a file name (or the eye button) to preview it: text files with colors for code, Markdown as a formatted page,
-images as pictures. **Edit** changes a text file in place; **Save** asks for a commit message (or a pull request).
+images as pictures (Markdown files over 200 KB are shown as plain text). **Edit** changes a text file in place; **Save** asks for a commit message (or a pull request).
 In a bucket, **Save** writes the file at once.
 
 Files over 5 MB can't be previewed: download them instead. Other file types (model weights, archives…) show their
