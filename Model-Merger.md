@@ -3,8 +3,8 @@
 Merges image models with ComfyUI: checkpoint with checkpoint, LoRA with LoRA, and LoRA into a checkpoint, with sample
 grids at different mixes so you can compare results before you save one.
 
-**Version 0.3 merges checkpoints and diffusion models and bakes LoRAs into them.** LoRA+LoRA merges and sample grids
-come in the next versions.
+**Version 0.4 merges checkpoints and diffusion models, bakes LoRAs into them, and merges LoRAs with LoRAs.** Sample
+grids come in the next version.
 
 ![The Server page](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/catalog/model-merger/screenshots/01-server-dark.png)
 
@@ -72,6 +72,31 @@ are then applied to the merge result.
   log). If any were skipped, the result is marked as failed, with a few of the names.
 - The LoRA names and their header hashes are stored in the recipe with the saved file.
 
+## Merging LoRAs
+
+The **LoRA merge** page combines two to ten LoRAs into one new LoRA. The app computes it itself, on the CPU in a
+background thread; ComfyUI does not need to run. It reads the LoRAs from the own server's models folder
+(`models/loras`) and saves the result to `models/loras/merged/`, where ComfyUI lists it.
+
+Each LoRA gets a weight (the slider covers −2 to 2, the number box takes −10 to 10; negative weights subtract a LoRA).
+
+| Result | What it computes |
+| --- | --- |
+| Keep every rank (exact) | The result equals the weighted sum of the LoRAs' changes exactly (up to the saved precision). Its rank is the sum of the inputs' ranks, so the file is as large as the inputs together. |
+| Shrink to a smaller rank | Reduces each layer of that exact result to the chosen rank (8 to 512). The app reports how much of each layer it kept (mean and lowest). |
+
+- **Before merging** the app reads each LoRA's header and blocks the merge when a file cannot be merged (LoKr, LoHa,
+  DoRA, LoCon mid weights, full diffs), when the LoRAs use different layer names (different trainers or model types),
+  when they share no layer, or when a shared layer has different shapes. It warns when they share less than half their
+  layers, name different base models, or add up to more than 8 GiB (the app holds them in memory).
+- **After saving** the app reads the file back and compares 16 of its layers with the weighted sum of the inputs.
+- An existing file is never overwritten; the new one gets `-2`, `-3`… instead. A `.recipe.json` with the inputs,
+  weights, mode and rank is saved next to it. **Cancel** removes only the merge's own partial file.
+- Speed on the CPU, two rank-32 LoRAs with 252 layers: exact merge about 10 s, shrink to rank 32 about 25 s. Shrinking
+  many high-rank LoRAs can take minutes.
+- LoRA files reached through a symbolic link with an absolute target cannot be read from Windows; use a hard link or a
+  copy in the models folder.
+
 ## Good to know
 
 - **GPU numbers** are the ones `nvidia-smi` shows. The app starts its server with `CUDA_DEVICE_ORDER=PCI_BUS_ID`, so the
@@ -92,6 +117,8 @@ are then applied to the merge result.
 
 ## Recent versions
 
+- **0.4.0:** Merge LoRAs with LoRAs: two to ten LoRAs into one, exact or shrunk to a smaller rank, computed
+  by the app on the CPU, with checks before merging and after saving.
 - **0.3.0:** Bake LoRAs: up to 10 LoRAs into a model or on top of a merge, fit check before and skipped-weight
   check after the bake.
 - **0.2.0:** the Merge page: weighted, add-difference and per-block merges of diffusion models and checkpoints,
