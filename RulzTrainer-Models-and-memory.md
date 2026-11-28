@@ -43,6 +43,11 @@ From the cheapest change to the most involved:
    each checkpointed block's saved inputs to system RAM during the forward and streams them back just before the
    backward needs them: an estimated 0.8 GB less on MiniMax H3 at 1 MP, for more kept blocks or less block swap, at
    the cost of extra PCIe traffic. Compare the step time and peak memory with a run without it.
+   **Keep attention outputs** (`checkpoint_save_attention`, v4.8.0, experimental) makes checkpointed blocks keep
+   their attention results, so the backward's recompute skips attention; the results are unchanged. On an RTX 5090
+   with Krea 2 and every block checkpointed it was 2.5% faster per step at 1 MP (+1.3 GB) and 5.8% faster at 2 MP
+   (+2.6 GB). With automatic kept blocks at 1 MP it gained nothing, because its memory costs one kept block. Turn it
+   on when most blocks are checkpointed (large images, small cards). Not for SDXL.
 3. **Batch size 1** with gradient accumulation for a bigger effective batch.
 4. **Block swap** keeps the frozen weights of some blocks in system RAM and streams them to the GPU as they run. On
    Krea 2 int8, swapping 14 of 28 blocks cut the training step's peak from 10.8 to 7.7 GB at about the same speed.
