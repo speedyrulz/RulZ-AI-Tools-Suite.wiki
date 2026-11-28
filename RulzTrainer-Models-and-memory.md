@@ -138,7 +138,10 @@ gives the faster one more batches per step.
   your model bucket's `.rulz_compile` folder and a new rental of the same GPU skips most of the first compile
   (Qwen-Image 2.1 to step 5 on Linux: 52-58 -> 30-37 s; on Windows 82 -> 32 s). A file from a Windows PC does not help
   on Linux.
-- **Native FP4 / W8A8 int8** matmuls are used where the card supports them.
+- **Native FP4 / W8A8 int8** matmuls are used where the card supports them. With `int8_backward: int8` (v4.9.0), the
+  backward's int8 matmul and rescale are one fused kernel with the same results: on an RTX 5090 with Krea 2 at 1 MP and
+  every block checkpointed, 1.42 -> 1.34 s per step and 0.23 GB less peak memory. The default exact `bf16` backward is
+  unchanged.
 
 **Peak RAM and memory snapshots** (v2.46.0): every run logs its peak system RAM at the end, and `status.json` carries it
 as `peak_ram`, so the RAM advice for block swap can be checked against your own runs. `RULZ_MEMORY_SNAPSHOT_STEP=N`
