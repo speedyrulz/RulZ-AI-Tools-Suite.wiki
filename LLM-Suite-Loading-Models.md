@@ -78,6 +78,14 @@ With more than one GPU, the **GPUs** setting decides where the model goes:
 
 The custom split is passed to llama.cpp as `--tensor-split` and is saved with the model's settings like everything else. The model weights, KV cache and draft head are divided by the shares; each GPU in use also needs a fixed amount for its own working buffers, and the vision projector (if any) goes on the first GPU.
 
+### Inkling 2 loop models
+
+Inkling 2 Mini (architecture `inkling2_loop`) runs part of its layers several times. llama.cpp gives every pass its own KV cache slot and divides those slots, plus the output layer, over the GPUs, instead of the weights. A plain `--tensor-split 55,45` would therefore put every layer's weights on the first GPU.
+
+Since 0.39.0 LLM Suite converts the split for these models, so the weights land as the percentages say. It does this for **Custom split**, and for **Split across all GPUs** on two or more GPUs, where it works out the shares from each GPU's free memory. A line under **GPUs** shows the value it passes, for example "llama.cpp gets 13,36 so the weights split 55/45". With **Only GPU *n***, or a number of GPU layers smaller than the whole model, nothing is converted. Passing a split turns llama.cpp's automatic fitting off, so with the context length left empty the model's full trained context is used, and the estimate counts that.
+
+Inkling models (loop or not) also need a large **prompt scratch buffer** for their relative-position bias. It grows with the context length times the **micro-batch** size: about 6.5 GB per GPU at 65,536 tokens and micro-batch 512, about a quarter of that at 128. The memory estimate includes it, and when it doesn't fit, it says which micro-batch (512, 256, 128, 64 or 32) would. LLM Suite never changes the micro-batch for you.
+
 ## Speculative decoding
 
 Some models ship with a small **draft head** file next to them (`mtp-*.gguf` is the common kind; EAGLE-3, DFlash and DSpark heads are recognised too). When a model has one, RulZ passes it to llama.cpp, which uses it to guess several tokens ahead and verifies the guesses in one step. **The output is identical; it is only faster** when the guesses are right often enough.

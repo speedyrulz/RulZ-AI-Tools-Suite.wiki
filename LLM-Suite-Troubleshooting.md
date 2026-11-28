@@ -41,6 +41,7 @@ Since **0.25.1** the error says it plainly: *"This llama.cpp build does not supp
 - Use **Only GPU n** if you want the model to stay on one card, or let it split.
 - Check `nvidia-smi` for other programs using VRAM. Another LLM app that is still running, a game or a browser can hold gigabytes.
 - Try a smaller quantization of the model.
+- Inkling models failing with "failed to allocate compute pp buffers": lower the **micro-batch** (the estimate suggests one). See [Inkling 2 loop models](LLM-Suite-Loading-Models#inkling-2-loop-models).
 
 ### It loads but generates slowly
 
