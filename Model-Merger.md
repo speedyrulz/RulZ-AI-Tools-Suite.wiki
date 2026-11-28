@@ -176,6 +176,13 @@ Filter by kind or search by name.
 
 ## Recent versions
 
+- **0.7.0:** Fixes from an audit. Re-running the same merge on the same server now saves a file again (ComfyUI no
+  longer serves it from its cache). Stop or quitting while the server's start checks run now really stops the start.
+  The server writes its own `rulz_extra_model_paths.yaml` instead of overwriting `extra_model_paths.yaml` in the base
+  folder. Cancel no longer reports success while a merge or sweep is still waiting in the queue. Merging models stored
+  in different formats (packed 4-bit against bf16 or int8) is no longer blocked by their scale data. LoRA merges refuse
+  files with weights outside an up/down pair instead of dropping them, and an unreadable settings file is no longer
+  replaced by defaults.
 - **0.6.0:** Sweep, Results and History pages: seed rows, a full-size and A/B viewer with synced zoom, stars,
   and a history of every merge and sweep with Reopen and Re-run.
 - **0.5.0:** Sample grids: render a merge at 2 to 8 values of the ratio, multiplier or one LoRA's strength for 1 to 4
