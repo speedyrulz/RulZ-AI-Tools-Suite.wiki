@@ -3,7 +3,7 @@
 Trains LoRAs for local music models from a folder of songs, with a guided WebUI. It renders sample songs while it
 trains, with a player for each, and exports LoRAs that load in ComfyUI.
 
-**Version 0.5 trains ACE-Step 1.5 (2B, MIT weights)**, writes the lyrics, captions, BPM and key a dataset is
+**Version 0.6 trains ACE-Step 1.5 (2B and XL, MIT weights) with LoRA, LoKr or DoRA**, writes the lyrics, captions, BPM and key a dataset is
 missing, splits songs into vocal and instrumental stems, finds near-duplicate songs, scores probe songs while it
 trains, lets you compare checkpoints by ear (blind if you like) and races settings against each other. Stable Audio 3, MiniMax-Music3, HeartMuLa and YuE2 are planned.
 
@@ -89,7 +89,13 @@ Three more Prepare options, all off by default:
 - **Batch size is always 1** (ACE-Step's model does not mask padding); use **Gradient accumulation** for a larger
   effective batch.
 - **Samples:** a set at the start (the model before training), every N steps and at the end.
-- **Variant:** train on **base** (recommended) or **sft**. Turbo is for fast generation, not for training.
+- **Variant:** train on **base** (recommended) or **sft**, of the 2B model or of **XL** (about 5B parameters, a 20 GB
+  download). Turbo is for fast generation, not for training.
+- **Adapter:** **LoRA** or **LoKr**, with **DoRA** optional on either. All load in ComfyUI; the PEFT folder is written
+  for plain LoRA only. A LoKr wants a higher learning rate: start around 1e-3 (measured on 2B: 1e-4 barely changed
+  the output, 1e-2 drifted away from the training songs).
+- **Base weights:** **bf16**, or **int8** (about half the memory). XL with int8 trained, with probes, inside a 15 GB
+  limit on a rented RTX 5090, so it is meant for 16 GB cards; the wizard suggests it for XL under 24 GB.
 - **Train on:** full songs, or **Instrumental stems** for an instrumental LoRA (run Prepare with Stems first).
 - **Loudness target (LUFS):** empty leaves the songs as they are; a value such as -14 brings each song to that loudness
   before encoding. The files are not changed.
@@ -135,6 +141,9 @@ PEFT adapter folder for ACE-Step's own tools. Both record the base model, the tr
 rights.
 
 ## Recent versions
+
+- **0.6.0:** ACE-Step XL; LoKr and DoRA adapters (all loading in ComfyUI); int8 base weights for XL on 16 GB cards;
+  races between LoRA and LoKr with a learning rate per run.
 
 - **0.5.0:** a Compare page with synced players, loudness matching and blind votes; Keep this one exports any scored
   step's LoRA; races of 2 to 4 runs with one setting changed.
