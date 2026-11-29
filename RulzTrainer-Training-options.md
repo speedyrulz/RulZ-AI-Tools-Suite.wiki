@@ -56,6 +56,13 @@ rows are free text and are not greyed out).
   zero. Each window change logs the GPU memory in use ("window 3 of 4 (...) from step 174, 6.8 GiB in use on the
   GPU"); it should be about the same at every change. Before v3.22.1 it could grow by a window's worth at each change
   and run out of memory a few windows in (see Recent versions on the [RulZ AI Trainer](RulzTrainer) page).
+  **How many windows:** you do not set a count. The trainer fits the trained layers into as few windows as the
+  *Window VRAM* budget allows (`finetune_window_gb`; 0 = auto: the free VRAM less the activation reserve,
+  `finetune_reserve_gb`, 3 GB + 3 GB per megapixel), at a fixed estimate of bytes per weight for your optimizer. Since
+  v4.12.0, with *Window VRAM* at 0, it checks that estimate once, at the first window change: it measures what window
+  1 really took per weight and packs the other windows again into the memory free at that moment less 8% of the card.
+  The new plan is used when it has fewer windows, or when a planned window would not fit; the log shows the measured
+  figure and both counts. A typed size is never changed. Not yet run on a GPU.
 
 ## Likeness-filtered self-training
 
