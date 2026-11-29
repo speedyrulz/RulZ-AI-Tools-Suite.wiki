@@ -62,7 +62,8 @@ rows are free text and are not greyed out).
   v4.12.0, with *Window VRAM* at 0, it checks that estimate once, at the first window change: it measures what window
   1 really took per weight and packs the other windows again into the memory free at that moment less 8% of the card.
   The new plan is used when it has fewer windows, or when a planned window would not fit; the log shows the measured
-  figure and both counts. A typed size is never changed. Not yet run on a GPU.
+  figure and both counts. A typed size is never changed. It needs v4.12.1, which frees the last window at the change
+  (before it, its weights were still on the card when the free memory was read). Not yet run on a GPU.
 
 ## Likeness-filtered self-training
 
