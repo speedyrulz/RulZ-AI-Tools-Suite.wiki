@@ -3,9 +3,9 @@
 Trains LoRAs for local music models from a folder of songs, with a guided WebUI. It renders sample songs while it
 trains, with a player for each, and exports LoRAs that load in ComfyUI.
 
-**Version 0.4 trains ACE-Step 1.5 (2B, MIT weights)**, writes the lyrics, captions, BPM and key a dataset is
-missing, splits songs into vocal and instrumental stems, finds near-duplicate songs, and scores probe songs while it
-trains. Stable Audio 3, MiniMax-Music3, HeartMuLa and YuE2 are planned.
+**Version 0.5 trains ACE-Step 1.5 (2B, MIT weights)**, writes the lyrics, captions, BPM and key a dataset is
+missing, splits songs into vocal and instrumental stems, finds near-duplicate songs, scores probe songs while it
+trains, lets you compare checkpoints by ear (blind if you like) and races settings against each other. Stable Audio 3, MiniMax-Music3, HeartMuLa and YuE2 are planned.
 
 ![The Monitor: progress, loss chart and a player for every sample](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/catalog/music-trainer/screenshots/01-monitor.png)
 
@@ -108,8 +108,25 @@ their spread over seeds, a drift chart and the step's renders with players.
 
 There is no automatic best checkpoint: on a rented RTX 5090, style similarity on the in-style and held-out probes moved
 less with training than between seeds. The measurable sign of a LoRA learning the style was the neutral probe drifting
-toward the training songs. Compare by ear: a step is worth keeping when drift rises clearly above its spread and
-nothing is flagged. A probe set added about 55 s per sample step and peaked at 9.5 GB of GPU memory.
+toward the training songs. Compare by ear on the **Compare** page: a step is worth keeping when drift rises clearly
+above its spread and nothing is flagged. A probe set added about 55 s per sample step and peaked at 9.5 GB of GPU memory.
+
+## Compare and keep
+
+The **Compare** page plays two probe renders of the same probe and seed side by side: two steps of one run, or the same
+step of two runs. One play button and seek bar drive both, **A** / **B** (or **F**) picks which one you hear, and both
+play at the same loudness. **Blind mode** hides which is which until you vote (keys 1, 2, 3); the **Votes** panel
+tallies blind votes per run and step.
+
+Every scored step keeps a checkpoint (about 66 MB). **Keep this one** exports that step's LoRA next to the run as
+`<run name>-chosen.safetensors` and `<run name>-chosen_peft/`, the same files as the run's own export.
+
+## Races
+
+The **Race** group on the Train page trains the same dataset 2 to 4 times with one setting changed (LoRA rank, learning
+rate, crop length, timestep mode or steps), one run after another, each with the same probes, seeds and held-out songs.
+With rank, alpha follows it so the LoRA's strength stays the same. The Monitor follows the current run; **Stop** ends it
+and cancels the rest. Compare the runs on the Compare page.
 
 ## The LoRA
 
@@ -118,6 +135,9 @@ PEFT adapter folder for ACE-Step's own tools. Both record the base model, the tr
 rights.
 
 ## Recent versions
+
+- **0.5.0:** a Compare page with synced players, loudness matching and blind votes; Keep this one exports any scored
+  step's LoRA; races of 2 to 4 runs with one setting changed.
 
 - **0.4.0:** probes and scores while training (style, drift, memorization check, lyric accuracy, aesthetics), held-out
   songs, a Scores card on the Monitor; the duplicate finder uses a corrected CLAP model.
