@@ -3,8 +3,8 @@
 Trains LoRAs for local music models from a folder of songs, with a guided WebUI. It renders sample songs while it
 trains, with a player for each, and exports LoRAs that load in ComfyUI.
 
-**Version 0.2 trains ACE-Step 1.5 (2B, MIT weights)** and writes the lyrics, captions, BPM and key a dataset is
-missing. Stable Audio 3, MiniMax-Music3, HeartMuLa and YuE2 are planned.
+**Version 0.3 trains ACE-Step 1.5 (2B, MIT weights)**, writes the lyrics, captions, BPM and key a dataset is
+missing, splits songs into vocal and instrumental stems and finds near-duplicate songs. Stable Audio 3, MiniMax-Music3, HeartMuLa and YuE2 are planned.
 
 ![The Monitor: progress, loss chart and a player for every sample](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/catalog/music-trainer/screenshots/01-monitor.png)
 
@@ -66,6 +66,20 @@ the WebUI runs one job at a time.
 On 20 English benchmark songs, ACE-Step's transcriber missed 26.3% of the words and Whisper large-v3 28.4%, so ACE-Step
 is the default; it also writes the section tags and the language itself. Whisper is about four times faster.
 
+### Stems, duplicates and loudness
+
+Three more Prepare options, all off by default:
+
+- **Stems (vocals and instrumental):** HTDemucs (Meta's Demucs v4, MIT) writes a vocal and an instrumental stem of each
+  song into `.rulz_stems` inside the folder (about 340 MB of models the first time; about 7 s a song on an RTX 5090).
+  An opened song shows a player for each stem, and training can use the instrumental stems.
+- **Lyrics from the vocal stem:** on the benchmark it did not help (26.1% of words missed against 26.3% from the whole
+  song), so it stays off.
+- **Find duplicates:** compares every song with every other one using LAION's CLAP music model (about 780 MB) and lists
+  pairs that sound almost the same under **Possible duplicates**, with two players and **Not the same song**. Nothing
+  is deleted. On the 20 benchmark songs it flagged no pair of different songs and found 79 of 80 altered copies
+  (re-encoded, cut, quieter or an excerpt).
+
 ## Settings worth knowing
 
 - **Crop length:** 30 seconds per step is about twice as fast as whole songs. The wizard picks 30 s on cards under
@@ -75,6 +89,9 @@ is the default; it also writes the section tags and the language itself. Whisper
   effective batch.
 - **Samples:** a set at the start (the model before training), every N steps and at the end.
 - **Variant:** train on **base** (recommended) or **sft**. Turbo is for fast generation, not for training.
+- **Train on:** full songs, or **Instrumental stems** for an instrumental LoRA (run Prepare with Stems first).
+- **Loudness target (LUFS):** empty leaves the songs as they are; a value such as -14 brings each song to that loudness
+  before encoding. The files are not changed.
 
 ## The LoRA
 
@@ -83,6 +100,9 @@ PEFT adapter folder for ACE-Step's own tools. Both record the base model, the tr
 rights.
 
 ## Recent versions
+
+- **0.3.0:** vocal and instrumental stems (HTDemucs), training on instrumental stems, a loudness target, and a
+  Possible duplicates list (CLAP); "Prepare missing only" covers them too.
 
 - **0.2.0:** dataset preparation. Lyrics with section tags, language, captions, BPM, key and duration from a Prepare
   card; your own text is kept and new text is offered as a suggestion; optional lrclib lookups; one GPU job at a time.
