@@ -38,11 +38,16 @@ From the cheapest change to the most involved:
 1. **Quantize.** int8 ConvRot halves the model's memory; **nvfp4** goes further and uses native FP4 on RTX 50-series
    cards. `transformer_quant: auto` keeps a quantized file's format where it fits.
 2. **Gradient checkpointing** (on by default) recomputes activations instead of storing them. `checkpoint_keep_blocks: -1`
-   measures your card and keeps as many of the last blocks' activations as fit, which makes steps faster.
-   **Activation offloading** (`activation_offload`, v2.46.0, experimental, never run in a real training here) moves
-   each checkpointed block's saved inputs to system RAM during the forward and streams them back just before the
-   backward needs them: an estimated 0.8 GB less on MiniMax H3 at 1 MP, for more kept blocks or less block swap, at
-   the cost of extra PCIe traffic. Compare the step time and peak memory with a run without it.
+   measures your card and keeps as many of the last blocks' activations as fit, which makes steps faster (on an RTX
+   5090 with Krea 2 at 1 MP: 13 of 28 blocks kept, 12% faster than none). Since v4.11.0 a count above the three
+   blocks it measures is run for real before the first step and stepped down if it does not fit; the log line then
+   ends with, for example, `verified: 20 -> 11`.
+   **Activation offloading** (`activation_offload`, v2.46.0, experimental) moves each checkpointed block's saved
+   inputs to system RAM during the forward and streams them back just before the backward needs them, for more kept
+   blocks or less block swap, at the cost of extra PCIe traffic. Measured on an RTX 5090 with Krea 2 at 1 MP: no
+   speed cost and 0.9 GB less with every block checkpointed; with automatic kept blocks 16 instead of 13 kept and
+   3.5% faster for a rank-32 LoRA, but no gain for a rank-64 Keel LoRA. Not measured on 16 GB cards: compare the step
+   time and peak memory with a run without it.
    **Keep attention outputs** (`checkpoint_save_attention`, v4.8.0, experimental) makes checkpointed blocks keep
    their attention results, so the backward's recompute skips attention; the results are unchanged. On an RTX 5090
    with Krea 2 and every block checkpointed it was 2.5% faster per step at 1 MP (+1.3 GB) and 5.8% faster at 2 MP
@@ -59,9 +64,11 @@ From the cheapest change to the most involved:
    says what it counted. A race counts its largest configuration. These are counts of what the adapter holds, not
    measurements on a card. Since v3.22.0 the recommendation uses a finished run of your own where one matches
    ([below](#the-block-swap-plan-from-your-own-runs)). Block swap turns torch.compile off
-   unless *Compile with block swap* (`block_swap_compile`, v2.46.0, experimental, never run in a real training here)
-   is on: then the swapped blocks compile their own work and the swapping runs outside it. Check the compile report
-   for recompiles and compare the step time with a run without it.
+   unless *Compile with block swap* (`block_swap_compile`, v2.46.0, experimental) is on: then the swapped blocks
+   compile their own work and the swapping runs outside it. On an RTX 5090 with Krea 2 at 1 MP and 14 of 28 blocks
+   swapped it was 10% faster than swapping without compile and as fast as no swap at all, with 5.7 GB less memory.
+   Not yet measured on a 16 GB card, whose narrower PCIe link hides less of the copying: check the compile report for
+   recompiles and compare the step time with a run without it.
 5. **Lower the training resolution** (0.25 to 1 megapixel).
 
 ## The block swap plan from your own runs
