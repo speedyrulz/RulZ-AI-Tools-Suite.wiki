@@ -3,8 +3,9 @@
 Trains LoRAs for local music models from a folder of songs, with a guided WebUI. It renders sample songs while it
 trains, with a player for each, and exports LoRAs that load in ComfyUI.
 
-**Version 0.3 trains ACE-Step 1.5 (2B, MIT weights)**, writes the lyrics, captions, BPM and key a dataset is
-missing, splits songs into vocal and instrumental stems and finds near-duplicate songs. Stable Audio 3, MiniMax-Music3, HeartMuLa and YuE2 are planned.
+**Version 0.4 trains ACE-Step 1.5 (2B, MIT weights)**, writes the lyrics, captions, BPM and key a dataset is
+missing, splits songs into vocal and instrumental stems, finds near-duplicate songs, and scores probe songs while it
+trains. Stable Audio 3, MiniMax-Music3, HeartMuLa and YuE2 are planned.
 
 ![The Monitor: progress, loss chart and a player for every sample](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/catalog/music-trainer/screenshots/01-monitor.png)
 
@@ -75,10 +76,10 @@ Three more Prepare options, all off by default:
   An opened song shows a player for each stem, and training can use the instrumental stems.
 - **Lyrics from the vocal stem:** on the benchmark it did not help (26.1% of words missed against 26.3% from the whole
   song), so it stays off.
-- **Find duplicates:** compares every song with every other one using LAION's CLAP music model (about 780 MB) and lists
-  pairs that sound almost the same under **Possible duplicates**, with two players and **Not the same song**. Nothing
-  is deleted. On the 20 benchmark songs it flagged no pair of different songs and found 79 of 80 altered copies
-  (re-encoded, cut, quieter or an excerpt).
+- **Find duplicates:** compares every song with every other one using LAION's CLAP music-and-speech model (about
+  780 MB) and lists pairs that sound almost the same under **Possible duplicates**, with two players and **Not the
+  same song**. Nothing is deleted. On the 20 benchmark songs it found all 80 altered copies (re-encoded, cut, quieter
+  or an excerpt) and flagged 1 of 270 comparisons of different songs.
 
 ## Settings worth knowing
 
@@ -93,6 +94,23 @@ Three more Prepare options, all off by default:
 - **Loudness target (LUFS):** empty leaves the songs as they are; a value such as -14 brings each song to that loudness
   before encoding. The files are not changed.
 
+## Probes and scores
+
+With **Probes and scores** on (the default), every sample step renders a fixed set of probe songs at 4 seeds and
+scores them: the first training song's caption with and without vocals, a neutral caption, and each held-out song's
+own caption and lyrics. One song in eight is held out of training automatically (6 songs or more); the **Held out**
+tick on the Dataset page changes the pick.
+
+Each render gets a style score (CLAP: how close it sounds to the training and held-out songs), a memorization check
+(does a 10 s stretch of its melody, in any key, or its sung words match a training song), lyric accuracy (Whisper,
+change since step 0) and Audiobox Aesthetics scores. The Monitor's **Scores** card shows each step's numbers with
+their spread over seeds, a drift chart and the step's renders with players.
+
+There is no automatic best checkpoint: on a rented RTX 5090, style similarity on the in-style and held-out probes moved
+less with training than between seeds. The measurable sign of a LoRA learning the style was the neutral probe drifting
+toward the training songs. Compare by ear: a step is worth keeping when drift rises clearly above its spread and
+nothing is flagged. A probe set added about 55 s per sample step and peaked at 9.5 GB of GPU memory.
+
 ## The LoRA
 
 Each run writes `<name>.safetensors`, which loads with ComfyUI's LoRA loader on ACE-Step 1.5, and `<name>_peft/`, a
@@ -100,6 +118,9 @@ PEFT adapter folder for ACE-Step's own tools. Both record the base model, the tr
 rights.
 
 ## Recent versions
+
+- **0.4.0:** probes and scores while training (style, drift, memorization check, lyric accuracy, aesthetics), held-out
+  songs, a Scores card on the Monitor; the duplicate finder uses a corrected CLAP model.
 
 - **0.3.0:** vocal and instrumental stems (HTDemucs), training on instrumental stems, a loudness target, and a
   Possible duplicates list (CLAP); "Prepare missing only" covers them too.
