@@ -34,6 +34,7 @@ At startup (if the update check is on) the launcher checks its own latest GitHub
 
 | Version | What changed |
 | --- | --- |
+| 1.22.0 | Adds [RulZ Music Trainer](Music-Trainer) to the **AI Training** category. |
 | 1.21.0 | Adds [RulZ Model Merger](Model-Merger) to the **ComfyUI** category. |
 | 1.20.1 | Fixes from an audit. A failed update can no longer lose the previous version (a leftover backup is put back, never deleted). The list of installed apps and the settings are no longer lost when another program (an antivirus scan, say) holds the file at startup, and a damaged settings file is kept as `settings.json.damaged`. Cancel during **Extracting…** now stops before the installed app is replaced. Clicking **Check for updates** again within a minute reuses the answers instead of using up GitHub's hourly limit. A damaged cache file no longer stops the launcher from opening. The default install folder typed in Settings is kept when the dialog is closed with Esc. |
 | 1.20.0 | Adds [RulZ ComfyUI Launcher](ComfyUI-Launcher) to the catalog, in a new **ComfyUI** category: start and manage ComfyUI servers that run inside WSL. |

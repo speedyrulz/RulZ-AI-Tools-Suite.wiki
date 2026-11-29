@@ -27,6 +27,15 @@
 </details>
 
 <details>
+<summary>RulZ Music Trainer</summary>
+
+- [[Overview|Music-Trainer]]
+
+[README (full reference)](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/blob/main/apps/rulz-music-trainer/README.md#readme)
+
+</details>
+
+<details>
 <summary>RulZ AI Trainer Optimizer</summary>
 
 - [[Overview|Trainer-Optimizer]]
