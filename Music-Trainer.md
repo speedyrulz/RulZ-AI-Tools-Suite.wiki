@@ -3,7 +3,8 @@
 Trains LoRAs for local music models from a folder of songs, with a guided WebUI. It renders sample songs while it
 trains, with a player for each, and exports LoRAs that load in ComfyUI.
 
-**Version 0.1 trains ACE-Step 1.5 (2B, MIT weights).** Stable Audio 3, MiniMax-Music3, HeartMuLa and YuE2 are planned.
+**Version 0.2 trains ACE-Step 1.5 (2B, MIT weights)** and writes the lyrics, captions, BPM and key a dataset is
+missing. Stable Audio 3, MiniMax-Music3, HeartMuLa and YuE2 are planned.
 
 ![The Monitor: progress, loss chart and a player for every sample](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/catalog/music-trainer/screenshots/01-monitor.png)
 
@@ -21,7 +22,8 @@ trains, with a player for each, and exports LoRAs that load in ComfyUI.
    browser at `http://localhost:7880` (RulZ AI Trainer uses 7870, so both can run at once).
 2. **Wizard:** choose your song folder. It counts the songs and their lyrics and captions, reads your GPU, and fills
    in the Train page with starting settings.
-3. **Dataset:** open a song to hear it, correct its caption and lyrics (**Save** writes them next to the song), and
+3. **Dataset:** press **Prepare missing only** to have lyrics, captions, BPM and key written for the songs that lack
+   them (see below). Open a song to hear it, correct its caption and lyrics (**Save** writes them next to the song), and
    say where the music comes from under **Rights**. The rights are written into every LoRA trained on that folder.
 4. **Train:** check the settings and press **Start training**.
 5. **Monitor:** follow the loss and listen to the samples as they arrive. **Stop** ends early after saving a
@@ -43,6 +45,27 @@ One audio file per song (WAV, FLAC, MP3, OGG, M4A, AAC or Opus), with ACE-Step's
 Files and folders whose names start with a dot are skipped. The encoded copy of the songs is kept in `.rulz_cache`
 inside the folder and is made again when a song or its sidecars change.
 
+## Preparing a dataset
+
+The **Prepare** card on the Dataset page fills in what each song is missing:
+
+- **Lyrics** with section tags, from ACE-Step's own transcriber (the default) or Whisper large-v3. With the lrclib
+  switch on, published lyrics from lrclib.net are used when they match the transcript; it is off by default because
+  it sends each song's artist and title to that public service.
+- **Language** from the transcriber, a **caption** from ACE-Step's captioner, **BPM** from a beat tracker (Beat This),
+  the **key** from the song's harmony, and the **duration**.
+
+Your own text is never replaced: where a song already has a caption, lyrics or a JSON value, the prepared text waits
+next to yours with **Accept** and **Dismiss**. Text from a model is marked **Read through** until you save the song or
+press **Looks right**.
+
+The models download the first time (the transcriber and the captioner about 22 GB each, Whisper about 3 GB) and load
+one at a time; cards under 24 GB load them in 4 bit (about 10 GB in use). Preparation and training share the GPU, so
+the WebUI runs one job at a time.
+
+On 20 English benchmark songs, ACE-Step's transcriber missed 26.3% of the words and Whisper large-v3 28.4%, so ACE-Step
+is the default; it also writes the section tags and the language itself. Whisper is about four times faster.
+
 ## Settings worth knowing
 
 - **Crop length:** 30 seconds per step is about twice as fast as whole songs. The wizard picks 30 s on cards under
@@ -60,6 +83,9 @@ PEFT adapter folder for ACE-Step's own tools. Both record the base model, the tr
 rights.
 
 ## Recent versions
+
+- **0.2.0:** dataset preparation. Lyrics with section tags, language, captions, BPM, key and duration from a Prepare
+  card; your own text is kept and new text is offered as a suggestion; optional lrclib lookups; one GPU job at a time.
 
 - **0.1.0:** first release. ACE-Step 1.5 LoRAs; WebUI with Wizard, Dataset, Train, Monitor and Settings; samples
   during training with players; Stop at any point; ComfyUI-ready export.
