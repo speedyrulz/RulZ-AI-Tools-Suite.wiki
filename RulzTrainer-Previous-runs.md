@@ -79,6 +79,22 @@ sweeps showed only on the Fleet tab); a run whose download holds no sweep logs h
 
 A run that is still training updates on the page by itself.
 
+### Steps or time
+
+**Charts by Steps / Time** (above the charts here, on the Monitor and in the Fleet's run comparison) draws the charts
+against training time instead of steps, so you can see which settings learn faster per minute, not just per step.
+Training time is the seconds the optimizer steps themselves took: probes, samples, region sweeps, saves and setup are
+left out, so runs with different probe settings still compare fairly. The time axis counts whole minutes and hours, and
+hovering a point shows its time and its step. Your choice is remembered in this browser.
+
+- Runs from before v4.10.0 recorded no time, and neither does a run resumed from a training state saved before then.
+  They are left out in Time mode, with a note naming them; nothing is estimated.
+- A race keeps each configuration's own time (only the steps it trained). Its identity similarity and region sweeps
+  do not say which configuration they belong to, so they are left out in Time mode. In a relay race a configuration's
+  time counts only its own turns, although its score also builds on the leader's turns it continued from. A parallel
+  race's configurations all share each lockstep step's time, so their time is not comparable with a race whose
+  configurations take turns.
+
 ## Test LoRAs
 
 Since 4.4.0 the **Test LoRAs** tab answers "which of my finished LoRAs is best, and at what strength?". It renders LoRA
