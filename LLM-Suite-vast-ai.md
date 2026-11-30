@@ -46,6 +46,18 @@ Under **Remote models**, add a model:
 
 A model that is set up appears in the [model picker](LLM-Suite-Loading-Models) with a vast.ai badge and loads like any other. It then works in [Chat](LLM-Suite-Chat), [Reverse Engineering](LLM-Suite-Reverse-Engineering), [Writing](LLM-Suite-Writing-Mode), [Adventure](LLM-Suite-Adventure-Mode) and the [API server](LLM-Suite-Local-API-Server). The API server and phones use it only while it is already loaded. The writing benchmark and the load-settings benchmark use models on this PC only.
 
+### LoRA adapters on a rental
+
+Since **0.40.0**, a remote model's **Settings** have the same **Adapters** section as a model on this PC (see [LoRA adapters](LLM-Suite-Loading-Models#lora-adapters)):
+
+1. Open the remote model's **Settings**, tick the adapters, set their strengths and **Save**. Settings per mode can have their own adapters.
+2. Run **Set up** for the model on the instance. The adapter files are uploaded from this PC's models folder, even for a model that comes from Hugging Face.
+3. **Load** the model. Its adapters are passed to `llama-server` on the instance, and each chat can change their strengths as usual.
+
+After changing the adapters, run **Set up** again: a load whose adapter is not on the instance stops and says so. The instance card does not show that an adapter is missing.
+
+Which adapters are offered depends on the model's architecture. A model from this PC uses the architecture of its file. For a model from Hugging Face, the app reads only the first part of the file from Hugging Face (usually 1 MB, at most 32 MB) when you save it, using your Hugging Face token for gated repositories. Models saved before 0.40.0 are read once when the app starts. If the read fails, for example while offline, the section says the architecture is not known yet; saving the model again tries once more.
+
 ## Tool calls of a remote model
 
 The machine belongs to someone else, who could read what is sent to the model and make it answer anything, tool calls included. So with a remote model, **Always allow** and "don't ask" cover only static analysis and opening a program, and only for the files of that Reverse Engineering session (the target, a practice task's folder, a clone's output folder). Every other tool call asks first, **Allow this tool in this chat** lasts until the app closes, and a batch run refuses such calls. In a chat, the model must have opened the program itself first, and reading REA's stored evidence always asks. A practice run on an instance needs REA to be a local program in `mcp.json`, not an HTTP server. A link that is already inside the analysed folder is followed. Models on this PC are not affected.

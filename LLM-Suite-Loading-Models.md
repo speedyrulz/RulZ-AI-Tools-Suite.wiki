@@ -137,6 +137,7 @@ Since **0.18.0**, a model can be loaded with one or more **LoRA adapters**: smal
 - **Paths with a comma.** llama.cpp splits the flag on commas, so an adapter whose path contains one is greyed out. Rename the file or folder.
 - **Per chat.** Each chat can change the strengths without a reload: see [Chat settings](LLM-Suite-Chat#chat-settings-right-panel).
 - **From other apps.** `adapters` and `adapter_choices` in the [load-config API](LLM-Suite-Local-API-Server#load-settings-from-other-apps).
+- **On a vast.ai rental** (0.40.0+). Pick them in the remote model's **Settings**, then run **Set up** so they are uploaded: see [LoRA adapters on a rental](LLM-Suite-vast-ai#lora-adapters-on-a-rental).
 
 ## Remember settings
 
