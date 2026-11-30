@@ -49,6 +49,24 @@ Finds the pictures that do not look like the rest, after Fizgig's tool.
 On the Train tab, **Warm up look outliers** keeps unusual-but-real pictures in the dataset but eases them in: they start
 at a lower loss weight and reach full weight after a few epochs, while the identity forms from the typical pictures.
 
+## Check dataset (since v4.18.0)
+
+Open a dataset and expand **Check dataset**, then press **Check**. It runs on the CPU (no GPU) and looks for what is
+known to hurt a character LoRA:
+
+- **Near-identical photos.** A LoRA tends to copy photos it sees twice. Each group shows thumbnails; pick the one to
+  keep and **Move the others out** (they go to `excluded_by_look/` with their captions; **Move all back** in the Look
+  consistency filter restores them).
+- **Faces.** Photos with no face, several faces of similar size, or a face that is too small or cut off by the frame,
+  the spread of face sizes, and how many faces look frontal, three-quarter or in profile.
+- **Framing.** How many photos are headshots, waist-up or full body.
+- **Resolution.** Photos that would be upscaled more than 1.25x at the Train tab's training resolution, and how many
+  size buckets the set makes.
+
+Warnings sit at the top, and the same warnings appear before a run starts while the report is current. On a 20-photo
+set the first check took about 30 seconds and a repeat about 3 seconds: results are kept in the dataset's
+`.rulz_cache` folder (`check.json`), and only changed photos are read again. The check changes nothing by itself.
+
 ## LoRA Isolation
 
 A character LoRA tends to put its subject's face on everyone else. Fizgig measured on Krea 2 with two people in one
