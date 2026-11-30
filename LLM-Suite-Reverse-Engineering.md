@@ -127,6 +127,19 @@ The **Batch runs** list shows every run: solved tries out of the tries that ran 
 
 Since **0.18.0**, a run records the [LoRA adapters](LLM-Suite-Loading-Models#lora-adapters) the model had loaded and their strengths, shown next to the model name, so a base model and its fine-tune can be told apart on the scoreboard. A stopped run can't be carried on once the model has other adapters, because its earlier results would then carry the wrong label; load the same adapters again, or start a new run. Since 0.29.0, only the chats that belong to the run are busy: they can be watched but not changed while their task runs, and other chats can be used meanwhile.
 
+#### Several models at once (0.42.0+)
+
+With **This PC** as the only host, a batch run can use up to 4 models at the same time, for example one per GPU. Under **Models**, **Add a model…** adds another model from your models folder (models on vast.ai or OpenRouter can't be mixed in). Each model shows the GPU its load settings use ("GPU 1", or "all GPUs"); the form warns when two models are set to the same GPU, or when a model is set to all GPUs, because they then share memory and speed. To give each model its own GPU, set **GPUs** to a single GPU in each model's load settings, see [Splitting a model across GPUs](LLM-Suite-Loading-Models#splitting-a-model-across-gpus).
+
+Pick how the tasks are split:
+
+| Choice | What happens |
+| --- | --- |
+| Every model runs all tasks | Each model works through the whole task list on its own, at the same time. Use it to compare models on the same tasks; **Only unsolved** leaves out, for each model, the tasks that model has solved. |
+| Share the tasks | One task list; whichever model is free takes the next task, so the list is done sooner. **Only unsolved** leaves out a task only when every chosen model has solved it. |
+
+**Tasks at once** counts per model, so two models with 2 tasks at once run 4 tasks side by side; the most is 16 in all. When the run starts, each model is loaded with its own load settings, and loading one never unloads another model of the same run, even with **Unload the previous model** on. Each task's result counts for the model that ran it, on the scoreboard and in each model's practice results; the run's row shows a score for each model, and expanding it shows which model ran each task. A stopped run carries on with the same models; it refuses to if one of them is no longer in your models folder or has other adapters loaded.
+
 ## Recording and exporting training data
 
 While a session is recording (**Record for training** when you start it, or **Recording** on the RE strip), every finished reply is saved exactly as the model received it: the system prompt with the tool catalog, the tool definitions and every turn. The app also notes when a session's context had to be trimmed. Data lives in `%APPDATA%\RulZ LLM Suite\re-data\<chat id>\`. Deleting the chat moves its data to the Recycle Bin too.
