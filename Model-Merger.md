@@ -3,8 +3,9 @@
 Merges image models with ComfyUI: checkpoint with checkpoint, LoRA with LoRA, and LoRA into a checkpoint, with sample
 grids at different mixes so you can compare results before you save one.
 
-**Version 0.6 merges checkpoints and diffusion models, bakes LoRAs into them, merges LoRAs with LoRAs, renders
-sweeps of a merge with your own ComfyUI workflow, compares them on a Results page, and keeps a history.**
+**Version 0.8 merges checkpoints and diffusion models, bakes LoRAs into them, merges LoRAs with LoRAs, quantizes
+diffusion models to int8 or nvfp4, renders sweeps of a merge with your own ComfyUI workflow, compares them on a Results
+page, and keeps a history.**
 
 ![The Server page](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/catalog/model-merger/screenshots/01-server-dark.png)
 
@@ -99,6 +100,35 @@ Each LoRA gets a weight (the slider covers −2 to 2, the number box takes −10
 
 ![The LoRA merge page (made-up files)](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/apps/rulz-model-merger/docs/screenshots/06-lora-merge-dark.png)
 
+## Quantizing
+
+The **Quantize** page makes a smaller copy of a diffusion model that ComfyUI's own **Load Diffusion Model** node opens as
+it is. It uses the Model Quantization Optimizer engine, which comes with the app, and runs it in WSL with your ComfyUI's
+Python, on the CPU. ComfyUI does not need to be running, and your original file is never changed.
+
+| Format | What you get |
+| --- | --- |
+| int8 (`int8_convrot`) | Close to the original, about half the size of bf16. Runs on any recent NVIDIA card. |
+| nvfp4 | The smallest, about a quarter of bf16. Runs fast only on RTX 50-series (Blackwell) cards, with more quality loss. |
+
+1. The **Engine** card checks your ComfyUI environment (Python, torch, safetensors, comfy_kitchen). The first check copies
+   the app's engine into WSL and checks every file against its checksum.
+2. Pick a model in **Source**. The app reads only the file header and shows the model type, stored precision, size, how
+   many layers can be quantized, which stay as stored and why, and the estimated size after int8 and after nvfp4. A file
+   that is already quantized is blocked: quantize its bf16 or fp16 original instead.
+3. Choose the format and the output name, then click **Quantize**. The run hashes the source, builds the file in its own
+   folder and moves it into `models/diffusion_models/quantized/`, where ComfyUI lists it. An existing file is never
+   overwritten; the new one gets `-2`, `-3`... instead. A `.recipe.json` next to it records the source, its checksum,
+   the format and the versions. **Cancel** stops the run and removes only its own unfinished file.
+
+- **Quantize this** on a finished merge opens the page with the merged file, once it was moved into the models folder.
+  Merges save in model A's format, so only a merge of unquantized models can be quantized afterwards.
+- Layers that ComfyUI's own quantizer leaves alone (embeddings, the final layer, very narrow layers) stay as stored.
+- Speed on the CPU, a 14 GB bf16 model with 192 layers: int8 in about 2 minutes, nvfp4 in about 4 minutes.
+- Measuring each layer with your own workflow and building mixes of formats come in a later version.
+
+![The Quantize page during an int8 run (made-up files)](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/apps/rulz-model-merger/docs/screenshots/07-quantize-dark.png)
+
 ## Sweeps
 
 The **Sweep** page renders the merge set up on the Merge page at 2 to 8 values of one setting (the columns) as a grid of
@@ -144,7 +174,7 @@ The **Results** page shows any finished sweep for a close look.
 
 ## History
 
-The **History** page lists every merge, bake, LoRA merge and sweep, newest first, and keeps them after the app closes.
+The **History** page lists every merge, bake, LoRA merge, quantize run and sweep, newest first, and keeps them after the app closes.
 Filter by kind or search by name.
 
 - **Reopen** fills the entry's page with its recipe; for a sweep it also sets the Merge page to the sweep's merge and
@@ -176,6 +206,9 @@ Filter by kind or search by name.
 
 ## Recent versions
 
+- **0.8.0:** Quantize page: a quick int8 or nvfp4 copy of a diffusion model, built on the CPU with the bundled Model
+  Quantization Optimizer engine, checked before building and moved into `diffusion_models/quantized/` without
+  overwriting. **Quantize this** on finished merges, and quantize runs on the History page.
 - **0.7.0:** Fixes from an audit. Re-running the same merge on the same server now saves a file again (ComfyUI no
   longer serves it from its cache). Stop or quitting while the server's start checks run now really stops the start.
   The server writes its own `rulz_extra_model_paths.yaml` instead of overwriting `extra_model_paths.yaml` in the base
