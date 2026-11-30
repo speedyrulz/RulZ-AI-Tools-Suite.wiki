@@ -3,8 +3,8 @@
 Merges image models with ComfyUI: checkpoint with checkpoint, LoRA with LoRA, and LoRA into a checkpoint, with sample
 grids at different mixes so you can compare results before you save one.
 
-**Version 0.8 merges checkpoints and diffusion models, bakes LoRAs into them, merges LoRAs with LoRAs, quantizes
-diffusion models to int8 or nvfp4, renders sweeps of a merge with your own ComfyUI workflow, compares them on a Results
+**Version 0.9 merges checkpoints and diffusion models, bakes LoRAs into them, merges LoRAs with LoRAs, quantizes
+diffusion models to int8, nvfp4 or a measured mix of both, renders sweeps of a merge with your own ComfyUI workflow, compares them on a Results
 page, and keeps a history.**
 
 ![The Server page](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/catalog/model-merger/screenshots/01-server-dark.png)
@@ -125,9 +125,52 @@ Python, on the CPU. ComfyUI does not need to be running, and your original file 
   Merges save in model A's format, so only a merge of unquantized models can be quantized afterwards.
 - Layers that ComfyUI's own quantizer leaves alone (embeddings, the final layer, very narrow layers) stay as stored.
 - Speed on the CPU, a 14 GB bf16 model with 192 layers: int8 in about 2 minutes, nvfp4 in about 4 minutes.
-- Measuring each layer with your own workflow and building mixes of formats come in a later version.
-
 ![The Quantize page during an int8 run (made-up files)](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/apps/rulz-model-merger/docs/screenshots/07-quantize-dark.png)
+
+The page has three sections: **Quick** (above), **Measure** and **Mixes**.
+
+### Measuring
+
+**Measure** finds out, layer by layer, what each format costs. It runs your own ComfyUI workflow (saved in API format)
+with your prompts and seeds inside WSL, records what goes into every layer while the image is made, then measures each
+layer's error in int8 and nvfp4 and, with **Measure speed** on, its speed in each format. The result is a report for
+the **Mixes** section.
+
+1. Pick the model and a workflow with a **Load Diffusion Model** node. The app reduces the workflow to what its image
+   output needs, as on the Sweep page, and checks that the text encoder, VAE and LoRAs it loads are in your models
+   folder.
+2. Enter prompts and seeds, the steps, and pick a GPU (numbers as `nvidia-smi` shows them) or the CPU. Nothing is
+   picked for you. nvfp4 speed can only be timed on an RTX 50-series card.
+3. The check blocks what cannot work and asks you to tick what is risky: measuring on the CPU (hours, no speed
+   numbers), a GPU the app's own server uses, a GPU with little free memory, or no memory cap. When `systemd-run`
+   works in WSL, the run gets a kernel memory cap (48 GiB by default) besides the engine's own RAM guard.
+4. **Measure** shows the stage, the calibration runs and measured layers, and the log; **Cancel** stops it. When it is
+   done, **Delete captures** removes the recorded layer inputs (often GBs) and keeps the report.
+
+**Import report** takes a `report.json` from the Model Quantization Optimizer itself. On an RTX 5060 Ti, measuring
+Qwen-Image 2.1 Turbo (one prompt, 8 steps, speed timed) took about 6 minutes.
+
+### Mixes
+
+**Mixes** picks a format for every layer from a report and builds the result. It gives the same results as the Model
+Quantization Optimizer's own dashboard.
+
+- **Error budget** moves the layers that save the most size for the least error to nvfp4 until the sum of their errors
+  reaches the budget; layers whose int8 error is above the **int8 protection threshold** stay bf16. **VRAM target**
+  moves layers to nvfp4 until the file reaches the size (GB of 10⁹ bytes). **Speed weight** lets measured speed count
+  too.
+- The **estimate** shows the file size, the step time against the original (with speed numbers), the sum of errors (a
+  ranking aid) and the layers per format.
+- **Layers by block** shows one cell per layer, labelled 16, 8 or 4 by its format; **Sensitivity** colours cells by
+  their nvfp4 error. Press a cell (or use the arrow keys and Enter) to pin a layer to a format. The layer table
+  filters, sorts and pins too.
+- Save the settings as named **mixes**, load, rename, duplicate or delete them, or **Export recipe** for the
+  optimizer's command line.
+- **Build** turns a mix into a model file on the CPU, saved in `models/diffusion_models/quantized/` without
+  overwriting. The source file must be the one the report was measured on (its checksum is compared). A 5.5 GB mix of
+  Qwen-Image 2.1 Turbo built in about 2.5 minutes.
+
+![The Mixes section with a FLUX.2 Klein 9B report](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/apps/rulz-model-merger/docs/screenshots/08-quantize-mixes-dark.png)
 
 ## Sweeps
 
@@ -174,7 +217,7 @@ The **Results** page shows any finished sweep for a close look.
 
 ## History
 
-The **History** page lists every merge, bake, LoRA merge, quantize run and sweep, newest first, and keeps them after the app closes.
+The **History** page lists every merge, bake, LoRA merge, quantize run, measurement and sweep, newest first, and keeps them after the app closes.
 Filter by kind or search by name.
 
 - **Reopen** fills the entry's page with its recipe; for a sweep it also sets the Merge page to the sweep's merge and
@@ -206,6 +249,9 @@ Filter by kind or search by name.
 
 ## Recent versions
 
+- **0.9.0:** Measure and Mixes on the Quantize page: measure each layer's int8 and nvfp4 error and speed with your own
+  workflow, pick a mix of formats for an error budget or a file size with a heatmap of every layer, save mixes, export
+  recipes and build them into model files. Measurements and mix builds are on the History page.
 - **0.8.0:** Quantize page: a quick int8 or nvfp4 copy of a diffusion model, built on the CPU with the bundled Model
   Quantization Optimizer engine, checked before building and moved into `diffusion_models/quantized/` without
   overwriting. **Quantize this** on finished merges, and quantize runs on the History page.
