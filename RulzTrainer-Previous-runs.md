@@ -84,6 +84,25 @@ sweeps showed only on the Fleet tab); a run whose download holds no sweep logs h
    Choose **This PC** or, with a Fleet set up, **Fleet**. A run whose settings were only partly recorded is not queued.
 9. **Compare settings** (two to four runs) lists only the settings that differ, one column per run.
 
+### Experiments (since v4.16.0)
+
+Runs of the same settings can differ by several points, so one run each is rarely enough to tell two settings apart.
+An experiment runs each setting several times with different seeds and compares them run by run:
+
+1. Tick the runs to compare (each one becomes an *arm*), choose **Queue again**, give seeds such as `1-4` and an
+   **Experiment name**. Every new run is tagged with that experiment and its arm. You can also set *Experiment* and
+   *Arm* yourself on the Train tab (Job, Advanced).
+2. As the runs finish, the **Experiments** section on Previous Runs scores each finished run once: the mean (or the
+   best, or the last) combined, face, body or gold score from the second half of the run, or from a step you pick.
+3. Its table shows each arm's runs, mean, spread and 95% interval, how often a run went over the copy limit, and how
+   often probes kept their framing. Below it, one sentence per arm compares it with the baseline arm you choose, for
+   example "B is ahead of A by 3.6 points (95% interval 1.1 to 6.1): settled", or how many more runs per arm would give
+   a good chance of settling the gap.
+4. A last line pools every run in your history with exactly the same settings as the baseline arm, tagged or not, so
+   earlier runs count too.
+
+Each run counts once. The probe seeds inside one run share its weights, so they are not counted as separate results.
+
 Runs saved since v4.13.0 keep all of their settings. Older runs get them from **Import old runs** while their job
 folder still holds the run, and vast.ai runs from the settings file the Fleet downloaded.
 
