@@ -3,10 +3,11 @@
 Trains LoRAs for local music models from a folder of songs, with a guided WebUI. It renders sample songs while it
 trains, with a player for each, and exports LoRAs that load in ComfyUI.
 
-**Version 0.7 trains ACE-Step 1.5 (2B and XL, MIT weights) with LoRA, LoKr or DoRA, and Stable Audio 3 (Small music,
+**Version 0.8 trains ACE-Step 1.5 (2B and XL, MIT weights) with LoRA, LoKr or DoRA, and Stable Audio 3 (Small music,
 Small sound effects and Medium) with LoRA or DoRA.** It writes the lyrics, captions, BPM and key a dataset is
 missing, splits songs into vocal and instrumental stems, finds near-duplicate songs, scores probe songs while it
-trains, lets you compare checkpoints by ear (blind if you like) and races settings against each other. MiniMax-Music3,
+trains, lets you compare checkpoints by ear (blind if you like) and races settings against each other. It trains on
+this PC's GPU or on one rented from vast.ai. MiniMax-Music3,
 HeartMuLa and YuE2 are planned.
 
 ![The Monitor: progress, loss chart and a player for every sample](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/catalog/music-trainer/screenshots/01-monitor.png)
@@ -164,7 +165,42 @@ ComfyUI, `<name>_sa3.safetensors` for Stability's own code, `<name>.NOTICE.txt` 
 Stable Audio 3 DoRA files load exactly on the base model they were trained on and closely on the tuned models. All
 record the base model, the training settings and the dataset's rights.
 
+## Training on vast.ai
+
+The app can train on a GPU rented from [vast.ai](https://vast.ai). The PC keeps the dataset, the settings and the
+results; the instance only trains, reached over ssh. You need a vast.ai account with credit, its API key stored with
+`vastai set api-key <key>` (the Rent GPUs page shows how), and this PC's ssh key on the account (the app offers to add
+it).
+
+- **Rent GPUs** lists offers with their price, rents from a confirmed click after reading the price again (it refuses a
+  rise above 0.5%), and starts, stops or destroys this app's own instances. Instances bill while idle; a stopped one
+  still bills for its disk.
+- **Send to vast.ai** on the Train page or in the wizard sends one run to an instance you pick or a new rental. The
+  dialog shows what goes up (the dataset with its stems; the encode cache stays here), the settings that change, what
+  happens after the run (stop the instance, destroy it, or leave it running, always after every result is downloaded)
+  and the cost; an optional safety stop on the instance stops it after idle minutes. A Stable Audio 3 send carries
+  your licence acceptance, and the instance downloads the weights with the `HF_TOKEN` from your vast.ai account's
+  environment variables.
+- **Install:** an instance without the Music Trainer gets it after a confirm (into `/workspace/RulzMusicTrainer`, with
+  its own Python environment, in a minute or a few).
+- **Results:** the run shows on the Monitor and Compare pages while it trains; logs, samples and the exported LoRA
+  download into `<output folder>/<run name>/`. **Stop** on the Monitor stops that run on the instance and keeps its
+  export.
+- **With RulZ AI Trainer on the same account:** the apps keep their state apart and never take each other's instances
+  (this app's rentals are labelled `rulz-music-...`; RulZ AI Trainer 4.12.2 and newer skip them). On a RulZ AI Trainer
+  instance the Music Trainer installs beside it, always leaves it running, never relabels it, and does not start a run
+  while RulZ AI Trainer trains there.
+- One send per instance at a time; races cannot be sent yet. The Fleet tab, a queue over several instances and
+  rendering on this PC come in 0.9.
+- **Checked on a rented RTX 5090** (set up by RulZ AI Trainer's template): the install beside RulZ AI Trainer, an
+  ACE-Step run to the end, an instrumental-stems run stopped from the Monitor, and a Stable Audio 3 Small run, all with
+  their files downloaded. Not yet tried: renting from the app, this app's own template, and the after-run stop or
+  destroy.
+
 ## Recent versions
+
+- **0.8.0:** Rent GPUs and Send to vast.ai: runs on rented GPUs with their progress and files on this PC, the app
+  installed on an instance from a confirm, and RulZ AI Trainer's instances shared safely.
 
 - **0.7.0:** Stable Audio 3 (Small music, Small sound effects, Medium) with LoRA or DoRA, matching Stability's own
   training on the real weights; a licence summary to accept before the first download; exports with the Notice and
