@@ -76,6 +76,16 @@ sweeps showed only on the Fleet tab); a run whose download holds no sweep logs h
    folder, the section says so instead.
 6. **Make report** writes a run report for each ticked run, a summary picture and a PDF, into the run's `report/`
    folder and downloads them to your browser, while its job folder still holds that run. See [Run report](RulzTrainer-Training-options#run-report).
+7. **Open in Train tab** (one run, since v4.13.0) fills the Train tab with that run's settings under a free job name
+   and takes you there. The notice has an Undo. An old run that did not record all its settings leaves the rest at
+   their defaults, so check the model and dataset paths.
+8. **Queue again** (one or more runs) adds each run to the queue again. Leave **Seeds** empty to keep each run's seed,
+   type `+1` to add one, or give a list such as `1-4` to queue every ticked run once per seed, named `<job>_s<seed>`.
+   Choose **This PC** or, with a Fleet set up, **Fleet**. A run whose settings were only partly recorded is not queued.
+9. **Compare settings** (two to four runs) lists only the settings that differ, one column per run.
+
+Runs saved since v4.13.0 keep all of their settings. Older runs get them from **Import old runs** while their job
+folder still holds the run, and vast.ai runs from the settings file the Fleet downloaded.
 
 A run that is still training updates on the page by itself.
 
