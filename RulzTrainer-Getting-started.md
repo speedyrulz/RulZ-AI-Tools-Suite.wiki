@@ -69,6 +69,14 @@ variable yourself for another number.
    To train a run further, use *Resume from training state* with one of its own `state_...` folders: that is the
    same run and starts as before. A seed soup, a probe noise check and a run that starts from a LoRA file need a
    name of their own.
+   **Notifications and after-queue actions** (v4.15.0): **Notifications** in the *Queue* section sends a message to
+   ntfy, a Discord webhook or a webhook of your own when a run finishes, fails or is stopped, when the queue is empty,
+   or when a vast.ai run needs you (lost, failed, a watch went off). Job names, steps and instance numbers are sent,
+   nothing else, and nothing is sent until you add a channel; **Send a test** checks it. The URLs are kept in
+   `.rulz_settings.json` in the app folder: keep them to yourself. *When the queue is empty* can put the PC to sleep,
+   hibernate it, shut it down or run a command of yours, once, after a 60 s countdown you can cancel. When the
+   countdown ends it looks again and does nothing while a run, a queued run, a LoRA test or a vast.ai run is still
+   going. Both are only offered on a page opened on the PC the WebUI runs on, not over Tailscale or the network.
 5. **Collect the result.** `output/<job>/<job>.safetensors` is the final LoRA, and `output/<job>/<job>_<step>.safetensors`
    are the checkpoints saved along the way. The Monitor's *Log & files* view (*Saved files*) downloads any of them (pick one in
    the dropdown), all of them as one zip, the run's logs and settings as a zip, or every probe or sample image as a zip.
