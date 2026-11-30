@@ -3,9 +3,11 @@
 Trains LoRAs for local music models from a folder of songs, with a guided WebUI. It renders sample songs while it
 trains, with a player for each, and exports LoRAs that load in ComfyUI.
 
-**Version 0.6 trains ACE-Step 1.5 (2B and XL, MIT weights) with LoRA, LoKr or DoRA**, writes the lyrics, captions, BPM and key a dataset is
+**Version 0.7 trains ACE-Step 1.5 (2B and XL, MIT weights) with LoRA, LoKr or DoRA, and Stable Audio 3 (Small music,
+Small sound effects and Medium) with LoRA or DoRA.** It writes the lyrics, captions, BPM and key a dataset is
 missing, splits songs into vocal and instrumental stems, finds near-duplicate songs, scores probe songs while it
-trains, lets you compare checkpoints by ear (blind if you like) and races settings against each other. Stable Audio 3, MiniMax-Music3, HeartMuLa and YuE2 are planned.
+trains, lets you compare checkpoints by ear (blind if you like) and races settings against each other. MiniMax-Music3,
+HeartMuLa and YuE2 are planned.
 
 ![The Monitor: progress, loss chart and a player for every sample](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/catalog/music-trainer/screenshots/01-monitor.png)
 
@@ -13,8 +15,8 @@ trains, lets you compare checkpoints by ear (blind if you like) and races settin
 
 - Windows or Linux, Python 3.10 to 3.12 and an NVIDIA GPU. A 16 GB card has room for ACE-Step 1.5 2B: on an
   RTX 5090, whole songs of 3 to 4 minutes trained in about 5 GB and 30 second crops in about 6.5 GB.
-- About 4 GB for setup (CUDA PyTorch and libraries) and about 11 GB for ACE-Step 1.5, which the first run downloads
-  into the Hugging Face cache.
+- About 4 GB for setup (CUDA PyTorch and libraries), plus the model the first run downloads into the Hugging Face
+  cache: about 11 GB for ACE-Step 1.5, 3.5 GB for Stable Audio 3 Small, 10.5 GB for Medium.
 - Songs you have the rights to train on: your own work, music licensed to you for this, or public-domain recordings.
 
 ## Getting started
@@ -134,13 +136,39 @@ rate, crop length, timestep mode or steps), one run after another, each with the
 With rank, alpha follows it so the LoRA's strength stays the same. The Monitor follows the current run; **Stop** ends it
 and cancels the rest. Compare the runs on the Compare page.
 
+## Stable Audio 3
+
+Choose **Stable Audio 3** at the top of the Train page or in the wizard. It makes instrumental music and sound effects
+from a caption; lyrics are not used, so there are no lyric probes or scores.
+
+- **Licence:** the weights are under the Stability AI Community License (free for research, non-commercial use and
+  commercial use below US$1M a year after
+  [registering with Stability](https://stability.ai/community-license)); the text encoder is under the Gemma Terms
+  of Use. The app shows a summary with links the first time and downloads nothing until you accept. A LoRA you share
+  must travel with the Notice file and licence copy the app writes next to it, and say "Powered by Stability AI".
+- **Variants:** Small music and Small sound effects (about 0.6B parameters, up to 120.7 s) and Medium (about 2.3B, up
+  to 380.4 s). **Adapter:** LoRA (rank 16) or DoRA.
+- **Training** follows Stability's own LoRA training (its timestep sampling, 10% of steps without the caption, its
+  masks, AdamW without clipping), on whole songs up to the variant's length by default.
+- **Measured on a rented RTX 5090:** the model, text encoder, audio codec and training loss match Stability's code
+  exactly on the real weights of all three variants. Small trained whole songs in about 2.2 GB; a Medium run on whole
+  songs with probes peaked at 10.1 GB. A 16 GB card has not been tried.
+- **Captions matter:** Stable Audio 3 renders from the caption alone, so songs with one shared caption give identical
+  in-style and held-out probes.
+
 ## The LoRA
 
-Each run writes `<name>.safetensors`, which loads with ComfyUI's LoRA loader on ACE-Step 1.5, and `<name>_peft/`, a
-PEFT adapter folder for ACE-Step's own tools. Both record the base model, the training settings and the dataset's
-rights.
+Each ACE-Step run writes `<name>.safetensors`, which loads with ComfyUI's LoRA loader on ACE-Step 1.5, and
+`<name>_peft/`, a PEFT adapter folder for ACE-Step's own tools. A Stable Audio 3 run writes `<name>.safetensors` for
+ComfyUI, `<name>_sa3.safetensors` for Stability's own code, `<name>.NOTICE.txt` and `<name>.LICENSE.md`. In ComfyUI,
+Stable Audio 3 DoRA files load exactly on the base model they were trained on and closely on the tuned models. All
+record the base model, the training settings and the dataset's rights.
 
 ## Recent versions
+
+- **0.7.0:** Stable Audio 3 (Small music, Small sound effects, Medium) with LoRA or DoRA, matching Stability's own
+  training on the real weights; a licence summary to accept before the first download; exports with the Notice and
+  licence files; songs encoded in chunks so Medium fits in about 10 GB.
 
 - **0.6.0:** ACE-Step XL; LoKr and DoRA adapters (all loading in ComfyUI); int8 base weights for XL on 16 GB cards;
   races between LoRA and LoKr with a learning rate per run.
