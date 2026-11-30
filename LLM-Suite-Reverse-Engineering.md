@@ -179,8 +179,9 @@ For your own tools, this works through the [API server](LLM-Suite-Local-API-Serv
 - `POST /v1/re/sessions/{id}` also takes `kind` (`analyse`, `practice`, `clone-pieces` or `clone-full`) and `practice` (`taskId`, `family`, `tier`, and once graded `answer` and `expected`).
 - `GET /v1/re/overview` lists every RE session (chats here and other apps' sessions, newest first, with kind, grade and tool rounds), the practice tasks with how often each was tried and solved (never their answers), and the question, clone-piece and language templates.
 - `POST /v1/re/practice/{task}/prepare` copies a practice task's program into a fresh work folder and returns its path and prompt. `POST /v1/re/practice/{task}/grade` with `target` and `text` checks the reply's `ANSWER:` line and returns `answer`, `passed` and `expected`.
+- `GET /v1/re/skills` (0.44.0+) returns `offer` (the **Offer skills to the model** option) and the [skills](#skills) (`name`, `description`, and `source`: `bundled` or `user`); `GET /v1/re/skills/{name}` returns one skill's `body`. Both are refused for requests from a web page.
 
-RulZ Coding Agent 0.18.0 and its phone app use these for their [Reverse engineering](Coding-Agent-Extra-Tools-MCP#reverse-engineering-tasks) panel.
+RulZ Coding Agent 0.18.0 and its phone app use these for their [Reverse engineering](Coding-Agent-Extra-Tools-MCP#reverse-engineering-tasks) panel. Since Coding Agent 0.26.0 its RE tasks also offer the model these skills.
 
 The data goes in `re-data\api-<id>\`, and exported samples carry `meta.source` with the app's name.
 

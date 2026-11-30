@@ -71,7 +71,7 @@ When the agent wants your OK, an **Is this OK?** sheet comes up over whatever yo
 - **Run my app** (or **Stop my app**)
 - **Share my app**: package the project into one file on the computer ([Run and Share](Coding-Agent-Run-and-Share#share-my-app))
 - **Undo last task**
-- **Reverse engineering** (also on a card on a new project's first screen): the same **Start**, **Practice** and **Done** tabs as [on the computer](Coding-Agent-Extra-Tools-MCP#reverse-engineering-tasks). Type the target's path on the computer, or browse its folders. **Record for training in RulZ LLM Suite** is on by default. Since phone app 0.9.0, **Practice** also has the kit folder, family tiles, **Start next task**, [batch runs](Coding-Agent-Extra-Tools-MCP#practice-tasks-and-batch-runs) with live progress and Stop, and the scoreboard. A batch run keeps going on the computer when the phone disconnects.
+- **Reverse engineering** (also on a card on a new project's first screen): the same **Start**, **Practice** and **Done** tabs as [on the computer](Coding-Agent-Extra-Tools-MCP#reverse-engineering-tasks). Type the target's path on the computer, or browse its folders. **Record for training in RulZ LLM Suite** is on by default. Since phone app 0.9.0, **Practice** also has the kit folder, family tiles, **Start next task**, [batch runs](Coding-Agent-Extra-Tools-MCP#practice-tasks-and-batch-runs) with live progress and Stop, and the scoreboard. A batch run keeps going on the computer when the phone disconnects. Since 0.13.0 practice tasks and batch runs have a **Skills** switch, off by default (see [Skills](Coding-Agent-Extra-Tools-MCP#skills)).
 - **History**: every task, with **Go back to before this**
 - **Notes**: [Things to always remember](Coding-Agent-Notes-and-Instructions) for this project
 - **Settings**
@@ -120,5 +120,6 @@ Most of the app works with RulZ Coding Agent 0.6.0 or later on the computer. The
 | Practice kit folder, tiles, batch runs and scoreboard (phone app 0.9.0) | RulZ Coding Agent 0.22.0; changing the kit folder also needs RulZ LLM Suite 0.27.0 |
 | PDFs from the phone, settings per mode, reload bar, rentals, practice per model (phone app 0.10.0) | RulZ Coding Agent 0.23.0; the mode settings also need RulZ LLM Suite 0.35.0 |
 | OpenRouter models and the cost of a task (phone app 0.11.0) | RulZ Coding Agent 0.24.0 and RulZ LLM Suite 0.36.0 |
+| Skills switch for practice and batch runs (phone app 0.13.0) | RulZ Coding Agent 0.26.0 and RulZ LLM Suite 0.44.0 |
 
 What changed in each version of the phone app is listed under [What's new](Coding-Agent#whats-new), in the rows marked *Android*.

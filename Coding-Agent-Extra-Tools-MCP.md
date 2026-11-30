@@ -42,6 +42,15 @@ Since 0.22.0 (with RulZ LLM Suite 0.27.0) the **Practice** tab works like the Su
 
 Since **0.23.0** the counts, **failed** tries and **Only unsolved** are those of the model in use (RulZ LLM Suite 0.34.0 or later; before that all models count together). A batch run on a model on a [rented computer](Coding-Agent-Model-Settings#models-on-a-rented-computer) needs a yes, for every run, and stops when the model moves to a rental during the run.
 
+### Skills
+
+Since 0.26.0 (with RulZ LLM Suite 0.44.0) RE tasks can use the Suite's [skills](LLM-Suite-Reverse-Engineering#skills): written methods for kinds of reverse-engineering work (the 22 bundled REAP skills plus your own skills folder, set in the Suite).
+
+- The task's instructions list the skills, and the model loads the one that fits with the `load_skill` tool. It only returns the skill's text, so it never asks for your OK, in batch runs and with rented or OpenRouter models too.
+- **Analyse** and **Clone** tasks get skills when the Suite's **Offer skills to the model** option is on.
+- **Practice** tasks and batch runs have a **Skills** switch, off by default, so practice results stay comparable with earlier runs. A batch run saves it and shows a *skills* badge on the scoreboard. With Skills on, a task or run that can't read the skills (an older Suite, a failed read) doesn't start: it never runs without them.
+- The list is read once when a task starts, and running a task again keeps its setting.
+
 ## How tools are offered
 
 Some servers have hundreds of tools (REA alone has 207, about 240K tokens of descriptions), so none are sent up front. Instead, the model gets two tools:
