@@ -7,6 +7,13 @@ Model*. MOSS-Image, Krea 2, Qwen-Image 2.1, FLUX 3 Klein, FLUX.2 Klein 9B, Ideog
 builds, so no plugin is needed. FIBO 2.0 and PAN 2 are the exceptions (below). LoKr files
 (`lokr_w1` / `lokr_w2`) load too; diffusers has no LoKr loader, so a FIBO 2.0 LoKr loads only back into RulZ AI Trainer.
 
+**Copy to ComfyUI** (since v4.14.0, in Monitor > Log & files and Previous Runs > Saved files) does the copy for you:
+it puts the picked LoRA in your ComfyUI `models/loras` folder, in a subfolder per model family unless you switch that
+off. The gear button beside it sets the folder; **Detect** finds it through the RulZ ComfyUI Launcher (a ComfyUI in
+WSL is reached as `\\wsl.localhost\<distro>\...`). A file of the same name and content is reported as already there;
+a different one asks whether to replace it or keep both. The copy is written under a temporary name and renamed when
+it is complete, so ComfyUI never reads half a file.
+
 - **Krea 2**: train on Raw, use on Turbo (8 steps, no guidance) or on Raw. Since 3.18.0 the file carries alpha / rank in its weights (as for Qwen-Image 2.1), so any alpha loads at the trained strength; a file from an earlier version whose alpha differs from its rank loads in ComfyUI at rank / alpha times that strength (set the LoRA strength to alpha / rank to make up for it).
 - **FIBO 2.0**: train on dev, use on Edit Turbo (about 4 steps) in diffusers, not ComfyUI. ComfyUI runs FIBO 2.0 itself, in its own fused layout, but RulZ AI Trainer saves FIBO LoRAs in the diffusers layout with Bria's module names, and ComfyUI's LoRA loader has no map from those names to its layers, so the file is not expected to load there (not tried). The README's [FIBO 2.0 section](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/blob/main/apps/RulzTrainer/README.md#fibo-20-bria-training-on-dev-using-the-lora-on-edit-turbo) shows how to load it in diffusers.
 - **Qwen-Image 2.1**: use on the base model (25 steps, CFG 1) or Turbo / the Turbo LoRA (8 steps, CFG 1). The file uses diffusers names; ComfyUI maps the feed-forward's gate and up halves onto its fused layer. The training adapter is not in your file and is not needed to use the LoRA. Alpha / rank is in the weights since 3.18.0, as for Krea 2 above.
