@@ -70,6 +70,16 @@ An RE chat shows a strip under its title with:
 
 The chat list marks RE chats with an **RE** badge in the grade's color.
 
+## Skills
+
+Since **0.43.0**, the model in an RE session can use **skills**: written methods for one kind of work, such as tracing a feature, Android apps, firmware, Go and Rust binaries or malware triage, each with prompt templates it adapts to your target.
+
+- **How the model uses them.** The session's instructions list every skill by name with one line about it. When a task matches one, the model loads the skill's full text with the built-in tool `rulz__load_skill` and follows its method: evidence for every claim (file, function, address), facts kept apart from guesses, static analysis first. Only the skills the model loads take up context; the list itself is about 1,400 tokens.
+- **Which skills.** 22 skills from [REAP — REA Investigation Prompts](https://github.com/JoasASantos/REA-Prompts) by Joas Antonio dos Santos (MIT licence) come with LLM Suite. The pack's install and getting-started skills and its tips for people are left out: LLM Suite sets up REA itself, and the getting-started skill downloads an example from the internet.
+- **Your own skills.** Under **Options**, **Your skills folder** adds a folder of your own skills: one folder per skill with a `SKILL.md` file that starts with a `name:` (lower-case letters, digits and dashes) and a `description:` between `---` lines. A skill of yours with the same name as a bundled one replaces it.
+- **Safe to run.** `rulz__load_skill` only returns the text of a loaded skill, never a file of yours, so it runs without asking, also for models on [vast.ai](LLM-Suite-vast-ai) or [OpenRouter](LLM-Suite-OpenRouter).
+- **Where they are on.** New sessions and clone sessions get skills unless **Offer skills to the model** is off. [Practice tasks](#practice-tasks) and [batch runs](#batch-runs) have their own **Skills** switch, off by default, so their results stay comparable with earlier runs; a batch run records it and shows "skills" with its limits.
+
 ## Practice tasks
 
 **Practice tasks** uses the tasks from the RE training kit (`build/tasks.jsonl` in the **Kit folder** you set, `C:\coding\Trainers\re-training-kit` by default). Each family shows how many of its tasks the model has solved and failed, counting the practice sessions other apps such as RulZ Coding Agent ran through the API server too (0.26.2+); click a family to practise only that one and see each of its tasks (green solved, red failed, yellow tried but not graded, gray not tried), and click it again to go back to all.
@@ -116,6 +126,7 @@ Since **0.34.0** the results are those of the **Model** chosen under **New sessi
 | Hosts and tasks at once | Which hosts run the tasks (this PC, or one or more [vast.ai](LLM-Suite-vast-ai) rentals with the model set up) and how many tasks side by side on each (0.29.0+) |
 | Context per session | How much context each task gets. Since 0.34.1 it starts from the context saved in the model's Reverse engineering load settings (else its saved default load settings, when that is 65,536 or more), shared out over the tasks at once. On a rental, tasks at once then starts at the most (up to 4) that still get 65,536 each. Without a saved context: 65,536 and 4 tasks on a rental, the loaded model's context for one task on this PC. A number you type wins; below 65,536 the form warns you |
 | Stop the rentals when the run ends | Stops the rentals the run used when it is done (0.29.0+) |
+| Skills | Gives the run's sessions the [skills](#skills) (0.43.0+). Off by default; the run records it, so runs with and without skills can be compared |
 
 With several tasks at once (0.29.0+), each task has its own REA process on this PC, about 1.3 GB of RAM each, and stays on one model server. The targets and the recordings stay on this PC, whichever host runs the model. A task cut off by a lost connection goes back to the queue instead of counting as failed, and the run's row shows its hosts and, for rentals, the cost and the cost per solved task.
 
@@ -187,3 +198,5 @@ The **Options** card at the bottom of the page:
 | **Most tool rounds per reply** | 80 | Rounds of tool calls an RE session may make before it has to answer. |
 | **Most tool rounds in a clone session** | 400 | The same for [clone sessions](#cloning-a-program). |
 | **Tool description budget (tokens)** | 16,000 | How many tool descriptions stay loaded at once in on-demand mode. |
+| **Offer skills to the model** | On | New RE and clone sessions get the [skills](#skills) (0.43.0+). |
+| **Your skills folder** | Empty | A folder of your own skills; yours replace bundled ones with the same name. The card shows how many skills there are. |
