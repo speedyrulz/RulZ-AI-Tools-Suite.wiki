@@ -3,11 +3,12 @@
 Trains LoRAs for local music models from a folder of songs, with a guided WebUI. It renders sample songs while it
 trains, with a player for each, and exports LoRAs that load in ComfyUI.
 
-**Version 0.8 trains ACE-Step 1.5 (2B and XL, MIT weights) with LoRA, LoKr or DoRA, and Stable Audio 3 (Small music,
+**Version 0.9 trains ACE-Step 1.5 (2B and XL, MIT weights) with LoRA, LoKr or DoRA, and Stable Audio 3 (Small music,
 Small sound effects and Medium) with LoRA or DoRA.** It writes the lyrics, captions, BPM and key a dataset is
 missing, splits songs into vocal and instrumental stems, finds near-duplicate songs, scores probe songs while it
 trains, lets you compare checkpoints by ear (blind if you like) and races settings against each other. It trains on
-this PC's GPU or on one rented from vast.ai. MiniMax-Music3,
+this PC's GPU or on GPUs rented from vast.ai, with a Fleet tab that queues runs and races over several of them.
+MiniMax-Music3,
 HeartMuLa and YuE2 are planned.
 
 ![The Monitor: progress, loss chart and a player for every sample](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/catalog/music-trainer/screenshots/01-monitor.png)
@@ -190,14 +191,42 @@ it).
   (this app's rentals are labelled `rulz-music-...`; RulZ AI Trainer 4.12.2 and newer skip them). On a RulZ AI Trainer
   instance the Music Trainer installs beside it, always leaves it running, never relabels it, and does not start a run
   while RulZ AI Trainer trains there.
-- One send per instance at a time; races cannot be sent yet. The Fleet tab, a queue over several instances and
-  rendering on this PC come in 0.9.
-- **Checked on a rented RTX 5090** (set up by RulZ AI Trainer's template): the install beside RulZ AI Trainer, an
-  ACE-Step run to the end, an instrumental-stems run stopped from the Monitor, and a Stable Audio 3 Small run, all with
-  their files downloaded. Not yet tried: renting from the app, this app's own template, and the after-run stop or
-  destroy.
+- **Races on vast.ai:** Send to vast.ai with the Race group filled sends the whole race to one instance (its runs one
+  after another). On the Fleet tab a race can also be split: each run on its own instance, at the same time. The
+  Monitor shows the race with its runs and a **Stop the whole race** button; Compare groups its runs. A race counts as
+  finished only when every run is downloaded, so an after-run stop or destroy never comes between runs.
+- One send per instance at a time. Rendering samples on this PC while the instance trains comes in 0.10.
+- **Checked on rented RTX 5090s:** in 0.8 on one set up by RulZ AI Trainer's template (the install beside RulZ AI
+  Trainer, an ACE-Step run, an instrumental-stems run stopped from the Monitor, a Stable Audio 3 Small run); in 0.9 on
+  two from this app's own template (first boot, the Fleet tab, a split race, a whole race, Stop the whole race, a run
+  report, Remove into the Recycle Bin). Not yet tried: renting from the app, the after-run stop or destroy, and Update
+  and Reboot from the Fleet tab.
+
+### The Fleet tab
+
+- **Instances:** every instance with this app, found from your account or joined by a send, with its GPU, price, disk,
+  version and run (step, loss, latest scores). **Open WebUI** (through vast.ai's portal), **Update and restart its
+  WebUI** and **Reboot** each ask first; on a RulZ AI Trainer instance Reboot and Open WebUI are not offered.
+- **Fleet queue:** **Add a run** from the Train page's settings, a past run or a settings file; it is planned like a
+  send (instance paths, rights and held-out songs, the Stable Audio 3 licence) and goes to the first idle instance, or
+  a race goes whole to one instance or split over them. Waiting runs can be moved, removed, paused or cleared.
+- **Past runs:** cost, state and last scores; **Download files**, **Open folder**, **Run report**, **Compare**,
+  **Forget this run** and **Remove and delete files** (to the Recycle Bin, only from the output folder, never on a
+  network drive; nothing on the instance is touched).
+- **Automatic downloads** per kind (logs, samples, exported LoRA, checkpoints), also per run.
+- The tab never rents, starts, stops or destroys an instance.
+
+### Run report
+
+**Run report** on the Fleet tab, or `python -m rulzmusic.runreport <run folder>`, writes a picture and a PDF into the
+run's `report/` folder: the settings that differ from the defaults, the loss, the probe scores, spectrograms, the
+exports and the rights note; the PDF adds every score per probe and seed, the dataset and its captions, the held-out
+songs and the log's warnings. A race's report puts its runs side by side without picking a winner.
 
 ## Recent versions
+
+- **0.9.0:** the Fleet tab (instances, a queue over several instances, past runs, downloads), races on vast.ai (whole
+  or split over instances, Stop the whole race), and a run report (picture and PDF).
 
 - **0.8.0:** Rent GPUs and Send to vast.ai: runs on rented GPUs with their progress and files on this PC, the app
   installed on an instance from a confirm, and RulZ AI Trainer's instances shared safely.
