@@ -103,6 +103,19 @@ An experiment runs each setting several times with different seeds and compares 
 
 Each run counts once. The probe seeds inside one run share its weights, so they are not counted as separate results.
 
+### Blind compare (since v4.17.0)
+
+The automatic face and body scores do not always agree with your eye. **Blind compare** (tick one run to compare two
+of its steps, or two runs) shows the same probe prompt and seed from both sides next to each other as *X* and *Y*, in
+a random order, with nothing that names the run or step. Pick **X is better**, **Y is better** or **Same** (or press
+1, 2, 3); after each vote it shows which was which. In **Test LoRAs** the same button compares two columns of a
+test's grid.
+
+**Your votes**, under the Experiments section, counts wins, losses and ties per run and step (only blind votes count,
+and only your latest vote on each pair), and shows how often each automatic score picked the same side as you, for
+example "Combined agreed with you on 14 of 20 votes (70%)". The votes are kept in `_votes.json` in the history folder;
+*Forget all votes* clears them.
+
 Runs saved since v4.13.0 keep all of their settings. Older runs get them from **Import old runs** while their job
 folder still holds the run, and vast.ai runs from the settings file the Fleet downloaded.
 
