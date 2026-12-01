@@ -82,6 +82,7 @@ It runs on your own computer and listens only to your own computer by default.
 
 | Version | Highlights |
 | --- | --- |
+| **0.9.0** | Knows **Wan 2.2 TI2V-5B** (RulZ AI Trainer 4.25.0): a recipe with starting settings from the model's documentation and from ai-toolkit (graded documented or guessed, nothing measured yet). Pictures train as one-frame videos in the recipe, so LoRA Isolation stays available. |
 | **0.8.0** | Knows RulZ AI Trainer 4.24.0's learning-rate settings `automagic_lr_reset`, `automagic_lr_reset_to`, `keel_lookahead_lr_to` and `keel_lookahead_lock`, so configs that use them are read and checked correctly. |
 | **0.6.3** | Knows RulZ AI Trainer 4.22.0's dataset setting `control_dir` (FIBO 2.0 edit training), so configs that use it are read and checked correctly. |
 | **0.6.2** | Knows the settings of RulZ AI Trainer up to 4.21.0 (among them `resume_force`), so configs from newer trainers are read and checked correctly. |

@@ -810,6 +810,20 @@ act inside the capped share. A resumed run draws a new subset from that point on
 
 Buckets keep the pixel count of the selected resolution (like ai-toolkit): 0.25 MP is ~512x512 of area, 4 MP ~2048x2048, whatever the aspect ratio. `min_bucket_side` / `max_bucket_side` only bite on extreme aspect ratios; the minimum is capped at half the resolution and the maximum raised to twice it.
 
+## Wan 2.2 TI2V-5B (4.25.0)
+
+Text-to-video LoRAs for Wan-AI's 5B, 30-block video model (Apache-2.0, not gated). Pick the **Wan 2.2 TI2V-5B** preset (`wan22_5b`). Experimental: checked on the CPU with tiny models only, **not yet run on the real model or loaded in ComfyUI**. When you have a config ready, the check run cases `wan22_5b_stills` and `wan22_5b_clips` try it on your GPU.
+
+- **Files.** Single files from Comfy-Org/Wan_2.2_ComfyUI_Repackaged (`split_files/`): `wan2.2_ti2v_5B_fp16` (10.0 GB), the UMT5-XXL text encoder as `umt5_xxl_fp16` (11.4 GB), `umt5_xxl_fp8_e4m3fn_scaled` (6.7 GB) or `umt5_xxl_int8_convrot` (5.7 GB), and `wan2.2_vae` (1.4 GB). Or the diffusers folder Wan-AI/Wan2.2-TI2V-5B-Diffusers (`model_source: hf`). The tokenizer is downloaded once when none is local. Other Wan models (2.1, the 14B A14B models, image-to-video, Fun, VACE) are refused by name.
+- **Pictures and clips.** Pictures train as one-frame videos. Clips train when *Frames per training clip* is above 1: 24 frames per second, rounded down to 4k + 1 frames (49 is 2 seconds); sizes are multiples of 32. The VAE is PAN 2's, so the latent cache is shared with PAN 2.
+- **Training.** LoRA on every linear layer of the 30 blocks, as ai-toolkit does. The captions are encoded with up to 512 tokens. The Wizard's reference timesteps follow ai-toolkit's Wan 2.2 training (unshifted).
+- **Suggested starting points** (ai-toolkit's values, not set for you): training resolution 640, samples 832 x 480 with 49 frames, rank 32 with alpha 32, learning rate 1e-4.
+- **Samples** render with flow-match Euler at shift 5.0 (40 steps, CFG 5.0); the sample shift setting is ignored. There is no turbo LoRA.
+- **ComfyUI.** The LoRA is saved in ComfyUI's format for the Wan 2.2 5B model and the standard *Load LoRA* node. Not yet tried there.
+- **Memory** numbers in [Models and memory](RulzTrainer-Models-and-memory) are estimates.
+
+**PAN 2 change in the same version.** Keel's face gain and Hull's region gains counted the picture in latent cells, while each PAN 2 (and Wan) token holds 2 x 2 of them, so they did nothing on PAN 2. They now act on the video stream's layers (a token is a face token when any of its cells is; its region gain is the mean of its cells' gains) and skip the text stream. A PAN 2 run with Keel's face gain or Hull's region gains on now trains differently from before 4.25.0. MiniMax H3 may have the same problem; not checked yet.
+
 ## Edit training with FIBO 2.0 (4.22.0)
 
 FIBO 2.0 can train edit LoRAs from before / after picture pairs. Not yet tested on the real model.
