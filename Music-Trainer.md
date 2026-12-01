@@ -232,17 +232,29 @@ each instance's card on the Fleet tab, hands those sets to this PC's GPUs instea
 - Pick one or several GPUs (remembered by UUID) and turn the switch on; that is what lets the helper use them, until
   you turn it off or close the WebUI. Several GPUs split each set between them.
 - The helper downloads the same model into this PC's Hugging Face cache the first time and checks itself against the
-  instance's step-0 scores before the instance sends anything. This PC and the instance must run the same version:
-  update the instance from the Fleet tab after updating the app.
+  instance's step-0 songs before the instance sends anything: the typical song must sound within 0.02 of the
+  instance's (CLAP distance) and the furthest within 0.08. Two different cards never render exactly alike (an RTX
+  5060 Ti and an RTX 5090 measured 0.001 to 0.020 apart, against 0.18 for a different seed). This PC and the
+  instance must run the same version: update the instance from the Fleet tab after updating the app.
+- A set goes to this PC only if this PC renders it before the next one is due. An RTX 5060 Ti needs about 3 minutes
+  for the default probe set, so it helps when probe sets come every 400 steps or more; with sets closer together the
+  instance keeps rendering them itself.
 - The instance always renders the first and the last set itself. A late or wrong answer is taken back and rendered
   on the instance from the same weights; after two misses the instance renders every set itself. Nothing the helper
   does can stop or slow down training.
 - Runs on their own model files (`dit_dir`, `vae_dir`, `text_encoder_dir`, `model_dir`) and runs with
   `remote_render: off` keep every set on the instance. Each score row says where its song was rendered.
 - Checked on a rented RTX 5090 with the helper on the instance's own GPU (probe sets handed over and back in about 44 s
-  each while training went on). Not yet checked with the helper on a Windows PC's own GPUs or with several GPUs.
+  each while training went on). On a Windows PC with an RTX 5060 Ti the switch, GPU picker, helper, model download and
+  self-check work; a set actually rendered there, and several GPUs at once, are not yet checked. Songs rendered on
+  this PC can score slightly differently in style similarity (up to 0.0075), which can show in the style drift of
+  those sets.
 
 ## Recent versions
+
+- **0.10.1:** Render on this PC's self-check judges the typical song (within 0.02) and the furthest (within 0.08)
+  instead of refusing when any one song differs by more than 0.02, which refused every real PC. Its result lists the
+  distance of each song and both sides' GPU and torch versions.
 
 - **0.10.0:** Render on this PC: a run on vast.ai hands its sample and probe sets to this PC's GPUs (one or several,
   picked on the Fleet tab) and keeps training; the instance takes late or failed sets back.
