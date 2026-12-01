@@ -62,6 +62,7 @@ At the bottom of the panel you can edit the model's **default load settings** an
 - **Results.** The fastest row is marked. The save button on a finished row (after a confirmation, **Save as default**) saves that combination as the model's default load settings. Failed and skipped rows say why. Past runs for the model are listed below, and can be deleted.
 - **While it runs**, every loaded model is unloaded first, and nothing is left loaded when the run ends, however it ends. **Stop** cancels the current load or request. Don't use the app for other chats during a run, or the numbers will be off.
 - Runs are saved in `benchmarks.json` in the app's data folder (the newest 100).
+- **The memory estimate learns from them** (since 0.45.0): settings that were benchmarked show the measured VRAM, and other settings of the model are corrected by what the benchmarks found. See [Corrected by benchmarks](LLM-Suite-Loading-Models#corrected-by-benchmarks-0450).
 
 Not yet tried on a real GPU.
 

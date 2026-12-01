@@ -60,6 +60,21 @@ With [MoE expert offload](#moe-expert-offload) on, the experts kept in system RA
 
 The estimate errs on the high side and is a guide, not a guarantee; it never blocks a load. If other programs are using your GPUs, free VRAM is lower than the card's total, and the estimate accounts for that. When loading a model unloads the previous one, the memory that model is using on each GPU counts as free.
 
+### Corrected by benchmarks (0.45.0)
+
+Once you have run the [load-settings benchmark](LLM-Suite-Model-Library#benchmarking-load-settings) for a model, the estimate for that model on this PC uses what the benchmark measured. A note under the figures says which of these applies:
+
+- **Measured.** These exact settings were benchmarked. The GPU figure is the measured peak (the highest, when several runs match), for example "Measured in a benchmark on 28 Nov with a 2K prompt: 13.9 GB (estimate 20.8 GB)".
+- **Corrected.** Other settings of the same model get the plain estimate plus the difference the benchmarks found on each GPU (the largest one, so the figure stays cautious), for example "Corrected from 5 benchmark results with a 2K prompt: −6.8 GB (plain estimate 20.8 GB)". Only benchmarks that put the model on the GPUs the same way count (same GPU layers, MoE offload, split, projector and draft settings); context length and KV cache type may differ.
+
+The fits / partly on CPU / likely out of memory verdict follows the measured or corrected figure, whether that is higher or lower than the plain estimate, and so does the benchmark's **Skip combinations the estimate says won't fit**. A few things to know:
+
+- A benchmark prompt is 512 to 8192 tokens. Some buffers, such as the Inkling prompt scratch buffer, can grow on longer prompts, so a measurement may be lower than the real peak in use. The note names the prompt length that was measured.
+- Benchmarks where llama.cpp itself chose how much to load (GPU layers **auto** unless the server log shows every layer on the GPU, an empty context length, or **Split across all GPUs** on two or more GPUs) are not used for corrections. An exact match on such settings counts only when every GPU has at least as much free memory as it had during the benchmark.
+- Measurements from another llama.cpp build are used only when none exist for the current one, and the note says "from an older llama.cpp build".
+- Removing a benchmark run removes its measurements. Only the newest 100 runs are kept.
+- Estimates for models on a vast.ai rental are not changed.
+
 ## MoE expert offload
 
 Mixture-of-experts models (Qwen3 / Qwen3.5 MoE, Gemma 4 26B-A4B, gpt-oss and others) hold many "experts" per layer but use only a few for each token. The experts are most of the file (about 85–90% for the models tried), yet each one is read only now and then. **MoE expert offload** keeps them in system RAM and puts everything else on the GPU: llama-server's `--cpu-moe` for all experts, or `--n-cpu-moe N` for the experts of the first N layers.
