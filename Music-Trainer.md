@@ -288,6 +288,8 @@ to a real ntfy topic, a watch firing on a real run, an actual sleep or shutdown,
 
 ## Recent versions
 
+- **0.11.1:** a send to vast.ai that is refused shows its reason instead of only "The send could not be made."
+
 - **0.11.0:** notifications (ntfy, Discord, JSON webhook), Fleet watches on probe scores, the Spend panel, the "When
   all work is done" action, and models from a Hugging Face bucket on an instance's first boot.
 
