@@ -315,6 +315,8 @@ Filter by kind or search by name.
 
 ## Recent versions
 
+- **0.14.2:** Files sent to a rented machine whose names have spaces, quotes or other special characters are
+  uploaded safely.
 - **0.14.1:** On vast.ai, model files uploaded from this PC keep their names (a LoRA was seen on the rented
   machine under a number, so the workflow could not find it). Measures skip KJNodes' Model Preview Override, which only
   changes the live preview. A failed workflow check names the node and the file that is missing.
