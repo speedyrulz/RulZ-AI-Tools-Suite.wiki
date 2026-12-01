@@ -3,9 +3,9 @@
 Merges image models with ComfyUI: checkpoint with checkpoint, LoRA with LoRA, and LoRA into a checkpoint, with sample
 grids at different mixes so you can compare results before you save one.
 
-**Version 0.9 merges checkpoints and diffusion models, bakes LoRAs into them, merges LoRAs with LoRAs, quantizes
-diffusion models to int8, nvfp4 or a measured mix of both, renders sweeps of a merge with your own ComfyUI workflow, compares them on a Results
-page, and keeps a history.**
+**Version 0.10 merges checkpoints and diffusion models, bakes LoRAs into them, merges LoRAs with LoRAs, quantizes
+diffusion models to int8, nvfp4 or a measured mix of both and checks the result against the original, renders sweeps of
+a merge or of several model files with your own ComfyUI workflow, compares them on a Results page, and keeps a history.**
 
 ![The Server page](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/catalog/model-merger/screenshots/01-server-dark.png)
 
@@ -172,6 +172,26 @@ Quantization Optimizer's own dashboard.
 
 ![The Mixes section with a FLUX.2 Klein 9B report](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/apps/rulz-model-merger/docs/screenshots/08-quantize-mixes-dark.png)
 
+### Verifying
+
+**Verify** checks a quantized file the app built (quick or mix) against the original it came from. It renders your
+workflow with the same prompts and seeds for the original, an optional all-int8 reference and the quantized file, and
+compares each image with the original's.
+
+- **SSIM** (1.0 = identical) is always measured. **LPIPS** (0 = identical, closer to how people see differences) needs
+  the `lpips` package in your ComfyUI Python: **Install lpips** on the Engine card installs it there, only when you
+  click it.
+- Also shown for every model: file size, step time and the diffusion model's own VRAM while sampling.
+- **All-int8 reference** (on by default) builds an all-int8 copy in the run folder to compare a mix with plain int8;
+  **Delete reference file** removes it afterwards.
+- The quantized file is used as it is, not built again, and the original must still be the file it was made from.
+- **Verify this** on a finished build opens the section with that file. The results open on the **Results** page.
+
+Example on an RTX 5060 Ti (Qwen-Image 2.1 Turbo, 3 seeds, 8 steps, a 5.5 GB mix): mean SSIM 0.990 for all-int8 and
+0.962 for the mix; step time 1586 ms (original), 700 ms (int8), 653 ms (mix); sampling VRAM 14.7, 7.6 and 6.0 GB.
+
+![A verification on the Results page](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/apps/rulz-model-merger/docs/screenshots/14-verify-results-dark.png)
+
 ## Sweeps
 
 The **Sweep** page renders the merge set up on the Merge page at 2 to 8 values of one setting (the columns) as a grid of
@@ -184,6 +204,7 @@ for other seeds).
 | Ratio (share of A) | Weighted, or Per block for the blocks that have no value of their own |
 | Multiplier | Add difference |
 | Strength of one LoRA | Any mode with LoRAs, including Bake LoRAs |
+| Model file | None: 2 to 8 diffusion-model files, one per column, for example a model and its quantized copies |
 
 - **Your own workflow renders the images.** Pick a ComfyUI workflow saved in API format (Workflow > Export (API)). The
   app replaces its model loader with the merge, writes your prompt into its positive prompt node and your seed into its
@@ -204,7 +225,9 @@ for other seeds).
 
 ## Results
 
-The **Results** page shows any finished sweep for a close look.
+The **Results** page shows any finished sweep or verification for a close look. A **Model file** sweep points the
+workflow's own Load Diffusion Model node at each file, so a model and its quantized copies can be compared image by
+image; it uses no merge, so **Save this mix** is not offered for it.
 
 - **Full size:** click a cell. Arrow keys move along the row and the column, Esc closes.
 - **Compare two cells:** pick them with their **A/B** button (or Ctrl+click). **Flip** shows one at a time and swaps on
@@ -217,7 +240,7 @@ The **Results** page shows any finished sweep for a close look.
 
 ## History
 
-The **History** page lists every merge, bake, LoRA merge, quantize run, measurement and sweep, newest first, and keeps them after the app closes.
+The **History** page lists every merge, bake, LoRA merge, quantize run, measurement, verification and sweep, newest first, and keeps them after the app closes.
 Filter by kind or search by name.
 
 - **Reopen** fills the entry's page with its recipe; for a sweep it also sets the Merge page to the sweep's merge and
@@ -249,6 +272,9 @@ Filter by kind or search by name.
 
 ## Recent versions
 
+- **0.10.0:** Verify on the Quantize page: render the original, an all-int8 reference and a quantized file with your
+  workflow and compare them (SSIM, LPIPS after **Install lpips**, step time, VRAM), with the images on the Results page.
+  The Sweep page can put model files in its columns.
 - **0.9.0:** Measure and Mixes on the Quantize page: measure each layer's int8 and nvfp4 error and speed with your own
   workflow, pick a mix of formats for an error budget or a file size with a heatmap of every layer, save mixes, export
   recipes and build them into model files. Measurements and mix builds are on the History page.
