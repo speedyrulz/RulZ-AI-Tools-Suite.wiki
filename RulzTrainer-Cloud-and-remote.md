@@ -129,6 +129,37 @@ Set a **Daily budget** and a **low credit** number of hours, and the notificatio
 tell you once when today's spend passes the budget or the credit will last less than that. On Previous Runs a vast.ai
 run shows its cost. Nothing on the card can rent, stop or pay for anything.
 
+### Resume points off the instance (4.21.0)
+
+A run keeps training states while *Save training state* is on (the default, under *Resume and training states*). The
+Fleet now downloads the newest complete state (the LoRA plus `train_state.pt`) to this PC as a download kind of its own, **Training
+state (newest)**:
+
+- **When:** every 30 minutes during the run on an interruptible rental, once at the end otherwise (change it under
+  *Automatic downloads*). Races and full fine-tunes download no states. Each file is checked against the instance's
+  checksum, and older downloaded states of the same run are removed.
+- **Continue:** a run with a downloaded state gets a **Continue** button on Fleet's *Past runs* and on Previous Runs:
+  - *Continue on this PC* fills the Train tab with the run's settings and the state folder; training starts when you
+    press Start.
+  - *Continue on an instance* sends the state to the instance you pick and queues the run there.
+  - *Continue on the same instance* (a lost run) asks that instance to carry on from the state still on its disk.
+- **On its own:** when an interruptible rental is outbid and later runs again, its run is continued there from the
+  newest state, at most 3 times per run. Never after you stopped or destroyed the instance yourself, and it never
+  rents, starts, stops or destroys anything.
+- **Destroy after run** waits for the final state download. If it fails, or the instance's RulZ AI Trainer is older
+  than 4.21.0, the instance is stopped instead and you are told. A run that saved no state (*Save training state*
+off) does not hold it up.
+
+**Safe loading.** Training states are read with PyTorch's safe loader, which cannot run code. A state downloaded
+from an instance is never loaded any other way. An old state made on this PC that the safe loader refuses is
+loaded only when you set the environment variable `RULZ_ALLOW_UNSAFE_STATE=1`; do that only for a state you trust.
+
+**A resume is checked against the run.** It is refused when the state was trained as a different model family,
+network type, rank, LoKr factor, OFT block size, DoRA setting or target groups (the family is checked again after
+the model is read), and when a downloaded state has no saved settings. A different model file or quantization only
+gives a warning on the Monitor. *Resume even when the model, rank or targets differ* on the Train tab turns the
+refusals into warnings.
+
 ### Send to vast.ai
 
 **Run on: This PC | vast.ai**, beside the buttons on Train, Dataset and Monitor and on the wizard's last page, turns the

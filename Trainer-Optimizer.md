@@ -82,6 +82,7 @@ It runs on your own computer and listens only to your own computer by default.
 
 | Version | Highlights |
 | --- | --- |
+| **0.6.2** | Knows the settings of RulZ AI Trainer up to 4.21.0 (among them `resume_force`), so configs from newer trainers are read and checked correctly. |
 | **0.6.1** | Knows the settings of RulZ AI Trainer up to 4.16.0 (among them the experiment tags, weight noise and the reward probe cadence), so configs from newer trainers are read and checked correctly. |
 | **0.6.0** | Knows RulZ AI Trainer 4.8.0's `checkpoint_save_attention` setting (Keep attention outputs), so configs that use it are read and compared correctly. |
 | **0.5.0** | Ideogram 4 recipe updated from the community channels (June 2026 training talk): LoKr factor 4, Automagic 3 at 1e-5, logit-normal timesteps with resolution shift, 512/768/1024 buckets, about 200 steps per image (3000 to 8000), a checkpoint every 250 steps, previews without the turbo LoRA, matching RulZ AI Trainer 3.56.0's wizard. Caption format is now marked disputed, bbox numbers are 0-1000 whatever the resolution, and the identity-bleed fix switches to AdamW 8-bit at 5e-5 with isolation. The learning rate is kept for Ideogram's Automagic recipe. |
