@@ -315,6 +315,9 @@ Filter by kind or search by name.
 
 ## Recent versions
 
+- **0.12.0:** Images, videos and audio a workflow loads (LoadImage and similar nodes) are found in ComfyUI's input
+  folder, checked and sent with a measure or verification, also to a rented vast.ai machine, so reference-image
+  workflows can be measured there.
 - **0.11.3:** A measure that stops at a node from a node pack now names the node and the **Load my custom nodes**
   switch on the Server page. Select Model, CLIP and VAE Device nodes are bypassed in a measure, which runs on the
   device picked in the app.
