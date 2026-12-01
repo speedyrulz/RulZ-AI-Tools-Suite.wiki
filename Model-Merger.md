@@ -315,6 +315,10 @@ Filter by kind or search by name.
 
 ## Recent versions
 
+- **0.14.0:** For a vast.ai measure, the other model files the workflow loads are listed as soon as the workflow
+  is loaded, before the model's remote source is filled in (they used to appear only after it). The node packs to send
+  are a tick box now: it lists each pack's files, size and files changed since its last commit, and a changed list needs
+  a new tick. The check for keys and passwords also covers Python and text files and example files.
 - **0.13.0:** A measure on vast.ai takes the workflow's custom node packs along. Before renting, the app finds the
   packs the workflow uses in your ComfyUI and lists them with their sizes; only each pack's own files are sent (its
   git-tracked files or its registry file list), a pack with a key, token or password in a config file is refused, and
