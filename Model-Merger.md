@@ -197,11 +197,14 @@ Example on an RTX 5060 Ti (Qwen-Image 2.1 Turbo, 3 seeds, 8 steps, a 5.5 GB mix)
 
 **Where: Rented GPU (vast.ai)** in the Measure section runs the same measurement on a GPU rented on vast.ai, for a
 model too large for your own cards. The bundled engine rents the machine, uploads what it needs, measures, brings the
-report back and destroys the machine.
+report back and destroys the machine. Example: Qwen-Image 2.1 Turbo (one prompt, 8 steps, speed timed, all three
+files from Hugging Face) on an RTX 5090 at $0.685 per hour took 10 minutes and cost $0.12, about 4 of them for setting
+up the machine and downloading.
 
-> **Not yet run against the real vast.ai service.** No machine has been rented with it, no price checked and no key
-> added to an account; its tests use a simulated WSL and vast.ai. Until it has run, check the
-> [vast.ai console](https://cloud.vast.ai/instances/) after every rental.
+> Run against the real vast.ai service twice so far, with one model. Quitting the app during a rental destroyed the
+> machine and confirmed it. Not tried yet: **Cancel** during a measurement, an unclear answer from vast.ai when
+> renting, and building and uploading on the rental. Check the [vast.ai console](https://cloud.vast.ai/instances/)
+> after a rental that ends in an error.
 
 - **Before the first rental:** store the vast.ai API key under **Settings, Cloud keys** (paste it and **Save**, or
   **Import from a .env file**, which reads `VAST_API_KEY`, `HF_TOKEN` and `CIVITAI_TOKEN`). Then **Create** the app's
@@ -217,7 +220,8 @@ report back and destroys the machine.
   the estimated cost, for exactly the options on screen.
 - **The tick** ("Rent and spend up to $X, plus traffic") is needed for every rental, for exactly the request being
   started. The spend cap stops the run; traffic is billed on top.
-- **Tokens:** **Send Hugging Face and Civitai tokens** is off by default; turn it on only for private or gated sources.
+- **Tokens:** **Send Hugging Face and Civitai tokens** is off by default (since 0.11.1); turn it on only for private
+  or gated sources.
 - **Build on the rental** (optional) builds mixes there and can upload them to a Hugging Face bucket.
 - **Cancel** sends one interrupt and the engine destroys the machine; it never kills the engine, because that would
   skip the destroy. If the engine hangs, its watchdog destroys the machine at the time cap.
@@ -307,6 +311,9 @@ Filter by kind or search by name.
 
 ## Recent versions
 
+- **0.11.1:** Sending the Hugging Face and Civitai tokens to a rented machine is now off by default, as described (0.11.0
+  had it on). The first real vast.ai runs are described: an RTX 5090 measured Qwen-Image 2.1 Turbo in 10 minutes for
+  $0.12.
 - **0.11.0:** Measure on a GPU rented on vast.ai: cloud keys stored encrypted in Settings (or imported from a .env
   file), the app's own SSH key, a price check before renting, a spend cap you tick for each rental, remote model
   sources (Hugging Face, Civitai), optional builds and Hugging Face bucket uploads on the rental, and a check that the
