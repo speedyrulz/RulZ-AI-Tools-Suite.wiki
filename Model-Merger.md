@@ -315,6 +315,9 @@ Filter by kind or search by name.
 
 ## Recent versions
 
+- **0.11.3:** A measure that stops at a node from a node pack now names the node and the **Load my custom nodes**
+  switch on the Server page. Select Model, CLIP and VAE Device nodes are bypassed in a measure, which runs on the
+  device picked in the app.
 - **0.11.2:** Video workflows are accepted for grids and for measuring: a workflow that ends in SaveVideo (for
   example a MiniMax H3 video workflow) was refused with "no SaveImage or PreviewImage node".
 - **0.11.1:** Sending the Hugging Face and Civitai tokens to a rented machine is now off by default, as described (0.11.0
