@@ -3,11 +3,12 @@
 Trains LoRAs for local music models from a folder of songs, with a guided WebUI. It renders sample songs while it
 trains, with a player for each, and exports LoRAs that load in ComfyUI.
 
-**Version 0.9 trains ACE-Step 1.5 (2B and XL, MIT weights) with LoRA, LoKr or DoRA, and Stable Audio 3 (Small music,
+**Version 0.10 trains ACE-Step 1.5 (2B and XL, MIT weights) with LoRA, LoKr or DoRA, and Stable Audio 3 (Small music,
 Small sound effects and Medium) with LoRA or DoRA.** It writes the lyrics, captions, BPM and key a dataset is
 missing, splits songs into vocal and instrumental stems, finds near-duplicate songs, scores probe songs while it
 trains, lets you compare checkpoints by ear (blind if you like) and races settings against each other. It trains on
-this PC's GPU or on GPUs rented from vast.ai, with a Fleet tab that queues runs and races over several of them.
+this PC's GPU or on GPUs rented from vast.ai, with a Fleet tab that queues runs and races over several of them, and
+a run on vast.ai can render its sample and probe songs on this PC's GPUs while the rented GPU keeps training.
 MiniMax-Music3,
 HeartMuLa and YuE2 are planned.
 
@@ -223,7 +224,28 @@ run's `report/` folder: the settings that differ from the defaults, the loss, th
 exports and the rights note; the PDF adds every score per probe and seed, the dataset and its captions, the held-out
 songs and the log's warnings. A race's report puts its runs side by side without picking a winner.
 
+### Render on this PC
+
+Sample songs and likeness probes take the rented GPU away from training while they render. **Render on this PC**, on
+each instance's card on the Fleet tab, hands those sets to this PC's GPUs instead, so the instance keeps training.
+
+- Pick one or several GPUs (remembered by UUID) and turn the switch on; that is what lets the helper use them, until
+  you turn it off or close the WebUI. Several GPUs split each set between them.
+- The helper downloads the same model into this PC's Hugging Face cache the first time and checks itself against the
+  instance's step-0 scores before the instance sends anything. This PC and the instance must run the same version:
+  update the instance from the Fleet tab after updating the app.
+- The instance always renders the first and the last set itself. A late or wrong answer is taken back and rendered
+  on the instance from the same weights; after two misses the instance renders every set itself. Nothing the helper
+  does can stop or slow down training.
+- Runs on their own model files (`dit_dir`, `vae_dir`, `text_encoder_dir`, `model_dir`) and runs with
+  `remote_render: off` keep every set on the instance. Each score row says where its song was rendered.
+- Checked on a rented RTX 5090 with the helper on the instance's own GPU (probe sets handed over and back in about 44 s
+  each while training went on). Not yet checked with the helper on a Windows PC's own GPUs or with several GPUs.
+
 ## Recent versions
+
+- **0.10.0:** Render on this PC: a run on vast.ai hands its sample and probe sets to this PC's GPUs (one or several,
+  picked on the Fleet tab) and keeps training; the instance takes late or failed sets back.
 
 - **0.9.0:** the Fleet tab (instances, a queue over several instances, past runs, downloads), races on vast.ai (whole
   or split over instances, Stop the whole race), and a run report (picture and PDF).
