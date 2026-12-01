@@ -247,6 +247,10 @@ for other seeds).
   app replaces its model loader with the merge, writes your prompt into its positive prompt node and your seed into its
   seed inputs, and keeps the sampler, steps, size, text encoder, VAE and model patches. A diffusion-model merge needs a
   workflow with a UNETLoader, a checkpoint merge one with a CheckpointLoaderSimple.
+- **Video workflows work too.** When a workflow has no image output, its video output (SaveVideo with CreateVideo,
+  SaveWEBM, SaveAnimatedWEBP, SaveAnimatedPNG or VHS_VideoCombine) is used: the decoded frames are previewed as images
+  instead of making the video. A grid cell shows the first frame; no video file or audio is written. This is how a
+  MiniMax H3 video model is measured for quantization (since 0.11.2).
 - **Only what the image needs runs.** The app picks one image output (a SaveImage first) and leaves out everything that
   output does not need: other outputs and previews, comparers, and prompt generators such as LLM or vision-API nodes,
   because the sweep's prompt replaces their text. A model loader on a side branch (for example a SAM 3 mask loader) is
@@ -311,6 +315,8 @@ Filter by kind or search by name.
 
 ## Recent versions
 
+- **0.11.2:** Video workflows are accepted for grids and for measuring: a workflow that ends in SaveVideo (for
+  example a MiniMax H3 video workflow) was refused with "no SaveImage or PreviewImage node".
 - **0.11.1:** Sending the Hugging Face and Civitai tokens to a rented machine is now off by default, as described (0.11.0
   had it on). The first real vast.ai runs are described: an RTX 5090 measured Qwen-Image 2.1 Turbo in 10 minutes for
   $0.12.
