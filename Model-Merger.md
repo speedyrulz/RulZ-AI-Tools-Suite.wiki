@@ -315,6 +315,8 @@ Filter by kind or search by name.
 
 ## Recent versions
 
+- **0.14.4:** The custom node pack check works when ComfyUI-Manager is installed. Since 0.14.3 its late log
+  lines broke the check ("printed no valid JSON").
 - **0.14.3:** Node packs that expect ComfyUI's web server (route, preview or progress calls) load and run in a
   measure: some packs failed to load, and a preview call could stop calibration.
 - **0.14.2:** Files sent to a rented machine whose names have spaces, quotes or other special characters are
