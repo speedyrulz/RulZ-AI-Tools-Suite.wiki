@@ -37,7 +37,10 @@ variable yourself for another number.
    is a `.txt` file with the same name as the image; you can also type captions in the grid. 20 to 60 varied images is
    a normal range for a person. Pictures with a transparent background (cut-out PNGs) are trained and scored on
    white, as a viewer shows them (v2.45.0).
-2. **Open the Wizard.** It sets up a character / person LoRA in seven pages: Start (name, trigger word and whether the
+2. **Open the Wizard.** Its first page asks what you are training: a **character / person**, a **style** or an
+   **object** (an animal, product or thing; since v4.19.0). Style and object runs get their own starting settings and
+   sample prompts but no likeness score, so you pick the best checkpoint by eye from the samples, **Test LoRAs** or
+   **Blind compare** on Previous Runs. For a character it sets up the run in seven pages: Start (name, trigger word and whether the
    face, the body or both should count, see [Character LoRAs](RulzTrainer-Character-LoRAs)), Model, Photos, Training,
    Samples & probes, Extras, and Review & start. It starts from rank/alpha 32, AdamW 8-bit and a learning rate of 1e-4,
    and fills in the memory, resolution and sample settings from your GPUs and photos. The **Advanced** switch on the
