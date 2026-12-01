@@ -82,6 +82,7 @@ It runs on your own computer and listens only to your own computer by default.
 
 | Version | Highlights |
 | --- | --- |
+| **0.6.3** | Knows RulZ AI Trainer 4.22.0's dataset setting `control_dir` (FIBO 2.0 edit training), so configs that use it are read and checked correctly. |
 | **0.6.2** | Knows the settings of RulZ AI Trainer up to 4.21.0 (among them `resume_force`), so configs from newer trainers are read and checked correctly. |
 | **0.6.1** | Knows the settings of RulZ AI Trainer up to 4.16.0 (among them the experiment tags, weight noise and the reward probe cadence), so configs from newer trainers are read and checked correctly. |
 | **0.6.0** | Knows RulZ AI Trainer 4.8.0's `checkpoint_save_attention` setting (Keep attention outputs), so configs that use it are read and compared correctly. |

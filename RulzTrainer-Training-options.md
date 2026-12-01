@@ -790,6 +790,33 @@ act inside the capped share. A resumed run draws a new subset from that point on
 
 Buckets keep the pixel count of the selected resolution (like ai-toolkit): 0.25 MP is ~512x512 of area, 4 MP ~2048x2048, whatever the aspect ratio. `min_bucket_side` / `max_bucket_side` only bite on extreme aspect ratios; the minimum is capped at half the resolution and the maximum raised to twice it.
 
+## Edit training with FIBO 2.0 (4.22.0)
+
+FIBO 2.0 can train edit LoRAs from before / after picture pairs. Not yet tested on the real model.
+
+- **Folder layout.** The training picture is the result after the edit (`dataset/photo.png`). Its control picture,
+  the picture before the edit, sits in a subfolder of the dataset with the same relative path and file name
+  (`dataset/control/photo.png`, any image type, letter case included). The caption (`dataset/photo.txt`) is the edit
+  instruction; a `.json` caption with `edit_instruction` also works.
+- **Switching it on.** Set **Control folder (edit pairs)** on the dataset's row on the Train tab (usually `control`;
+  config key `control_dir` in the dataset entry). It must be a subfolder of the dataset. Until it is set, pictures in a
+  `control` folder train as ordinary pictures: the Dataset tab says so, and so does a warning at start.
+- **Pairing.** Each training picture needs exactly one control picture; a missing or doubled one stops the run with the
+  file names. The control picture is cropped to the training picture's size, so a pair should share its aspect ratio.
+  The Dataset tab shows how many pairs there are and which pictures have none.
+- **Conditioning.** The instruction is encoded together with the control picture, as ComfyUI's **TextEncodeFibo2**
+  does with one image, and the control picture also goes into the model as a reference. A plain instruction gets the
+  trigger word in front; in a `.json` caption the trigger word goes before `edit_instruction`.
+- **During the run.** Likeness probes are off. Samples also render the first 3 pairs (`edit_<name>_step<step>_<n>.png`).
+- **Not in this version.** Edit runs refuse races, full fine-tune, identity loss, region-weighted loss, region sweeps
+  and held-out photos, training maps, LoRA Isolation, video, trigger-word attention localizing, reward steps,
+  self-training, resolution step-up, and samples or probes on a second GPU. Remote render, and parallel jobs on
+  data-parallel runs, are switched off with a log line. One control picture per training picture.
+- **Using the LoRA.** Load it in diffusers' `BriaFibo2Pipeline` on Fibo-2.0-dev or Edit Turbo and pass the control
+  picture as the image to edit. FIBO LoRAs do not load in ComfyUI.
+- **Check run.** The `fibo2_edit` case trains on a made-up colorize set; after it, `python -m rulztrainer.checkrun
+  edit-check <tag>` checks that the right control picture gives a lower loss than a shuffled one.
+
 ## Check run: try the untested features on a real model (3.21.0)
 
 Several features were released after unit tests on the CPU only (the README says so where it describes them). The
