@@ -315,6 +315,11 @@ Filter by kind or search by name.
 
 ## Recent versions
 
+- **0.13.0:** A measure on vast.ai takes the workflow's custom node packs along. Before renting, the app finds the
+  packs the workflow uses in your ComfyUI and lists them with their sizes; only each pack's own files are sent (its
+  git-tracked files or its registry file list), a pack with a key, token or password in a config file is refused, and
+  the rented machine installs them and checks the workflow before it downloads the model. Workflow input files must
+  sit inside their ComfyUI folder (a symlink out of it is not sent).
 - **0.12.0:** Images, videos and audio a workflow loads (LoadImage and similar nodes) are found in ComfyUI's input
   folder, checked and sent with a measure or verification, also to a rented vast.ai machine, so reference-image
   workflows can be measured there.
