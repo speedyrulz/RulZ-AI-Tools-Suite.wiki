@@ -3,9 +3,10 @@
 Merges image models with ComfyUI: checkpoint with checkpoint, LoRA with LoRA, and LoRA into a checkpoint, with sample
 grids at different mixes so you can compare results before you save one.
 
-**Version 0.10 merges checkpoints and diffusion models, bakes LoRAs into them, merges LoRAs with LoRAs, quantizes
-diffusion models to int8, nvfp4 or a measured mix of both and checks the result against the original, renders sweeps of
-a merge or of several model files with your own ComfyUI workflow, compares them on a Results page, and keeps a history.**
+**Version 0.11 merges checkpoints and diffusion models, bakes LoRAs into them, merges LoRAs with LoRAs, quantizes
+diffusion models to int8, nvfp4 or a measured mix of both (measured on your own GPU or a GPU rented on vast.ai) and
+checks the result against the original, renders sweeps of a merge or of several model files with your own ComfyUI
+workflow, compares them on a Results page, and keeps a history.**
 
 ![The Server page](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/catalog/model-merger/screenshots/01-server-dark.png)
 
@@ -192,6 +193,38 @@ Example on an RTX 5060 Ti (Qwen-Image 2.1 Turbo, 3 seeds, 8 steps, a 5.5 GB mix)
 
 ![A verification on the Results page](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/apps/rulz-model-merger/docs/screenshots/14-verify-results-dark.png)
 
+### Measuring on a rented GPU (vast.ai)
+
+**Where: Rented GPU (vast.ai)** in the Measure section runs the same measurement on a GPU rented on vast.ai, for a
+model too large for your own cards. The bundled engine rents the machine, uploads what it needs, measures, brings the
+report back and destroys the machine.
+
+> **Not yet run against the real vast.ai service.** No machine has been rented with it, no price checked and no key
+> added to an account; its tests use a simulated WSL and vast.ai. Until it has run, check the
+> [vast.ai console](https://cloud.vast.ai/instances/) after every rental.
+
+- **Before the first rental:** store the vast.ai API key under **Settings, Cloud keys** (paste it and **Save**, or
+  **Import from a .env file**, which reads `VAST_API_KEY`, `HF_TOKEN` and `CIVITAI_TOKEN`). Then **Create** the app's
+  own SSH key there and **Add to my vast.ai account** (the app asks first). Keys are stored encrypted with Windows' own
+  data protection, are never shown again, and are hidden in every log, error, report and History entry. Keys shorter
+  than 16 characters are refused.
+- **Sources:** files come from this PC (uploaded, billed as traffic) or from a **remote source**
+  (`hf:owner/repo/file.safetensors`, optionally `@revision`, or a Civitai version), which the rented machine downloads
+  itself.
+- **Rental options:** GPU names (RTX 5090 by default), max $ per hour, **Spend cap** ($3 by default), **Time cap**,
+  minimum VRAM and RAM, disk, excluded countries.
+- **Check price** asks vast.ai for the cheapest matching offer without renting and shows the GPU, its hourly price and
+  the estimated cost, for exactly the options on screen.
+- **The tick** ("Rent and spend up to $X, plus traffic") is needed for every rental, for exactly the request being
+  started. The spend cap stops the run; traffic is billed on top.
+- **Tokens:** **Send Hugging Face and Civitai tokens** is off by default; turn it on only for private or gated sources.
+- **Build on the rental** (optional) builds mixes there and can upload them to a Hugging Face bucket.
+- **Cancel** sends one interrupt and the engine destroys the machine; it never kills the engine, because that would
+  skip the destroy. If the engine hangs, its watchdog destroys the machine at the time cap.
+- **Destroyed or not:** the app says "destroyed" only with proof (the engine's own record, or vast.ai no longer listing
+  the machine). Otherwise the run and its History entry say **Not confirmed destroyed**, with a console link and
+  **Check again**. Rentals of earlier sessions that were not confirmed gone are checked again at every app start.
+
 ## Sweeps
 
 The **Sweep** page renders the merge set up on the Merge page at 2 to 8 values of one setting (the columns) as a grid of
@@ -269,9 +302,15 @@ Filter by kind or search by name.
 
 - Windows 10 or 11 with WSL 2 and a distro that already has ComfyUI. The app installs neither.
 - The NVIDIA driver on Windows (for `nvidia-smi`) to run the server on a GPU.
+- For rented GPUs: `ssh`, `scp`, `ssh-agent` and `ssh-add` in WSL (`sudo apt install openssh-client`) and the
+  `requests` package in your ComfyUI Python; the check before a rental says what is missing.
 
 ## Recent versions
 
+- **0.11.0:** Measure on a GPU rented on vast.ai: cloud keys stored encrypted in Settings (or imported from a .env
+  file), the app's own SSH key, a price check before renting, a spend cap you tick for each rental, remote model
+  sources (Hugging Face, Civitai), optional builds and Hugging Face bucket uploads on the rental, and a check that the
+  machine was destroyed, repeated at every app start. Not yet run against the real vast.ai service.
 - **0.10.0:** Verify on the Quantize page: render the original, an all-int8 reference and a quantized file with your
   workflow and compare them (SSIM, LPIPS after **Install lpips**, step time, VRAM), with the images on the Results page.
   The Sweep page can put model files in its columns.
