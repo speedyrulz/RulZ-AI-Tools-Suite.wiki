@@ -3,12 +3,14 @@
 Trains LoRAs for local music models from a folder of songs, with a guided WebUI. It renders sample songs while it
 trains, with a player for each, and exports LoRAs that load in ComfyUI.
 
-**Version 0.10 trains ACE-Step 1.5 (2B and XL, MIT weights) with LoRA, LoKr or DoRA, and Stable Audio 3 (Small music,
+**Version 0.11 trains ACE-Step 1.5 (2B and XL, MIT weights) with LoRA, LoKr or DoRA, and Stable Audio 3 (Small music,
 Small sound effects and Medium) with LoRA or DoRA.** It writes the lyrics, captions, BPM and key a dataset is
 missing, splits songs into vocal and instrumental stems, finds near-duplicate songs, scores probe songs while it
 trains, lets you compare checkpoints by ear (blind if you like) and races settings against each other. It trains on
 this PC's GPU or on GPUs rented from vast.ai, with a Fleet tab that queues runs and races over several of them, and
-a run on vast.ai can render its sample and probe songs on this PC's GPUs while the rented GPU keeps training.
+a run on vast.ai can render its sample and probe songs on this PC's GPUs while the rented GPU keeps training. It can
+send you a text message when work ends, watch numbers on rented GPUs, keep track of what vast.ai costs, and put this
+PC to sleep or shut it down once all work is done.
 MiniMax-Music3,
 HeartMuLa and YuE2 are planned.
 
@@ -196,7 +198,16 @@ it).
   after another). On the Fleet tab a race can also be split: each run on its own instance, at the same time. The
   Monitor shows the race with its runs and a **Stop the whole race** button; Compare groups its runs. A race counts as
   finished only when every run is downloaded, so an after-run stop or destroy never comes between runs.
-- One send per instance at a time. Rendering samples on this PC while the instance trains comes in 0.10.
+- One send per instance at a time.
+- **Spend** (Rent GPUs page): what vast.ai costs, recorded from the account reads the page already makes (billed
+  charges at most every 15 minutes, Refresh at most once a minute). Today, 7 and 30 days for the whole account; tables
+  per instance and per run for this app's own rentals only (an instance shared with RulZ AI Trainer is listed once and
+  marked). A **daily budget** and a **credit alert** send a notification; both are about the whole account. Nothing
+  is recorded while the WebUI is closed.
+- **Models from a Hugging Face bucket:** a template made with `MODEL_BUCKET=<namespace/name>` syncs that bucket into
+  `/workspace/RulzMusicTrainer/models/bucket` in the background on first boot. A private bucket needs `HF_TOKEN` in
+  the account's environment variables. A run uses the files only when its model folders point there, and such a run
+  keeps its sample and probe sets on the instance.
 - **Checked on rented RTX 5090s:** in 0.8 on one set up by RulZ AI Trainer's template (the install beside RulZ AI
   Trainer, an ACE-Step run, an instrumental-stems run stopped from the Monitor, a Stable Audio 3 Small run); in 0.9 on
   two from this app's own template (first boot, the Fleet tab, a split race, a whole race, Stop the whole race, a run
@@ -215,6 +226,11 @@ it).
   **Forget this run** and **Remove and delete files** (to the Recycle Bin, only from the output folder, never on a
   network drive; nothing on the instance is touched).
 - **Automatic downloads** per kind (logs, samples, exported LoRA, checkpoints), also per run.
+- **Watches and events:** an event when a number crosses a value: loss, step, peak VRAM, the last probe set's style
+  drift, held-out similarity, lyric WER change, audio quality (PQ) or memorization flags, or free disk and GPU
+  temperature, use or memory; optionally for a job name pattern or one instance, once per run or every time. A score
+  not produced yet never fires. Lists the watches and the last 20 events. Watches fire only while this WebUI or the
+  Fleet daemon looks at the fleet.
 - The tab never rents, starts, stops or destroys an instance.
 
 ### Run report
@@ -250,7 +266,30 @@ each instance's card on the Fleet tab, hands those sets to this PC's GPUs instea
   this PC can score slightly differently in style similarity (up to 0.0075), which can show in the style drift of
   those sets.
 
+## Notifications and the end of the work
+
+**Notifications** (Settings, only from a browser on this computer) send short text messages to ntfy, a Discord
+webhook or a JSON webhook: runs on this PC finished, failed or stopped (one message per race), everything finished, a
+power countdown started, vast.ai runs done, failed or lost, an instance down, a watch that fired, a send that needs
+you, the daily budget and the credit alert. Channel URLs are private: shown only by their last 4 characters and never
+logged. Messages carry run names, steps and instance numbers, never folder paths.
+
+**When all work is done** (Monitor, only from a browser on this computer) puts this PC to sleep, hibernates it, shuts
+it down or runs your command once nothing is left: no run, race, encode or preparation here, no vast.ai run training
+or waiting in the Fleet queue, no send or instance stop or destroy in progress, no download running or due, and Render
+on this PC idle. Anything it cannot read counts as not done. Arm it while work runs; when all is done it checks that it
+stays done for 90 seconds, then counts down 60 seconds with **Cancel**. New work pauses it (it stays armed); a sleep of
+the PC restarts the countdown. It acts once, then goes back to Do nothing. Rented instances are not stopped by it: the
+card and the messages say how many are still rented and their cost per hour. `RULZMUSIC_POWER_DRY_RUN=1` only logs
+what it would do.
+
+Checked with tests and in a browser on a test copy (dry run, a real account read for Spend). Not yet checked: a message
+to a real ntfy topic, a watch firing on a real run, an actual sleep or shutdown, a bucket sync on a real instance.
+
 ## Recent versions
+
+- **0.11.0:** notifications (ntfy, Discord, JSON webhook), Fleet watches on probe scores, the Spend panel, the "When
+  all work is done" action, and models from a Hugging Face bucket on an instance's first boot.
 
 - **0.10.1:** Render on this PC's self-check judges the typical song (within 0.02) and the furthest (within 0.08)
   instead of refusing when any one song differs by more than 0.02, which refused every real PC. Its result lists the
