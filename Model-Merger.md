@@ -315,6 +315,9 @@ Filter by kind or search by name.
 
 ## Recent versions
 
+- **0.14.1:** On vast.ai, model files uploaded from this PC keep their names (a LoRA was seen on the rented
+  machine under a number, so the workflow could not find it). Measures skip KJNodes' Model Preview Override, which only
+  changes the live preview. A failed workflow check names the node and the file that is missing.
 - **0.14.0:** For a vast.ai measure, the other model files the workflow loads are listed as soon as the workflow
   is loaded, before the model's remote source is filled in (they used to appear only after it). The node packs to send
   are a tick box now: it lists each pack's files, size and files changed since its last commit, and a changed list needs
