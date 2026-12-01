@@ -659,6 +659,26 @@ gives some rows of a matrix much bigger steps than others. NorMuon keeps a runni
 evens the rows out with it and scales the whole matrix back to Muon's step size. OneTrainer's Muon has it on by default.
 It costs one more number per row. Race it against `muon` and AdamW 8-bit before relying on it.
 
+### Controlling the self-tuned rate (4.24.0)
+
+For Automagic 3, Automagic 4 and every Keel variant, the Optimization section shows one row: **Min lr**, **Start lr**
+(the same value as **Learning rate**, step 1 starts there), **Max lr** and **Reset to**, with a **Reset lr at Max lr**
+switch. All of these are off by default and race keys; none has been measured on a real run yet.
+
+- **Reset lr at Max lr** (`automagic_lr_reset`): each time the rate reaches Max lr it drops back to **Reset to**
+  (`automagic_lr_reset_to`; 0 = the start rate) and training goes on, a saw-tooth. Any value below Max lr works, also
+  below the start rate; below Min lr it lands on Min lr. With **Automagic lr groups** `by_type`, only the group that
+  reached the ceiling drops. The log notes each reset and the run's total.
+- **Pull to lr** (`keel_lookahead_lr_to`, Keel's lookahead): at each pull the rate is set to this value instead of
+  multiplied by **Pull lr factor** (0 = multiply as before).
+- **Pull lowers Max lr** (`keel_lookahead_lock`): after a pull, Max lr becomes the pulled rate for the rest of the run,
+  so the rate can only drop or hold. It is kept across a resume and a race relay, but a full fine-tune's next layer
+  window starts from the configured ceiling again. Reset lr at Max lr leaves a locked group alone.
+
+Together they allow "start high, finish low": a start rate and Max lr of 1e-3 with Keel to learn the body fast, then,
+once likeness stops improving (a lookahead pull, which needs probes with face references), a lower rate such as 1e-4
+held to the end.
+
 **Keel** (`optimizer: keel`, v2.22.0) is Automagic 4 built for character LoRAs: the same rate, groups and state, plus
 mechanisms aimed at keeping the identity. A *gauge preconditioner* scales each LoRA pair's two matrices so that neither
 takes the whole step; a *cautious mask* drops the elements where that preconditioned step disagrees with the raw
