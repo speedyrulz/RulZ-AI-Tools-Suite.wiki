@@ -114,6 +114,21 @@ your vast.ai account (the rent dialog can add it). Nothing of this shows on an i
 - A rent whose answer was lost is never sent again: your account is searched for it, and no other rent is possible until
   that is settled.
 
+### Spend (4.20.0)
+
+The **Spend** card on the Rent GPUs tab shows what your rentals cost today, in the last 7 days and in the last 30 days:
+
+- **Billed:** vast.ai's own charges (GPU, disk, upload and download) for each instance, up to 15 minutes old.
+- **Estimated:** worked out from the hourly prices the page sees once a minute, split into training, idle (an instance
+  running with no run on it) and stopped disks, also per instance and per run. Time while the page was closed is not
+  estimated; the card says how much was missed.
+- **Credit drop:** how much your credit fell over the week, an approximate total that includes traffic (a top-up between
+  two readings can hide charges).
+
+Set a **Daily budget** and a **low credit** number of hours, and the notifications (Monitor, Queue, *Notifications*)
+tell you once when today's spend passes the budget or the credit will last less than that. On Previous Runs a vast.ai
+run shows its cost. Nothing on the card can rent, stop or pay for anything.
+
 ### Send to vast.ai
 
 **Run on: This PC | vast.ai**, beside the buttons on Train, Dataset and Monitor and on the wizard's last page, turns the
