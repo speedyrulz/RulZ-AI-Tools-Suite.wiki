@@ -88,3 +88,26 @@ every second step made Automagic lower its rate to the floor, so learning stoppe
 It takes about 1.5 to 2 times as long to train. Each dataset row has a **Kind**: a person gets everything, an animal or
 thing the fused trigger, a style keeps its trigger as written. Measured by Fizgig; not yet measured on RulZ AI Trainer's own
 runs.
+
+### One likeness check per person (4.28.0)
+
+With two or more people in an Isolation run and likeness probes on, each person gets a likeness check of their own
+(`likeness_per_person: auto`, the default; `off` keeps one check over everyone's photos). Before, a single check mixed
+the people's reference photos, so a test picture of one person that looked like the other still scored well.
+
+- **References**: the **Face ref** and **Body ref** photos you tick are split by which person's dataset folder holds
+  them. A reference outside every person's folder, or a person with none, stops the run at start with a message saying
+  what to tick.
+- **Probe prompts**: each person's come from the run's probe prompt with that person's joined trigger in place of the
+  other's. A dataset row can set its own **Face probe prompt** and **Body probe prompt**; it must name that person alone.
+- **Per person**: their own 0-100 scale, their own line on the Monitor's likeness graph and
+  `<job>_best_<person>.safetensors` when the best checkpoint is kept.
+- **The run's own best, early stop, learning-rate control, curriculum and resolution step-up follow the weakest
+  person.** While a person has no usable score at a probe, the run decides nothing that round.
+- **Bleed**: each person's test pictures are also scored against the other people's faces. The Monitor and the run
+  report show it; it decides nothing.
+- Probe time grows with the number of people (two people: about twice as long per probe).
+- **Not yet in this mode** (the run stops at start and says so): identity loss, identity alignment, reward steps,
+  self-training, background probes, in-process races, seed soup, the probe noise check, the block audit and the
+  anchored body score. Probes render on the training machine, not on a remote render helper. Fleet races on vast.ai
+  still work. Not yet tried in a real training run.
