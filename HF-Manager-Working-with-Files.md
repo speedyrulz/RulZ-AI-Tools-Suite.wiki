@@ -31,6 +31,14 @@ Open a repo or bucket from [My Hub](HF-Manager-My-Hub) (or type its name in the 
 Before anything is uploaded you see the list, with files that already exist (and would be replaced) marked. Two
 picked files that would land on the same path (`a/model.bin` and `b/model.bin` picked on their own) are refused:
 pick their folders instead.
+
+**Model cards from RulZ AI Trainer** (since 1.8.0): pick a run's `card` folder, a file in it, or the LoRA it was made
+from, and the app offers to upload it as a model card: exactly the files the card lists (`README.md`, the cleaned
+LoRA, the sample images), at the repo root rather than the open folder. Its `README.md` replaces the repo's README.
+`card.json` and `civitai.txt` are never uploaded. The confirm warns about local paths, e-mail addresses or tokens in the
+README and about images that carry text, and Upload stays off until you tick **Upload anyway**; a public repo is
+named as public.
+
 **New folder** makes a folder to upload into; it appears on the Hub once something is in it.
 
 ## Downloading

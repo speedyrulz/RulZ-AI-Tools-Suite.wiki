@@ -137,6 +137,33 @@ hovering a point shows its time and its step. Your choice is remembered in this 
   race's configurations all share each lockstep step's time, so their time is not comparable with a race whose
   configurations take turns.
 
+## Model card (since v4.31.0)
+
+**Model card** (tick one run) writes a card for publishing one of the run's LoRAs on Hugging Face or Civitai. It needs
+the run's job folder to still hold a LoRA file (a run fetched from the Fleet often has none here).
+
+1. Pick the LoRA file (the final file, or a checkpoint by its step).
+2. Check the **Title** and **Repo file name**: neither uses the job name, since job names can be a person's name.
+   Check the **Trigger word**, write a **Description**, pick a **Licence** (left empty, the card says the LoRA follows
+   the base model's licence; LTX LoRAs carry the LTX licence already) and, if you like, a **Widget prompt** shown with
+   the sample images on Hugging Face.
+3. Switch on **Include likeness scores** to add the scores of that file's own step, and tick the sample images to
+   publish. None are ticked: they show the trained subject.
+4. **Write card** writes the run's `card/` folder: `README.md` (the Hugging Face card), `civitai.txt` (Civitai's upload
+   form fields, to paste), a copy of the LoRA under the repo file name with a cleaned header (no job name, folders or
+   prompts) and the ticked images as `images/sample_01.png` and on, re-saved without the text a PNG can carry.
+
+The card is checked for local paths, your user name, dataset folder names, e-mail addresses and tokens before it is
+written and again before an upload; while one is found it is neither written nor uploaded. The job name is flagged
+too, and allowed only when you tick that you want it.
+
+**Upload to Hugging Face** sends the card, the cleaned LoRA and the images to the repo you name (`user/name`), in one
+commit. A confirm lists every file and shows whether the repo exists and whether it is public; a new repo is private
+unless you switch that off. Nothing is uploaded without that confirm, and the upload is refused if the card or the
+repo changed after you confirmed. It uses the Hugging Face token already on this PC (`hf auth login`) or one you paste,
+which is kept only while the dialog is open. You can also upload the `card` folder with
+[Huggingface Manager](HF-Manager-Working-with-Files#uploading).
+
 ## Test LoRAs
 
 Since 4.4.0 the **Test LoRAs** tab answers "which of my finished LoRAs is best, and at what strength?". It renders LoRA
