@@ -82,6 +82,7 @@ It runs on your own computer and listens only to your own computer by default.
 
 | Version | Highlights |
 | --- | --- |
+| **0.11.0** | Knows **Wan 2.2 T2V-A14B** and **I2V-A14B** (RulZ AI Trainer 4.27.0): recipes with starting settings from Wan-AI, ai-toolkit and lightx2v (graded documented or guessed, nothing measured yet), with adamw8bit, both experts and `expert_switch_every` 10; LoRA Isolation is off, as the trainer refuses it for A14B. |
 | **0.10.0** | Knows **LTX-2.3** and **LTX-2.5** (RulZ AI Trainer 4.26.0): recipes with starting settings from Lightricks' documentation and trainer (graded documented or guessed, nothing measured yet), including `audio_loss_weight`. |
 | **0.9.0** | Knows **Wan 2.2 TI2V-5B** (RulZ AI Trainer 4.25.0): a recipe with starting settings from the model's documentation and from ai-toolkit (graded documented or guessed, nothing measured yet). Pictures train as one-frame videos in the recipe, so LoRA Isolation stays available. |
 | **0.8.0** | Knows RulZ AI Trainer 4.24.0's learning-rate settings `automagic_lr_reset`, `automagic_lr_reset_to`, `keel_lookahead_lr_to` and `keel_lookahead_lock`, so configs that use them are read and checked correctly. |
