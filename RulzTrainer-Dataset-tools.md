@@ -83,7 +83,10 @@ likeness unchanged. Turn on **LoRA Isolation** (Train tab) and RulZ AI Trainer a
   person in the LoRA helps even if you only care about one.
 
 With an Automagic or Keel optimizer, Isolation trains with AdamW instead (3.35.0, after Fizgig): its pull-back
-every second step made Automagic lower its rate to the floor, so learning stopped. Start and the log say so.
+every second step made Automagic lower its rate to the floor, so learning stopped. Start and the log say so. Under
+AdamW your learning rate is used when it is 1e-3 or less, else 2e-4, and the optimizer's min and max lr do nothing.
+Since 4.30.0 the **Keep Automagic / Keel** switch (`isolation_keep_optimizer`, experimental, off by default) trains the
+pick as picked, within its own min and max lr. Keel under Isolation has not been measured: watch the lr in the log.
 
 It takes about 1.5 to 2 times as long to train. Each dataset row has a **Kind**: a person gets everything, an animal or
 thing the fused trigger, a style keeps its trigger as written. Measured by Fizgig; not yet measured on RulZ AI Trainer's own
@@ -100,6 +103,8 @@ the people's reference photos, so a test picture of one person that looked like 
   what to tick.
 - **Probe prompts**: each person's come from the run's probe prompt with that person's joined trigger in place of the
   other's. A dataset row can set its own **Face probe prompt** and **Body probe prompt**; it must name that person alone.
+  A preset picked without a run trigger word reads "the character, ...": since 4.30.0 that becomes each person's joined
+  trigger. Keep the rest of the prompt generic ("a person"), since every person's copy gets the same words.
 - **Per person**: their own 0-100 scale, their own line on the Monitor's likeness graph and
   `<job>_best_<person>.safetensors` when the best checkpoint is kept.
 - **The run's own best, early stop, learning-rate control, curriculum and resolution step-up follow the weakest
