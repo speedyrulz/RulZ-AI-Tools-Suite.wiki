@@ -214,6 +214,10 @@ up the machine and downloading.
 - **Sources:** files come from this PC (uploaded, billed as traffic) or from a **remote source**
   (`hf:owner/repo/file.safetensors`, optionally `@revision`, or a Civitai version), which the rented machine downloads
   itself.
+- **Source lookup** (since 0.15.0): **Check** looks up every Hugging Face and Civitai source on the internet without
+  downloading it, the way the rental will see it (without your tokens unless they are sent). A file that does not
+  exist, or cannot be downloaded, blocks the rental and is named in the message; a lookup that cannot be made is only a
+  note. **Check price** and the start check again before any machine is rented.
 - **Rental options:** GPU names (RTX 5090 by default), max $ per hour, **Spend cap** ($3 by default), **Time cap**,
   minimum VRAM and RAM, disk, excluded countries.
 - **Check price** asks vast.ai for the cheapest matching offer without renting and shows the GPU, its hourly price and
@@ -315,6 +319,8 @@ Filter by kind or search by name.
 
 ## Recent versions
 
+- **0.15.0:** Hugging Face and Civitai sources are looked up before renting, so a mistyped path stops the run
+  before any money is spent. Download errors on the rental name the file and the reason.
 - **0.14.4:** The custom node pack check works when ComfyUI-Manager is installed. Since 0.14.3 its late log
   lines broke the check ("printed no valid JSON").
 - **0.14.3:** Node packs that expect ComfyUI's web server (route, preview or progress calls) load and run in a
