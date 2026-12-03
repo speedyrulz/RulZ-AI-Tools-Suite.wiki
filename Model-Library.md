@@ -51,8 +51,13 @@ minute.
 ## Hashes, duplicates and damaged files
 
 The app works out each file's SHA-256 in the background (**Hash all** in the top bar, **Pause** to stop for a
-while). A hash is remembered until the file's size or modified time changes. Reading 87 GB took about 10 minutes on a
-local SSD.
+while). A hash is remembered until the file's size or modified time changes.
+
+Hashing starts by itself after each scan while **Settings > Hashing and Civitai > Hash new or changed files
+automatically after each scan** is on, which it is by default. The first time, that means reading every model file
+once: smallest files first, so LoRAs are done early and big checkpoints last. On a large library (around 1 TB) expect
+it to run for an hour or so; the app stays usable meanwhile, and later starts only hash new or changed files. In a
+test, 208 LoRAs and cache files (87 GB) took about 2 minutes on a fast SSD with part of them still in memory.
 
 - **Duplicates** lists files with the same SHA-256 in more than one place, biggest waste first.
 - **Problems** lists:
