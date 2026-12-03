@@ -169,6 +169,33 @@ ComfyUI, `<name>_sa3.safetensors` for Stability's own code, `<name>.NOTICE.txt` 
 Stable Audio 3 DoRA files load exactly on the base model they were trained on and closely on the tuned models. All
 record the base model, the training settings and the dataset's rights.
 
+## Full fine-tune
+
+Instead of a LoRA, the **Full fine-tune** card on the Train page (or `finetune: {enabled: true}` in a config) trains the
+model's own Linear weights: the decoder's attention for ACE-Step 1.5 (bf16 or int8 base), the DiT's Linear layers for
+Stable Audio 3. The weights train **a window of layers at a time**:
+
+- **Window size** is Auto by default: the GPU memory free after the model loads, less a reserve. When everything fits
+  one window nothing rotates; otherwise each window trains **Steps per window** steps (at least 25), and the next one
+  comes up with a fresh optimizer while the learning-rate schedule goes on.
+- Turning it on sets lr 1e-5 and Adafactor (both can be changed; 1e-5 is not yet measured for music). **Anchor** pulls
+  the weights a little toward the original after each step.
+- LoRA rank, LoKr, DoRA and races are switched off, and there are no checkpoint folders. A save writes
+  `finetune-delta.safetensors` (the weight change, several GB) and one LoRA per **extract rank** (default 64) through
+  the usual ComfyUI and official exports. To continue a run, pick a saved delta (a fresh optimizer, not an exact
+  resume).
+- **Extract a LoRA from a delta** (Train page, or `python -m rulzmusic.extract_finetune <delta> --rank 32 64`) makes
+  other ranks without loading the model.
+- On vast.ai the delta is its own download kind (**Fine-tune delta**, off unless chosen); the extracted LoRAs come
+  with the exported LoRA.
+
+Measured on a rented RTX 5090, 30 s clips, batch 1: ACE-Step 1.5 base (2B) trains 604M weights in one window of
+6.75 GiB at about 0.45 s per step (1.2 GB delta, int8 base the same); Stable Audio 3 Small trains 459M weights in one
+window of 5.1 GiB at about 0.36 s per step (0.9 GB delta). A forced 3-window run rotated on schedule, and extracted
+files matched ComfyUI's key map on every layer. In one short comparison (ACE-Step 2B, 10 songs, 200 steps) the
+fine-tune and a rank-64 LoRA moved the renders toward held-out songs by about as much, so do not assume either is
+better. Not yet run on a GPU: ACE-Step XL and Stable Audio 3 Medium (several windows).
+
 ## Training on vast.ai
 
 The app can train on a GPU rented from [vast.ai](https://vast.ai). The PC keeps the dataset, the settings and the
@@ -287,6 +314,9 @@ Checked with tests and in a browser on a test copy (dry run, a real account read
 to a real ntfy topic, a watch firing on a real run, an actual sleep or shutdown, a bucket sync on a real instance.
 
 ## Recent versions
+
+- **0.12.0:** Full fine-tune of ACE-Step 1.5 and Stable Audio 3, trained a window of layers at a time, with LoRA
+  extraction from the saved delta (also without the model) and a Fine-tune delta download kind on vast.ai.
 
 - **0.11.1:** a send to vast.ai that is refused shows its reason instead of only "The send could not be made."
 
