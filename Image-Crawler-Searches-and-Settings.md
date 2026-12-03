@@ -16,6 +16,11 @@ If you change it, use only lowercase letters, digits and underscores (up to 64),
 
 ## Settings
 
+Every setting of a search: how sure the model must be to save a picture, how far to crawl, how many pictures to collect, and more.
+
+<details>
+<summary>Show the settings</summary>
+
 ![A website search set up: address, description, checklist and the website options](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/catalog/rulz-image-crawler/screenshots/04-website.png)
 
 | Setting | What it does | Default |
@@ -35,6 +40,8 @@ the newer AVIF format, which many sites now use, are kept like JPEG, PNG and Web
 
 Folder searches look at JPEG, PNG, GIF, WebP, BMP and AVIF files. TIFF and SVG files are left out, and HEIC photos
 are listed under **Problems** as an unsupported type. The app's own `output` folder is never scanned.
+
+</details>
 
 ## Full-size originals
 

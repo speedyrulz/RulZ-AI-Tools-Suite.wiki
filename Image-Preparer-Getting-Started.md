@@ -2,6 +2,11 @@
 
 ## Install with the launcher (recommended)
 
+Click **RulZ Image Preparer** in the launcher (under **AI Training**) and **Install**.
+
+<details>
+<summary>Show the steps</summary>
+
 1. Open the **RulZ AI Tools Suite** launcher and click **RulZ Image Preparer** (under **AI Training**).
 2. Click **Install** and wait. The launcher:
    - installs **Python** first if your PC doesn't have it,
@@ -22,6 +27,8 @@ The AI parts are **not** installed at this point. You only need them for **Best 
 
 The app is installed in `%LOCALAPPDATA%\Programs\RulZ AI Tools\RulZ Image Preparer` unless you changed the
 launcher's install folder.
+
+</details>
 
 ## Run it from source (without the launcher)
 
@@ -65,6 +72,11 @@ your slider values.
 
 ## Setting up Best quality (AI) mode
 
+The first time you pick **Best quality (AI)**, the app offers to install PyTorch for your GPU and the FBCNN model.
+
+<details>
+<summary>More details</summary>
+
 The first time you click **Best quality (AI)** next to the JPEG slider, a window called **Set up Best quality
 mode** lists what it needs:
 
@@ -83,3 +95,5 @@ Setup only does the parts that are still missing, so trying again doesn't downlo
 failing, see [Troubleshooting](Image-Preparer-Troubleshooting#the-ai-setup-fails).
 
 After setup, the app loads the model in the background so your first AI preview doesn't wait for it.
+
+</details>

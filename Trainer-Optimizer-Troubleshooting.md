@@ -12,6 +12,11 @@
 
 ## Recommend
 
+Problems on the Recommend tab and what to do.
+
+<details>
+<summary>Show the problems and fixes</summary>
+
 | Problem | What to do |
 | --- | --- |
 | "Knowledge base not found or invalid" | A file in the `knowledge` folder is missing or broken. The message names the file. Fix it or restore it, then **Settings ▸ Reload knowledge** and reload the page. See [Knowledge Base](Trainer-Optimizer-Knowledge-Base#add-or-edit-a-recipe). |
@@ -23,7 +28,14 @@
 | "Base config architecture differs from selected model" | The base config is for another model, so its model settings were not copied. Choose a matching base config or none. |
 | Many rows say **Guess** | There is little evidence for this model. See [How much evidence each model has](Trainer-Optimizer-Knowledge-Base#how-much-evidence-each-model-has). |
 
+</details>
+
 ## Validate and queue
+
+Problems checking or queueing a config, and what to do.
+
+<details>
+<summary>Show the problems and fixes</summary>
 
 | Problem | What to do |
 | --- | --- |
@@ -37,6 +49,8 @@
 | **Queue on vast.ai** says queued, but the run doesn't start | Something has to watch the queue: the trainer WebUI's **Fleet** tab, or `python scripts/vast/rulz_fleet.py daemon`. |
 | "Scan the dataset folders first" | The vast.ai queue copies your dataset folders to the instance, so they have to be filled in. |
 | "dataset folders are not on this PC" (Runs tab) | The run's config points at folders that don't exist here, for example a run pulled from an instance. Nothing can be copied. |
+
+</details>
 
 ## Runs
 

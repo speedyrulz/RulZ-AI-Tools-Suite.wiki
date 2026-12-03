@@ -48,6 +48,11 @@ The app has five tabs: **Recommend**, **Runs**, **Ask AI**, **Knowledge** and **
 
 ## Settings
 
+Where RulZ AI Trainer is installed, which AI helper to ask, and where exports go. None of it is needed to read the Knowledge tab or get a recommendation.
+
+<details>
+<summary>More details</summary>
+
 Open **Settings** and fill in what you need, then click **Save settings**. Nothing here is needed to read the
 **Knowledge** tab or to get a recommendation.
 
@@ -60,6 +65,8 @@ Open **Settings** and fill in what you need, then click **Save settings**. Nothi
 
 The **Runs** tab always searches the trainer's `output` folder and the runs pulled from vast.ai instances
 (`.rulz_vast\runs` and `.rulz_vast\fleet\runs` in your user folder), plus any extra folders you list.
+
+</details>
 
 ## Where things are kept
 

@@ -32,6 +32,11 @@ Since 0.19.0 that also covers names put together with `+=`, `-replace`, `-split`
 
 ## Always refuses
 
+Some things the agent never does, whatever you allow: formatting disks, deleting outside the project, editing the registry, turning off security software and more.
+
+<details>
+<summary>More details</summary>
+
 The agent refuses these and explains why:
 - formatting or repartitioning disks
 - deleting outside the project
@@ -45,6 +50,8 @@ It sees through how a command is written: quotes, escape characters (`` ` `` and
 
 Since 0.25.0 "outside the project" also covers paths written with forward slashes from the root of the drive (`/Users/me`, `"/Program Files/x"`, or a folder of your own such as `/Projects` when it is there), the root of the drive itself (`cd \`, `Get-ChildItem /`), `..` after a value (`$pwd\..`), a parent folder looked up while the command runs (`Split-Path $pwd`, `(Get-Item .).Parent`), and drive-relative paths such as `C:Windows`. A web address inside a one-line script (`fetch('/api/users')`) is not taken for a folder, unless a folder of that name is really there at the root of the drive (`/Users` always is): put the delete and such a script in two commands.
 
+</details>
+
 ## The question itself
 
 The **Is this OK?** question says what the agent wants to do, names any risks, and quotes the agent's reason. **Show details** shows the exact command, or the file and its new text. Then choose:
@@ -57,9 +64,16 @@ The question starts on **Don't allow**, and its buttons wait a moment before the
 
 ## Built-in guards
 
+Checks that hold at every level: file tools only work inside the project folder, commands have a time limit, and **Run my app** never starts a command the agent would refuse.
+
+<details>
+<summary>More details</summary>
+
 - **Path guard:** file tools only work inside the project folder. `..`, absolute paths elsewhere, and links that lead out are rejected. Files inside `.git` folders can't be written, under any name (including Windows short names like `GIT~1`). Names Windows keeps for devices (`nul`, `con`, `aux.txt`, `com1`…), names with a `:` (hidden file streams) and names ending in a dot can't be written either (since 0.25.0): such a file can't be deleted the usual way and breaks `git add`.
 - **Commands** run in PowerShell in the project folder, with a time limit (10 minutes by default; change it in **Settings → Show details → Time limit for one command**). The agent can give a single command its own limit, up to an hour. If PowerShell finishes but a program it started keeps running and holding on to its output, that program is stopped after a few seconds and the agent is told to start it as a background command instead, so a command can't hang.
 - **Run my app** never starts a command the agent would refuse, whoever wrote it. The way to run the app that the AI works out is also turned down when it hides what it runs, and a page it names must be an `.html` file in the project (since 0.19.0). See [Run and Share](Coding-Agent-Run-and-Share#run-my-app).
 - **A command that can't be stopped** (Stop, or its time limit, couldn't end it) is given up after 5 seconds and reported as left running, so the task carries on; the app stops it the next time it starts (since 0.19.0).
 - **Page checks** open only local pages or the project's own HTML files, in a hidden, sandboxed window. Internet addresses, downloads, pop-ups and permission requests are blocked.
 - **Extra tools:** a tool server's ordinary tools ask once per task (with **Allow for this task**). Tools the server marks as destructive ask separately, one tool at a time, even in Hands-off: **Allow for this task** on one of them covers only that tool. See [Extra Tools (MCP)](Coding-Agent-Extra-Tools-MCP).
+
+</details>

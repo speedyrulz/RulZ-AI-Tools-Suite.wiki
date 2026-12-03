@@ -46,5 +46,13 @@ it, and you can label the rows and columns ("Step 500", "Step 1000", "CFG 4"…)
 | **1.3.0** | **New look and icon.** The same dark and light colours, fonts, buttons and keyboard focus outline as the launcher. The app has its own icon, a grid. |
 | **1.2.0** | Fixes from a review of the app. Pressing **Delete**, or pictures finishing loading, while you hold a picture to drag it no longer shows an error or moves the wrong picture. Dropping pictures in front of the selected one keeps that picture selected, and new pictures go in front of the one you dropped them on even if the grid changed while they loaded. Pictures zoomed past their full size no longer reload from disk again and again. The file name you type when saving decides PNG or JPG, so `grid.png` is always a real PNG (other endings such as `.bmp` are refused instead of getting PNG data). JPG's real limit is 65,500 pixels (65,501 to 65,535 failed at the end of the save). A save never overwrites or deletes another file in the folder. Pictures moved or deleted after you added them are listed before the export starts, and folders you can't open are listed instead of stopping the whole drop; big folders no longer freeze the window while they're read. Saving needs less memory because the pictures are drawn in one at a time, and rearranging a large grid is about twice as fast. File paths longer than 260 characters work, and the app follows each monitor's own scaling setting. |
 | **1.1.1** | The memory note under **Output resolution** in the Export window wraps onto a second line instead of running off the edge of its box. |
+
+<details>
+<summary>Older versions</summary>
+
+| Version | Highlights |
+| --- | --- |
 | **1.1.0** | Faster and lighter: big batches load about 4× faster with progress in the status bar, the export preview updates almost instantly, each picture takes less than half the memory, and **100%** zoom now shows the real, sharp detail. Fixes: row and column labels you leave empty no longer leave blank space in the saved image; pictures dropped onto the grid go where the red marker shows instead of at the end; folders are added in name order (`img2` before `img10`); closing the Export window while saving no longer shows a false error; a failed save no longer leaves a `.tmp` file or loses the old file; and the app no longer slowly leaks memory while you change the export size. |
 | **1.0.0** | First version in the RulZ AI Tools Suite: drag-and-drop grid, file names, row and column labels, layout options, PNG/JPG export from 1% to 200% with a live preview, and dark or light look. |
+
+</details>

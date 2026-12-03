@@ -23,6 +23,11 @@ first** is ticked.
 
 ## Controls
 
+Paint (`B`) to mark a shadow, Erase (`E`) to rub out, and more.
+
+<details>
+<summary>More details</summary>
+
 | Control | What it does |
 | --- | --- |
 | **Paint** (`B`) | Left-drag to mark a shadow. Right-drag still moves the picture, and the mouse wheel still zooms. |
@@ -41,7 +46,14 @@ every picture starts at 70, 40 and off. Setting **Shadow lift** to 0 turns the b
 A picture with painted shadows shows **Shadows** on its card in the grid (in the red **Custom** badge), and its
 thumbnail shows the change.
 
+</details>
+
 ## How it works
+
+It separates the lighting from the surface detail and lifts only the lighting, so the shadow brightens without washing out.
+
+<details>
+<summary>More details</summary>
 
 It doesn't just turn up the brightness, which would wash the shadow out and flatten it. Instead:
 
@@ -59,7 +71,14 @@ It doesn't just turn up the brightness, which would wash the shadow out and flat
 - Shadows outdoors are often bluish (lit only by the sky). That tint is matched to the surroundings.
 - The edge of the painted area is feathered so there's no visible seam.
 
+</details>
+
 ## Tips
+
+How to get the best result: paint each shadow separately, and more.
+
+<details>
+<summary>More details</summary>
 
 - Paint each separate shadow with its own strokes. The depth is measured from everything you painted on
   the picture, so one deep and one light shadow together are both lifted to about the same degree. If they
@@ -89,3 +108,5 @@ It doesn't just turn up the brightness, which would wash the shadow out and flat
   useful. It works on shadows cast onto surfaces.
 
 See also: [Comparing and Saving](Image-Preparer-Comparing-and-Saving), [Auto Crop](Image-Preparer-Auto-Crop).
+
+</details>

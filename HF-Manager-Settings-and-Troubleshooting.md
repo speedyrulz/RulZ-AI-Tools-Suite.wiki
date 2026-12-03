@@ -2,6 +2,11 @@
 
 ## Settings
 
+Your Hugging Face token and the app's other settings.
+
+<details>
+<summary>More details</summary>
+
 Click **Settings** at the top.
 
 | Section | What's there |
@@ -14,6 +19,8 @@ Click **Settings** at the top.
 
 **Keep "Listen on" at "This computer only".** "Whole network" lets anyone on your network use the app, and with it
 your token.
+
+</details>
 
 ## Where things are kept
 
@@ -28,6 +35,11 @@ Windows and WSL keep separate settings, so add the token once in each. Downloads
 small `.cache\huggingface` folder that lets the next download skip unchanged files.
 
 ## Troubleshooting
+
+What the common error messages mean and what to do about them.
+
+<details>
+<summary>Show the problems and fixes</summary>
 
 | Problem | What to do |
 | --- | --- |
@@ -49,3 +61,5 @@ small `.cache\huggingface` folder that lets the next download skip unchanged fil
 
 Still stuck? [Open an issue](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/issues) with what you did and the
 message you got.
+
+</details>

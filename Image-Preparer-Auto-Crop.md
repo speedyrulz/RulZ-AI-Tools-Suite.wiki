@@ -9,6 +9,11 @@ node, with all of its settings. Added in version **0.2.0**.
 
 ## Using it
 
+Select pictures, click **Auto crop…**, type what to crop to (a face, a dog) and click **Preview** to see what was found before you crop.
+
+<details>
+<summary>Show the steps</summary>
+
 1. **Pick the pictures.** Ctrl+click or Shift+click pictures on the main screen to select them. With none
    selected, every picture is used.
 2. Click **Auto crop…** in the top bar, or right-click a picture and choose **Auto crop**. The first time, the
@@ -34,6 +39,8 @@ node, with all of its settings. Added in version **0.2.0**.
 
 **Close** (or Esc) closes the screen straight away, even while a Preview is running or the AI is still
 loading, and frees the graphics memory the AI used as soon as that finishes.
+
+</details>
 
 ## Clean up and crop in one press
 
@@ -67,6 +74,11 @@ Everything on this screen is remembered for next time.
 
 ## Setting it up
 
+The first time, the app offers to install what Auto crop needs: PyTorch for your GPU and the SAM 3.1 model (1.7 GB).
+
+<details>
+<summary>More details</summary>
+
 The first time you click **Auto crop…**, a window called **Set up Auto crop** lists what's missing:
 
 | What | Size | Where it goes |
@@ -84,3 +96,5 @@ Auto crop works best on an NVIDIA graphics card (GeForce 20-series or newer) and
 Without one it still works, but much more slowly.
 
 SAM 3.1 is by Meta under the SAM License, which comes with the model download.
+
+</details>

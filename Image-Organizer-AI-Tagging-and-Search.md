@@ -6,6 +6,11 @@ A vision AI model can describe your photos in more detail than the face models, 
 
 ## Choose a server
 
+Off by default. Pick your own OpenAI-compatible server with a vision model (Ollama, LM Studio, vLLM or llama-server), or Training Captioner's server.
+
+<details>
+<summary>More details</summary>
+
 Open **Library ▸ AI tagging and search** and pick one:
 
 | Option | What it uses |
@@ -17,6 +22,8 @@ Open **Library ▸ AI tagging and search** and pick one:
 **Test connection** sends a small red test picture and checks that the model names its colour, so you know it can see images.
 
 If the server is on **another computer**, the card says so in red, and RulZ asks before sending the first photo to each such server, every time RulZ starts.
+
+</details>
 
 ## Tag photos with AI
 

@@ -42,10 +42,18 @@ A Windows desktop app for captioning image datasets (LoRA / fine-tune training d
 | 1.7.0 | New look: the same dark and light colours, fonts, buttons and keyboard focus outline as the launcher. The app has its own icon, captions. |
 | 1.6.0 | **Caption check**: captions that look wrong (cut off, refusals, chat text, "This image shows…", markdown or model tokens, repeats, odd lengths, duplicates, your flagged words) get an amber **!** and a short reason on their card, with a **Needs review** filter (and **Failed**); **Edit ▸ Find and Replace** (`Ctrl+H`) and **Add Text to Captions** change many captions at once; **undo and redo** (`Ctrl+Z` / `Ctrl+Y`) of caption changes, a whole captioning run as one step. See [Using the Grid](Training-Captioner-Using-the-Grid#needs-review-caption-check) |
 | 1.5.0 | What you type in a caption box is no longer erased when the card updates (its thumbnail loading, its status dot); clicking into a box without typing no longer rewrites the file or throws away the model's new caption; captions are saved as a new file that replaces the old one, so a full disk or a crash never leaves a caption empty; a caption file another program changes during a run is kept; a caption file that can't be read is shown in red and never replaced unseen; images removed during a run are skipped; CMYK JPEGs are sent with the right colours; local servers work behind a system proxy; Stop during a server start is no longer missed; a broken `settings.json` or `prompts.json` is kept as a `.bad` copy instead of stopping the app or losing your prompts; Notepad "Unicode" caption files read correctly; clearing thousands of captions, and starting and finishing big runs, is much faster; search waits until you pause typing |
+
+<details>
+<summary>Older versions</summary>
+
+| Version | What changed |
+| --- | --- |
 | 1.4.0 | Big folders are added in the background, so the window stays usable, and new datasets (no captions yet) load about three times faster; images in subfolders stay grouped by folder; the blue "being captioned" dot now shows; a caption that can't be saved counts as failed; the GPUs tab shows *no GPU ticked* when none is saved instead of showing every GPU ticked; Stop Servers frees the GPU almost instantly; a reply that takes the full 15 minutes is no longer retried three times; smoother scrolling with long captions and less memory for thumbnails |
 | 1.3.0 | A caption is never saved as just your prefix: an empty reply or unfinished thinking now counts as a failure, and a caption cut off by *Max new tokens* is saved with a warning; GPU numbers now match `nvidia-smi` on mixed cards; if one server stops responding the others finish its images; the servers close with the app even if it crashes; a port that's already in use is reported before starting; Start/Stop Servers can't break a running job; very large PNG, TIFF and WebP pictures load; a warning when two images would share one caption file (`photo.png` + `photo.jpg`); smoother thumbnails; *Thinking limit: Unlimited* really has no token cap |
 | 1.2.0 | Faster captioning (pictures are shrunk while they load and the next one is prepared while the model works); busy-server errors are retried; a caption you type during Caption All is no longer overwritten; Start Servers with the same settings doesn't reload the model. |
 | 1.1.0 | Light mode (white and red) next to the dark look, switched with **View ▸ Light mode**; the first start asks which look you want; the `RULZ_CAPTIONER_DIR` environment variable keeps settings and prompts in another folder. |
+
+</details>
 
 ## Links
 

@@ -37,8 +37,16 @@ Everything runs on your own PC. Your photos and face data never leave your compu
 | 1.6.0 | New look: the same dark and light colours, fonts, buttons and keyboard focus outline as the launcher. The app has its own icon, a scanned face. |
 | 1.5.0 | Optional [[AI tagging and search|Image-Organizer-AI-Tagging-and-Search]]: tag photos with a vision model and **Look for** anything you type (`red sweater`) in one, several or all photos, with answers kept for later and found by the search box. Use your own OpenAI-compatible server (Ollama by default) or the Rulz Training Captioner's server settings. The built-in prompts can be changed under **Advanced...**, behind a warning. |
 | 1.4.0 | Your face tags are kept when a photo's file date changes, when another program writes a rating or tags into it, when a folder can't be read during a scan, when duplicate copies are moved, and on faces you tag before the scan reaches a photo; a "No" given while a scan is grouping is kept. Grouping is about 4-5 times faster on big libraries; the timeline builds faster; removing a folder runs in the background; thumbnails update after a photo is edited; the viewer's arrow keys keep working after clicking the info panel. |
+
+<details>
+<summary>Older versions</summary>
+
+| Version | What changed |
+| --- | --- |
 | 1.3.0 | Scanning no longer locks the library (no more "database is locked"); faces are found on several threads; the photo viewer loads in the background; thumbnails load the ones you're looking at first; 16-bit images no longer turn white; closing during a scan finishes cleanly. |
 | 1.2.0 | Light mode. Switch with the button at the bottom of the sidebar, in **Library ▸ Appearance** or with `Ctrl+Shift+L`; the first launch asks **Choose your look**. Your preferences (look and window size) moved into `settings.ini` in the data folder. |
+
+</details>
 
 ## Links
 

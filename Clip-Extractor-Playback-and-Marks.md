@@ -2,6 +2,11 @@
 
 ## Moving around
 
+Arrow keys step a frame, Shift+arrows jump to keyframes, Space plays and pauses.
+
+<details>
+<summary>Show all the controls</summary>
+
 | Control | What it does |
 | --- | --- |
 | Left / Right | One frame back / forward |
@@ -19,6 +24,8 @@ Stepping is frame-accurate, including in camcorder `.ts` files and HEVC video. S
 On video where jumping to an exact frame is slow (typically 4K), dragging along the timeline shows the nearest earlier keyframe while the mouse moves, and the exact frame as soon as you let go. Smaller videos stay exact while you drag.
 
 The preview converts colours the way video players do (using the video's own colour standard, and the HD standard for untagged HD video), so reds and skin tones look the same as in your player.
+
+</details>
 
 ## Sound
 

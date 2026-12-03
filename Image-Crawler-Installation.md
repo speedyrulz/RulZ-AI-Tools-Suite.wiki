@@ -2,6 +2,11 @@
 
 ## With the launcher (recommended)
 
+Click **RulZ Image Crawler** in the launcher and **Install**; it sets up Python, the app, its browser and the 9.7 GB vision model.
+
+<details>
+<summary>Show the steps</summary>
+
 1. Open the **RulZ AI Tools Suite** launcher and click **RulZ Image Crawler**.
 2. Click **Install**. Keep **llama.cpp (CUDA 13 build)** ticked unless you already use LM Studio (see below).
 3. Wait for the setup to finish. It does these steps for you, and you can watch them in the progress area:
@@ -21,6 +26,8 @@ again)**. It carries on from where it stopped instead of starting over.
 
 **Updates** show up as an **Update** button on the app's card. An update only fetches the app's own files (just the
 changes when Git is installed); the model and llama.cpp are kept.
+
+</details>
 
 ### Already have LM Studio?
 

@@ -33,6 +33,11 @@ Hover a chip for what the rating means.
 
 ## How much evidence each model has
 
+How much each model's recommendations rest on, from **Strong** (many reports and our own runs) through **Moderate** and **Thin** to **None**.
+
+<details>
+<summary>More details</summary>
+
 The knowledge files were last updated on 2026-11-16. This is how much they stand on:
 
 | Model | Evidence |
@@ -55,7 +60,14 @@ The knowledge files were last updated on 2026-11-16. This is how much they stand
 A model with thin or no evidence shows many **Guess** rows and the warning that some settings are reasoned defaults.
 Treat a first run on such a model as an experiment.
 
+</details>
+
 ## Add or edit a recipe
+
+The knowledge base is plain YAML files, one per model, so you can change it without touching the program.
+
+<details>
+<summary>More details</summary>
 
 The knowledge base is data only, so you can change it without touching the program. Each model is one file,
 `knowledge\models\<model>.yaml`, and `knowledge\general.yaml` holds what is shared: the list of flaws (symptoms), the
@@ -100,3 +112,5 @@ The full format is in the app's [design file](https://github.com/speedyrulz/RulZ
 
 A launcher update may replace the files in the app folder, so keep a copy of your changes. If you have evidence that
 should be in the shared knowledge base, [open an issue](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/issues).
+
+</details>

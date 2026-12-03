@@ -7,6 +7,11 @@ instance if you close the app or your internet drops.
 
 ## 1. Attach your instance
 
+Open **vast.ai** in the top bar, give the app your vast.ai API key (or let it find the one you already set), and attach one of your instances.
+
+<details>
+<summary>More details</summary>
+
 Open **vast.ai** in the top bar.
 
 ![The vast.ai page: an attached instance, the instance list and the command prompt](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/catalog/hf-manager/screenshots/06-vast.png)
@@ -27,7 +32,14 @@ earlier, add the key to that instance on vast.ai. If you use a key that is not o
 The attached instance stays attached until you click **Detach**, also after a restart of the app. **Test** checks it
 answers and shows its GPU and free disk space; **Browse files** looks around its folders.
 
+</details>
+
 ## 2. Pick what to send
+
+Tick repos on My Hub, files in a repo, or type any public repo.
+
+<details>
+<summary>More details</summary>
 
 Any of these, from your own account, an organization's, or anyone else's public repos:
 
@@ -41,7 +53,14 @@ Any of these, from your own account, an organization's, or anyone else's public 
 **To vast.ai ▸ Add to the vast.ai transfer list** collects things from several repos; the **Transfer list** on the
 vast.ai page sends them all in one go.
 
+</details>
+
 ## 3. Choose where and how
+
+Pick the folder on the instance; the dialog shows the size and the free space there.
+
+<details>
+<summary>More details</summary>
 
 The **Send to vast.ai** dialog shows how many files and how many GB you are about to send, and the free space at the
 destination.
@@ -70,7 +89,14 @@ weights in several formats.
 
 Click **Send**.
 
+</details>
+
 ## 4. Watch it
+
+Each transfer shows its progress on the vast.ai page while the instance downloads it.
+
+<details>
+<summary>More details</summary>
 
 ![Transfers on the instance: one running, one done](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/catalog/hf-manager/screenshots/07-vast-transfers.png)
 
@@ -86,7 +112,14 @@ instance** on the vast.ai page. There:
 Sending the same thing again only fetches what is missing: a file already at the destination with the same size is
 skipped.
 
+</details>
+
 ## Command prompt
+
+Run a command on the attached instance and watch its output, for example to check the GPU.
+
+<details>
+<summary>More details</summary>
 
 Since version 1.3.0 the vast.ai page has a **Command prompt** card for the attached instance. Type a command, press
 **Enter** (or **Run**), and its output streams into the box: check the GPU with `nvidia-smi`, the space with
@@ -109,7 +142,14 @@ input run those for you.
 
 Full-screen programs (`nano`, `htop`, `vim`) need **Open terminal**: the command prompt shows plain text only.
 
+</details>
+
 ## Good to know
+
+Private and gated repos work; your Hugging Face token is only handed to the transfer, never written to disk on the instance.
+
+<details>
+<summary>More details</summary>
 
 - **Private and gated repos** work: the app hands your Hugging Face token to the transfer over ssh. It lives only in
   the environment of the transfer process on the instance, never on a command line and never in a file there. For
@@ -123,7 +163,14 @@ Full-screen programs (`nano`, `htop`, `vim`) need **Open terminal**: the command
 - Leftovers of a cancelled or failed transfer sit in a hidden `.rulz-hf-partial-...` folder inside the destination
   until you Retry or remove the transfer from the list.
 
+</details>
+
 ## Troubleshooting
+
+Fixes for the common problems: an ssh key the instance doesn't know, an instance that can't be reached, a refused API key, and more.
+
+<details>
+<summary>More details</summary>
 
 | Problem | What to do |
 | --- | --- |
@@ -133,3 +180,5 @@ Full-screen programs (`nano`, `htop`, `vim`) need **Open terminal**: the command
 | "No ssh program found" | Windows: *Settings ▸ System ▸ Optional features ▸ OpenSSH Client*. Ubuntu: `sudo apt install openssh-client`. |
 | A file failed with 401, 403 or "gated" | Check your token under **Settings**, and accept the model's terms on huggingface.co. Then **Retry**. |
 | "Could not install huggingface_hub on the instance" | The instance has no internet access to PyPI, or no `pip`. Try another instance or template. |
+
+</details>

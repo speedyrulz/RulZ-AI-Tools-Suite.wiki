@@ -57,6 +57,11 @@ whether the person is recognisable and the picture still looks right.
 
 ## What the numbers show
 
+The problems the app can measure in a finished run, each with a severity, such as a LoRA that never got the likeness.
+
+<details>
+<summary>More details</summary>
+
 The app checks the run for problems it can measure. Each finding is listed with a severity. Thresholds are on the
 trainer's normalised likeness scale.
 
@@ -76,6 +81,8 @@ Two information lines can also show up: no likeness probes in the run (turn on `
 references), and raw score scale (the run has only raw scores, so the thresholds above were skipped).
 
 For a race (several racers in one run), the app analyses the winner, or each racer when there is no winner.
+
+</details>
 
 ## What do you see in the images?
 

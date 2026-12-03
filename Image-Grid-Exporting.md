@@ -24,6 +24,11 @@ Click **Export Image…** (Ctrl+E) to save the grid as one picture.
 
 ## Preview and saving
 
+The preview shows the result and its real size; **Save…** (or Enter) writes it as one PNG or JPG.
+
+<details>
+<summary>More details</summary>
+
 The preview on the right shows the result. For a large grid it's shrunk to fit, and the note under it says the real
 size of the saved file.
 
@@ -42,6 +47,8 @@ overwritten or deleted.
 If a picture can't be found any more (moved, renamed or deleted after you added it, or on a drive that isn't
 connected), **Save…** lists it before anything is saved: put it back (or reconnect the drive) or remove it from the
 grid, and try again. The preview still shows it, from the small copy the app keeps.
+
+</details>
 
 ## Warnings
 

@@ -24,6 +24,11 @@ These settings change how the model writes its answers. They're **saved per mode
 
 ### Thinking
 
+For models that can reason before answering: whether they think and how much.
+
+<details>
+<summary>More details</summary>
+
 For models that can reason before answering, such as Qwen3 or Gemma 4. Coder models usually can't, so these settings do nothing for them.
 
 | Setting | What it does |
@@ -39,7 +44,14 @@ Whether that box stays open after the answer starts is not a per-model setting: 
 
 **Recommended values:** Qwen3-Coder models use Qwen's published settings (temperature 0.7, top P 0.8, top K 20, repeat penalty 1.05). Other models use RulZ LLM Suite's defaults. **Back to recommended** clears your values for that model. Changes apply from the agent's next step. (Summaries of older conversation keep a fixed low temperature.)
 
+</details>
+
 ## How it loads
+
+How RulZ LLM Suite loads the model: context length, GPU offload, flash attention and more. Shared with the LLM Suite's own settings.
+
+<details>
+<summary>More details</summary>
 
 These settings decide how RulZ LLM Suite loads the model. They're **saved in RulZ LLM Suite** as that model's load defaults, the same ones its **My Models** page uses, so both apps always agree.
 
@@ -52,6 +64,8 @@ These settings decide how RulZ LLM Suite loads the model. They're **saved in Rul
 | **Memory cache type (K / V)** | `q8_0` roughly halves the cache's memory with little quality loss. A quantized V cache needs flash attention. |
 | **Speed up with a draft model** | Uses the model's draft sidecar (MTP) for speculative decoding, if it has one. The hint says so when the model has none. |
 
+</details>
+
 ### GPU split
 
 Shown when you have two or more graphics cards.
@@ -61,6 +75,11 @@ Shown when you have two or more graphics cards.
 - **Custom split** shows a slider per GPU. The sliders always add up to 100%, and moving one rescales the others. Next to each slider, RulZ's estimate shows how much that GPU will hold against its free memory, in red if it won't fit. A new custom split starts in proportion to each card's memory.
 
 ### Draft model (MTP)
+
+Which draft model speeds up the answers, and its settings.
+
+<details>
+<summary>More details</summary>
 
 Shown when **Speed up with a draft model** is on and the model has a draft, or there are draft files to pick from. The switch's hint says what **Automatic** uses.
 
@@ -82,7 +101,14 @@ The draft must come from the same base model, or it won't load or will only slow
 | **Run the draft on** | Auto, GPU or CPU. |
 | **Draft cache type (K / V)** | The draft's own KV cache types. |
 
+</details>
+
 ### Memory estimate
+
+A badge shows whether the model with these settings fits on your GPU, before you save anything.
+
+<details>
+<summary>More details</summary>
 
 Under the settings, a badge shows RulZ's estimate: **Fits in VRAM**, **Partly on CPU (slower)**, **Likely out of memory** or **VRAM unknown**, with how much goes on the GPU and in RAM. It updates shortly after each change ("with these changes") without saving anything.
 
@@ -92,7 +118,14 @@ The line next to the button shows whether the model is loaded and with how much 
 
 **Requirement:** load settings need **RulZ LLM Suite 0.3.5 or later**, the GPU split, draft tuning and memory estimate need **0.3.7 or later**, and expert offload needs **0.14.0 or later**. With 0.3.5 or 0.3.6 those controls are hidden, and only the settings you change are sent. With an older version, this section says to update it. You can still change these settings on RulZ LLM Suite's My Models page. (Technical details: [load-config endpoint](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/wiki/LLM-Suite-Local-API-Server#load-settings-from-other-apps).)
 
+</details>
+
 ## Settings per mode
+
+Normal tasks use the model's Coding settings from RulZ LLM Suite; reverse-engineering tasks use its Reverse engineering settings.
+
+<details>
+<summary>More details</summary>
 
 Since **0.23.0**, with RulZ LLM Suite 0.35.0 or later, the agent uses the [settings per mode](LLM-Suite-Loading-Models#settings-per-mode) you gave the model there:
 
@@ -102,6 +135,8 @@ Since **0.23.0**, with RulZ LLM Suite 0.35.0 or later, the agent uses the [setti
 - **Load settings**: **Settings for** (under *How it loads*) shows and changes each mode's. When the model is loaded with other settings than the mode has, a bar above the message box offers **Reload with ... settings**. **Keep as is** hides it until the model is loaded again. Nothing reloads by itself, and not while a task or a batch run goes.
 
 The settings are read once when a task starts, and the conversation says in one line what was used.
+
+</details>
 
 ## Models on a rented computer
 

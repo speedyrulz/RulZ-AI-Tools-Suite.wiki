@@ -6,6 +6,11 @@ Open with **Server ▸ Settings…** or `Ctrl+,`. Settings are saved to `%APPDAT
 
 ## Backend tab
 
+Whether the app runs llama.cpp itself or uses servers you run, and their settings.
+
+<details>
+<summary>More details</summary>
+
 | Setting | Default | Notes |
 | --- | --- | --- |
 | **Managed llama.cpp / External** | Managed | Whether the app starts `llama-server` itself or uses servers you run. See [Models and Backends](Training-Captioner-Models-and-Backends) |
@@ -19,6 +24,8 @@ Open with **Server ▸ Settings…** or `Ctrl+,`. Settings are saved to `%APPDAT
 | **Endpoint URLs** (external) | `http://127.0.0.1:1234/v1` | One base URL per line. Several URLs = captioned in parallel |
 | **Model name** (external) | – | Needed by LM Studio and Ollama |
 | **API key** (external) | – | Sent as a Bearer token if set |
+
+</details>
 
 ## GPUs tab
 

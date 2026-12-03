@@ -30,6 +30,11 @@ The arrow button opens it on huggingface.co instead.
 
 ## Managing repos
 
+**New** creates a model, dataset, space or bucket. Each row's **⋮** menu can pin it, send it to vast.ai, rename or move it, make it private or public, duplicate it, and more.
+
+<details>
+<summary>More details</summary>
+
 **New** (top right) creates a model, dataset, space or bucket: pick the type, the owner (you or an organization),
 type a name and choose **Private** or not (it starts switched on). Spaces also ask for their SDK (Gradio, Docker or
 static). The new repo opens straight away. **New** is greyed out until you add a token.
@@ -47,3 +52,5 @@ The **⋮** menu on each row has:
 
 Buckets are Hugging Face's S3-like storage: no git history, so changes apply at once, and moves and copies inside a
 bucket run on the Hub without downloading anything.
+
+</details>

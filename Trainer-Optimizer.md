@@ -86,6 +86,12 @@ It runs on your own computer and listens only to your own computer by default.
 | **0.11.0** | Knows **Wan 2.2 T2V-A14B** and **I2V-A14B** (RulZ AI Trainer 4.27.0): recipes with starting settings from Wan-AI, ai-toolkit and lightx2v (graded documented or guessed, nothing measured yet), with adamw8bit, both experts and `expert_switch_every` 10; LoRA Isolation is off, as the trainer refuses it for A14B. |
 | **0.10.0** | Knows **LTX-2.3** and **LTX-2.5** (RulZ AI Trainer 4.26.0): recipes with starting settings from Lightricks' documentation and trainer (graded documented or guessed, nothing measured yet), including `audio_loss_weight`. |
 | **0.9.0** | Knows **Wan 2.2 TI2V-5B** (RulZ AI Trainer 4.25.0): a recipe with starting settings from the model's documentation and from ai-toolkit (graded documented or guessed, nothing measured yet). Pictures train as one-frame videos in the recipe, so LoRA Isolation stays available. |
+
+<details>
+<summary>Older versions</summary>
+
+| Version | Highlights |
+| --- | --- |
 | **0.8.0** | Knows RulZ AI Trainer 4.24.0's learning-rate settings `automagic_lr_reset`, `automagic_lr_reset_to`, `keel_lookahead_lr_to` and `keel_lookahead_lock`, so configs that use them are read and checked correctly. |
 | **0.6.3** | Knows RulZ AI Trainer 4.22.0's dataset setting `control_dir` (FIBO 2.0 edit training), so configs that use it are read and checked correctly. |
 | **0.6.2** | Knows the settings of RulZ AI Trainer up to 4.21.0 (among them `resume_force`), so configs from newer trainers are read and checked correctly. |
@@ -105,3 +111,5 @@ It runs on your own computer and listens only to your own computer by default.
 | **0.3.0** | Starting settings for **Z-Image** Base and Turbo (new in RulZ AI Trainer 3.34.0): Turbo with the training adapter, Base without; every setting is marked as a guess. |
 | **0.2.0** | Starting settings for **FLUX.2 Klein 4B** (new in RulZ AI Trainer 3.33.0). Nothing is measured on 4B yet, so every setting is marked as a guess; samples use 50 steps at CFG 4.0 like the trainer. The FLUX.2 Klein 9B file no longer rules 4B out and points to the new file. |
 | **0.1.0** | First version. Recommend with reasons, confidence and sources for twelve models; export, validate, local and vast.ai queue; run analysis with proposed fixes and a corrected next config; Ask AI with Claude Code, Codex, Grok Build or Antigravity; a read-only Knowledge tab. Never checked against a finished training run. |
+
+</details>

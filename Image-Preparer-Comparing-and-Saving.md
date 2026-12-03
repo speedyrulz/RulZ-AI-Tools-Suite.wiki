@@ -18,6 +18,11 @@ lists the values it will be saved with, for example *Noise 50  JPEG 30*, *Shadow
 
 ## The before-and-after view
 
+Click a picture to see the original and the cleaned version side by side, or with a slider between them.
+
+<details>
+<summary>More details</summary>
+
 Click a picture to open it full size. The original and the cleaned version appear together:
 
 ![Side-by-side view](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/catalog/image-preparer/screenshots/02-side-by-side.png)
@@ -38,7 +43,14 @@ being worked out, its label says **Processing…** instead of **Processed**.
 
 ![Slider view](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/catalog/image-preparer/screenshots/03-slider.png)
 
+</details>
+
 ## Saving
+
+**Save all…** writes every picture to a folder you pick, each with its own settings.
+
+<details>
+<summary>More details</summary>
 
 Click **Save all…** and pick a folder. Every picture in the list is written there with its own settings, and a
 progress window lets you **Cancel** part-way. At the end, the app tells you how many it saved, lists any that
@@ -58,7 +70,14 @@ failed and offers **Open folder**.
 - If **Best quality (AI)** is on and any picture uses JPEG artifact removal, the app makes sure the AI is set up
   before it starts.
 
+</details>
+
 ## File formats
+
+It reads JPG, PNG, WebP, BMP and TIFF, and saves each picture in the format it came in.
+
+<details>
+<summary>More details</summary>
 
 **It reads:** JPG (`.jpg`, `.jpeg`, `.jpe`, `.jfif`), PNG, WebP, BMP and TIFF, in 8-bit or 16-bit, color or
 black-and-white. Photos the camera marked as turned sideways are shown and saved the right way up.
@@ -80,3 +99,5 @@ Transparent areas are left exactly as they were; only the visible picture is cle
 Camera information stored inside the file (EXIF: camera model, date taken, location and so on) is **not** copied
 to the pictures the app cleans or crops. For training data that's usually what you want. Pictures with *No
 changes* are copied exactly as they are, so theirs stays.
+
+</details>

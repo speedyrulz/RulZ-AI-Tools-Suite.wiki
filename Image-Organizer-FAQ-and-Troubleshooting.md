@@ -21,6 +21,11 @@ Make sure you unzipped the whole folder (don't run the .exe from inside the zip)
 
 ## Scanning
 
+The first scan takes a while (about 5 to 10 photos a second); later scans only look at what changed.
+
+<details>
+<summary>Show the questions</summary>
+
 **The first scan is slow.**
 Roughly 5 to 10 photos per second depending on your PC, so 10,000 photos take 20 to 30 minutes. You can use the app meanwhile; people and photos appear as they're found. Later scans only look at new and changed photos.
 
@@ -44,6 +49,8 @@ A scan or a regroup changed that person or face just before your change, so your
 
 **The window says "Finishing…" when I close it.**
 A scan was running. RulZ waits for the current step to be saved, usually a second or two, and then closes by itself. The scan carries on next time.
+
+</details>
 
 ## People
 

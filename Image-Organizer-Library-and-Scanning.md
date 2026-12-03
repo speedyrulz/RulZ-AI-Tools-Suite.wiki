@@ -14,6 +14,12 @@ The **Library** page controls which folders RulZ watches and how it groups faces
 Your files are only ever **read**. RulZ never moves, renames, edits or deletes them.
 
 ## When scanning happens
+
+Every time the app starts, when you add a folder, and when you press **Scan now** (F5). Each scan notices new and edited photos and other changes on disk.
+
+<details>
+<summary>More details</summary>
+
 - Automatically every time the app starts.
 - When you add a folder.
 - When you click **Scan now** (or press `F5`), for example after copying in new photos.
@@ -31,6 +37,8 @@ Each scan notices:
 | Folder or file that can't be read right now (access denied, network drop) | Keeps its photos and tags, and looks again on the next scan |
 
 Scanning runs in the background and you can **Pause** it (the button shows while a scan runs). A paused or interrupted scan continues where it left off next time.
+
+</details>
 
 ## What is analyzed for each photo
 1. A thumbnail is saved to speed up browsing.

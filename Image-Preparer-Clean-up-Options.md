@@ -24,6 +24,11 @@ Black-and-white pictures have no color noise, so this slider does nothing to the
 
 ## JPEG artifact removal
 
+Removes JPEG compression damage: the grid of small squares, halos around edges and blocky colour. A fast filter, or an AI model on your GPU for the best result.
+
+<details>
+<summary>More details</summary>
+
 **What it fixes:** compression damage in JPEG files: the grid of little 8×8 squares, halos or "ringing" around sharp
 edges, and blocky, smeared color.
 
@@ -47,6 +52,8 @@ every picture and is remembered next time.
 
 While the AI works on a picture you've opened, the bottom panel says *AI is working… a few seconds*.
 
+</details>
+
 ## Detail recovery
 
 **What it does:** sharpens fine detail and edges. Very small differences, which are usually leftover noise, are not
@@ -56,6 +63,11 @@ boosted, so it doesn't bring the noise back.
 look at the picture at **100%**. It starts at **0** (off). Too much gives bright outlines along edges.
 
 ## One setting for every picture, or its own
+
+The main screen's sliders set every picture; open a picture to give just that one its own values.
+
+<details>
+<summary>More details</summary>
 
 - The sliders on the **main screen** are the **global** settings. They apply to every picture that doesn't have its
   own value.
@@ -76,3 +88,5 @@ Changing a global slider updates every picture that follows it; pictures with th
 as they are.
 
 Per-picture values last while the app is open. They aren't kept when you close it, so **save before you close**.
+
+</details>

@@ -17,6 +17,11 @@
 
 ## Syntax check
 
+Right after the agent writes a file, it is checked for syntax errors, and any error goes straight back to the model to fix.
+
+<details>
+<summary>More details</summary>
+
 *New in 0.20.0.* Right after the agent writes or changes a file (`write_file`, `edit_file`), the file is checked for syntax errors: a missing bracket, a stray comma, wrong indentation in Python. An error comes back to the model with the result of the write, with the line it is on, so the model fixes it at once. Before, it only found out a step later, when the app wouldn't start.
 
 | File | Checked by |
@@ -33,6 +38,8 @@
 - A file that passes can still be wrong in other ways, so the agent still runs your app to see that it works.
 
 In **Steps**, open the step that wrote the file to see what the check found.
+
+</details>
 
 ## Where data is kept
 

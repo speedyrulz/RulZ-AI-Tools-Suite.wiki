@@ -14,6 +14,11 @@ Launch it again.
 
 ## The console window shows red text
 
+Read the red lines: this table explains the common ones and what to do.
+
+<details>
+<summary>Show the messages</summary>
+
 Read the red lines, and the lines printed under *… stopped unexpectedly* (the last lines of that model server's
 log). The common ones:
 
@@ -27,6 +32,8 @@ log). The common ones:
 | *GPU 1 has only … MiB free* (yellow) | Another program is using that card's memory, so the model may not fit or may run slowly there. Close it if the card isn't used |
 | *Port 8080 is used by another program* | Something else on this PC answers on the model's port. Close it, or start with `start_app.ps1 -LlamaPort 8090` |
 | *Port 8080 runs a llama-server whose model can't read images* | Another llama-server (from a different app) holds the port with a text-only model. Stop it, or use `-LlamaPort` |
+
+</details>
 
 ## The install stopped while downloading the model
 
@@ -48,6 +55,11 @@ make REQUIRE less strict. Check **Save if confidence ≥** and **Min size** too.
 
 ## Messages under Problems
 
+Messages about single pictures or pages; the search carries on.
+
+<details>
+<summary>Show the messages</summary>
+
 They're about single pictures or pages; the search carries on.
 
 | Message | Meaning |
@@ -63,6 +75,8 @@ They're about single pictures or pages; the search carries on.
 | *blocked by robots.txt: … (redirected from …)* | A link led somewhere robots.txt rules out, so that page is skipped |
 | *could not save …* | That match couldn't be written to disk (a path too long, or another program holding the file); the search carries on without it |
 | *could not write matches.json* | The list of matches couldn't be saved, so this search may be missing from **Past searches** after a restart; its pictures are still in its folder |
+
+</details>
 
 ## It's slow
 

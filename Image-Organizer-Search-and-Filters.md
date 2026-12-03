@@ -11,6 +11,12 @@ The search box on the **Photos** page understands people, expressions, head dire
 - Select several (tick the circle on a tile, `Ctrl`+click, `Shift`+click for a range, or `Ctrl+A`) and a bar offers **Show in folder** and **Copy paths** (one file path per line). `Esc` clears the selection.
 
 ## How the search box works
+
+Words in one group describe one person (`Peggy smiling`); separate people with a comma (`Mom, Dad`).
+
+<details>
+<summary>More details</summary>
+
 - **Words in the same group describe one person.** `Peggy Whitson smiling` means *Peggy, and she is smiling*.
 - **Separate groups with a comma** (or `and`, `+`, `&`, `;`). `Mom, Dad` means photos with both.
 - Names can be partial: `pegg` finds Peggy Whitson. As you type, matching names are suggested.
@@ -31,6 +37,8 @@ The search box on the **Photos** page understands people, expressions, head dire
 | `Mom sitting, Dad standing` | Mom seated and Dad standing in the same photo |
 
 ![Searching a name and an expression](images/image-organizer/search-text.jpg)
+
+</details>
 
 ## Expression
 `smiling` (also happy, grinning), `neutral` (serious), `not smiling`, `surprised`, `sad`, `angry`, `disgusted`, `scared`, `smirking`.

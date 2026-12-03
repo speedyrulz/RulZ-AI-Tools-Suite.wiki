@@ -20,6 +20,11 @@ How much evidence stands behind each model differs a lot, see [Knowledge Base](T
 
 ## 2. Scan your dataset
 
+Point it at your dataset folder or folders; it counts the pictures and captions, measures their sizes, finds near-duplicates and warns about problems.
+
+<details>
+<summary>More details</summary>
+
 Under **Dataset**:
 
 1. Type or paste the folder or folders that hold your images (or clips) and their caption files, **one folder per
@@ -42,7 +47,14 @@ It warns you about:
 The scan is optional. Without one, the recommendation uses defaults for the dataset size, and no dataset folders are
 written into the config.
 
+</details>
+
 ## 3. Set your goals
+
+Choose **Likeness**, **Balanced** (the default) or **Quick test**, face only or face and body, where it will train and how much GPU memory it has.
+
+<details>
+<summary>More details</summary>
 
 | Goal | Choices |
 | --- | --- |
@@ -54,7 +66,14 @@ written into the config.
 
 Click **Recommend settings**.
 
+</details>
+
 ## 4. Read the settings table
+
+Each row is one setting with its value, the reason for it, a confidence rating and its sources.
+
+<details>
+<summary>More details</summary>
 
 Under **Recommended settings** you see the number of steps and then the table:
 
@@ -76,7 +95,14 @@ GPU memory, target and captions. The step count follows from the number of image
 model's own minimum and maximum. Saving, sampling and likeness probes happen about ten times over the run. Probes are
 off when no dataset folder was scanned.
 
+</details>
+
 ### Confidence ratings
+
+How sure the recommendation is, from measured to guessed, shown as a word and an icon on each row.
+
+<details>
+<summary>More details</summary>
 
 Each row and each fact carries one of six ratings. The chip shows a word and an icon, so the rating never depends on
 colour alone. Hover a chip for its meaning.
@@ -93,7 +119,14 @@ colour alone. Hover a chip for its meaning.
 Confirmed does not mean certain: it means more than one person saw it. Measured means measured on our runs and our
 data, which may not match yours.
 
+</details>
+
 ## 5. Export
+
+Save the config, check it with RulZ AI Trainer, or queue it on this PC or on vast.ai.
+
+<details>
+<summary>More details</summary>
 
 After you recommend, an **Export** panel appears. Give the config a **Job name** (letters, digits, `_`, `.` and `-`).
 It starts as your trigger word plus the model id.
@@ -111,7 +144,14 @@ It starts as your trigger word plus the model id.
 Every button saves the file first. Under the buttons the app shows which trainer it found and its version, and the
 vast.ai instances the trainer's fleet knows about (number, label, GPU, state).
 
+</details>
+
 ### What must be running for a queue to start
+
+Queueing only adds the run to a list: the trainer's WebUI (or the vast.ai fleet) has to be running to start it.
+
+<details>
+<summary>More details</summary>
 
 Queueing only adds the run to a list. Something has to be running to start it.
 
@@ -125,6 +165,8 @@ If the trainer is not found, the app still saves the YAML and tells you to set t
 
 The Export panel appears only after **Recommend settings**. Change the model or scan other folders and the old
 recommendation is dropped, so press **Recommend settings** again.
+
+</details>
 
 ## Next
 

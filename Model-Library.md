@@ -23,6 +23,11 @@ Needs Python 3.10 or newer, and no GPU. For folders inside WSL the distro needs 
 
 ## Folders it scans
 
+Your ComfyUI models folder in WSL, RulZ AI Trainer's outputs, the LLM Suite models folder, the Hugging Face cache and any folder you add.
+
+<details>
+<summary>More details</summary>
+
 Found by themselves (see **Settings > Folders to scan**):
 
 | Folder | Where it is found |
@@ -40,6 +45,8 @@ Folders inside WSL are read by a small helper that runs inside the distro with i
 faster than reading them from Windows through `\\wsl.localhost`: about 1 TB of model files is scanned in under a
 minute.
 
+</details>
+
 ## The Library tab
 
 - **Filter chips** by source folder, kind (LoRA, checkpoint, diffusion model, VAE, text encoder, LLM...), base model
@@ -50,6 +57,11 @@ minute.
   kohya `ss_*` keys and others), the Civitai match, the Hugging Face repo and the training run with its trigger word.
 
 ## Hashes, duplicates and damaged files
+
+Every file is hashed in the background, so copies of the same model and damaged copies are found.
+
+<details>
+<summary>More details</summary>
 
 The app works out each file's SHA-256 in the background (**Hash all** in the top bar, **Pause** to stop for a
 while). A hash is remembered until the file's size or modified time changes.
@@ -71,7 +83,14 @@ test, 208 LoRAs and cache files (87 GB) took about 2 minutes on a fast SSD with 
 Files listed there are only reported, never removed. Some Hugging Face caches store files under a name that is not
 their SHA-256; those files are not checked.
 
+</details>
+
 ## Rename, move and delete
+
+Rename, move or delete model files, with their side files. Every action first shows what it will do and waits for your OK; nothing is overwritten, and deleted files wait in a holding folder.
+
+<details>
+<summary>More details</summary>
 
 Select a file in **Library** and use **Rename**, **Move** or **Delete**. The **Duplicates** tab has **Delete this
 copy** on each copy, never on the last one. Every action first shows a plan: every file it touches with its size,
@@ -93,7 +112,14 @@ looked, the app shows the new plan and asks again.
   of a Windows drive, or in your WSL home folder). It frees no space yet. Drives without file permissions (FAT/exFAT)
   and network paths cannot hold files, so delete is not offered there.
 
+</details>
+
 ## The Holding tab
+
+Deleted files wait here until you empty it or 30 days pass (you choose how many), so you can still restore them.
+
+<details>
+<summary>More details</summary>
 
 **Holding** lists deleted files and the originals of files moved to another drive: name, original path, size, why it
 is there, when it was held and when it will be removed for good.
@@ -105,6 +131,8 @@ is there, when it was held and when it will be removed for good.
   until you empty them) are removed for good. Damaged or incomplete entries are shown with a note and never removed
   automatically.
 - Holding folders are private to your Windows account (and to your user in WSL).
+
+</details>
 
 ## Civitai and Hugging Face names
 

@@ -12,6 +12,11 @@ The phone reaches the computer over [Tailscale](https://tailscale.com), so it wo
 
 ## Install the app
 
+Press **Coding Agent for Android** on the launcher's home page and scan the QR code with your phone to download the newest APK, then install it.
+
+<details>
+<summary>Show the steps</summary>
+
 1. Open the RulZ AI Tools Suite launcher on the computer (1.11.0 or later). On the home page, press **Coding Agent for Android** to show its QR code (since 1.14.0; older versions show the code on the home page itself). The **Phone app** card on the RulZ Coding Agent page shows it too.
 2. Scan the code with the phone's camera and open the link. It downloads the APK.
 3. Open the APK to install it. Android asks you to allow installing apps from that source (your browser or files app) the first time.
@@ -20,7 +25,14 @@ The code always points at the newest release. **Copy link** copies the same down
 
 The app doesn't update itself. To update, download and install the newest APK the same way. If the phone's app and the computer's app are too far apart to work together, the phone says which one needs updating.
 
+</details>
+
 ## Pair with the computer
+
+Turn on **Let my phone connect** in the computer's Settings, then scan the QR code it shows with the phone app.
+
+<details>
+<summary>Show the steps</summary>
 
 1. On the computer, open **Settings → Phone access** and turn on **Let my phone connect**. The first time, Windows may ask whether RulZ Coding Agent may use your networks. Allow it, or the phone can't connect.
 2. Settings shows a QR code with the computer's Tailscale address, the port (7420) and a pairing code (the eye button shows the code).
@@ -29,6 +41,8 @@ The app doesn't update itself. To update, download and install the newest APK th
 No camera, or scanning doesn't work? In the app tap **Add computer**, then **No camera? Type it in instead**. Paste the pairing link if you copied it, or type the **Address**, **Port** and **Pairing code** shown on the computer, give it a **Name** if you like, and tap **Connect**.
 
 The app remembers the computers you paired. The start screen lists them under **Your computers**: tap one to connect, or the bin button to forget it.
+
+</details>
 
 ### Staying connected
 
@@ -47,6 +61,11 @@ The computer has one open project at a time, so opening a project on the phone o
 
 ## Working on a project
 
+Four tabs follow the agent live: **Chat**, **Steps**, **Files** and **App**. Tap the model's name to switch models.
+
+<details>
+<summary>More details</summary>
+
 The project's name is at the top, with the model in use underneath it. Tap the model to [switch models](#model-and-settings). Four tabs sit below:
 
 | Tab | What it shows |
@@ -62,11 +81,18 @@ Above the message box a bar offers a [reload](Coding-Agent-Model-Settings#settin
 
 [OpenRouter](LLM-Suite-OpenRouter) models (0.11.0) are marked **OpenRouter, Free** or **Paid**. They are only used when you choose one, and your code and messages then go to OpenRouter. **Steps** shows what a task cost.
 
+</details>
+
 ### Is this OK?
 
 When the agent wants your OK, an **Is this OK?** sheet comes up over whatever you're looking at, with what it wants to do, any risks, its reason and **Show details**. Choose **Allow**, **Allow for this task** or **Don't allow**, as on the computer (see [Approvals and Safety](Coding-Agent-Approvals-and-Safety)). The back button or a swipe doesn't refuse by accident: the question stays open, here and on the computer, until someone answers it. Since 0.12.0 the buttons are dimmed for a moment when a question comes up, as on the computer, so a tap meant for something else (or a double tap that would answer the next question) can't approve anything.
 
 ### The ⋮ menu
+
+Run or share your app, undo the last task, reverse engineering and more.
+
+<details>
+<summary>More details</summary>
 
 - **Run my app** (or **Stop my app**)
 - **Share my app**: package the project into one file on the computer ([Run and Share](Coding-Agent-Run-and-Share#share-my-app))
@@ -76,7 +102,14 @@ When the agent wants your OK, an **Is this OK?** sheet comes up over whatever yo
 - **Notes**: [Things to always remember](Coding-Agent-Notes-and-Instructions) for this project
 - **Settings**
 
+</details>
+
 ## Notifications
+
+The phone can tell you when a task is finished or when the agent is waiting for your answer.
+
+<details>
+<summary>More details</summary>
 
 Under **Settings → Notifications**:
 
@@ -87,7 +120,14 @@ Tap a notification to go to the project. Notifications only come while the app i
 
 To get them while the app is closed, turn on **Stay connected in the background**. Android then shows a small ongoing notification that says what the agent is doing (working, waiting for your OK, a question, paused), and while a task runs the phone stays awake so messages arrive right away. If notifications stop after the phone has been locked a while, use **Battery settings** to let the app run without battery limits. Settings also says when Android has turned notifications off for the app (**Open notification settings**), has **Send a test notification**, and shows the last notification sent.
 
+</details>
+
 ## Model and settings
+
+Switch models and change the agent's settings on the computer from the phone.
+
+<details>
+<summary>More details</summary>
 
 Tap the model under the project name to pick another one (not while a task runs). Models marked **Ready** are already loaded and start right away; the sheet also has a shortcut to Model settings.
 
@@ -96,6 +136,8 @@ Tap the model under the project name to pick another one (not while a task runs)
 - **On *your computer***: these change RulZ Coding Agent on the computer too. **AI model**, with **Model settings** underneath: [How it writes and How it loads](Coding-Agent-Model-Settings), the same as on the computer except **Expert offload (MoE)**, which is only on the computer. Also **Keep thinking open after the answer**, **When should I ask you first?**, **Instructions for every project**, **Extra tools**, and under **Show details** the folder new projects go in, **Most steps per task** and **Time limit for one command**.
 - **Notifications**: see above.
 - **This phone**: the **Look** (Dark, Light or Same as phone), **This phone's name** (shown on the computer while it is connected), **Switch computer** and **Forget this computer**.
+
+</details>
 
 ## Only on the computer
 
@@ -106,6 +148,11 @@ The phone can't change phone access, the RulZ LLM Suite address or its API key (
 - **Record tasks for reverse-engineering training**.
 
 ## Features and versions
+
+Most of the app works with RulZ Coding Agent 0.6.0 or later; this table says which features need newer versions.
+
+<details>
+<summary>More details</summary>
 
 Most of the app works with RulZ Coding Agent 0.6.0 or later on the computer. These need newer versions:
 
@@ -123,3 +170,5 @@ Most of the app works with RulZ Coding Agent 0.6.0 or later on the computer. The
 | Skills switch for practice and batch runs (phone app 0.13.0) | RulZ Coding Agent 0.26.0 and RulZ LLM Suite 0.44.0 |
 
 What changed in each version of the phone app is listed under [What's new](Coding-Agent#whats-new), in the rows marked *Android*.
+
+</details>

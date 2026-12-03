@@ -17,6 +17,11 @@ There are two ways to export a clip: the **Export dialog** (Ctrl+E) where you ch
 
 ### When is Lossless available?
 
+Only when both the In and Out points are on keyframes and nothing changes the picture; otherwise the button says why it is greyed out.
+
+<details>
+<summary>More details</summary>
+
 Only when **both** the In and Out points are on keyframes (or at the very start or end of the file), **and** nothing needs to change the pixels. Lossless is greyed out, with the reason shown, when any of these is active:
 
 - the cut is not on keyframes
@@ -30,6 +35,8 @@ Lossless cuts land exactly on In and Out in MP4, MOV, MKV, WebM, MPEG-TS, FLV an
 **Rotation** alone does not block Lossless: it is stored as a rotation flag in the file, which every mainstream player honours. MPEG-TS (`.ts`, `.m2ts`, `.mts`), AVI and FLV files have no such flag, so a rotated lossless cut of them is saved as **MKV** (the dialog says so, and won't take a `.ts`/`.avi`/`.flv` name for it). An AVI with B-frames (many DivX/Xvid and H.264 AVIs) has no timestamps MKV can take, so rotating one needs NVENC. If you need the pixels themselves rotated, choose NVENC.
 
 If you save a lossless cut in a format that can't hold one of the source's tracks (an MKV with ASS subtitles saved as `.mp4`, an iPhone metadata track), the cut is done again with just the video and audio, and the *Saved* message tells you.
+
+</details>
 
 ## Re-encode options
 

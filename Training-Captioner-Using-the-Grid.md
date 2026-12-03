@@ -4,6 +4,11 @@
 
 ## Adding images
 
+Add images or folders (with or without subfolders) from the File menu or by dragging them in.
+
+<details>
+<summary>More details</summary>
+
 | Action | How |
 | --- | --- |
 | Add individual images | **Add Images…** (`Ctrl+O`) |
@@ -20,6 +25,8 @@ If images you add share a name with different extensions (`photo.png` and `photo
 Removing images from the list never deletes files on disk. Images you remove (or clear) while a run is going are skipped by it (since 1.5.0), instead of being captioned for nothing.
 
 A caption file that is there but can't be read (another program has it locked, no permission) is named in **View ▸ Log** and its card is red. *Caption All* with *Skip images that already have a caption* leaves it out, and it is never replaced by a caption you haven't seen: if you type in its box later, the app reads the file again first and shows its caption if it can.
+
+</details>
 
 ## Each card
 
@@ -39,6 +46,11 @@ A caption file that is there but can't be read (another program has it locked, n
 
 ## Editing captions
 
+Click inside a caption box, type, and click anywhere else; the `.txt` file is written right then.
+
+<details>
+<summary>More details</summary>
+
 1. **Click inside the caption box** of a card. It turns into a text editor.
 2. Type, delete or paste.
 3. **Click anywhere else** to finish. The `.txt` file is written at that moment.
@@ -57,6 +69,8 @@ Rules:
 - A caption is saved as a new file that then replaces the old one (since 1.5.0), so a full disk, a dropped network drive or a crash while saving leaves the old caption as it was. If another program keeps the file open, it is written in place instead, as before.
 
 Edits are made directly in your dataset folder, so there is no separate "save" step and nothing is lost if the app closes.
+
+</details>
 
 ## Selecting
 
@@ -85,6 +99,11 @@ The status bar shows totals: images, captioned and missing.
 
 ## Needs review (caption check)
 
+Every caption is checked for signs that the model got it wrong, and those are marked for review.
+
+<details>
+<summary>More details</summary>
+
 Since 1.6.0 every caption is checked for signs that the model got it wrong. The check reads the text only
 (no model), so it is quick even on 20,000 captions, and it can be wrong. It looks for:
 
@@ -108,7 +127,14 @@ Since 1.6.0 every caption is checked for signs that the model got it wrong. The 
 - Each check can be switched off in [Settings ▸ Caption check](Training-Captioner-Settings-Reference#caption-check-tab).
 - A card whose caption box is open stays in the list while you type, even if the filter would drop it now.
 
+</details>
+
 ## Editing many captions at once
+
+Find and replace, or add text to the start or end, across many captions at once.
+
+<details>
+<summary>More details</summary>
 
 **Edit ▸ Find and Replace** (`Ctrl+H`) and **Edit ▸ Add Text to Captions** open one dialog:
 
@@ -120,6 +146,8 @@ Since 1.6.0 every caption is checked for signs that the model got it wrong. The 
 - Before you press **Apply** the dialog says how many matches and captions would change.
 - Adding text skips empty captions and ones that already start (or end) with it, whatever its case or spacing.
 - The dialog stays open for the next edit. Each **Apply** is one undo step.
+
+</details>
 
 ## Undo and redo
 

@@ -15,6 +15,11 @@ The build uses the C# compiler that ships with Windows (.NET Framework 4.8), so 
 
 ## Project layout
 
+What each source file does.
+
+<details>
+<summary>More details</summary>
+
 | Path | What's in it |
 |---|---|
 | `src\Tournament.cs` | The bracket: pairing, byes, rounds, saving and loading. No UI code. |
@@ -30,6 +35,8 @@ The build uses the C# compiler that ships with Windows (.NET Framework 4.8), so 
 | `tests\TournamentTests.cs` | Tests for the bracket logic. |
 | `tools\make_logo.py` | Builds the logo files and app icon from `assets\logo-source.webp` (needs Pillow). |
 | `launch.bat`, `install.bat`, `uninstall.bat` | Run, install and remove the app. |
+
+</details>
 
 ## Tests
 

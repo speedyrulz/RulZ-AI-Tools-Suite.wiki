@@ -13,6 +13,11 @@ The arrow at the top left of a project goes back to this screen (not while a tas
 
 ## The workspace
 
+The conversation on the left; the task's progress, its steps and the files it changed on the right.
+
+<details>
+<summary>More details</summary>
+
 ![Workspace](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/apps/rulz-coding-agent/docs/screenshots/conversation-light.png)
 
 | Area | What it shows |
@@ -28,7 +33,14 @@ The arrow at the top left of a project goes back to this screen (not while a tas
 
 While the server reads a long request (more than about 4,000 tokens), the status line shows how far it has got, for example *Reading the project notes… 40%* (since 0.19.0).
 
+</details>
+
 ### The plan
+
+For a longer task the agent first writes a short checklist and ticks it off as it works.
+
+<details>
+<summary>More details</summary>
 
 *New in 0.20.0.* For a task that takes more than three or four steps, the agent first writes itself a short checklist in plain words, such as "Build the main window", "Add the buttons", "Check that it works". It shows as **Plan** above the steps, with a count like "2 of 5 done":
 
@@ -42,13 +54,22 @@ The plan is the agent's own note of what it means to do, not proof that it was d
 
 On a long task the plan also helps the agent itself: when older parts of the conversation are [summarised](#long-conversations), it gets its unfinished checklist back, so it knows what is left.
 
+</details>
+
 ### Drafts
+
+With a draft model, shows how many of the model's guesses were right and how much time that saved.
+
+<details>
+<summary>More details</summary>
 
 *New in 0.10.0.* With a draft model or built-in MTP layers, the model guesses a few tokens ahead and keeps the guesses that turn out right. The **Drafts** readout shows that for the selected task (or the latest one): the acceptance rate, for example "94% accepted", and the time saved. Hover over it for the drafted, accepted and generated token counts and the writing time. The numbers are saved with the task.
 
 The time saved is an estimate. Until the Coding Agent has seen this model write without drafting, it shows an upper limit ("≤ 3.1 s saved"), because the server doesn't report what drafting itself costs. Turn **Speed up with a draft model** off for one task and it learns the model's plain speed, after which the figure is exact and can even say "slower" when drafting doesn't pay off.
 
 ![A changed file as a diff](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/apps/rulz-coding-agent/docs/screenshots/file-diff.png)
+
+</details>
 
 ## PDFs
 
@@ -62,6 +83,11 @@ Since **0.23.0** you can attach PDFs to the message that starts a task: the pape
 
 ## Thinking
 
+Models that reason before answering show their thinking in a box above each reply, live, folding away when they start answering.
+
+<details>
+<summary>More details</summary>
+
 Models that reason before they answer (such as Qwen3, Gemma 4, gpt-oss or DeepSeek-R1) get a **Thinking…** box above each of their replies in the conversation:
 
 - It **opens and fills in live** while the model thinks, so you can follow its reasoning as it works.
@@ -74,7 +100,14 @@ Models that reason before they answer (such as Qwen3, Gemma 4, gpt-oss or DeepSe
 
 Coder models usually don't think, so they show no box. To turn thinking on or off or limit how long it lasts, see [Model Settings → Thinking](Coding-Agent-Model-Settings#thinking). The [Android app](Coding-Agent-Android-App) shows it too, since its 0.4.0.
 
+</details>
+
 ## Adding a note while it works
+
+Type while a task runs and the note reaches the agent before its next step.
+
+<details>
+<summary>More details</summary>
 
 Since 0.12.0 you can type in the message box while a task runs, for example to say "use blue" or to tell it something it is thinking about that you already know.
 
@@ -87,7 +120,14 @@ Since 0.12.0 you can type in the message box while a task runs, for example to s
 
 When the agent asks you a question, the box answers the question instead.
 
+</details>
+
 ## Working with messages
+
+Hover a message to copy it, or edit and re-run your latest request.
+
+<details>
+<summary>More details</summary>
 
 Since 0.13.0, hover a message in the conversation for its buttons. They are unavailable while a task runs (except Copy).
 
@@ -98,6 +138,8 @@ Since 0.13.0, hover a message in the conversation for its buttons. They are unav
 
 Deleting asks for confirmation and can't be undone.
 
+</details>
+
 ## Stopping
 
 **Stop** or **Esc** stops the task right away, even in the middle of a command, and kills the command's whole process tree. Whatever was done so far is kept, and **Undo last task** can remove it.
@@ -105,6 +147,11 @@ Deleting asks for confirmation and can't be undone.
 **Esc** in an open dialog or menu only closes it; it stops the task only when nothing else is open (since 0.15.0).
 
 ## Undo and History
+
+**Undo last task** puts the project back as it was before the last task; **History** can take it back to before any earlier task.
+
+<details>
+<summary>More details</summary>
 
 - **Undo last task** puts the project back exactly as it was before the last task, after you confirm. Press it again to go further back. If **Run my app** is running, it is stopped first.
 - **History** lists the project's tasks (the latest 60), newest first, with when it ran, how many files it changed, and whether it was stopped, didn't finish or was undone. Click a task to see its steps and changed files. **Go back to before this** on any task puts the project back to how it was then. It undoes that task and every later one in a single step, after a confirmation that lists them.
@@ -122,6 +169,8 @@ Since 0.19.0:
 - The agent won't delete a folder that has a Git repository of its own (its files can still go one by one).
 - A new task can't start while Undo, **Go back to before this** or a redo is putting files back.
 - Without Git for Windows, the files the agent changes with its file tools are copied aside before it changes them; what its commands change can only be undone with Git installed. The Undo notice says so.
+
+</details>
 
 ## When the agent gets stuck
 

@@ -6,6 +6,11 @@ Open a repo or bucket from [My Hub](HF-Manager-My-Hub) (or type its name in the 
 
 ## Finding your way
 
+Click folders to open them, filter and sort the list, and tick files to work on several at once.
+
+<details>
+<summary>More details</summary>
+
 - Click a folder to open it; the path under the toolbar takes you back up (the house is the top level).
 - **Filter…** narrows the list as you type. Click a column heading to sort.
 - Tick files and folders to work on several at once. The bottom line shows how many and how big.
@@ -17,7 +22,14 @@ Open a repo or bucket from [My Hub](HF-Manager-My-Hub) (or type its name in the 
   Rename / transfer, Change visibility, Create branch, Duplicate and Delete (Create branch and Duplicate only for
   repos).
 
+</details>
+
 ## Uploading
+
+Upload files or folders from this computer (best for big files), drag and drop small ones, or push or sync a whole folder.
+
+<details>
+<summary>More details</summary>
 
 **Upload** offers three ways:
 
@@ -40,6 +52,8 @@ README and about images that carry text, and Upload stays off until you tick **U
 named as public.
 
 **New folder** makes a folder to upload into; it appears on the Hub once something is in it.
+
+</details>
 
 ## Downloading
 

@@ -2,6 +2,11 @@
 
 ## Run my app
 
+**Run my app** starts the project and shows its output in a panel.
+
+<details>
+<summary>More details</summary>
+
 ![Run my app panel](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/apps/rulz-coding-agent/docs/screenshots/run-my-app.png)
 
 **Run my app** starts the project and shows its output in a panel:
@@ -14,6 +19,8 @@ Web servers get an **Open in browser** button. **Stop my app** in the top bar (o
 If the app can't tell how to run the project, the panel says so and offers **Ask the AI to work it out**, which has the agent find the command and remembers it, or **I know the command**, where you type a PowerShell command and click **Save and run**. **Show details** in the panel shows the command in use, and **Reset how to run** forgets a saved one.
 
 Since 0.19.0 the start command is checked like the agent's own commands. One the agent would refuse is never started or saved, whoever wrote it, and the panel asks for the right one. One the AI worked out is also turned down when it hides what it runs, and a page it names must be an `.html` file in the project. When a saved command carries a risk the agent would normally ask about (such as installing something for the whole PC), the notice that saves it names that risk.
+
+</details>
 
 ## Fix this
 

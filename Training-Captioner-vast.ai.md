@@ -58,6 +58,11 @@ with every layer on the GPU; if its log shows any layer on the CPU, the run fail
 
 ## Safety stop and hour cap
 
+The rented instance stops itself when the hour cap passes (6 hours by default) or 30 minutes after captioning ends, so it can't keep billing.
+
+<details>
+<summary>More details</summary>
+
 The instance watches itself: it stops itself (the disk, with the captions, is kept) when the hour cap (6 h by
 default, set before renting, counted by the instance's own clock from its start) passes, or 30 minutes after
 captioning ended (finished or failed) without contact from the app, or 30 minutes after it started if the app
@@ -76,6 +81,8 @@ exactly then, **Server ▸ vast.ai runs…** finds the instance by its label at 
 deliberately kept) each one. Images that got an error instead of a caption are listed in the log, and the
 instance is then stopped, not destroyed, so the run stays open until you decide. The same goes for a caption the
 app could not write (a read-only or locked caption file): it is offered again by **Server ▸ vast.ai runs…**.
+
+</details>
 
 ## Recovery
 

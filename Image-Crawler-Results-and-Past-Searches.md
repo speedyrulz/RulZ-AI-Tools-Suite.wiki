@@ -2,6 +2,11 @@
 
 ## While it runs
 
+Counters show how many pictures were found, downloaded, checked and saved, with **Pause**, **Resume** and **Cancel**. Pictures or pages that fail are listed under **Problems**.
+
+<details>
+<summary>More details</summary>
+
 **3. Progress** shows counters (**images found**, **downloaded**, **checked by model**, **from cache** for pictures
 answered from memory, and **matches saved**; for websites also **pages crawled** and **pages queued**; a folder
 search says **image files**, **read** and **unreadable files** instead), the page or file it's on, and **Pause**, **Resume** and
@@ -18,6 +23,8 @@ buttons.
 
 If the disk the matches are saved to fills up, the search pauses with a message (the match it was saving is kept).
 Free some space and click **Resume**.
+
+</details>
 
 ## Matches
 

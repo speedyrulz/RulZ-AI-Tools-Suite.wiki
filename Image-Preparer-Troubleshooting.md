@@ -2,6 +2,11 @@
 
 ## The AI setup fails
 
+The setup window shows what went wrong, and **Try again** carries on with what's still missing.
+
+<details>
+<summary>Show the messages</summary>
+
 The **Set up Best quality mode** window shows what went wrong, and **Try again** carries on with whatever is still
 missing.
 
@@ -32,6 +37,8 @@ folder and run:
 ```
 
 Then restart the app and pick **Best quality (AI)** again; it only downloads the model.
+
+</details>
 
 ## Best quality (AI) is very slow
 
@@ -89,6 +96,11 @@ other two. See
 
 ## Auto crop problems
 
+Problems setting up or using Auto crop, and what to do.
+
+<details>
+<summary>Show the problems and fixes</summary>
+
 | Problem | What to do |
 | --- | --- |
 | *Installing the AI packages failed* in **Set up Auto crop** | Read the last lines of the messages in the window. The causes are the same as for [the Best quality setup](#the-ai-setup-fails); click **Try again**. |
@@ -109,6 +121,8 @@ this order:
 ```bash
 .venv\Scripts\python -m pip install -r requirements-crop.txt
 ```
+
+</details>
 
 ## Still stuck?
 

@@ -23,6 +23,11 @@ variable to a folder before starting the app; it then uses `RULZ_IMAGEGRID_DATA\
 
 ## Problems
 
+What to do when pictures won't open, export can't find a picture, or the text looks too small.
+
+<details>
+<summary>Show the problems and fixes</summary>
+
 **"These could not be opened".** The picture is damaged or isn't really the type its name says, or the file or folder is gone or
 you don't have permission to open it (the message says which). HEIC/HEIF pictures need the free *HEIF Image
 Extensions* from the Microsoft Store.
@@ -51,3 +56,5 @@ columns' worth of very large pictures.
 already have. On an older Windows 10, install it from Microsoft or let the launcher's prerequisite check guide you.
 
 Still stuck? Open an [issue](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/issues).
+
+</details>

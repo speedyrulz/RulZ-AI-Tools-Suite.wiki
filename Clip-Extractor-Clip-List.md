@@ -48,6 +48,11 @@ The list is only shown while it has clips in it.
 
 ## Exporting the list
 
+**Export list** (Ctrl+Shift+A) exports every clip not saved yet, one after another in the background, with Quick export's settings.
+
+<details>
+<summary>More details</summary>
+
 **Export list** (Ctrl+Shift+A) exports every clip that is not saved yet, one after another, in the background.
 
 - The encode settings are **Quick export's** (*Preferences > Quick export*): codec, CQ, preset, audio and frame rate. They are read when you press the button and used for every clip queued by that press.
@@ -62,6 +67,8 @@ You can keep working while the list exports:
 - **Quick export** and **Export** wait until the list is done, because one export runs at a time. Export list also waits while a Quick export is running.
 
 Right after opening a large video, Export list may ask you to try again in a moment. The keyframes are still being read then (the status bar says "finding keyframes…"), and the app needs them to tell which clips can be cut losslessly.
+
+</details>
 
 ### When a clip fails
 
