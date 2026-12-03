@@ -37,6 +37,15 @@
 </details>
 
 <details>
+<summary>RulZ LLM Trainer</summary>
+
+- [[Overview|LLM-Trainer]]
+
+[README (full reference)](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/blob/main/apps/rulz-llm-trainer/README.md#readme)
+
+</details>
+
+<details>
 <summary>RulZ AI Trainer Optimizer</summary>
 
 - [[Overview|Trainer-Optimizer]]

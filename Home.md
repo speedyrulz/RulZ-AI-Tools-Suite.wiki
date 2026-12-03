@@ -5,12 +5,14 @@ click, keep it up to date and start it, all from one window.
 
 ![The launcher's home page](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/docs/screenshots/home-dark.png)
 
-**Latest version: 1.23.2**, which shows the pictures in each app's README. What
+**Latest version: 1.24.0**, which adds [RulZ LLM Trainer](LLM-Trainer). What
 changed in every version is in the [release history](Settings-and-Launcher-Updates#release-history).
 
 <details>
 <summary>What changed in recent launcher versions</summary>
 
+- **1.24.0** adds [RulZ LLM Trainer](LLM-Trainer): LoRA adapters for local language models on one 16 GB card,
+  including long sessions from RulZ LLM Suite, exported as GGUF.
 - **1.23.2** shows the pictures in each app's README (before, only their descriptions appeared).
 - **1.23.1** corrects the app descriptions: RulZ AI Trainer's full model list, Stable Audio 3 in RulZ Music Trainer,
   and what RulZ Model Library, RulZ Model Merger and Rulz Training Captioner can do now.
@@ -44,6 +46,7 @@ Click an app's name for its guide. The sidebar on the right lists every page of 
 | --- | --- | --- |
 | [RulZ AI Trainer](RulzTrainer) | AI Training | Trains LoRAs for image and video models (Krea 2, Qwen-Image, FLUX, Z-Image, Wan 2.2, LTX and more) with a guided WebUI, on your GPU or on rented vast.ai GPUs |
 | [RulZ Music Trainer](Music-Trainer) | AI Training | Trains music LoRAs (ACE-Step 1.5 and Stable Audio 3), with a player for every sample and ComfyUI-ready exports |
+| [RulZ LLM Trainer](LLM-Trainer) | AI Training | Trains LoRA adapters for local language models on one 16 GB card, including long sessions from RulZ LLM Suite, and exports them as GGUF |
 | [RulZ AI Trainer Optimizer](Trainer-Optimizer) | AI Training | Suggests starting settings for a character LoRA in RulZ AI Trainer, reads finished runs and suggests fixes |
 | [Rulz Training Captioner](Training-Captioner) | AI Training | Writes captions for training images with a vision model on your GPUs or a rented one |
 | [RulZ Image Preparer](Image-Preparer) | AI Training | Cleans up training images (noise, JPEG damage, dark shadows) and crops them to what you describe |

@@ -68,7 +68,7 @@ git tag image-organizer-v1.3.0
 git push origin image-organizer-v1.3.0
 ```
 
-The tag prefixes are `rulz-trainer-v`, `music-trainer-v`, `trainer-optimizer-v`, `training-captioner-v`,
+The tag prefixes are `rulz-trainer-v`, `music-trainer-v`, `llm-trainer-v`, `trainer-optimizer-v`, `training-captioner-v`,
 `image-preparer-v`, `hf-manager-v`, `model-library-v`, `image-organizer-v`, `image-tournament-v`,
 `rulz-image-crawler-v`, `image-grid-v`, `clip-extractor-v`, `llm-suite-v`, `coding-agent-v`, `comfyui-launcher-v`,
 `model-merger-v`, `coding-agent-android-v` and `writer-android-v`. The launcher's own releases use plain `v1.2.3`
@@ -106,14 +106,14 @@ by themselves.
 
 ## Apps installed from source
 
-RulZ AI Trainer, RulZ Music Trainer, RulZ AI Trainer Optimizer, Rulz Training Captioner, RulZ Image Crawler,
+RulZ AI Trainer, RulZ Music Trainer, RulZ LLM Trainer, RulZ AI Trainer Optimizer, Rulz Training Captioner, RulZ Image Crawler,
 RulZ Image Preparer, RulZ Huggingface Manager and RulZ Model Library install with `git clone` from a branch that
 holds just their folder, and update with `git pull`.
 
 <details>
 <summary>More details</summary>
 
-The branches are `app/rulz-trainer`, `app/music-trainer`, `app/trainer-optimizer`, `app/training-captioner`,
+The branches are `app/rulz-trainer`, `app/music-trainer`, `app/llm-trainer`, `app/trainer-optimizer`, `app/training-captioner`,
 `app/rulz-image-crawler`, `app/image-preparer`, `app/hf-manager` and `app/model-library`.
 `.github/workflows/app-branches.yml` rebuilds them from `main` with `git subtree split` on every change.
 

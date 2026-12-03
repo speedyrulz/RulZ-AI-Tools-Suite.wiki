@@ -48,6 +48,7 @@ At startup (if the update check is on) the launcher checks its own latest GitHub
 
 | Version | What changed |
 | --- | --- |
+| 1.24.0 | New app: [RulZ LLM Trainer](LLM-Trainer), in **AI Training**. It trains LoRA adapters for local language models on one 16 GB card, including long sessions from RulZ LLM Suite, and exports them as GGUF for RulZ LLM Suite. It installs from source like RulZ AI Trainer and opens its WebUI at port 7890. |
 | 1.23.2 | Pictures in an app's README now show. The README on an app's page used to show only each picture's description, because the launcher's links to its own copies of the pictures were filtered out as unsafe. |
 | 1.23.1 | App descriptions that match the current versions: [RulZ AI Trainer](RulzTrainer) names all its image and video models (Z-Image, FLUX.2 Klein 4B, SDXL, Wan 2.2 and LTX were missing), [RulZ Music Trainer](Music-Trainer) names Stable Audio 3 and full fine-tunes, [RulZ Model Library](Model-Library) renames, moves and deletes, [RulZ Model Merger](Model-Merger) merges, quantizes and renders sweeps, and [Rulz Training Captioner](Training-Captioner) can rent a vast.ai GPU. |
 | 1.23.0 | Adds [RulZ Model Library](Model-Library) to the **AI Training** category: every model file on your PC in one table, with duplicates, damaged copies, Civitai names and links from LoRAs to their training runs. |
