@@ -315,6 +315,10 @@ to a real ntfy topic, a watch firing on a real run, an actual sleep or shutdown,
 
 ## Recent versions
 
+- **0.12.1:** Stable Audio 3 sample and probe renders load the T5Gemma text encoder only for a caption not seen
+  before (it used to load for every seed of every probe set) and free it before the songs render. SAME, the audio
+  codec, is read from disk once and kept in system RAM between render sets instead of being read again each time.
+
 - **0.12.0:** Full fine-tune of ACE-Step 1.5 and Stable Audio 3, trained a window of layers at a time, with LoRA
   extraction from the saved delta (also without the model) and a Fine-tune delta download kind on vast.ai.
 
