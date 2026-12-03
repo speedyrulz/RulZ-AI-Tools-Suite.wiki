@@ -37,7 +37,7 @@ launcher keeps itself up to date (see [Settings and Launcher Updates](Settings-a
 | [RulZ Image Preparer](Image-Preparer) | AI Training | Cleans up training images (color noise, JPEG damage, lost detail) and crops them to what you describe with AI |
 | [RulZ Image Grid](Image-Grid) | Images | Arranges pictures into a labelled grid and saves it as one PNG or JPG |
 | [RulZ Huggingface Manager](HF-Manager) | AI Training | Manages your Hugging Face models, datasets, spaces and buckets: browse, upload, download, move, copy and rename files, and send models straight to a vast.ai instance |
-| [RulZ Model Library](Model-Library) | AI Training | Every model file on your PC in one table: training details, duplicates and damaged copies by hash, Civitai names, LoRAs linked to their training run. Version 0.1 only reads files |
+| [RulZ Model Library](Model-Library) | AI Training | Every model file on your PC in one table: training details, duplicates and damaged copies by hash, Civitai names, LoRAs linked to their training run; rename, move and delete with a holding folder you can restore from |
 | [RulZ ComfyUI Launcher](ComfyUI-Launcher) | ComfyUI | Starts and stops ComfyUI servers inside WSL, one saved configuration per server, and opens ComfyUI or the RulZFlow page |
 | [RulZ Model Merger](Model-Merger) | ComfyUI | Merges checkpoints and LoRAs through ComfyUI; version 0.1 sets up the connection (its own ComfyUI in WSL or a running server) |
 

@@ -5,8 +5,9 @@ your ComfyUI models folder in WSL, RulZ AI Trainer outputs, the LLM Suite models
 any folder you add. It reads the training details stored in each file, finds duplicates and damaged copies, names
 files from Civitai and the Hugging Face cache, and links each LoRA to the RulZ AI Trainer run that made it.
 
-**Version 0.1 only reads your files.** It never renames, moves or deletes a model file. Its only file actions are
-**Open folder** and **Copy path**. Rename, move and delete are planned for the next version.
+Since 0.2.0 it can also **rename, move and delete** model files. Delete never removes anything at once: files go to
+a private holding folder on the same drive, where you can restore them, and are removed for good only when you empty
+it or after 30 days. Hugging Face cache files are look-only.
 
 ![The library](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/catalog/model-library/screenshots/01-library.png)
 
@@ -70,6 +71,41 @@ test, 208 LoRAs and cache files (87 GB) took about 2 minutes on a fast SSD with 
 Files listed there are only reported, never removed. Some Hugging Face caches store files under a name that is not
 their SHA-256; those files are not checked.
 
+## Rename, move and delete
+
+Select a file in **Library** and use **Rename**, **Move** or **Delete**. The **Duplicates** tab has **Delete this
+copy** on each copy, never on the last one. Every action first shows a plan: every file it touches with its size,
+where it goes, warnings, or why it is refused. Nothing happens until you confirm. If the files changed since you
+looked, the app shows the new plan and asks again.
+
+- **Side files travel with the model:** a preview image, `.json`, `.yaml`, `.txt`, `.civitai.info` and similar files
+  with the model's name go with it. When two models share a name (`x.safetensors` and `x.gguf`), their side files stay
+  where they are.
+- **Nothing is overwritten:** an action is refused as a whole when any target name already exists.
+- **Rename** keeps the extension. ComfyUI workflows that use the old name need the new one, and a LoRA moved out of
+  its Trainer job folder keeps its run link only through its hash.
+- **Move within one drive** is a plain move. **Move to another drive, or between Windows and WSL,** copies the files,
+  reads the copy back and checks it against an independent SHA-256 of the original (hashing it first if needed). Only
+  then does the original go to the holding folder. If the copy does not match, the copy is removed and the original
+  is kept: that can mean disk or memory damage, and **Hash the original again** lets you retry. A move can be
+  cancelled; the half-made copy is removed.
+- **Delete** moves the files to the holding folder on the same drive (a hidden `.rulz-model-trash` folder at the top
+  of a Windows drive, or in your WSL home folder). It frees no space yet. Drives without file permissions (FAT/exFAT)
+  and network paths cannot hold files, so delete is not offered there.
+
+## The Holding tab
+
+**Holding** lists deleted files and the originals of files moved to another drive: name, original path, size, why it
+is there, when it was held and when it will be removed for good.
+
+- **Restore** puts the files back where they were (or under a new name if that name is taken), as long as that folder
+  is still one of the app's sources and switched on. Rescan afterwards to list them again.
+- **Empty** and **Empty all** remove entries for good, after a confirm that lists every file and the total size.
+- **Auto-empty:** at each start, entries older than **Settings > Keep deleted files for N days** (default 30; 0 = keep
+  until you empty them) are removed for good. Damaged or incomplete entries are shown with a note and never removed
+  automatically.
+- Holding folders are private to your Windows account (and to your user in WSL).
+
 ## Civitai and Hugging Face names
 
 **Look up on Civitai** in the detail panel asks civitai.com which model and version the file is. Only the file's
@@ -88,14 +124,21 @@ on purpose.
 
 ## Settings and data
 
-- Settings, the index and the log are kept in `%APPDATA%\RulZ-Model-Library` (`settings.json`, `index.sqlite`,
-  `app.log`), separate from the program.
+- Settings, the index and the logs are kept in `%APPDATA%\RulZ-Model-Library` (`settings.json`, `index.sqlite`,
+  `app.log`, and `actions.log` with every rename, move, delete, restore and empty), separate from the program.
 - **WSL distro**: Auto-detect picks the distro that holds ComfyUI, else the default one. The distro is chosen once
   when the app starts: a change in Settings is saved and takes effect after you restart the app, which then clears
   the WSL part of the index and rebuilds it with a scan.
-- The app listens on `127.0.0.1` only and refuses requests that name another host.
+- The app listens on `127.0.0.1` only and refuses requests that name another host or come from another site.
 
 ## Recent versions
+
+- **0.2.0:** Rename, move and delete. Moves to another drive or between Windows and WSL copy, verify by SHA-256 and
+  keep the original in a holding folder. Deleted files go to a private holding folder with Restore and Empty, and are
+  removed for good after 30 days (adjustable). Side files travel with the model; nothing is ever overwritten; every
+  action shows its plan first. Also fixes from an outside review of 0.1.1: a second detected folder with the same kind
+  no longer replaces the first after a restart, settings that fail to save are not kept, and closing the app waits
+  for a running scan.
 
 - **0.1.1:** The WSL distro is chosen once at start (a change applies after a restart), so a running scan or hash
   can never mix two distros. A WSL that does not answer no longer leaves the app waiting forever, and a read that
