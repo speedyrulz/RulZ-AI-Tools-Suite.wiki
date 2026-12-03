@@ -151,8 +151,14 @@ gives the faster one more batches per step.
   on Linux.
 - **Native FP4 / W8A8 int8** matmuls are used where the card supports them. With `int8_backward: int8` (v4.9.0), the
   backward's int8 matmul and rescale are one fused kernel with the same results: on an RTX 5090 with Krea 2 at 1 MP and
-  every block checkpointed, 1.42 -> 1.34 s per step and 0.23 GB less peak memory. The default exact `bf16` backward is
+  every block checkpointed, 1.42 -> 1.34 s per step and 0.23 GB less peak memory. The exact `bf16` backward (the default until 4.33.0) is
   unchanged.
+- **Since 4.33.0** `int8_backward` defaults to `int8`. A 9-run Krea 2 character race (two seeds per setting) scored the int8 backward
+  at least as well as the exact one (combined likeness 62.3 vs 51.1, higher on both seeds) and the runs took 13% less time; the seed-to-seed
+  spread (11 points) was larger than the gap that matters, so this shows no loss rather than a proven gain. Set `bf16` for the exact backward.
+- **FP4 backward** (`nvfp4_backward: fp4`, RTX 50): since 4.33.0 the transposed weight is re-quantized by one fused kernel instead of
+  dequantize, transpose and quantize on every call, with bit-identical results: 204 -> 47 ms per Krea 2 step on an RTX 5090, a whole
+  1 MP step 1.193 -> 1.045 s. `nvfp4_backward_cache` (off) also keeps that FP4 copy per trained layer (about 0.56 bytes per weight).
 
 **Peak RAM and memory snapshots** (v2.46.0): every run logs its peak system RAM at the end, and `status.json` carries it
 as `peak_ram`, so the RAM advice for block swap can be checked against your own runs. `RULZ_MEMORY_SNAPSHOT_STEP=N`
