@@ -249,7 +249,9 @@ and on the Fleet tab; it goes on when the dialog is closed, and after a restart 
    gets a short-lived address). A default bucket can be saved; it is shown to confirm each time, and asked for when
    there is none;
 3. **datasets**: every folder the run reads (a race's, the regularisation folder and reference photos included). A
-   folder already there and unchanged is not sent again; a changed one goes beside it;
+   folder already there and unchanged is not sent again; a changed one goes beside it. A dataset from a
+   [Hugging Face zip](RulzTrainer-Dataset-tools#datasets-from-a-hugging-face-zip-4350) (4.35.0) is downloaded and
+   unpacked by the instance itself, so nothing of it uploads from this computer;
 4. the settings, with this computer's paths rewritten, are checked there and put into the Fleet's queue for that
    instance; the run starts once everything is in place;
 5. the results are downloaded by the Fleet's rules, and then the instance is **stopped** (the default), **destroyed**

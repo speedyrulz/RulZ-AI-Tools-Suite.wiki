@@ -31,6 +31,34 @@ pictures with a colour profile other than sRGB are converted to sRGB (3.35.0).
 Hidden files and folders inside a dataset never train (v2.46.0): any name starting with ".", such as a NAS's
 `.thumbnails` or `.@__thumb` folders, macOS's `._` copies or a tool's cache.
 
+## Datasets from a Hugging Face zip (4.35.0)
+
+Keep a big dataset as a password-protected `.zip` in a Hugging Face repository (a private one works) and the Trainer
+fetches it instead of you uploading the pictures every time. One zip holds one dataset.
+
+- **Add from Hugging Face zip** (beside *Add a folder*, on the Dataset tab and in the run's dataset list) takes one or
+  more rows of link, dataset name and password. The link is the file's page or download link on huggingface.co. The
+  zip then shows in the lists as `datasets/<name>`, marked *on Hugging Face, not on this PC* until it is downloaded.
+- **Send to vast.ai** has the instance download the zip from Hugging Face and unpack it there: nothing uploads from
+  your computer. Before each send the Trainer asks Hugging Face whether the zip changed; a zip the instance already
+  has (same checksum) is not fetched again. Cancelling the send stops the unpacking on the instance.
+- **Download here** unpacks it on this computer, for runs here. If you edited its captions since, it asks before
+  replacing them. A run on this computer is refused while one of its datasets is a zip that is not here yet or is
+  still downloading. The Fleet queue refuses such runs too and points to *Send to vast.ai*.
+- **Passwords** are kept only on the computer running the page, in a private file in your user folder (plain text,
+  readable by your user only), never in run settings, reports or logs. An instance gets the password only while it
+  unpacks. The dialog warns when the page runs on another machine (an instance's own page), since the password is
+  then saved there.
+- **Private repositories** use your Hugging Face sign-in on this computer (`hf auth login` or `HF_TOKEN`). The token
+  never goes to a rented instance: it only gets a short-lived download address.
+- **Make the zips with AES-256** (7-Zip: *Encryption method* AES-256). The older ZipCrypto method (7-Zip's default for
+  `.zip`) is unpacked with 7-Zip on Windows or `unzip` on Linux when they are there; otherwise it crawls at about
+  1 MB/s, and the progress says so. The zip must be uploaded with the Hugging Face upload (stored with LFS/Xet), as
+  every large file is.
+
+*Not tried yet with a real private repository or a real rental: built and tested against stand-ins, with the
+Hugging Face lookup checked live on a public file.*
+
 ## Look consistency filter (face and body outliers)
 
 Finds the pictures that don't look like the rest of your dataset, so you can move them out. Nothing is deleted.
