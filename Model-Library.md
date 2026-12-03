@@ -90,12 +90,16 @@ on purpose.
 
 - Settings, the index and the log are kept in `%APPDATA%\RulZ-Model-Library` (`settings.json`, `index.sqlite`,
   `app.log`), separate from the program.
-- **WSL distro**: Auto-detect picks the distro that holds ComfyUI, else the default one. Changing it clears the WSL
-  part of the index, which is rebuilt on the next scan.
+- **WSL distro**: Auto-detect picks the distro that holds ComfyUI, else the default one. The distro is chosen once
+  when the app starts: a change in Settings is saved and takes effect after you restart the app, which then clears
+  the WSL part of the index and rebuilds it with a scan.
 - The app listens on `127.0.0.1` only and refuses requests that name another host.
 
 ## Recent versions
 
+- **0.1.1:** The WSL distro is chosen once at start (a change applies after a restart), so a running scan or hash
+  can never mix two distros. A WSL that does not answer no longer leaves the app waiting forever, and a read that
+  stops making progress is stopped and reported. Settings are saved more safely.
 - **0.1.0:** First version. Scans Windows and WSL folders, reads model headers, hashes in the background, finds
   duplicates and damaged copies, looks files up on Civitai, names Hugging Face cache files and links LoRAs to their
   RulZ AI Trainer run. Read-only: rename, move and delete come next.
