@@ -145,7 +145,11 @@ README into `catalog/` and add 2–4 screenshots.
 4. Add it to `tools/sync_catalog.py` and run `npm run sync-catalog` to copy its README, README images and icon into
    `catalog/<id>/`.
 5. Put 2–4 screenshots in `catalog/<id>/screenshots/` (`01-…` is the card thumbnail).
-6. Give it a page in this wiki and a section in `_Sidebar.md`.
+6. List it in the suite's root `README.md`: a row in the app table as `[Name](apps/<folder>)` with a **Guide** link,
+   and its backticked tag prefix (such as ``model-library-v``) in the tag-prefix line. The app's own
+   `tests/<id>.test.ts` checks both.
+7. Give it a page in this wiki and a section in `_Sidebar.md`.
+8. Run `npm test` before you push: the tests check the catalog, the README and the workflows.
 
 </details>
 
