@@ -14,6 +14,11 @@ Only the model server (`llama-server`) runs on the rental. Chats, the REA tools,
 
 ## Rent, start, stop, destroy
 
+Search vast.ai's offers, rent one, and start, stop or destroy it from the app.
+
+<details>
+<summary>More details</summary>
+
 1. **Rent an instance** searches on-demand offers by video memory, price, reliability, download speed and GPU name. Click a column heading to sort by it; **DLPerf/$/hr** (0.30.0+) is vast.ai's speed score per dollar and hour. vast.ai returns at most 64 offers, a different selection each time, so a new sort column searches again. The window keeps the last used settings (0.30.0+); auto-stop itself is on again for every new rental.
 2. Choose an offer. The confirmation shows the price per hour, the disk and traffic costs and your balance. Nothing is rented before you confirm; if the price rose in the meantime, the app refuses instead of paying more.
 3. The instance appears as a card with its state, cost so far, GPUs, connection and the models on it.
@@ -23,6 +28,8 @@ Only clicks in the app's window spend money. Loading a model, a batch run, an AP
 **Stopping** keeps the disk, which vast.ai still bills. **Destroying** deletes the instance and its files and asks first. **Attach an instance** uses one you rented elsewhere: the app never destroys it, and leaves it alone while something else uses its GPU.
 
 Several instances can run at once.
+
+</details>
 
 ## Auto-stop
 
@@ -37,6 +44,11 @@ The app does not stop an idle instance while a GPU on it is busy with something 
 
 ## Models on an instance
 
+Send a model to the rental from this PC or Hugging Face; **Set up** installs llama.cpp and the model there, and it then loads like a local one.
+
+<details>
+<summary>More details</summary>
+
 Under **Remote models**, add a model:
 
 - **From this PC** — its files are uploaded over ssh, with resume and checksums, including its vision projector and draft model.
@@ -46,7 +58,14 @@ Under **Remote models**, add a model:
 
 A model that is set up appears in the [model picker](LLM-Suite-Loading-Models) with a vast.ai badge and loads like any other. It then works in [Chat](LLM-Suite-Chat), [Reverse Engineering](LLM-Suite-Reverse-Engineering), [Writing](LLM-Suite-Writing-Mode), [Adventure](LLM-Suite-Adventure-Mode) and the [API server](LLM-Suite-Local-API-Server). The API server and phones use it only while it is already loaded. The writing benchmark and the load-settings benchmark use models on this PC only.
 
+</details>
+
 ### LoRA adapters on a rental
+
+A model on a rental can be loaded with LoRA adapters, just like one on this PC.
+
+<details>
+<summary>More details</summary>
 
 Since **0.40.0**, a remote model's **Settings** have the same **Adapters** section as a model on this PC (see [LoRA adapters](LLM-Suite-Loading-Models#lora-adapters)):
 
@@ -58,9 +77,18 @@ After changing the adapters, run **Set up** again: a load whose adapter is not o
 
 Which adapters are offered depends on the model's architecture. A model from this PC uses the architecture of its file. For a model from Hugging Face, the app reads only the first part of the file from Hugging Face (usually 1 MB, at most 32 MB) when you save it, using your Hugging Face token for gated repositories. Models saved before 0.40.0 are read once when the app starts. If the read fails, for example while offline, the section says the architecture is not known yet; saving the model again tries once more.
 
+</details>
+
 ## Tool calls of a remote model
 
+Someone else's machine could tamper with the model's answers, so a remote model's tool calls ask first more often.
+
+<details>
+<summary>More details</summary>
+
 The machine belongs to someone else, who could read what is sent to the model and make it answer anything, tool calls included. So with a remote model, **Always allow** and "don't ask" cover only static analysis and opening a program, and only for the files of that Reverse Engineering session (the target, a practice task's folder, a clone's output folder). Every other tool call asks first, **Allow this tool in this chat** lasts until the app closes, and a batch run refuses such calls. In a chat, the model must have opened the program itself first, and reading REA's stored evidence always asks. A practice run on an instance needs REA to be a local program in `mcp.json`, not an HTTP server. A link that is already inside the analysed folder is followed. Models on this PC are not affected.
+
+</details>
 
 ## Practice tasks in parallel
 
@@ -68,9 +96,16 @@ The machine belongs to someone else, who could read what is sent to the model an
 
 ## If something goes wrong
 
+Fixes for the common problems, such as a model that the rental's llama.cpp build is too old for.
+
+<details>
+<summary>More details</summary>
+
 - **"The llama.cpp build on … does not support the model type"** (before 0.31.1: *unknown model architecture* in the log) — the model is newer than the build on the rental, which is by default the same build as this PC's `llama-server`. Open **Advanced** on the vast.ai page, set **llama.cpp build for instances** to a newer tag from the [llama.cpp releases](https://github.com/ggml-org/llama.cpp/releases) and save. Within about a minute **Install the engine** appears on the rental's card; press it, then load again. The model files stay. This does not change the build on this PC: a copy of the model in your own library still needs [llama.cpp on this PC updated](LLM-Suite-Building-the-Engine).
 - **"That offer is not available any more" for nearly every offer** — a bug in 0.29.0. Update to 0.30.0.
 - **The card says the watchdog is not armed** — the instance cannot stop itself when the app is closed. Stop it from the app or the website when you are done.
 - **A rent is shown as being checked** — vast.ai did not answer. The app keeps looking for the instance for about ten minutes. Check the website before renting again.
 - **The connection is lost** — loaded models reconnect by themselves. If that fails for two minutes the model is unloaded; load it again, and a server that kept running is used again.
 - **An instance still shows after Destroy** — it stays in the list until vast.ai no longer reports it. Check the website if it does not go away.
+
+</details>

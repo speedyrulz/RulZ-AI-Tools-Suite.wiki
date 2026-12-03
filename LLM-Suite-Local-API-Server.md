@@ -6,6 +6,11 @@ The **Developer** page (Ctrl+4) runs an HTTP server that exposes your models to 
 
 ## Quick start
 
+Open the **Developer** page, pick a port (1234 by default), click **Start server** and point your program at `http://127.0.0.1:1234/v1`.
+
+<details>
+<summary>Show the steps</summary>
+
 1. Open the Developer page and choose a **port**. The default is **1234**, which LM Studio also uses; if that is taken, the page tells you, and you can pick another one.
 2. Click **Start server**. The status line shows the address, for example `127.0.0.1:1234`.
 3. Call it:
@@ -26,19 +31,35 @@ print(r.choices[0].message.content)
 
 The page generates examples with a model from your library filled in, including the API key if you set one.
 
+</details>
+
 ## Models
 
 The `model` field is the name shown on **My Models** (the file name without `.gguf`). The server also accepts the model's path in the library, its file name, or any part of the name that matches **exactly one** model. If a name matches several models, use the full path (`GET /v1/models` shows each model's id).
 
 ### Load on request
 
+A request for a model that isn't loaded loads it first, with that model's saved settings.
+
+<details>
+<summary>More details</summary>
+
 If a request names a model that **isn't loaded**, the server loads it with that model's saved settings and then answers. The request log shows a `load` state while that happens, and several simultaneous requests for the same model share one load. If loading fails, the client gets a clear error (`503`). A model that is already loaded or loading, whether you loaded it or another request did, is used as it is, even if its settings differ from the saved ones.
 
 Loading for a request follows the app's **Unload the previous model when loading another** setting (**Settings → Models**, on by default). With it on, a request for a different model unloads whatever is loaded first, including models you loaded yourself, so clients that alternate between two models will keep reloading them. To serve several models at once, turn that setting off (and make sure they fit in memory together).
 
+</details>
+
 ### Idle unload
 
+Models the server loaded are unloaded after 10 idle minutes (you can change it).
+
+<details>
+<summary>More details</summary>
+
 Models that **the server loaded** are unloaded after they have been idle for the **Unload after idle** time (default 10 minutes; `0` means never). A model is busy while any request or chat uses it, including a long streamed reply and a chat waiting for you to approve a tool, and the idle time counts from when the last one finished. The idle timer never unloads a model you loaded yourself from the app, and loading or ejecting a model by hand removes it from this tracking. The Developer page marks each loaded model as loaded by the **server** or by the **app**.
+
+</details>
 
 ### No model in the request
 
@@ -46,11 +67,23 @@ If a request has no `model` field, the server uses the single loaded model if th
 
 ### A model you don't have
 
+Programs that ask for their own model name (Claude Code, say) get the loaded model (or your default model) instead.
+
+<details>
+<summary>More details</summary>
+
 Some programs always ask for a model by their own name. Claude Code, for example, asks for `claude-sonnet-…`, and for a Haiku model for small background jobs. With **Answer any model name** on (the default since 0.7.0, under **Model loading**), a request for a model that isn't in your library gets the same model as a request with no `model`: the single loaded model, otherwise the **Default model**. If several models are loaded and no default model is set, it still returns an error that says so.
 
 The [request log](#request-log) shows "(asked for …)" next to the model when this happens, so a mistyped model name doesn't go unnoticed. Turn the switch off to get an error for any name you don't have.
 
+</details>
+
 ## Endpoints
+
+The OpenAI- and Anthropic-compatible endpoints the server answers, and what each one adds.
+
+<details>
+<summary>More details</summary>
 
 | Endpoint | Notes |
 | --- | --- |
@@ -79,7 +112,14 @@ curl http://127.0.0.1:1234/v1/messages \
   -d '{"model":"YOUR-MODEL-NAME","max_tokens":256,"messages":[{"role":"user","content":"Hello!"}]}'
 ```
 
+</details>
+
 ## Load settings from other apps
+
+Other programs can read and change a model's saved load settings. RulZ Coding Agent uses this.
+
+<details>
+<summary>More details</summary>
 
 Since **0.3.5**, other programs can read and change a model's saved load settings (the same defaults that **Remember settings for this model** saves; see [Loading Models](LLM-Suite-Loading-Models)). RulZ Coding Agent's **Settings → Model settings** uses this.
 
@@ -124,7 +164,14 @@ A chat-completions request may also carry llama.cpp's own `lora` field, `[{ "id"
 - Bad values and any other fields are refused with `400`. File paths (chat template), tensor overrides and extra llama-server arguments can only be changed in the app, because the server may be reachable from your network.
 - The API key setting applies here like everywhere else.
 
+</details>
+
 ## Settings per mode for other apps
+
+Other apps can use a model's Coding and Reverse engineering settings.
+
+<details>
+<summary>More details</summary>
 
 Since **0.35.0** other apps can use a model's [settings per mode](LLM-Suite-Loading-Models#settings-per-mode). Only **Coding** and **Reverse engineering** (`re`) are offered; the other modes' prompts stay in the app.
 
@@ -144,7 +191,14 @@ Two headers on any request:
 
 Every answer names the model in `X-RulZ-Model` and has `X-RulZ-Rental: 1` when it ran on a rental.
 
+</details>
+
 ## OpenRouter models
+
+OpenRouter models you allow are listed too, but only used when a request names them exactly, because they cost money.
+
+<details>
+<summary>More details</summary>
 
 A model ticked **Allow other apps** on the [OpenRouter page](LLM-Suite-OpenRouter) (0.36.0+) is listed as `openrouter/<name>` with `"cloud": {"provider": "openrouter", "free": false}`. It spends your money, so:
 
@@ -153,7 +207,14 @@ A model ticked **Allow other apps** on the [OpenRouter page](LLM-Suite-OpenRoute
 - Requests must be `application/json` and not come from a web page. When the server is reachable from other computers, its API key must be set.
 - Answers have `X-RulZ-Cloud: 1`. Errors have a code: `cloud_limit` (402, the daily limit), `cloud_key`, `cloud_credits`, `cloud_rate`, `cloud_policy`, `cloud_request`, `cloud_error`.
 
+</details>
+
 ## Using Claude Code with your local models
+
+Claude Code can send its requests to LLM Suite instead of Anthropic. How to set it up depends on which Claude Code you use.
+
+<details>
+<summary>More details</summary>
 
 Claude Code can send its requests to LLM Suite instead of to Anthropic. How you set it up depends on which Claude Code you use:
 
@@ -184,7 +245,14 @@ Claude Code also sends part of its instructions as a system message partway thro
 
 Claude Code sends its own temperature with every request. To use the model's recommended settings instead, set its [sampling defaults](LLM-Suite-Loading-Models#api-server-sampling) and turn on **Override what programs send**.
 
+</details>
+
 ## Access and security
+
+By default only this computer can connect. You can open it to your network and require an API key.
+
+<details>
+<summary>More details</summary>
 
 | Setting | Meaning |
 | --- | --- |
@@ -194,6 +262,8 @@ Claude Code sends its own temperature with every request. To use the model's rec
 | **Start the server when the app starts** | Off by default. |
 
 **If you choose Local network, set an API key.** Anyone who can reach the port could otherwise use your GPU and your models. With CORS on and no API key, a web page open in your browser could also call the server; set a key, or turn CORS off if no browser app needs it. Changing the port (**Apply port**) or **Reachable from** while the server runs restarts it, so the change applies at once.
+
+</details>
 
 ## Request log
 

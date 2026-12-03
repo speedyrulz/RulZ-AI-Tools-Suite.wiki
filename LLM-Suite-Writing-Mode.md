@@ -6,6 +6,11 @@ New in 0.21.0; consistency check, tracked state, character interviews and voice 
 
 ## Projects
 
+A project is a plain folder of Markdown files, so other editors and sync tools can open it too.
+
+<details>
+<summary>More details</summary>
+
 A project is a plain folder of Markdown files, so you can also open it in Obsidian, VS Code or a sync client while LLM Suite is open.
 
 | In the folder | What it is |
@@ -19,7 +24,14 @@ A project is a plain folder of Markdown files, so you can also open it in Obsidi
 
 Projects live in `Documents\RulZ Novels` unless you pick another folder in **Settings → Writing**. Use **New project**, a recent project, or **Open folder…** on the left of the page.
 
+</details>
+
 ## Outline
+
+Chapters hold scenes; each scene has its beats, point-of-view character, the characters present and a target length.
+
+<details>
+<summary>More details</summary>
 
 Chapters hold scenes. Each scene has a title, **beats** (what happens), a **POV** character, the characters **present**, a target word count, a status and a summary. Add, rename, reorder (drag, or the up and down buttons) and delete chapters and scenes in the tree. Files in `manuscript/` that are not in the outline are listed with **Add to outline**.
 
@@ -28,7 +40,14 @@ Chapters hold scenes. Each scene has a title, **beats** (what happens), a **POV*
 
 Each of these comes back as a card with **Accept**, **Edit** and **Reject**; only **Accept** changes the outline. On a chapter or scene plan, the **X** on an item leaves out just that chapter or scene and **Accept** adds the rest; **Reject all** throws the whole plan away (since 0.26.1). Names the model gives that are not in your story bible are shown on the card and left out.
 
+</details>
+
 ## Story bible
+
+Entries for characters, places and things. Each is put into a request only when it's relevant to the scene.
+
+<details>
+<summary>More details</summary>
 
 Entries for characters, places, objects and anything else, each with a name, aliases, keyword triggers, a priority and an **Always include** switch. An entry is put into a request when:
 
@@ -37,7 +56,14 @@ Entries for characters, places, objects and anything else, each with a name, ali
 - it was used earlier in the same scene;
 - another included entry mentions it (at half priority).
 
+</details>
+
 ## The editor
+
+Write the scene yourself, or have the model draft, continue or rewrite. Its suggestions only go in when you accept them.
+
+<details>
+<summary>More details</summary>
 
 Scene text is Markdown with soft wrap. `Ctrl+F` searches. The toolbar has:
 
@@ -53,7 +79,14 @@ Scene text is Markdown with soft wrap. `Ctrl+F` searches. The toolbar has:
 
 Add a note for the model, and ask for up to four alternatives. The result shows as a pending change, with **Accept** or **Reject** for each change, **Accept all** and **Reject all**, and a tab for each alternative. The text cannot be edited while a change is pending; if it changed some other way since the request was sent, **Accept** is refused and you can regenerate. **Stop** ends a request.
 
+</details>
+
 ## Side panel
+
+The scene's details, what the last request was made of, and more. `Ctrl+B` shows or hides it.
+
+<details>
+<summary>More details</summary>
 
 `Ctrl+B` shows or hides it.
 
@@ -64,7 +97,14 @@ Add a note for the model, and ask for up to four alternatives. The result shows 
 - **Interview**: chat with a character (see [Character interview](#character-interview)).
 - **Project**: title, a point-of-view and tense line, the model (the active chat model or a loaded one), sampling (including [Repetition and variety](LLM-Suite-Chat#repetition-and-variety)), adapters, the token budget and `style.md`.
 
+</details>
+
 ## Consistency check
+
+The model reads a scene or chapter against the story bible and lists continuity, character, timeline and tense problems.
+
+<details>
+<summary>More details</summary>
 
 **Check** in the scene toolbar, or **Check chapter** in a chapter's menu (one scene after another, with progress and **Stop**), asks the model to read the scene against the story bible, the story so far and the tracked state, and list problems: continuity, character, timeline, point of view and tense. The whole scene must fit in the context; if it does not, the check is not sent.
 
@@ -76,7 +116,14 @@ Each finding quotes the scene and is underlined there, with a dot in the margin.
 
 A finding whose quote is no longer in the text is listed without a mark. Findings are kept until the project is closed.
 
+</details>
+
 ## Tracked state
+
+Facts about characters and things (where they are, what they know or carry) that hold from one scene until another.
+
+<details>
+<summary>More details</summary>
 
 `state.json` holds facts about characters and things: where they are, what they know, what they carry, their condition, their relationships, or anything else. Each fact is true from one scene until another, in reading order, so the outline decides what is true where.
 
@@ -87,17 +134,31 @@ A finding whose quote is no longer in the text is listed without a mark. Finding
 
 The state before the scene goes into every request: for always-included characters in its own part after the story so far, for matched entries inside their entry. It takes at most 8% of the context; when it does not fit, whole characters are left out, the POV character last.
 
+</details>
+
 ## Character interview
+
+Chat with a character in their own voice; they know only what they know at the current scene.
+
+<details>
+<summary>More details</summary>
 
 The **Interview** tab is a chat with a character, in their voice, who knows only what they know by the current scene: their bible entry, their tracked state, and summaries of earlier scenes where they were the POV or present. Each character has a separate conversation per scene; **Clear** starts it again. Conversations are not saved.
 
 **Add to voice notes** appends an answer (or the selected part of it) to a `## Voice` section in the character's entry, through the entry's normal save. For **Dialogue**, or a selection that names a character, that character's voice notes come first in the request.
+
+</details>
 
 ## How a request is put together
 
 A novel does not fit in a model's context, so each request is assembled, in this order: system text with your style notes, always-included entries, the story so far (summaries of earlier chapters and scenes), the tracked state, this scene, the other entries that matched, the latest text, and the task. The parts at the start change least, so llama-server can reuse its prompt cache between requests. The latest text is taken in steps, so it does not shift with every new paragraph.
 
 ## Your text is kept safe
+
+Saves can't leave half a file, unsaved text is restored after a crash, and changes made by another program are never silently overwritten.
+
+<details>
+<summary>More details</summary>
 
 - Saves are atomic: a crash or a full disk never leaves half a file.
 - Unsaved text is journalled a few hundred milliseconds after each edit. After a crash, the page offers **Restore** or **Discard**.
@@ -107,11 +168,18 @@ A novel does not fit in a model's context, so each request is assembled, in this
 - If `project.json` or `outline.json` cannot be read, the project opens read-only with a message and **Show in folder**, and nothing is written until the file is fixed.
 - Closing the window or quitting first saves or journals the open text.
 
+</details>
+
 ## Writing from your phone
 
 Since 0.26.0 you can write from an Android phone with [RulZ Writer for Android](Writer-Android-App): turn on **Settings → Phone access → Let my phone connect** and scan the QR code. The phone opens projects in the Writing folder and edits them with the same save rules; its AI actions run here on the computer and are not recorded.
 
 ## Recording and training data
+
+Every AI action and what you did with it is recorded in the project, so you can fine-tune a model on your own choices. You can turn it off.
+
+<details>
+<summary>More details</summary>
 
 Recording is on by default and can be turned off in the **Project** panel. Every AI action is written to `.rulz\records\<day>.jsonl` in the project: the request, the alternatives you looked at, what you did with the result (accepted, mixed, rejected, abandoned, or edited cards) and, once you stop editing for a few seconds or leave the scene, the final text. Recording never makes your writing wait, and a project opened read-only is never written. The panel shows how much has been recorded; **Delete records…** moves the files to the Recycle Bin.
 
@@ -123,10 +191,19 @@ Recording is on by default and can be turned off in the **Project** panel. Every
 
 Cut-off, rejected, abandoned and very short outputs are left out, and a damaged line is counted and skipped rather than stopping the export.
 
+</details>
+
 ## Adapters
 
 When a project uses a LoRA adapter, the **Project** panel shows the base model it was trained on and warns if the project's model is a different one. The PEFT converter on **My Models** says where a converted adapter can be used.
 
 ## Writing benchmark
 
+Compares 2 to 6 models or settings on the same prompts; you vote blind on pairs and a scoreboard ranks them.
+
+<details>
+<summary>More details</summary>
+
 **Benchmark** on the Writing start page compares 2 to 6 candidates (a model, its adapters and sampling settings). Each writes the same prompts with the same seeds; you then vote on pairs without seeing which candidate wrote which (**A**, **B**, **Tie** or **Skip**, keys 1, 2, 3 and S), and an Elo scoreboard ranks them once the run is over (**Show scores** shows them earlier). **Adjust settings** on a candidate (new in 0.24.0) changes its sampling (temperature, min P, top P and K, repeat penalty, DRY, XTC, avoid words; the Sampling list then shows **Custom**) and its load settings (the same form as loading a model, with a memory estimate). Both start from what you picked and apply to that run only: presets and the model's saved settings are not changed, and **Use the model's saved settings** undoes load changes. Every candidate is loaded with exactly its own settings, its custom ones or else the model's saved ones. **Settings for all candidates** (new in 0.25.0) sets the same sampling and load settings for every candidate in the run; a setting a candidate changed in its own Adjust settings still wins for that candidate, and the candidate shows which ones it overrides. Every output's generation speed and prompt speed are saved, and the scoreboard shows each candidate's average **Tokens/s** and **Prompt t/s**, weighted by tokens (prompt speed counts only tokens the server actually processed, not ones reused from its cache). Speeds never appear while you vote. Use the bundled prompts or your own. Each run is one file you can stop and resume; a damaged file is listed but never rewritten. While a benchmark runs, chat, batch runs, the hardware benchmark and loading or unloading models wait for it.
+
+</details>

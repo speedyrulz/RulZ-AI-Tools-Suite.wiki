@@ -8,6 +8,11 @@ The same settings appear in **My Models** (as that model's saved defaults) and i
 
 ## Settings
 
+The main load settings: context length (how much text the model sees at once), GPU offload, flash attention and the KV-cache type. The defaults work for most models.
+
+<details>
+<summary>More details</summary>
+
 | Setting | What it does |
 | --- | --- |
 | **Context length** | How many tokens the model can see at once. The slider goes up to the model's trained maximum. **Auto (fit)** lets llama.cpp choose what fits in memory. Default: 8K. Longer contexts need more memory for the KV cache. |
@@ -19,7 +24,14 @@ The same settings appear in **My Models** (as that model's saved defaults) and i
 | **Vision projector** | Shown when the model has an `mmproj` file. On by default; turn it off to save its memory when you don't need images. **Keep vision projector on CPU** keeps it loaded but in system memory, saving 0.5–1.5 GB of VRAM at the cost of slower image reading. |
 | **Speculative decoding** | Shown when the model has built-in MTP layers or a draft head, or when any draft file is in your models folder, with its own settings. See [Speculative decoding](#speculative-decoding). |
 
+</details>
+
 ### Advanced
+
+CPU threads, batch sizes, parallel slots, seed and other rarely needed llama.cpp options.
+
+<details>
+<summary>More details</summary>
 
 | Setting | What it does |
 | --- | --- |
@@ -35,7 +47,14 @@ The same settings appear in **My Models** (as that model's saved defaults) and i
 
 RulZ always starts `llama-server` with `--jinja` (use the model's own chat template), `--reasoning-format deepseek` (so reasoning arrives separately from the answer), `--no-webui` and a localhost-only host.
 
+</details>
+
 ### API server sampling
+
+How the model picks its words when other programs use it through the Local API Server: temperature, top-k, top-p and so on.
+
+<details>
+<summary>More details</summary>
 
 Since **0.9.0**, the **API server sampling** section (called **Sampling defaults** before 0.34.1; next to **Advanced**) sets how this model picks its words when **other programs** use it through the [Local API Server](LLM-Suite-Local-API-Server): **Temperature**, **Top K**, **Top P**, **Min P**, **Repeat penalty** and **Presence penalty**. Model makers often publish recommended values; this is where they go. Leave a box empty to keep llama.cpp's default.
 
@@ -45,7 +64,14 @@ Since **0.9.0**, the **API server sampling** section (called **Sampling defaults
 - Chats and the app's modes are not affected: they use their own [sampling settings](LLM-Suite-Chat), see **Own sampling** under [Settings per mode](#settings-per-mode).
 - Since **0.34.1** it is set under **All modes** only. It is the same whichever mode the model is loaded for.
 
+</details>
+
 ## Memory estimate
+
+Before you load, the app shows how much memory the model will need and whether it fits on your GPU.
+
+<details>
+<summary>More details</summary>
 
 Below the settings, an estimate shows what the load is expected to need: the **weights**, the **KV cache** for the chosen context and cache types, a small overhead, and the amount that goes on the GPU. It compares that with the VRAM currently free (from `nvidia-smi`) and shows one of:
 
@@ -60,7 +86,14 @@ With [MoE expert offload](#moe-expert-offload) on, the experts kept in system RA
 
 The estimate errs on the high side and is a guide, not a guarantee; it never blocks a load. If other programs are using your GPUs, free VRAM is lower than the card's total, and the estimate accounts for that. When loading a model unloads the previous one, the memory that model is using on each GPU counts as free.
 
+</details>
+
 ### Corrected by benchmarks (0.45.0)
+
+Once you've benchmarked a model, its memory estimate uses what was measured on your PC.
+
+<details>
+<summary>More details</summary>
 
 Once you have run the [load-settings benchmark](LLM-Suite-Model-Library#benchmarking-load-settings) for a model, the estimate for that model on this PC uses what the benchmark measured. A note under the figures says which of these applies:
 
@@ -75,7 +108,14 @@ The fits / partly on CPU / likely out of memory verdict follows the measured or 
 - Removing a benchmark run removes its measurements. Only the newest 100 runs are kept.
 - Estimates for models on a vast.ai rental are not changed.
 
+</details>
+
 ## MoE expert offload
+
+Mixture-of-experts models can keep their experts in system RAM and the rest on the GPU, so a big model runs on a smaller card.
+
+<details>
+<summary>More details</summary>
 
 Mixture-of-experts models (Qwen3 / Qwen3.5 MoE, Gemma 4 26B-A4B, gpt-oss and others) hold many "experts" per layer but use only a few for each token. The experts are most of the file (about 85–90% for the models tried), yet each one is read only now and then. **MoE expert offload** keeps them in system RAM and puts everything else on the GPU: llama-server's `--cpu-moe` for all experts, or `--n-cpu-moe N` for the experts of the first N layers.
 
@@ -83,7 +123,14 @@ Mixture-of-experts models (Qwen3 / Qwen3.5 MoE, Gemma 4 26B-A4B, gpt-oss and oth
 - The [memory estimate](#memory-estimate) reads each layer's expert size from the model file, takes it off the GPU total and shows "*x* GB experts in RAM" under **Weights**. If the experts don't fit in free RAM, it says **Likely out of memory**.
 - Older model-library entries are read again once after updating to 0.14.0, so the sizes are known.
 
+</details>
+
 ## Splitting a model across GPUs
+
+With several GPUs, choose to split by free memory (the default), use one card, or set each card's share yourself.
+
+<details>
+<summary>More details</summary>
 
 With more than one GPU, the **GPUs** setting decides where the model goes:
 
@@ -93,7 +140,14 @@ With more than one GPU, the **GPUs** setting decides where the model goes:
 
 The custom split is passed to llama.cpp as `--tensor-split` and is saved with the model's settings like everything else. The model weights, KV cache and draft head are divided by the shares; each GPU in use also needs a fixed amount for its own working buffers, and the vision projector (if any) goes on the first GPU.
 
+</details>
+
 ### Inkling 2 loop models
+
+Inkling 2 Mini is split across GPUs differently; the app works that out for you.
+
+<details>
+<summary>More details</summary>
 
 Inkling 2 Mini (architecture `inkling2_loop`) runs part of its layers several times. llama.cpp gives every pass its own KV cache slot and divides those slots, plus the output layer, over the GPUs, instead of the weights. A plain `--tensor-split 55,45` would therefore put every layer's weights on the first GPU.
 
@@ -101,7 +155,14 @@ Since 0.39.0 LLM Suite converts the split for these models, so the weights land 
 
 Inkling models (loop or not) also need a large **prompt scratch buffer** for their relative-position bias. It grows with the context length times the **micro-batch** size: about 6.5 GB per GPU at 65,536 tokens and micro-batch 512, about a quarter of that at 128. The memory estimate includes it, and when it doesn't fit, it says which micro-batch (512, 256, 128, 64 or 32) would. LLM Suite never changes the micro-batch for you.
 
+</details>
+
 ## Speculative decoding
+
+A small draft model guesses several words ahead and the main model checks them in one go: the same answer, only faster.
+
+<details>
+<summary>More details</summary>
 
 Some models ship with a small **draft head** file next to them (`mtp-*.gguf` is the common kind; EAGLE-3, DFlash and DSpark heads are recognised too). When a model has one, RulZ passes it to llama.cpp, which uses it to guess several tokens ahead and verifies the guesses in one step. **The output is identical; it is only faster** when the guesses are right often enough.
 
@@ -110,13 +171,27 @@ Some models ship with a small **draft head** file next to them (`mtp-*.gguf` is 
 - The draft head adds a little VRAM (about 0.2 GB in that case).
 - Your results depend on the model, your GPUs and the kind of text. Compare tokens per second in the chat stats with the switch on and off.
 
+</details>
+
 ### Built-in MTP layers
+
+Some models carry their draft layers inside the main file; the app finds and uses them.
+
+<details>
+<summary>More details</summary>
 
 Some models carry their MTP layers **inside the main model file** instead of a separate one. Many Qwen 3.5 and later GGUFs with "MTP" in the name do this. RulZ looks for those layers when it scans the file (in every part of a split model), and uses them by default. llama.cpp then runs them on the model's own weights, so there is no extra file to load and **Draft head placement** isn't shown. **My Models** lists them as **Built-in MTP layers** in the model's details.
 
 A file only counts if the layers are really there. Some conversions keep the MTP setting but strip the layers out, and those are treated as having none.
 
+</details>
+
 ### Choosing the draft model
+
+Which draft to use: automatic, the model's built-in layers, or a draft file you pick.
+
+<details>
+<summary>More details</summary>
 
 With speculative decoding on, **Draft model** picks which draft to use:
 
@@ -128,7 +203,14 @@ With speculative decoding on, **Draft model** picks which draft to use:
 
 The draft must come from the **same base model**. A mismatched one fails to load or only slows things down. The choice is saved with the model's settings and the memory estimate follows it. To switch drafting off completely, use the switch above.
 
+</details>
+
 ### Draft head settings
+
+Fine-tuning for speculative decoding. Anything left at its default is left to llama.cpp.
+
+<details>
+<summary>More details</summary>
 
 With speculative decoding on, a box of settings appears below the switch. Anything left at its default isn't passed to llama.cpp, so its own default applies. The same settings are under **Settings → Default load settings** for models that have a draft head.
 
@@ -141,7 +223,14 @@ With speculative decoding on, a box of settings appears below the switch. Anythi
 | **Draft head placement** | **GPU**, **CPU** or **Auto**. CPU frees its VRAM (and removes it from the estimate) but drafts more slowly. | `--spec-draft-ngl` |
 | **Draft K cache / V cache** | Numeric type of the draft head's own KV cache. Default `Q8_0`. | `--spec-draft-type-k` / `-v` |
 
+</details>
+
 ## LoRA adapters
+
+Load a model with one or more LoRA adapters, small fine-tuned add-ons that change how it answers.
+
+<details>
+<summary>More details</summary>
 
 Since **0.18.0**, a model can be loaded with one or more **LoRA adapters**: small add-on files made by fine-tuning, which change how the model answers without a new copy of the whole model.
 
@@ -154,7 +243,14 @@ Since **0.18.0**, a model can be loaded with one or more **LoRA adapters**: smal
 - **From other apps.** `adapters` and `adapter_choices` in the [load-config API](LLM-Suite-Local-API-Server#load-settings-from-other-apps).
 - **On a vast.ai rental** (0.40.0+). Pick them in the remote model's **Settings**, then run **Set up** so they are uploaded: see [LoRA adapters on a rental](LLM-Suite-vast-ai#lora-adapters-on-a-rental).
 
+</details>
+
 ## Remember settings
+
+Save the settings you chose as the model's defaults, or reset them.
+
+<details>
+<summary>More details</summary>
 
 **Remember settings for this model** (bottom of the load panel) saves what you chose as that model's defaults. **Reset** next to it forgets them.
 
@@ -162,7 +258,14 @@ If the model is already loaded, the panel opens with the settings it is running 
 
 Other apps can change these saved defaults through the [API server](LLM-Suite-Local-API-Server#load-settings-from-other-apps). RulZ Coding Agent's **Model settings** does this, for example. Changes made there show up here the next time you open the load panel.
 
+</details>
+
 ## Settings per mode
+
+Each model can have its own settings for Chat, Reverse engineering, Adventure and Writing.
+
+<details>
+<summary>More details</summary>
 
 Since **0.33.0** each model can have its own settings for **Chat**, **Reverse engineering**, **Adventure** and **Writing**. Open the model in **My Models** (or the settings of a model on the [vast.ai](LLM-Suite-vast-ai) page) and pick a mode under **Settings for**. Each part is optional:
 
@@ -187,6 +290,8 @@ Since **0.34.1** the load panel also has the mode's **Own sampling**. Changes to
 If the model is already loaded with other settings than the mode wants, a bar on the page offers **Reload with … settings**. Nothing reloads by itself; **Keep as is** hides the bar until the model is loaded again. A model you loaded with settings of your own is left alone in a mode that has no load settings.
 
 The [API server](LLM-Suite-Local-API-Server), the load benchmark and the writing benchmark use the model's default settings, not a mode's. Phones cannot read or change these settings.
+
+</details>
 
 ## Several models at once
 

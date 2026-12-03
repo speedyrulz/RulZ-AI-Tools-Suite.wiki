@@ -17,6 +17,11 @@ A cloud model is only used when you choose it. Closing your local model does not
 
 ## Spending
 
+A daily limit ($1.00 to start with): a request that could pass it is refused. The page shows what you've spent today and on earlier days.
+
+<details>
+<summary>More details</summary>
+
 | Setting | What it does |
 | --- | --- |
 | **Daily limit** | $1.00 to start with. Change it (at least $0.01) or switch it off. The day is this PC's calendar day. |
@@ -30,7 +35,14 @@ Before each request the app books the most it could cost (its text, the longest 
 - If the spending record cannot be read or written, requests are refused instead of going out uncounted.
 - A few very dear models cannot answer within $1 at all. Lower the model's reply limit, or raise the daily limit.
 
+</details>
+
 ## Per model
+
+Each OpenRouter model's context and reply limits, and whether other apps (the API server, RulZ Coding Agent, the phone apps) may use it and spend money on it.
+
+<details>
+<summary>More details</summary>
 
 | Setting | Default | What it does |
 | --- | --- | --- |
@@ -40,7 +52,14 @@ Before each request the app books the most it could cost (its text, the longest 
 
 Sampling settings a model does not take are greyed out. Load settings, adapters, memory estimates and benchmarks do not apply. Router models, batch variants and models that answer with images or sound are not in the list, because their cost cannot be limited beforehand.
 
+</details>
+
 ## Sampling settings
+
+Temperature and the rest work as for local models; what a model doesn't support is greyed out.
+
+<details>
+<summary>More details</summary>
 
 Temperature, top P and the rest can be set where they are set for local models. What the model does not take is greyed out with **Not supported by this model**; some models take no temperature at all.
 
@@ -53,6 +72,8 @@ Temperature, top P and the rest can be set where they are set for local models. 
 
 - DRY, XTC, Avoid words and adapters never apply to OpenRouter models.
 - The app sends its own values where the model takes them, not the provider's defaults. Set repeat penalty to 1 and top K and min P to 0 to leave those three out.
+
+</details>
 
 ## Privacy
 

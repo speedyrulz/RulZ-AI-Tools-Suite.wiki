@@ -19,6 +19,11 @@ If the model you picked isn't loaded yet, sending a message loads it first with 
 
 ### Sending while it replies
 
+You can keep typing while the model answers: **Enter** stops the reply and sends your note, and the model carries on from where it was.
+
+<details>
+<summary>More details</summary>
+
 Since 0.5.0 you can keep typing while a reply is being written, for example when you see the model thinking about something you already know the answer to. While a reply streams in the open chat:
 
 - **Enter** (or the arrow button) is **Send now**: the reply stops, what it had so far stays in the chat (its thinking too, marked *Stopped here to add your note*), and your note is sent right away. The note reaches the model together with a quote of its thinking so far, so it carries on from there instead of starting over. The restart is quick because the engine reuses what it already read.
@@ -28,11 +33,18 @@ A local model can't read new input in the middle of a reply, which is why both o
 
 Each reply shows its **tokens per second**, the number of generated tokens, the time to first token, the prompt size (and how much was served from cache), and why it stopped.
 
+</details>
+
 ### Reasoning
 
 Models that "think" before answering show a collapsible **Thinking** block with a running timer; it folds away when the answer starts. **Settings → New chats → Expand reasoning blocks by default** keeps them open, including in chats you open later. **Keep reasoning open after the answer** (since 0.4.0) only stops a block from folding when the answer starts, so older replies still open folded. Either way you can fold a block by clicking it.
 
 ### Thinking mode
+
+How much a reasoning model thinks before it answers. Changes apply to the next reply without reloading.
+
+<details>
+<summary>More details</summary>
 
 The **Thinking** section of the chat settings panel controls how much a reasoning model thinks. The settings are sent with each message, so changes apply to the next reply without reloading the model.
 
@@ -45,13 +57,22 @@ The **Thinking** section of the chat settings panel controls how much a reasonin
 
 With **Thinking** set to **Off**, the effort and budget settings are hidden and not sent. Presets save these settings along with sampling, and **Settings → New chats** sets them for new chats. Models that don't support a setting simply ignore it.
 
+</details>
+
 ### Attachments
+
+Attach images (for models loaded with a vision projector), text files and PDFs with the paperclip, by dragging or pasting.
+
+<details>
+<summary>More details</summary>
 
 Click the paperclip, drag files onto the window, or paste.
 
 - **Images** (up to 20 MB) are sent to the model **if it was loaded with a vision projector**. Otherwise you get a warning and the images are ignored. See [Model Library](LLM-Suite-Model-Library#sidecar-files).
 - **Text and code files** (up to 2 MB) are inserted into your message as fenced code blocks.
 - **PDFs** (up to 50 MB, since 0.32.0): their text is inserted the same way, with a marker for each page, so it works with any model. It is cut at 400,000 characters, with a note. A scanned PDF has no text to read, so nothing is attached (there is no OCR). A long PDF fills the context quickly; let the model read parts of it with the [`read_pdf` tool](LLM-Suite-MCP-Tools#reading-pdfs) instead.
+
+</details>
 
 ### Working with messages
 
@@ -70,6 +91,11 @@ When a chat grows past the window, **Chat settings → Context** decides what ha
 
 ### Handoff to a new chat
 
+When a chat nears the end of the model's context, the model writes a summary and a new chat carries on from it.
+
+<details>
+<summary>More details</summary>
+
 When a chat reaches **85%** of the context window, a popup offers a handoff. You can also start one at any time with the **arrow button** in the chat header (it asks to confirm).
 
 If you accept:
@@ -80,7 +106,14 @@ If you accept:
 
 To leave room for the summary, the model's reasoning is switched off while it writes the handoff. Images from the old chat aren't carried over. If you choose **Not now** in the automatic popup, it won't ask again for that chat; the button still works.
 
+</details>
+
 ## Chat settings (right panel)
+
+Each chat's system prompt, sampling, thinking and tool settings, which you can save as presets.
+
+<details>
+<summary>More details</summary>
 
 | Section | What it holds |
 | --- | --- |
@@ -96,7 +129,14 @@ To leave room for the summary, the model's reasoning is switched off while it wr
 
 The preset, system prompt, sampling, thinking, adapter and structured output settings belong to each chat, so changing them doesn't affect your other chats. The **Let the model use tools** switch and the **Context** choice are app-wide: they apply to every chat.
 
+</details>
+
 ### Repetition and variety
+
+Three optional samplers for long creative writing that cut word-for-word repeats and add variety. All off by default.
+
+<details>
+<summary>More details</summary>
 
 Three samplers that help with long creative writing. All are off by default, so chats you don't change send the same requests as before.
 
@@ -105,6 +145,8 @@ Three samplers that help with long creative writing. All are off by default, so 
 - **Avoid words** discourages each word you list, one per line, at the **Strength** you set (100 means effectively never). It works on tokens, so list distinctive words such as *tapestry* or *testament*: in a phrase made of common words, every word of it would be avoided.
 
 DRY and XTC can also be set as a model's defaults in its load settings, and the [local API server](LLM-Suite-Local-API-Server) accepts them in a model's load config.
+
+</details>
 
 ## Markdown and code
 

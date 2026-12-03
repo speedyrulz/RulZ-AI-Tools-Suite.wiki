@@ -22,6 +22,14 @@ RulZ LLM Suite is a Windows desktop app for running large language models on you
 - **Run bigger models on a rented GPU** — rent a vast.ai instance, set a model up on it and use it like a local one, with auto-stop so it does not keep billing. → [vast.ai](LLM-Suite-vast-ai)
 - **Use OpenRouter models** — chat, write and practise with models at OpenRouter, with a daily spending limit. → [OpenRouter](LLM-Suite-OpenRouter)
 
+## Start here
+
+1. [Getting Started](LLM-Suite-Getting-Started) — install the app and load your first model.
+2. [Building the Engine](LLM-Suite-Building-the-Engine) — get a `llama-server.exe` build for your GPU.
+3. [Troubleshooting](LLM-Suite-Troubleshooting) — the problems people actually hit, and their fixes.
+
+All pages are listed in the sidebar. [Keyboard Shortcuts](LLM-Suite-Keyboard-Shortcuts) and [Settings and Data](LLM-Suite-Settings-and-Data) are reference pages; [Development](LLM-Suite-Development) is for people building from source.
+
 ## What's new
 
 | Version | Highlights |
@@ -29,6 +37,12 @@ RulZ LLM Suite is a Windows desktop app for running large language models on you
 | **0.45.0** | The [memory estimate](LLM-Suite-Loading-Models#corrected-by-benchmarks-0450) learns from the [load-settings benchmark](LLM-Suite-Model-Library#benchmarking-load-settings): benchmarked settings show the measured VRAM, other settings of the model are corrected by what the benchmarks found, and the fits / likely out of memory verdict follows. A note says what the figure rests on. Not yet seen in the running app. |
 | **0.44.0** | RE tasks of **RulZ Coding Agent** 0.26.0 can use the same [skills](LLM-Suite-Reverse-Engineering#skills): the [API server](LLM-Suite-Local-API-Server) gives other apps the skill list with `GET /v1/re/skills` and one skill's text with `GET /v1/re/skills/{name}`. Both need the API key and are refused for web pages. Not yet tried with a real model. |
 | **0.43.0** | [Skills](LLM-Suite-Reverse-Engineering#skills) for Reverse Engineering sessions: the model sees a list of skills (22 from REAP, MIT, plus a folder of your own) and loads the one that fits with `rulz__load_skill`. On for new sessions; practice tasks and batch runs have their own switch, off by default. Not yet tried with a real model. |
+
+<details>
+<summary>Older versions</summary>
+
+| Version | Highlights |
+| --- | --- |
 | **0.42.0** | [Reverse Engineering batch runs](LLM-Suite-Reverse-Engineering#several-models-at-once-0420) with several models on this PC at once, for example one per GPU: up to 4 models, with **Every model runs all tasks** (compare models on the same tasks) or **Share the tasks** (finish a list sooner). Loading one model never unloads another of the run, and results count per model. Not yet tried with real models on the GPUs. |
 | **0.41.0** | **Convert PEFT adapter** handles Inkling 2 adapters trained with Hugging Face Transformers: it fetches only the base model's `config.json` when no base folder is given and renames the adapter's attention weights to llama.cpp's names in a temporary copy, so they convert without extra steps. See [Model Library](LLM-Suite-Model-Library#converting-a-peft-adapter). Tested by converting a real Inkling-2-Mini adapter; the result has not been loaded in llama-server yet. |
 | **0.40.0** | LoRA adapters for models on a [vast.ai](LLM-Suite-vast-ai#lora-adapters-on-a-rental) rental: a remote model's **Settings** now have the **Adapters** section. The adapters are uploaded from this PC at **Set up** and loaded with the model there. For a model from Hugging Face, the app reads only the start of the file to learn its architecture, so matching adapters can be offered. Not yet tried with a real adapter on a real rental. |
@@ -83,13 +97,7 @@ RulZ LLM Suite is a Windows desktop app for running large language models on you
 | 0.4.0 | New setting **Settings → New chats → Keep reasoning open after the answer**: the [reasoning block](LLM-Suite-Chat#reasoning) stays open once the answer starts instead of folding away. Off by default. |
 | 0.3.9 | First release from the suite repository. [Choose the draft model](LLM-Suite-Loading-Models#choosing-the-draft-model) for speculative decoding, including a model's [built-in MTP layers](LLM-Suite-Loading-Models#built-in-mtp-layers), also from other apps through the [API](LLM-Suite-Local-API-Server#load-settings-from-other-apps) (`draftFile`, `draft_choices`). |
 
-## Start here
-
-1. [Getting Started](LLM-Suite-Getting-Started) — install the app and load your first model.
-2. [Building the Engine](LLM-Suite-Building-the-Engine) — get a `llama-server.exe` build for your GPU.
-3. [Troubleshooting](LLM-Suite-Troubleshooting) — the problems people actually hit, and their fixes.
-
-All pages are listed in the sidebar. [Keyboard Shortcuts](LLM-Suite-Keyboard-Shortcuts) and [Settings and Data](LLM-Suite-Settings-and-Data) are reference pages; [Development](LLM-Suite-Development) is for people building from source.
+</details>
 
 ## Status and roadmap
 

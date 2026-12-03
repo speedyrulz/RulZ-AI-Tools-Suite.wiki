@@ -10,11 +10,23 @@ It was tuned first for **Ornith 1.5 35B-A3B** (Qwen3.5 MoE), but any model that 
 
 ## Before you start
 
+You need the REA tools set up as an MCP server named `rea`. Python on PATH adds a calculator tool.
+
+<details>
+<summary>More details</summary>
+
 - **REA** has to be set up as an MCP server named `rea` on the [MCP Tools](LLM-Suite-MCP-Tools) page, for example `npx -y rea-agents@6.7.0 mcp`. The page shows whether it's running.
 - **Python 3.8 or later** on `PATH` (`python`, `py -3` or `python3`) turns on the built-in **calc** tool. Without it, sessions still work, but the model has to do arithmetic in its head, which goes wrong on hash rounds and XOR decoding.
 - **Context:** load the model with at least **64k** context, and 131k if it fits. RE sessions are long, and the chat warns you when the context is smaller than 64k.
 
+</details>
+
 ## Starting a session
+
+Pick a program or folder, choose what you want to find out (or ask your own question), and start. The model works through the REA tools and explains what it found.
+
+<details>
+<summary>Show the steps</summary>
 
 1. Pick a **target**: a program, library, package or folder. Use **File…** or **Folder…**, type the path, or drop a file onto the **Target** box.
 2. Under **What to find out**, click a goal (Overview, License check, Network, Config & switches, Crypto & encoding, Hidden strings) and edit its text, or write your own question. `{target}` in the text is replaced by the target's path.
@@ -31,11 +43,25 @@ The session opens as an ordinary chat with these settings:
 | Tool rounds | Up to 80 per reply (normal chats stop at 12) |
 | Thinking | The model's earlier thinking in the current tool loop is sent back to it, as Qwen3.5-family templates expect |
 
+</details>
+
 ### Which tools ask first
+
+Read-only tools run without asking; anything that runs the target, attaches a debugger or talks to a device asks first.
+
+<details>
+<summary>More details</summary>
 
 Read-only analysis tools run **without asking**: decompiling, listing, searching, cross-references and annotations, plus calc and the built-in file tools. Anything that **runs the target**, attaches a debugger (Frida, GDB, rizin debug), talks to a device (adb) or sends raw rizin/Cutter commands **still asks**. You can turn off auto-approval in the page's [Options](#options).
 
+</details>
+
 ## Cloning a program
+
+Switch to **Clone** and the model rebuilds a program, or pieces of it, as new source code instead of explaining it.
+
+<details>
+<summary>More details</summary>
 
 Switch the **New session** card from **Analyse** to **Clone** to have the model rebuild a program as new source code instead of explaining it.
 
@@ -58,7 +84,14 @@ Clone sessions can run up to 400 tool rounds (**Most tool rounds in a clone sess
 
 The model can't compile or run what it writes, so check the result yourself. Specific pieces come out far better than whole programs on a local model. Only clone software you have the right to.
 
+</details>
+
 ## The RE strip
+
+The line under an RE chat's title: the target, practice and clone badges, and whether the session is being recorded.
+
+<details>
+<summary>More details</summary>
 
 An RE chat shows a strip under its title with:
 
@@ -70,7 +103,14 @@ An RE chat shows a strip under its title with:
 
 The chat list marks RE chats with an **RE** badge in the grade's color.
 
+</details>
+
 ## Skills
+
+Written methods the model can follow for one kind of work, such as tracing a feature, Android apps, firmware or malware triage.
+
+<details>
+<summary>More details</summary>
 
 Since **0.43.0**, the model in an RE session can use **skills**: written methods for one kind of work, such as tracing a feature, Android apps, firmware, Go and Rust binaries or malware triage, each with prompt templates it adapts to your target.
 
@@ -80,11 +120,25 @@ Since **0.43.0**, the model in an RE session can use **skills**: written methods
 - **Safe to run.** `rulz__load_skill` only returns the text of a loaded skill, never a file of yours, so it runs without asking, also for models on [vast.ai](LLM-Suite-vast-ai) or [OpenRouter](LLM-Suite-OpenRouter).
 - **Where they are on.** New sessions and clone sessions get skills unless **Offer skills to the model** is off. [Practice tasks](#practice-tasks) and [batch runs](#batch-runs) have their own **Skills** switch, off by default, so their results stay comparable with earlier runs; a batch run records it and shows "skills" with its limits.
 
+</details>
+
 ## Practice tasks
+
+Ready-made tasks from the RE training kit, with a count of how many the model has solved, to train and test it.
+
+<details>
+<summary>More details</summary>
 
 **Practice tasks** uses the tasks from the RE training kit (`build/tasks.jsonl` in the **Kit folder** you set, `C:\coding\Trainers\re-training-kit` by default). Each family shows how many of its tasks the model has solved and failed, counting the practice sessions other apps such as RulZ Coding Agent ran through the API server too (0.26.2+); click a family to practise only that one and see each of its tasks (green solved, red failed, yellow tried but not graded, gray not tried), and click it again to go back to all.
 
+</details>
+
 ### Task sets
+
+The practice tasks come in sets; you can generate new ones with their own seed and families.
+
+<details>
+<summary>More details</summary>
 
 Since **0.37.0** the tasks come in **sets**, each with its own folder and label. The kit's original `build/` folder is the set **Original**; every set you generate goes to `sets/<id>/` in the kit folder, with its label, seed and families in `set.json`. Pick a set from the **Set** list: the families, **Start next task** and batch runs then use only that set's tasks.
 
@@ -111,7 +165,14 @@ Since **0.34.0** the results are those of the **Model** chosen under **New sessi
 
 **Start next task** picks an unsolved task (the one tried the fewest times first) and copies its program into a fresh work folder under `%APPDATA%\RulZ LLM Suite\re-practice\`. When the model finishes, its last `ANSWER:` line is checked against the task automatically and the session is graded **Solved** or **Failed**. The strip then shows the answer, and the expected answer if it was wrong. The model never sees the expected answers. Once graded, only a reply with a new `ANSWER:` line changes the grade, so you can ask follow-up questions without losing it (0.15.1+); a grade you set by hand is never changed. Work folders older than 30 days are removed when the app starts; grading an older session copies the program again (0.38.0+).
 
+</details>
+
 ### Batch runs
+
+Runs practice tasks on their own and keeps a score, to compare two models, or one model before and after fine-tuning.
+
+<details>
+<summary>More details</summary>
 
 **Start batch run** (0.16.0+) under the practice tasks runs them without you and keeps a score, so you can compare two models, or one model before and after fine-tuning, on the same tasks.
 
@@ -138,7 +199,14 @@ The **Batch runs** list shows every run: solved tries out of the tries that ran 
 
 Since **0.18.0**, a run records the [LoRA adapters](LLM-Suite-Loading-Models#lora-adapters) the model had loaded and their strengths, shown next to the model name, so a base model and its fine-tune can be told apart on the scoreboard. A stopped run can't be carried on once the model has other adapters, because its earlier results would then carry the wrong label; load the same adapters again, or start a new run. Since 0.29.0, only the chats that belong to the run are busy: they can be watched but not changed while their task runs, and other chats can be used meanwhile.
 
+</details>
+
 #### Several models at once (0.42.0+)
+
+A batch run on this PC can use up to 4 models at the same time, for example one per GPU.
+
+<details>
+<summary>More details</summary>
 
 With **This PC** as the only host, a batch run can use up to 4 models at the same time, for example one per GPU. Under **Models**, **Add a model…** adds another model from your models folder (models on vast.ai or OpenRouter can't be mixed in). Each model shows the GPU its load settings use ("GPU 1", or "all GPUs"); the form warns when two models are set to the same GPU, or when a model is set to all GPUs, because they then share memory and speed. To give each model its own GPU, set **GPUs** to a single GPU in each model's load settings, see [Splitting a model across GPUs](LLM-Suite-Loading-Models#splitting-a-model-across-gpus).
 
@@ -151,7 +219,14 @@ Pick how the tasks are split:
 
 **Tasks at once** counts per model, so two models with 2 tasks at once run 4 tasks side by side; the most is 16 in all. When the run starts, each model is loaded with its own load settings, and loading one never unloads another model of the same run, even with **Unload the previous model** on. Each task's result counts for the model that ran it, on the scoreboard and in each model's practice results; the run's row shows a score for each model, and expanding it shows which model ran each task. A stopped run carries on with the same models; it refuses to if one of them is no longer in your models folder or has other adapters loaded.
 
+</details>
+
 ## Recording and exporting training data
+
+Recorded sessions are saved exactly as the model saw them, so you can grade them and export the good ones as fine-tuning data.
+
+<details>
+<summary>More details</summary>
 
 While a session is recording (**Record for training** when you start it, or **Recording** on the RE strip), every finished reply is saved exactly as the model received it: the system prompt with the tool catalog, the tool definitions and every turn. The app also notes when a session's context had to be trimmed. Data lives in `%APPDATA%\RulZ LLM Suite\re-data\<chat id>\`. Deleting the chat moves its data to the Recycle Bin too.
 
@@ -166,7 +241,14 @@ By default only **Solved** sessions go in (tick **Partial** to add those), at mo
 
 When sessions of several models could be exported, **Models** (0.34.0+) lists them with their session counts. Untick a model to leave its sessions out; that happens before the per-task limit, so another model's sessions don't take up a task's places. A session in which several models replied is exported only when all of them are ticked, and its sample lists them in `meta.models` (recorded since 0.34.0; `meta.model` is the model of the last reply). `manifest.json` says which models were left out and how many samples each model gave.
 
+</details>
+
 ## Sessions from other apps
+
+RulZ Coding Agent's tasks can be recorded here too, and graded and exported the same way.
+
+<details>
+<summary>More details</summary>
 
 [RulZ Coding Agent](Coding-Agent-Extra-Tools-MCP#recording-tasks-for-reverse-engineering-training) 0.16.0 and later can have its tasks recorded here too. Turn on **Settings → Record tasks for reverse-engineering training** in the agent, and each task shows up under **Sessions** labelled *RulZ Coding Agent*. Grade, delete and export it like a chat. It has no chat here, so there is no **Open in chat** button. The option **Record sessions from other apps** on this page turns this off. Grading still works while it's off.
 
@@ -187,7 +269,14 @@ The data goes in `re-data\api-<id>\`, and exported samples carry `meta.source` w
 
 > **Mixing with the kit's data:** the app names tools `rea__open_binary` and `calc__calc`, while samples recorded through Claude Code use `mcp__rea__open_binary`. Training on both teaches the model two naming conventions.
 
+</details>
+
 ## Options
+
+Defaults for new sessions: recording, which tools run without asking, and more.
+
+<details>
+<summary>More details</summary>
 
 The **Options** card at the bottom of the page:
 
@@ -201,3 +290,5 @@ The **Options** card at the bottom of the page:
 | **Tool description budget (tokens)** | 16,000 | How many tool descriptions stay loaded at once in on-demand mode. |
 | **Offer skills to the model** | On | New RE and clone sessions get the [skills](#skills) (0.43.0+). |
 | **Your skills folder** | Empty | A folder of your own skills; yours replace bundled ones with the same name. The card shows how many skills there are. |
+
+</details>

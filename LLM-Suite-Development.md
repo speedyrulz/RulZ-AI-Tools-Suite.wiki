@@ -4,6 +4,11 @@ RulZ LLM Suite is an Electron app written in TypeScript with a React interface. 
 
 ## Building from source
 
+You need Windows, Node.js 22.12 or newer and git; clone the suite, then run `npm install` and `npm run dev` in `apps/rulz-llm-suite`.
+
+<details>
+<summary>More details</summary>
+
 You need Windows, [Node.js](https://nodejs.org) 22.12 or newer (the project is developed on Node 24) and git.
 
 ```
@@ -27,7 +32,14 @@ npm run dev                              # run with hot reload
 
 You also need a `llama-server.exe` to run models; see [Building the Engine](LLM-Suite-Building-the-Engine).
 
+</details>
+
 ## How it is organised
+
+A map of the source folders: the Electron main process, the React interface and the shared code.
+
+<details>
+<summary>More details</summary>
 
 ```
 src/main       Electron main process
@@ -55,6 +67,8 @@ Key design points:
 - **A typed IPC contract** in `src/shared/ipc.ts` is the single source of truth for requests and events between the UI and the main process.
 - **Security defaults:** context isolation and the renderer sandbox are on, Node integration is off, production builds ship a strict Content-Security-Policy, and every `llama-server` is bound to `127.0.0.1`.
 - **Pure logic is kept separate and unit-tested:** the GGUF reader, model grouping, load-argument builder, memory estimate, SSE parser, context fitting, MCP config parsing, tool search and compaction, and the API server's model resolution.
+
+</details>
 
 ## Tests and checks
 

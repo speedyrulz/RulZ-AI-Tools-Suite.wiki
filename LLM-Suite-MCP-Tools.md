@@ -8,6 +8,11 @@
 
 ## Adding servers
 
+Add MCP servers in `mcp.json` (the same format LM Studio and Cursor use), right on the MCP Tools page.
+
+<details>
+<summary>More details</summary>
+
 Servers are configured in `mcp.json`, in the same `mcpServers` format LM Studio and Cursor use. Edit it in the panel on the right of the MCP Tools page and press **Save & reconnect** (or Ctrl+S). The file lives in your [data folder](LLM-Suite-Settings-and-Data#where-your-data-is-stored), so you can also edit it with any editor.
 
 **Add example** inserts a ready-made entry: **Filesystem**, **Memory**, **Fetch web pages** (needs uv) or **Remote server (HTTP)**. A server is either a local program (`command`) or a remote one (`url`):
@@ -39,7 +44,14 @@ Servers started with `npx`, `uvx` and similar need Node.js or uv installed. RulZ
 
 Each server card shows its state (connecting, connected, error or disabled), the tools it offers and a **Log** with the server's own error output. Use the card's reconnect button after fixing a problem. **Reconnect all** (top of the page) reads `mcp.json` from disk again, so use it after editing the file in another editor. **Revert** throws away unsaved changes in the panel.
 
+</details>
+
 ## Built-in file tools
+
+A built-in **rulz** server with read-only tools to list folders, find files and read PDFs.
+
+<details>
+<summary>More details</summary>
 
 Besides your own servers, the page always shows a built-in server called **rulz** with three read-only tools:
 
@@ -55,7 +67,14 @@ The card also lists `write_file` and `read_file`. Those two are only offered in 
 
 All three work anywhere your Windows account can read, take absolute paths (`%VARIABLES%` such as `%ProgramData%` are expanded), and ask for approval like any other tool. Network paths (`\\server\share`) are refused, so a tool call can't make Windows send your sign-in to another computer. In on-demand mode they stay loaded, since they are small. Switch them off on their card if you don't want them.
 
+</details>
+
 ### Reading PDFs
+
+`read_pdf` reads chosen pages of a PDF, or searches it for text.
+
+<details>
+<summary>More details</summary>
 
 `read_pdf` (since 0.32.0) takes the PDF's path and, optionally:
 
@@ -69,11 +88,18 @@ A result holds about 20,000 characters and ends with what to ask for next. Only 
 
 Since it reads what is in a file, `read_pdf` always follows your approval settings. Reverse Engineering sessions don't run it unasked like their other read-only tools, and practice sessions don't get it at all. With a model on a [vast.ai rental](LLM-Suite-vast-ai), the PDF is read on this PC and its text is sent to the rented machine as part of the chat.
 
+</details>
+
 ### Calculator
 
 If Python 3.8 or later is installed, the page also shows a **calc** server: the calculator the [Reverse Engineering](LLM-Suite-Reverse-Engineering) mode uses for exact arithmetic. A server named `calc` in your `mcp.json` takes its place.
 
 ## Approving tool calls
+
+Every tool call asks first. You can deny it, allow it once, or always allow that tool.
+
+<details>
+<summary>More details</summary>
 
 By default, **every tool call asks first**. The dialog shows the arguments and offers:
 
@@ -85,11 +111,18 @@ Tools you always allow are listed on the MCP Tools page; click one to require ap
 
 Calls and results appear in the chat as expandable blocks with the arguments and the full result.
 
+</details>
+
 ## Choosing which tools the model sees
 
 Each tool has an on/off switch, and each server has **Enable all** and **Disable all** buttons (plus a filter box when it offers more than eight tools). Every enabled tool's description is normally sent to the model with **every message**, so many tools can use a lot of context. The page shows the estimated cost per server and in total.
 
 ### Tool loading modes
+
+With many tools, **On demand** sends the model only a short catalog and lets it load the tools it needs, to save context.
+
+<details>
+<summary>More details</summary>
 
 **Tool loading** (on the MCP Tools page) has three settings:
 
@@ -102,6 +135,8 @@ In on-demand mode the loaded tools are kept **per chat** and shown in the chat s
 This is what makes very large servers practical on a small context window. For example, the [REA](https://github.com/morluto/rea) reverse-engineering server offers 207 tools; sending all their descriptions takes over 200,000 tokens, but in on-demand mode a model on a 16K context can load just the four it needs for a task.
 
 If the enabled tools alone would take more than **60% of the model's context**, the chat stops with a message telling you to switch to on-demand loading, disable some tools, or load the model with a larger context.
+
+</details>
 
 ### Shortening old tool results
 

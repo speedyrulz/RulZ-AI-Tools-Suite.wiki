@@ -2,6 +2,11 @@
 
 ## The Settings page
 
+Every setting, section by section: the engine, models, default load settings, new chats, appearance and more. Open it with **Ctrl+5**.
+
+<details>
+<summary>More details</summary>
+
 Open it with **Ctrl+5**.
 
 ![The Settings page](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/catalog/llm-suite/screenshots/07-settings.png)
@@ -26,7 +31,14 @@ Some settings live on the page they belong to rather than here:
 - **Chat settings panel** — system prompt, sampling, thinking, presets and structured output for the current chat, plus two app-wide choices: tool use on or off, and what to do when the context fills up. See [Chat](LLM-Suite-Chat).
 - **Load panel and My Models** — per-model load settings, and per-model [settings per mode](LLM-Suite-Loading-Models#settings-per-mode). See [Loading Models](LLM-Suite-Loading-Models).
 
+</details>
+
 ## Running in the system tray
+
+Two switches let the app keep running in the tray, with its models and API server still working.
+
+<details>
+<summary>More details</summary>
 
 Two switches under **Settings → Appearance** let the app keep running out of the way, with loaded models and the [Local API Server](LLM-Suite-Local-API-Server) still working:
 
@@ -42,7 +54,14 @@ While the window is hidden:
 
 If you turn both switches off while the window is hidden, it comes back by itself.
 
+</details>
+
 ## Where your data is stored
+
+Everything the app saves is in `%APPDATA%\RulZ LLM Suite`. **Settings → About → Open** takes you there.
+
+<details>
+<summary>More details</summary>
 
 Everything the app saves is in `%APPDATA%\RulZ LLM Suite` (usually `C:\Users\<you>\AppData\Roaming\RulZ LLM Suite`). **Settings → About → Open** takes you there.
 
@@ -76,3 +95,5 @@ Things to know:
 - Deleting a chat moves its file to the Recycle Bin, so a mistaken delete can be undone from Windows.
 - A file that is **damaged** (no longer valid JSON) is kept as `<name>.corrupt-<date and time>` next to it, and the app uses defaults in its place. If a file is **locked** by another program when the app starts, the app starts on defaults but won't overwrite that file; restart the app once the other program lets go of it.
 - To **reset the app's settings**, close it and delete `settings.json`. Chats, presets and models are untouched.
+
+</details>

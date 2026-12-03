@@ -6,6 +6,11 @@ The **My Models** page (Ctrl+2) lists every GGUF model in your models folder.
 
 ## How the folder is scanned
 
+The app reads every `.gguf` in your models folder (`C:\LLM` by default) and its subfolders, reading only the file headers.
+
+<details>
+<summary>More details</summary>
+
 - The default folder is `C:\LLM`. Change it with **Change folder** on the page or in **Settings → Models**.
 - The scan is recursive, down to about eight folders deep. Folders and files whose names start with a dot are skipped.
 - RulZ reads only the header of each file, so a scan of hundreds of gigabytes takes seconds. The results are cached in `gguf-cache.json` and re-read only when a file's size or date changes.
@@ -16,7 +21,14 @@ Each row shows the model's name (its file name without `.gguf`), architecture, p
 
 Type in **Filter models** to narrow the list, and use **Sort** to order it by name, size or date modified. **Open folder** opens the models folder in Explorer.
 
+</details>
+
 ## Sidecar files
+
+Vision projectors and draft models in the same folder are paired with their model automatically.
+
+<details>
+<summary>More details</summary>
 
 Some models come with extra files. RulZ pairs them with the model automatically **when they are in the same folder**:
 
@@ -30,6 +42,8 @@ Keeping each model, with its own projector and draft head, **in its own folder**
 
 A model whose name merely contains "MTP" (for example `Some-Model-MTP-Q4_K_M.gguf`) is still treated as a model; draft heads are the small files that *start* with `mtp`.
 
+</details>
+
 ## Adapters
 
 Since **0.18.0**, LoRA adapter GGUFs (files whose type is `adapter`) are listed in their own **Adapters** section instead of as models. Each row shows the adapter's name, architecture, size, LoRA alpha and the base model it was trained on, when the file records one. Each model's details list the adapters that go with it: every adapter with the same architecture, anywhere in the models folder. How to load them is on [Loading Models](LLM-Suite-Loading-Models#lora-adapters).
@@ -38,12 +52,19 @@ Since **0.18.0**, LoRA adapter GGUFs (files whose type is `adapter`) are listed 
 
 ### Converting a PEFT adapter
 
+Turns a fine-tuning tool's PEFT adapter folder into a GGUF adapter the app can load.
+
+<details>
+<summary>More details</summary>
+
 Fine-tuning tools usually save adapters in Hugging Face's PEFT format: a folder with `adapter_config.json` and `adapter_model.safetensors`. **Convert PEFT adapter** turns one into a GGUF in your models folder, using llama.cpp's `convert_lora_to_gguf.py`, which RulZ looks for next to the llama.cpp build it uses.
 
 - **Needs** Python with `torch`, `safetensors` and `transformers` installed.
 - **Base model.** Give the base model's folder (only its `config.json` is read) or its Hugging Face model id. With neither, the base named in `adapter_config.json` is used, but only when it is a Hugging Face model id (`owner/name`) or a folder on a local drive (0.41.0+); a network path or anything else stops the conversion and asks you to choose the base, so a downloaded adapter can never make the app open a network share.
 - **Inkling 2 adapters** (0.41.0+). Adapters for Inkling 2 models trained with Hugging Face Transformers are handled automatically. Without a base folder, the app fetches only the base model's `config.json` from Hugging Face and passes it as the base folder, so an older `transformers` that doesn't know Inkling 2 is no problem. The adapter's attention weights carry Transformers' names, so the app writes a copy with the names llama.cpp expects into a temporary folder and converts that; the weights themselves are copied unchanged and your adapter folder is never changed. An adapter with weights the app can't rename (for example on the MLP or experts) stops with a message naming one of them.
 - **Output.** Pick the type (`f16`, `bf16`, `q8_0`, `f32` or `auto`) and a file name. The converter's output is shown as it runs, and **Cancel** stops it. An existing file is never overwritten: if the name is taken, the conversion fails and says so. Commas and characters Windows doesn't allow are removed from the name.
+
+</details>
 
 ## Model details and defaults
 
@@ -55,6 +76,11 @@ At the bottom of the panel you can edit the model's **default load settings** an
 
 ## Benchmarking load settings
 
+Loads a model with each combination of settings you choose and shows which is fastest on your hardware.
+
+<details>
+<summary>More details</summary>
+
 **Benchmark** in the details panel, or **Benchmark load settings…** in the row's **⋯** menu, opens a benchmark page for that model. It loads the model once for each combination of the settings you choose, sends the same prompt each time, and shows which combination is fastest on your hardware.
 
 - **Setup.** It starts from the model's saved default load settings. For each setting you want to vary, enter the values to try: GPU layers, MoE offload (mixture-of-experts models only), KV cache type, draft tokens (models with a draft model only), context length, batch size and micro-batch size. Every combination is run, up to 48. Pick the prompt length (512, 2048 or 8192 tokens), how many tokens to generate, and how many timed repeats to run. **Skip combinations the estimate says won't fit** leaves out the combinations the [memory estimate](LLM-Suite-Loading-Models) says won't fit.
@@ -65,6 +91,8 @@ At the bottom of the panel you can edit the model's **default load settings** an
 - **The memory estimate learns from them** (since 0.45.0): settings that were benchmarked show the measured VRAM, and other settings of the model are corrected by what the benchmarks found. See [Corrected by benchmarks](LLM-Suite-Loading-Models#corrected-by-benchmarks-0450).
 
 Not yet tried on a real GPU.
+
+</details>
 
 ## Other actions
 
