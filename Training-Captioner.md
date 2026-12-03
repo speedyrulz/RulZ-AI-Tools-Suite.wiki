@@ -38,6 +38,7 @@ A Windows desktop app for captioning image datasets (LoRA / fine-tune training d
 
 | Version | What changed |
 | --- | --- |
+| 1.9.0 | **Favorite and ignored vast.ai machines.** Star a machine to list it first, or ignore it to hide it from every later search. The lists are shared with the other RulZ apps that rent on vast.ai. |
 | 1.8.0 | **Caption on vast.ai** (Server menu): rent a vast.ai GPU, download a recommended uncensored vision model (one pick per VRAM level, 16-96 GB), upload the images, caption them there and get the captions back as they finish, then destroy or stop the instance. Only offers the model fits on without offloading are listed; a safety stop on the instance and recovery of open runs (**Server ▸ vast.ai runs**). See [Caption on vast.ai](Training-Captioner-vast.ai) |
 | 1.7.0 | New look: the same dark and light colours, fonts, buttons and keyboard focus outline as the launcher. The app has its own icon, captions. |
 | 1.6.0 | **Caption check**: captions that look wrong (cut off, refusals, chat text, "This image shows…", markdown or model tokens, repeats, odd lengths, duplicates, your flagged words) get an amber **!** and a short reason on their card, with a **Needs review** filter (and **Failed**); **Edit ▸ Find and Replace** (`Ctrl+H`) and **Add Text to Captions** change many captions at once; **undo and redo** (`Ctrl+Z` / `Ctrl+Y`) of caption changes, a whole captioning run as one step. See [Using the Grid](Training-Captioner-Using-the-Grid#needs-review-caption-check) |

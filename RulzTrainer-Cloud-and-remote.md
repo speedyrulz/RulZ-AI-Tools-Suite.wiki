@@ -158,6 +158,17 @@ Shows your vast.ai credit, searches the GPU offers with all of vast.ai's filters
 
 </details>
 
+### Favorite and ignored machines (4.34.0)
+
+Mark a vast.ai machine as a favorite or ignore it. The lists are shared with every RulZ app that rents on vast.ai.
+
+- **Favorite:** the star on an offer lists that machine first in later searches. **Ignore** hides it from every later search. Both take an optional note, such as "slow download".
+- **Show hidden machines:** "N ignored · Show" brings the hidden ones back, with **Un-ignore** on each. A machine you ignored after searching is refused at **Rent**.
+- **Machines you already rent:** **Your instances** has **Favorite** and **Ignore this machine**. They only change the list; the instance keeps running.
+- **What is marked:** the machine (vast.ai's machine id), not the single offer. A machine is on one list only.
+- **See and edit the lists:** the **vast.ai machines** card lists both, with the date, the $/hour seen for favorites and the note.
+- **Shared file:** the lists live in `%APPDATA%\RulZ AI Tools Suite\vast-machines.json`. If the file cannot be read, nothing is hidden or listed first, and the app says so.
+
 ### Spend (4.20.0)
 
 What your rentals cost today, this week and this month, per instance.

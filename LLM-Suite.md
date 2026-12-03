@@ -34,6 +34,7 @@ All pages are listed in the sidebar. [Keyboard Shortcuts](LLM-Suite-Keyboard-Sho
 
 | Version | Highlights |
 | --- | --- |
+| **0.46.0** | **Favorite and ignored vast.ai machines.** Star a machine to list it first, or ignore it to hide it from every later search. The lists are shared with the other RulZ apps that rent on vast.ai. |
 | **0.45.0** | The [memory estimate](LLM-Suite-Loading-Models#corrected-by-benchmarks-0450) learns from the [load-settings benchmark](LLM-Suite-Model-Library#benchmarking-load-settings): benchmarked settings show the measured VRAM, other settings of the model are corrected by what the benchmarks found, and the fits / likely out of memory verdict follows. A note says what the figure rests on. Not yet seen in the running app. |
 | **0.44.0** | RE tasks of **RulZ Coding Agent** 0.26.0 can use the same [skills](LLM-Suite-Reverse-Engineering#skills): the [API server](LLM-Suite-Local-API-Server) gives other apps the skill list with `GET /v1/re/skills` and one skill's text with `GET /v1/re/skills/{name}`. Both need the API key and are refused for web pages. Not yet tried with a real model. |
 | **0.43.0** | [Skills](LLM-Suite-Reverse-Engineering#skills) for Reverse Engineering sessions: the model sees a list of skills (22 from REAP, MIT, plus a folder of your own) and loads the one that fits with `rulz__load_skill`. On for new sessions; practice tasks and batch runs have their own switch, off by default. Not yet tried with a real model. |

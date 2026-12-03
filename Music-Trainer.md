@@ -338,6 +338,17 @@ it).
 
 </details>
 
+### Favorite and ignored machines (0.13.0)
+
+Mark a vast.ai machine as a favorite or ignore it. The lists are shared with every RulZ app that rents on vast.ai.
+
+- **Favorite:** the star on an offer lists that machine first in later searches. **Ignore** hides it from every later search. Both take an optional note.
+- **Show hidden machines:** "N ignored · Show" brings the hidden ones back, with **Un-ignore** on each. A machine you ignored after searching is refused at **Rent**.
+- **Machines you already rent:** **Your instances** has **Favorite** and **Ignore this machine**. They only change the list; the instance keeps running.
+- **What is marked:** the machine (vast.ai's machine id), not the single offer. A machine is on one list only.
+- **See and edit the lists:** the **vast.ai machines** card lists both.
+- **Shared file:** the lists live in `%APPDATA%\RulZ AI Tools Suite\vast-machines.json`. If the file cannot be read, nothing is hidden or listed first, and the app says so.
+
 ### The Fleet tab
 
 All your rented instances in one place, with a queue that hands out runs and races to them.
@@ -440,6 +451,8 @@ to a real ntfy topic, a watch firing on a real run, an actual sleep or shutdown,
 
 ## Recent versions
 
+- **0.13.0:** Favorite and ignored vast.ai machines: star a machine to list it first, or ignore it to hide it from
+  every later search. The lists are shared with the other RulZ apps that rent on vast.ai.
 - **0.12.1:** Stable Audio 3 sample and probe renders load the T5Gemma text encoder only for a caption not seen
   before (it used to load for every seed of every probe set) and free it before the songs render. SAME, the audio
   codec, is read from disk once and kept in system RAM between render sets instead of being read again each time.

@@ -31,6 +31,17 @@ Several instances can run at once.
 
 </details>
 
+## Favorite and ignored machines (0.46.0)
+
+Mark a vast.ai machine as a favorite or ignore it. The lists are shared with every RulZ app that rents on vast.ai.
+
+- **Favorite:** the star on an offer lists that machine first. **Ignore** hides it from every later search. Both take an optional note.
+- **Show hidden machines:** "N ignored · Show" brings the hidden ones back, with **Un-ignore** on each. A machine you ignored after searching is refused when you rent.
+- **Machines you already rent:** a rental's card has **Favorite** and **Ignore this machine**. They only change the list; the rental keeps running.
+- **What is marked:** the machine (vast.ai's machine id), not the single offer. A machine is on one list only.
+- **See and edit the lists:** Settings, **vast.ai machines**, lists both.
+- **Shared file:** the lists live in `%APPDATA%\RulZ AI Tools Suite\vast-machines.json`. If the file cannot be read, nothing is hidden or listed first, and the app says so.
+
 ## Auto-stop
 
 | Limit | Default for instances rented here |

@@ -36,6 +36,17 @@ whole model on GPU, cheapest first (at the same price one GPU before several), w
 A custom model takes a repo, a model file and an mmproj file; their sizes are looked up on Hugging Face before
 anything is rented.
 
+## Favorite and ignored machines (1.9.0)
+
+Mark a vast.ai machine as a favorite or ignore it. The lists are shared with every RulZ app that rents on vast.ai.
+
+- **Favorite:** the star on an offer lists that machine first in later searches. **Ignore** hides it from every later search. Both take an optional note, such as "slow download".
+- **Show hidden machines:** "N ignored · Show" brings the hidden ones back, with **Un-ignore** on each.
+- **While a run is open:** **Favorite** and **Ignore this machine** (also in the **Server** menu) mark the machine you rented. They never stop the run.
+- **What is marked:** the machine (vast.ai's machine id), not the single offer. A machine is on one list only.
+- **See and edit the lists:** Settings, **vast.ai machines**, lists both.
+- **Shared file:** the lists live in `%APPDATA%\RulZ AI Tools Suite\vast-machines.json`. If the file cannot be read, nothing is hidden or listed first, and the app says so.
+
 ## How the VRAM fit works
 
 Offers with 1 to 4 GPUs of one kind are considered. llama.cpp spreads a model over several GPUs by whole layers

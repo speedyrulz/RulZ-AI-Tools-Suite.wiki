@@ -310,6 +310,17 @@ up the machine and downloading.
 
 </details>
 
+### Favorite and ignored machines (0.16.0)
+
+Mark a vast.ai machine as a favorite or ignore it. The lists are shared with every RulZ app that rents on vast.ai.
+
+- **Ignored:** the engine never rents a machine on your ignored list.
+- **Favorite:** the engine picks a favorite machine instead of the cheapest offer when the favorite costs at most 15% more per hour. This app is the only one that picks a machine by itself.
+- **Mark a machine:** use **Favorite** or **Ignore this machine** on the checked offer or on a vast.ai run's details.
+- **See and edit the lists:** Settings, **vast.ai machines**, lists both, with **Remove favorite** and **Un-ignore**.
+- **What is marked:** the machine (vast.ai's machine id), not the single offer. A machine is on one list only.
+- **Shared file:** the lists live in `%APPDATA%\RulZ AI Tools Suite\vast-machines.json`. If the file cannot be read, the run goes ahead without the lists, and the price check and run log say so.
+
 ## Sweeps
 
 Renders a merge at 2 to 8 settings side by side as a grid of sample pictures, without saving any model.
@@ -424,6 +435,9 @@ Notes on the app's own server: GPU numbers, custom node packs, WSL memory, extra
 
 ## Recent versions
 
+- **0.16.0:** Favorite and ignored vast.ai machines: a rental never uses an ignored machine, and a favorite is picked
+  over the cheapest offer when it costs at most 15% more per hour. The lists are shared with the other RulZ apps that
+  rent on vast.ai.
 - **0.15.0:** Hugging Face and Civitai sources are looked up before renting, so a mistyped path stops the run
   before any money is spent. Download errors on the rental name the file and the reason.
 - **0.14.4:** The custom node pack check works when ComfyUI-Manager is installed. Since 0.14.3 its late log
