@@ -5,12 +5,14 @@ click, keep it up to date and start it, all from one window.
 
 ![The launcher's home page](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/docs/screenshots/home-dark.png)
 
-**Latest version: 1.23.0**, which adds [RulZ Model Library](Model-Library) to the **AI Training** category. What
+**Latest version: 1.23.1**, with app descriptions that match the apps' current versions. What
 changed in every version is in the [release history](Settings-and-Launcher-Updates#release-history).
 
 <details>
 <summary>What changed in recent launcher versions</summary>
 
+- **1.23.1** corrects the app descriptions: RulZ AI Trainer's full model list, Stable Audio 3 in RulZ Music Trainer,
+  and what RulZ Model Library, RulZ Model Merger and Rulz Training Captioner can do now.
 - **1.23.0** adds [RulZ Model Library](Model-Library): every model file on your PC in one table (ComfyUI in WSL,
   RulZ AI Trainer outputs, LLM Suite, the Hugging Face cache, your own folders), with duplicates, damaged copies,
   Civitai names and links from LoRAs to their training runs.
