@@ -6,7 +6,7 @@ PC for a second opinion. It does not train anything and needs no graphics card.
 
 ![Recommend: a settings table with value, reason, confidence and sources](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/catalog/trainer-optimizer/screenshots/01-recommend.png)
 
-> **Version 0.3.0 has never been checked against a finished training run.** The recommendations come from a knowledge
+> **The app has not yet been checked against a finished training run.** The recommendations come from a knowledge
 > base of community reports, model cards, the trainer's documentation and our own measured runs, not from experiments
 > this app ran. The export, queue and vast.ai steps are tested against the trainer's code, but have not been used on a
 > real run. Treat the result as a starting point, and tell us what you find.
