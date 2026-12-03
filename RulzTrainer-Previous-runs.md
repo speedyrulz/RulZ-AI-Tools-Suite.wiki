@@ -164,6 +164,15 @@ repo changed after you confirmed. It uses the Hugging Face token already on this
 which is kept only while the dialog is open. You can also upload the `card` folder with
 [Huggingface Manager](HF-Manager-Working-with-Files#uploading).
 
+## Keep newest N for a finished run (4.32.0)
+
+**Keep newest N...** (tick one run) frees space from a finished run. It asks for a number (default 5), then shows how
+many step checkpoints and how many GB would move, and moves the older ones into a `_trimmed_<date-time>` folder inside
+the run's job folder. Nothing is deleted: delete that folder when you want the space back, or move the files back to
+undo. The final file, the best files (`_best`, `_best_face`, `_best_body`, `_holdout_best`), training states and
+everything that is not a step checkpoint stay. Each race configuration keeps its own newest N. A running or queued job
+is refused. During a run, **Checkpoints to keep** does the same pruning as it goes.
+
 ## Test LoRAs
 
 Since 4.4.0 the **Test LoRAs** tab answers "which of my finished LoRAs is best, and at what strength?". It renders LoRA

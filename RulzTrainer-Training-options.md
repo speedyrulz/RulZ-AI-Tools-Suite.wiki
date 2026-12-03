@@ -229,6 +229,13 @@ minus Base, so at strength 1 the samples show how the LoRA looks on SFT. It is n
 separate model, on other models, or for a full fine-tune. Choose **None** to preview plain Base, or **A LoRA file** for
 another one (Kijai's full rank-512 version covers every block); **Sampling LoRA strength** sets its weight.
 
+**INT8 attention in samples** (`sample_int8_attention`, 4.32.0, off by default) is for MiniMax-H3-Image: its int8 file
+asks for INT8 attention in every block, and ComfyUI uses it. With the switch on, samples and probes use the same
+kernel (from the `comfy-kitchen` package: `pip install comfy-kitchen`) in the layers the file names, so a preview is
+closer to the same seed in ComfyUI (Fizgig measured 22 dB without it and 27 dB with it). Training is unchanged. If the
+package or a suitable GPU is missing, or the kernel fails, previews use normal attention and the log says so once.
+Not yet compared against ComfyUI here.
+
 Each model's sampling files belong to it: when you switch models, the WebUI clears a sampling model, turbo LoRA,
 sampling LoRA or training adapter whose file name names another model, and **Start** refuses a run that still has one.
 
@@ -479,6 +486,25 @@ optimizer, Keel included. The Monitor's Region watch table shows each picture's 
 
 To judge it, compare a run with steering, a run with fixed class weights, and a run with neither, more than once each:
 two runs with identical settings have differed by up to 15 points here.
+
+## Element boost (4.32.0)
+
+**Element boost** (`element_boost`, off by default) is a port of Fizgig's feature of the same name. Early in the run it
+weights the loss on the face and hair (`element_boost_areas`, default `face,hair`) by `element_boost_weight` (9) in
+stretches: 3 boosted, then 1 normal (`element_boost_cycle_on` / `_off`), until epoch 12 or batch 600, whichever comes
+first (`element_boost_until_epochs` / `_steps`). Each picture's weights are scaled to average 1, so the loss keeps its
+size; only where the weight sits changes.
+
+- The schedule counts batches, as Fizgig does: with gradient accumulation 4, the 600-batch end is 150 optimizer steps.
+  The epoch length is fixed when the run starts, and a resumed run continues the schedule where it was.
+- Only buckets of at least 0.75 MP (750,000 pixels) are boosted. In a smaller picture a face is only a few patches
+  wide, and boosting it teaches pixelation (Fizgig's finding; runs here also found fixed region weights hurt at
+  0.25 MP). A run with mixed sizes boosts only its large buckets; **Start** warns when no size reaches 0.75 MP.
+- Regularisation pictures, side-by-side pairs and pictures with no face are never boosted.
+- It cannot be combined with region weights, region class weights, Hull's region parts or region steering, which
+  weight the same loss, nor with a parallel race.
+
+Not yet run on a GPU: whether it helps likeness here is unknown.
 
 ## Region sweeps and held-out photos
 
