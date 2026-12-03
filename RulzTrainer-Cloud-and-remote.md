@@ -1,6 +1,13 @@
 # Cloud and remote
 
+Train on GPUs rented from vast.ai, run several of them at once from your own computer, or use the WebUI from your phone. Each section starts with the short version; click **More details** for the rest.
+
 ## vast.ai
+
+A ready-made vast.ai template installs RulZ AI Trainer on a rented GPU, so you can train there in the same WebUI.
+
+<details>
+<summary>More details</summary>
 
 The repo is public, so a vast.ai template only has to point at it. Everything is in `scripts/vast/`.
 
@@ -17,7 +24,14 @@ Models download from Hugging Face on the first run; none of Comfy-Org's single-f
 Klein 9B's diffusion models (Black Forest Labs' own repos; accept the license on the model page first), SAM 3, or the
 original diffusers repos of MOSS-Image, FIBO 2.0 and Krea 2 (`model_source: hf`).
 
+</details>
+
 ### The page on an instance (3.0.0)
+
+On a rented instance the WebUI shows the free disk space (a save that doesn't fit ends the run), the model download's progress and how far the run is, and keeps CPU use within the rental's quota.
+
+<details>
+<summary>More details</summary>
 
 - **Disk.** A rental's disk has a fixed size, and a save that does not fit ends the run. The chip at the top right
   shows the free space (amber under 15 GB, red under 5 GB), the Monitor has a *Disk* tile on every view (since
@@ -36,7 +50,14 @@ original diffusers repos of MOSS-Image, FIBO 2.0 and Krea 2 (`model_source: hf`)
 - **Uploads from a phone.** Dataset uploads go one file at a time in 8 MB pieces (3.16.0), so a dropped mobile
   connection costs one piece, which is sent again, instead of the whole batch.
 
+</details>
+
 ### Stop the instance when the runs are done (3.0.0)
+
+An instance bills while it sits idle. One switch stops it a few minutes after its last run ends.
+
+<details>
+<summary>More details</summary>
 
 An instance bills while it sits idle. On an instance, open the Monitor's *Queue* section and switch on **Stop this
 vast.ai instance when the runs are done**. Three minutes after the last run ends (finished, stopped or failed) with
@@ -56,7 +77,14 @@ Both use the key vast.ai gives every instance for itself (`CONTAINER_API_KEY`: s
 instance). The page only ever sends "stop". The stop request has not been run on a real instance yet: the first time,
 check on vast.ai that the instance did stop.
 
+</details>
+
 ## Work on an instance from your own computer
+
+A script that reaches the trainer on an instance over ssh: read runs, logs and probes, start and stop runs, and fetch files. Made for an AI assistant to use for you.
+
+<details>
+<summary>More details</summary>
 
 `scripts/vast/rulz_remote.py` reaches the RulZ AI Trainer on an instance over ssh: its runs, logs and likeness probes,
 starting and stopping runs, and fetching their files. It is made for an AI assistant with a shell as much as for you:
@@ -90,13 +118,27 @@ Reading changes nothing on the instance. The tool never rents, stops or destroys
 keeps billing, and its disk goes with it when you destroy it: `pull` what you want to keep first. The README's *Running
 on vast.ai* section lists every command.
 
+</details>
+
 ## Rent a GPU and send a run there (4.5.0)
+
+The WebUI on your own computer can rent a vast.ai GPU, send a run to it and bring the results back. It needs your vast.ai API key once.
+
+<details>
+<summary>More details</summary>
 
 The WebUI on your computer finds and rents a vast.ai instance, sends a run to it and brings the results back. It needs
 your vast.ai API key (`vastai set api-key <your key>` once, from https://cloud.vast.ai/manage-keys/) and your ssh key on
 your vast.ai account (the rent dialog can add it). Nothing of this shows on an instance's own WebUI.
 
+</details>
+
 ### The Rent GPUs tab
+
+Shows your vast.ai credit, searches the GPU offers with all of vast.ai's filters, rents one, and starts, stops or destroys your instances.
+
+<details>
+<summary>More details</summary>
 
 - **Credit**: what is left, what bills now per hour (running instances and the disks of stopped ones apart) and when the
   credit runs out at that rate. A chip at the top right shows it on every tab while anything bills: amber under 6 hours,
@@ -114,7 +156,14 @@ your vast.ai account (the rent dialog can add it). Nothing of this shows on an i
 - A rent whose answer was lost is never sent again: your account is searched for it, and no other rent is possible until
   that is settled.
 
+</details>
+
 ### Spend (4.20.0)
+
+What your rentals cost today, this week and this month, per instance.
+
+<details>
+<summary>More details</summary>
 
 The **Spend** card on the Rent GPUs tab shows what your rentals cost today, in the last 7 days and in the last 30 days:
 
@@ -129,7 +178,14 @@ Set a **Daily budget** and a **low credit** number of hours, and the notificatio
 tell you once when today's spend passes the budget or the credit will last less than that. On Previous Runs a vast.ai
 run shows its cost. Nothing on the card can rent, stop or pay for anything.
 
+</details>
+
 ### Resume points off the instance (4.21.0)
+
+The newest training state is copied to your computer (every 30 minutes on an interruptible rental, otherwise at the end), so the run can continue here or on another instance.
+
+<details>
+<summary>More details</summary>
 
 A run keeps training states while *Save training state* is on (the default, under *Resume and training states*). The
 Fleet now downloads the newest complete state (the LoRA plus `train_state.pt`) to this PC as a download kind of its own, **Training
@@ -160,7 +216,14 @@ the model is read), and when a downloaded state has no saved settings. A differe
 gives a warning on the Monitor. *Resume even when the model, rank or targets differ* on the Train tab turns the
 refusals into warnings.
 
+</details>
+
 ### Send to vast.ai
+
+Switch **Run on** to **vast.ai** and the red button sends the run to a running instance, a stopped one, or a new rental.
+
+<details>
+<summary>More details</summary>
 
 **Run on: This PC | vast.ai**, beside the buttons on Train, Dataset and Monitor and on the wizard's last page, turns the
 red button into **Send to vast.ai**. The dialog asks where (a running instance, a stopped one it starts, or a new one),
@@ -194,7 +257,14 @@ The rules all of this keeps to are in [docs/vast-send-contract.md](https://githu
 *Not tried yet on a real rental: it was built and tested against stand-ins, with only the reading calls (search, credit,
 templates, instances) run against vast.ai.*
 
+</details>
+
 ## Several instances at once: the fleet (3.1.0)
+
+The **Fleet** tab treats all your running vast.ai instances as one: it queues runs on them, shows their progress and downloads the results.
+
+<details>
+<summary>More details</summary>
 
 The **Fleet** tab of the WebUI on your own computer, and `scripts/vast/rulz_fleet.py` on the command line, treat every
 vast.ai instance you have running as one fleet. Start the WebUI on your computer (`python webui.py`; this tab needs no
@@ -216,7 +286,14 @@ account. The tab is not shown on an instance.
 Defaults for the downloads: logs and probe images while a run goes; sample images, training maps and the best LoRA when
 it ends; every LoRA never (a LoRA is about 230 MB and a run keeps many).
 
+</details>
+
 ### Downloads, region watch and compare (3.39.0)
+
+Download a fleet run's logs, pictures and LoRAs with progress shown, see its region readings, and compare runs side by side.
+
+<details>
+<summary>More details</summary>
 
 - **Download by hand.** The cloud icon on a row of Past runs and **Download files** on an instance's card open one
   dialog (a run's details keep their own **Download** with the same choices): tick logs, probe images, sample
@@ -246,7 +323,14 @@ it ends; every LoRA never (a LoRA is about 230 MB and a run keeps many).
   where there is no Recycle Bin (Linux) they are deleted outright. **Forget this run** still drops a run and keeps
   its files.
 
+</details>
+
 ### Run reports on the Fleet tab (3.41.0)
+
+Makes the same run report (a summary picture and a PDF) for a fleet run as Previous Runs does for a local one.
+
+<details>
+<summary>More details</summary>
 
 **Run report** makes the same [run report](RulzTrainer-Training-options#run-report) as Previous Runs (a summary
 picture and a PDF) for a fleet run, and downloads both files to your browser.
@@ -266,7 +350,14 @@ picture and a PDF) for a fleet run, and downloads both files to your browser.
 With it closed, run `python scripts/vast/rulz_fleet.py daemon` instead; without either, nothing moves. Only one of them
 looks at a time, the other shows what it sees.
 
+</details>
+
 ### An instance's own controls (3.17.0)
+
+Each instance's card opens that instance's own WebUI and can update RulZ AI Trainer on it, among other controls.
+
+<details>
+<summary>More details</summary>
 
 - **Open WebUI** opens that instance's own RulZ AI Trainer page in a new tab, already signed in through vast.ai's Instance
   Portal: the link carries the portal's token, as vast.ai's Open button does. The token is asked of the instance on
@@ -317,7 +408,14 @@ git checkouts only).
 Not yet run on a real instance as of 3.39.0: the download dialog, live download progress and the cut-off ssh
 copy (tested against fake instances and a fake tar stream only).
 
+</details>
+
 ## Samples and probes on your PC (3.37.0)
+
+A run on vast.ai can hand its sample pictures and likeness probes to a GPU in your own computer, so training doesn't pause for them.
+
+<details>
+<summary>More details</summary>
 
 A run on a vast.ai instance can hand its sample pictures and likeness probes to a GPU in your own computer, so
 training on the instance does not pause for rendering. Open the Fleet tab of the WebUI **on your computer**, pick a
@@ -350,7 +448,14 @@ or Error, with the GPU, the rounds done and the last render time.
 
 Not yet run on a real instance or GPU as of 3.37.0 (tested with fake renderers and connections only).
 
+</details>
+
 ## From your phone or another computer (Tailscale)
+
+Turn on *Tailscale remote access* on the app's page in the launcher and the WebUI opens on your own phone and laptops over Tailscale.
+
+<details>
+<summary>More details</summary>
 
 Start the WebUI with Tailscale: turn on *Tailscale remote access* on RulZ AI Trainer's page in the launcher (1.13.0 or
 newer) and press **Launch**, double-click `run_webui_tailscale.bat` on Windows, or run `./run_webui.sh 7870 127.0.0.1
@@ -361,10 +466,19 @@ installed and logged in, and HTTPS certificates turned on for the tailnet.
 Remote browsers get no native *Browse* buttons (those dialogs would open on the training machine's screen): type paths,
 or use the in-page file browser and the dataset upload.
 
+</details>
+
 ## A job keeps running without the page
+
+Closing the browser tab doesn't stop training; open the page again and it reconnects.
+
+<details>
+<summary>More details</summary>
 
 Training is its own process. Closing the tab, opening the WebUI from another device or restarting the WebUI does not stop
 it; the page reconnects to the running job and opens on the Monitor. Its *Log & files* view (*Saved files*) downloads any
 LoRA the run has saved (pick it in the dropdown), all of them as one zip, the logs and settings as a zip, or every
 probe or sample image as a zip, so the files
 come straight to the computer you are browsing from. **Previous Runs** offers the same downloads for earlier runs.
+
+</details>

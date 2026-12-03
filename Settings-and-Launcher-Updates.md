@@ -1,6 +1,8 @@
 # Settings and Launcher Updates
 
-Open Settings with the gear button in the top bar.
+Open Settings with the gear button in the top bar. Most people never need to change anything here.
+
+## Settings
 
 | Setting | What it does | Default |
 | --- | --- | --- |
@@ -9,6 +11,9 @@ Open Settings with the gear button in the top bar.
 | Check for updates when the launcher starts | Checks for a newer launcher and newer app versions at startup | On |
 | Close the launcher when an app is opened | Closes the launcher after **Launch** starts an app | Off |
 | Get the latest READMEs and screenshots from GitHub | Downloads READMEs, README pictures, screenshots and icons that changed on GitHub and keeps them, so they are current without a launcher update. Off: shows the copies that came with the launcher | On |
+
+<details>
+<summary>Where settings and downloaded READMEs are kept</summary>
 
 Settings and the list of installed apps are stored in `%APPDATA%\RulZ AI Tools Suite`. The list
 (`installed.json`) keeps a backup copy, `installed.json.bak`. If the list is ever damaged (for example by a power cut
@@ -19,7 +24,14 @@ changed ones at startup and when you click **Check for updates**, at most every 
 files that changed. Offline it shows what it already has. A launcher update clears the folder, because the new
 version brings current copies with it.
 
+</details>
+
 ## Launcher updates
+
+When a new launcher version is out, the launcher asks at startup whether to update. **Update now** installs it and reopens the launcher; **Skip this version** stops asking about that one.
+
+<details>
+<summary>More details</summary>
 
 At startup (if the update check is on) the launcher checks its own latest GitHub release and asks whether to update:
 
@@ -29,6 +41,8 @@ At startup (if the update check is on) the launcher checks its own latest GitHub
   that finish, or cancel it, first.
 - **Skip this version** stops asking about that version. Clicking **Check for updates** in the top bar offers it
   again.
+
+</details>
 
 ## Release history
 
@@ -40,6 +54,12 @@ At startup (if the update check is on) the launcher checks its own latest GitHub
 | 1.21.0 | Adds [RulZ Model Merger](Model-Merger) to the **ComfyUI** category. |
 | 1.20.1 | Fixes from an audit. A failed update can no longer lose the previous version (a leftover backup is put back, never deleted). The list of installed apps and the settings are no longer lost when another program (an antivirus scan, say) holds the file at startup, and a damaged settings file is kept as `settings.json.damaged`. Cancel during **Extracting…** now stops before the installed app is replaced. Clicking **Check for updates** again within a minute reuses the answers instead of using up GitHub's hourly limit. A damaged cache file no longer stops the launcher from opening. The default install folder typed in Settings is kept when the dialog is closed with Esc. |
 | 1.20.0 | Adds [RulZ ComfyUI Launcher](ComfyUI-Launcher) to the catalog, in a new **ComfyUI** category: start and manage ComfyUI servers that run inside WSL. |
+
+<details>
+<summary>Older versions (1.19.0 and earlier)</summary>
+
+| Version | What changed |
+| --- | --- |
 | 1.19.0 | RulZ LLM Suite's page has a **Phone app** card with the QR code for the new [RulZ Writer for Android](Writer-Android-App), and the home page has a **Writer for Android** button next to **Coding Agent for Android**. |
 | 1.18.1 | An app updated just before its new version was tagged kept a label such as "v3.42.0 + 1 commit" while the same code showed as the latest "v3.43.0", which looked like a missing Update button. Each update check now gives such an install the latest version's name. |
 | 1.18.0 | The tiles of your installed apps can be re-arranged: drag one to a new place in the **Installed** section of the home page (or on the **Installed** filter), in the cards or the list view, or press Alt+Left / Alt+Right on a selected tile. The order is remembered, and **Previous** / **Next** on an app's page follow it. **Reset order** next to the Installed heading goes back to the standard order. |
@@ -79,5 +99,7 @@ At startup (if the update check is on) the launcher checks its own latest GitHub
 | 1.2.1 | Fixed launcher self-update; GitHub answers cached for 30 minutes |
 | 1.2.0 | The launcher offers its own updates at startup; optional close on launch |
 | 1.1.0 | Light mode, chosen on first launch |
+
+</details>
 
 Full notes for each version are on the [Releases page](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/releases).

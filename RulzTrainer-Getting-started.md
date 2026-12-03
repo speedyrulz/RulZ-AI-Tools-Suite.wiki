@@ -1,6 +1,13 @@
 # Getting started
 
+Install RulZ AI Trainer, train your first LoRA, and pick a model.
+
 ## Install
+
+The easy way is the RulZ AI Tools Suite launcher: it installs everything. You need an NVIDIA GPU and Python 3.10 to 3.12.
+
+<details>
+<summary>More details</summary>
 
 You need an NVIDIA GPU, Python 3.10 or newer (the Windows installer asks for 3.10 to 3.12) and a CUDA build of PyTorch
 (the installers handle it).
@@ -31,7 +38,14 @@ Or by hand: `pip install -r requirements.txt`, then `python webui.py --port 7870
 connection. RulZ AI Trainer caps it at 8 (`HF_XET_FIXED_DOWNLOAD_CONCURRENCY=8`), which still fills a fast link. Set the
 variable yourself for another number.
 
+</details>
+
 ## Your first LoRA
+
+Make a dataset of 20 to 60 varied pictures, let the Wizard pick the settings, press **Start** and watch the Monitor.
+
+<details>
+<summary>Show the steps</summary>
 
 1. **Make a dataset.** On the **Dataset** tab click *Create dataset*, name it, open it and upload your images. A caption
    is a `.txt` file with the same name as the image; you can also type captions in the grid. 20 to 60 varied images is
@@ -99,7 +113,14 @@ the defaults back. The same settings run from the command line:
 python -m rulztrainer.train --config configs/example.yaml --set steps=1000 --set job_name=my_lora
 ```
 
+</details>
+
 ## Which model?
+
+A table of every model the trainer supports, its size and what to train and use it on.
+
+<details>
+<summary>Show the table</summary>
 
 | Model | Size | Notes |
 |---|---|---|
@@ -114,6 +135,12 @@ python -m rulztrainer.train --config configs/example.yaml --set steps=1000 --set
 | **P-H3-Image** (PrunaAI) | 33B | Experimental. PrunaAI's image version of MiniMax H3: 8 steps, no guidance. Text-to-image LoRAs with ostris' training adapter (on by default). Same memory as MiniMax H3, and the same license terms. Not yet tried in a real training run. |
 | **MiniMax-H3-Image** (MiniMax) | 33B | Experimental. MiniMax's own image model: 6 steps, no guidance, made for 4 to 20 megapixel pictures. Text-to-image LoRAs, trained with ostris' MiniMax-H3-Image training adapter by default. Same memory as MiniMax H3, and it uses H3's text encoder files. Its own license excludes the USA, EU, UK and South Korea unless MiniMax authorizes the use. Run on the real model since 3.11.0 (one RTX 5090, int8). |
 | **PAN 2** (IFM) | 29B | Experimental. A video model: your pictures train as one-frame videos, and video clips as clips (since 3.13.0), for use in PAN 2 video generation. Run on the real model in NVFP4: fits a 24 GB card whole, or a 16 GB card with block swap. It reads structured JSON captions only; a plain caption is wrapped into that structure automatically. An 81 GB download (or single files you make with the included converter). The LoRA needs a ComfyUI build with PAN 2 support. |
+| **FLUX.2 Klein 4B** (Black Forest Labs) | 4B | The 9B's little sibling (Apache 2.0, not gated): 7.75 GB in bf16, with the Qwen3-4B text encoder. |
+| **Z-Image** (Tongyi-MAI) | 6.15B | Base and the 8-step Turbo (Apache 2.0, not gated), LoRAs and full fine-tunes, with a training adapter for Turbo. 12 GB cards with block swap. |
+| **SDXL** (Stability AI) | 2.6B | Experimental. Also its fine-tunes (Illustrious, Pony, NoobAI…), from a Hugging Face folder or one all-in-one checkpoint; saved in kohya's format for ComfyUI. Not yet run on the real model. |
+| **Wan 2.2 TI2V-5B** (Wan-AI) | 5B | Experimental. Text-to-video LoRAs from pictures and clips (Apache 2.0, not gated). Not yet run on the real model or in ComfyUI. |
+| **Wan 2.2 T2V-A14B / I2V-A14B** (Wan-AI) | 2 × 14B | Experimental. Text-to-video and image-to-video LoRAs: two experts trained in one run, saved as a high-noise and low-noise LoRA pair. Not yet run on the real models or in ComfyUI. |
+| **LTX-2.3** and **LTX-2.5** (Lightricks) | 22B | Experimental. Text-to-video LoRAs with sound, from pictures and clips (LTX-2.5 is gated). Not yet run on the real models or in ComfyUI. |
 
 ![The wizard's model page: a card per model](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/apps/RulzTrainer/docs/screenshots/03-wizard-model.png)
 
@@ -121,6 +148,8 @@ Each model has its own sample defaults and turbo LoRA (`turbo_lora: auto` downlo
 steps (Krea 2, Qwen-Image 2.1, Ideogram 4, MiniMax H3, P-H3-Image and SDXL: 8, SDXL's with the DMD2 LoRA and an LCM sampler; MiniMax-H3-Image: 6; P-H3-Image and MiniMax-H3-Image need no turbo LoRA). PAN 2 has no turbo LoRA either: its previews are single frames at 50 steps, CFG 2.5, about 20 to 30 seconds each on an RTX 5090, or short video clips when you set *Frames per sample* above 1. FLUX 3 Klein has no turbo LoRA: its previews take 50 steps
 unless you set the distilled Klein as the sampling model (16 steps). FLUX.2 Klein 9B previews take 4 steps with its turbo LoRA at
 strength 1; lower the strength if they come out as static, which its author reports above 0.5. Sample size is an aspect ratio plus a resolution in megapixels.
+
+</details>
 
 ## Look and feel
 

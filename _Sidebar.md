@@ -4,6 +4,7 @@
 - [Installing and Updating Apps](Installing-and-Updating-Apps)
 - [Prerequisites](Prerequisites)
 - [Settings and Launcher Updates](Settings-and-Launcher-Updates)
+- [Development and Releases](Development-and-Releases)
 
 **The apps**
 

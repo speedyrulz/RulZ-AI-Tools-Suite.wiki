@@ -1,35 +1,65 @@
 # Installing and Updating Apps
 
+Everything you do with an app happens in the launcher: find it, install it, start it, keep it up to date and remove
+it. Each section below starts with the short version; click **More details** for the rest.
+
 ## Browsing
 
-The home page lists the apps: the ones you have installed first, then the others by category (AI Training, Images,
-Video, LLM). Each card shows a screenshot, a one-line description, the version and the status: installed, update
-available, or running.
+The home page lists your installed apps first, then the others by category. Click an app for its own page with
+screenshots and its full guide.
+
+<details>
+<summary>More details</summary>
+
+The categories are **AI Training**, **Images**, **Video**, **LLM** and **ComfyUI**. Each card shows a screenshot, a
+one-line description, the version and the status: installed, update available, or running.
 
 - **Filter** with the buttons above the list: **All**, one category, **Installed**, or **Updates** (shown while an
   installed app has a newer release). Each button shows how many apps it lists.
 - **Cards or list:** the two buttons at the right end of that row switch between cards and a compact list with one
   row per app, which fits every app on one screen. The launcher remembers the choice.
-- **Search** with the box in the top bar (Ctrl+K, Ctrl+F or `/` puts the cursor in it). It looks for every word you
-  type in the apps' names, descriptions and highlights, and lists apps whose name matches first. Esc clears it.
-- **Coding Agent for Android**, at the right of the banner, shows the QR code that downloads the phone app (see
-  [Android App](Coding-Agent-Android-App)).
+- **Search** with the box in the top bar (Ctrl+K, Ctrl+F or `/` puts the cursor in it). Every word you type has to
+  appear in the app's name, description, category or highlights; apps whose name matches come first. Esc clears it.
+- **Your own order:** drag an installed app's tile to a new place in the **Installed** section (or on the
+  **Installed** filter), in the cards or the list, or select it and press Alt+Left / Alt+Right. The order is
+  remembered, and **Previous** / **Next** on an app's page follow it. **Reset order**, next to the Installed heading,
+  goes back to the standard order.
+- **Coding Agent for Android** and **Writer for Android**, at the right of the banner, show the QR codes that
+  download the phone apps (see [RulZ Coding Agent for Android](Coding-Agent-Android-App) and
+  [RulZ Writer for Android](Writer-Android-App)).
 
 ![The home page as a list](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/docs/screenshots/home-list.png)
 
-Click a card or row for the app's page: its highlights, a screenshot gallery (click for full size, arrow keys to
-browse), the full README, version details, requirements and shortcuts.
+</details>
 
-- A bar at the top stays in view while you scroll. It has **All apps** (also Esc, Alt+Left or the mouse's Back
+## An app's page
+
+Click a card or row for the app's page: its highlights, a screenshot gallery, the full README, version details,
+requirements and shortcuts.
+
+<details>
+<summary>More details</summary>
+
+- **Screenshots:** click one for full size; the arrow keys browse.
+- **A bar at the top** stays in view while you scroll. It has **All apps** (also Esc, Alt+Left or the mouse's Back
   button), arrows to the previous and next app, and, once the page's header has scrolled away, the app's name with
   its **Launch**, **Update** or **Install** button. Click the name to jump back to the top.
 - **On this page**, in the right column, lists the README's sections and marks the one you are reading. Click a
   section to jump to it, or **Top** to go back up.
+- **Phone app:** RulZ LLM Suite's and RulZ Coding Agent's pages have a box with the QR code of their Android app.
 - Coming back to the home page puts you where you left it: same filter, same place in the list.
 
 ![An app's page](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/docs/screenshots/app-page.png)
 
+</details>
+
 ## Installing
+
+Press **Install**, pick a folder (or keep the default) and the shortcuts you want. The launcher downloads the app,
+installs anything it needs first, and shows the progress on the page.
+
+<details>
+<summary>More details</summary>
 
 **Install** asks:
 
@@ -59,7 +89,7 @@ Apps install in one of three ways:
 | --- | --- |
 | Portable zip | The latest release's zip is downloaded and unpacked |
 | Setup program | The latest release's installer runs silently |
-| From source | The repository is downloaded, then its own setup (for example a Python venv) runs |
+| From source | The app's source is downloaded (with `git clone` when Git is installed), then its own setup (for example a Python venv) runs |
 
 Some apps download more during setup: [RulZ Image Crawler](Image-Crawler-Installation), for example, fetches its
 9.7 GB AI model. If such a download is interrupted, **Repair** (in the ⋯ menu) picks it up where it stopped.
@@ -70,31 +100,53 @@ and then adds what the install still owed: the shortcuts and optional parts (suc
 Others set up their optional extras from inside the app instead: [RulZ Image Preparer](Image-Preparer-Getting-Started#setting-up-best-quality-ai-mode)
 installs its AI parts (about 3 GB) only the first time you pick its AI mode.
 
+</details>
+
 ## Launching
 
-**Launch** starts the installed app. If *Close the launcher when an app is opened* is on in Settings, the launcher
-closes afterwards (it stays open while something is installing).
+**Launch** starts the installed app. Some apps have switches on their page that change how **Launch** starts them.
 
-Some apps have **launch options**: switches under the app's name on its page that change how **Launch** starts it.
-RulZ AI Trainer has *Tailscale remote access*, which also serves its WebUI to your own Tailscale devices (see
-[Cloud and remote](RulzTrainer-Cloud-and-remote#from-your-phone-or-another-computer-tailscale)). A switch is
-remembered and applies the next time you press **Launch**; desktop and Start Menu shortcuts start the app without it.
+<details>
+<summary>More details</summary>
+
+If *Close the launcher when an app is opened* is on in Settings, the launcher closes afterwards (it stays open while
+something is installing).
+
+**Launch options** are switches under the app's name on its page. RulZ AI Trainer has *Tailscale remote access*,
+which also serves its WebUI to your own Tailscale devices (see
+[Cloud and remote](RulzTrainer-Cloud-and-remote#from-your-phone-or-another-computer-tailscale)), the same as its
+`run_webui_tailscale.bat`. A switch is remembered and applies the next time you press **Launch**; desktop and Start
+Menu shortcuts start the app without it. Switching it off doesn't clear a `RULZ_TAILSCALE=1` you set in Windows
+yourself.
+
+</details>
 
 ## Updating
+
+When an app has a newer version, its card shows **Update**. **Update all** in the top bar updates every app that has
+one.
+
+<details>
+<summary>More details</summary>
 
 The launcher checks GitHub for newer versions when it starts (if that setting is on) and when you click
 **Check for updates** (the circular arrow in the top bar). Answers are cached for 30 minutes so opening the launcher
 often doesn't use up GitHub's request limit; the button always asks GitHub again.
 
-When an app has a newer release (or newer commits, for apps installed from source), its card shows **Update**.
-Apps installed from source update with `git pull` when Git is installed; without Git, the launcher downloads the
-latest source as a zip instead. A portable or setup-program app's update replaces or empties its folder, so it stops
-while another app is installed inside that folder: uninstall or move that one first.
+An app shows **Update** when it has a newer release (or newer commits, for apps installed from source). Apps
+installed from source update with `git pull` when Git is installed; without Git, the launcher downloads the latest
+source as a zip instead. A portable or setup-program app's update replaces or empties its folder, so it stops while
+another app is installed inside that folder: uninstall or move that one first.
+
+</details>
 
 ### Update all
 
-*New in 1.4.0.* When at least one installed app has an update, the top bar shows **Update all (N)**, where N is the
-number of apps that will be updated. One click updates them all:
+When at least one installed app has an update, the top bar shows **Update all (N)**. One click updates them all, one
+after the other.
+
+<details>
+<summary>More details</summary>
 
 - **One at a time.** Several setup programs running at once tend to get in each other's way, so each update
   finishes before the next starts. The button shows *Updating…* until the last one is done.
@@ -106,9 +158,17 @@ number of apps that will be updated. One click updates them all:
 
 Apps that still show **Finish setup** aren't included; finish their setup first.
 
+</details>
+
 ## The ⋯ menu
 
-Each app's page has a **⋯** menu. What it shows depends on whether the app is installed:
+Each app's page has a **⋯** menu with the less common actions: open the install folder, repair, check for updates,
+view on GitHub, the install log and uninstall.
+
+<details>
+<summary>More details</summary>
+
+What it shows depends on whether the app is installed:
 
 - **Open install folder** (installed apps)
 - **Repair (run setup again)** for apps installed from source, or **Reinstall** for the others (apps the launcher
@@ -121,11 +181,22 @@ Each app's page has a **⋯** menu. What it shows depends on whether the app is 
 - **Uninstall…** for apps the launcher installed, or **Remove from launcher…** for installs it found or that you
   located
 
+</details>
+
 ## Uninstalling
 
-Uninstall moves the app's folder to the Recycle Bin, then removes the shortcuts. Apps with a setup program run their
-own uninstaller first. If the files can't be removed (for example because the app is still open), the app and its
-shortcuts stay as they were. A folder Windows won't move to the Recycle Bin (one on a network drive, say) can be
-deleted by hand; **Uninstall** then only removes the shortcuts and forgets the app. Uninstall also stops while
-another app is installed inside the folder: uninstall or move that one first. Installs the launcher found, or that you located, show **Remove from launcher…** instead: they are only forgotten, and
-their files are never touched.
+**Uninstall** moves the app's folder to the Recycle Bin and removes its shortcuts. Installs you located yourself are
+only forgotten: their files are never touched.
+
+<details>
+<summary>More details</summary>
+
+Apps with a setup program run their own uninstaller first. If the files can't be removed (for example because the
+app is still open), the app and its shortcuts stay as they were. A folder Windows won't move to the Recycle Bin (one
+on a network drive, say) can be deleted by hand; **Uninstall** then only removes the shortcuts and forgets the app.
+Uninstall also stops while another app is installed inside the folder: uninstall or move that one first.
+
+Installs the launcher found, or that you located, show **Remove from launcher…** instead: they are only forgotten,
+and their files are never touched.
+
+</details>

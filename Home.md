@@ -1,50 +1,80 @@
 # RulZ AI Tools Suite
 
-One launcher for the RulZ apps. Browse every tool with screenshots and its full README, install it with one click,
-keep it updated, and launch it, all from one window.
+One Windows launcher for all the RulZ apps. Browse every app with its screenshots and guide, install it with one
+click, keep it up to date and start it, all from one window.
 
 ![The launcher's home page](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/docs/screenshots/home-dark.png)
 
-**Latest version: 1.23.0**, which adds [RulZ Model Library](Model-Library) to the **AI Training** category: every model file on your PC in one table (ComfyUI in WSL, RulZ AI Trainer outputs, LLM Suite, the Hugging Face cache, your own folders), with duplicates, damaged copies, Civitai names and links from LoRAs to their training runs. 1.22.1 fixed **Check for updates** missing a newer app version when several came out on one day. 1.22.0 added [RulZ Music Trainer](Music-Trainer) to the **AI Training** category: it trains LoRAs for local music models, starting with ACE-Step 1.5, and plays the samples it renders while it trains. 1.21.0 added [RulZ Model Merger](Model-Merger) to the **ComfyUI** category: it will merge checkpoints and LoRAs through ComfyUI, and its first version sets up the connection (its own ComfyUI in WSL, or a server you already run). 1.20.1 has fixes that keep your installed apps and settings safe when an update or a locked file goes wrong. 1.20.0 adds [RulZ ComfyUI Launcher](ComfyUI-Launcher), which starts and manages ComfyUI servers inside WSL, in a new **ComfyUI** category. 1.18.0 lets you drag the tiles of your installed apps into the order you like (or move a selected tile with Alt+arrow keys); the launcher remembers it. 1.17.0 added [RulZ AI Trainer Optimizer](Trainer-Optimizer), which recommends starting settings for a character LoRA in RulZ AI Trainer. 1.16.0 gave every app the same RulZ look and new icons. READMEs and screenshots update from GitHub on their own, without a launcher update. 1.14.0 brought a home page that fits more apps on screen: installed apps first, the others by
-category, filter buttons with counts, and a compact list view. An app's page keeps its Launch button in view and
-lists its README's sections. What changed in earlier versions is in the
-[release history](Settings-and-Launcher-Updates#release-history).
+**Latest version: 1.23.0**, which adds [RulZ Model Library](Model-Library) to the **AI Training** category. What
+changed in every version is in the [release history](Settings-and-Launcher-Updates#release-history).
 
-Every app lives in this repository: its source in `apps/`, its downloads on this repository's Releases page and its
-guide in this wiki.
+<details>
+<summary>What changed in recent launcher versions</summary>
+
+- **1.23.0** adds [RulZ Model Library](Model-Library): every model file on your PC in one table (ComfyUI in WSL,
+  RulZ AI Trainer outputs, LLM Suite, the Hugging Face cache, your own folders), with duplicates, damaged copies,
+  Civitai names and links from LoRAs to their training runs.
+- **1.22.1** fixed **Check for updates** missing a newer app version when several came out on one day.
+- **1.22.0** added [RulZ Music Trainer](Music-Trainer): LoRAs for local music models, with a player for every
+  sample.
+- **1.21.0** added [RulZ Model Merger](Model-Merger) to the **ComfyUI** category.
+- **1.20.1** keeps your installed apps and settings safe when an update or a locked file goes wrong.
+- **1.20.0** added [RulZ ComfyUI Launcher](ComfyUI-Launcher), in a new **ComfyUI** category.
+- **1.19.0** added the **Writer for Android** button and QR code for [RulZ Writer for Android](Writer-Android-App).
+- **1.18.0** lets you drag your installed apps into the order you like (or move a selected tile with Alt+arrow
+  keys).
+
+</details>
 
 ## Get it
 
 Download `RulZ-AI-Tools-Suite-Setup-<version>.exe` from the
-[Releases page](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/releases/latest) and run it. Once installed, the
-launcher keeps itself up to date (see [Settings and Launcher Updates](Settings-and-Launcher-Updates)).
+[Releases page](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/releases/latest) and run it. Then click an app and
+press **Install**. The launcher keeps itself and your apps up to date (see
+[Settings and Launcher Updates](Settings-and-Launcher-Updates)).
 
 ## The apps
 
+Click an app's name for its guide. The sidebar on the right lists every page of each guide.
+
 | App (guide) | Category | What it does |
 | --- | --- | --- |
-| [RulZ AI Trainer](RulzTrainer) | AI Training | LoRA trainer for nine image models (MOSS-Image, FIBO 2.0, Krea 2, Qwen-Image 2.1, FLUX 3 Klein, FLUX.2 Klein 9B, Ideogram 4, P-H3-Image, MiniMax-H3-Image) and two video models (MiniMax H3, PAN 2), with a guided WebUI |
-| [RulZ Music Trainer](Music-Trainer) | AI Training | LoRA trainer for local music models (ACE-Step 1.5), with a guided WebUI, a player for every sample and ComfyUI-ready exports |
-| [RulZ AI Trainer Optimizer](Trainer-Optimizer) | AI Training | Recommends starting settings for a character LoRA in RulZ AI Trainer, queues the run locally or on vast.ai, analyses finished runs and asks Claude Code, Codex, Grok Build or Antigravity for a second opinion |
-| [Rulz Training Captioner](Training-Captioner) | AI Training | Captions image datasets with a local vision LLM |
-| [RulZ LLM Suite](LLM-Suite) | LLM | Local LLMs with llama.cpp: models, chat, MCP tools, API server, reverse engineering, models on rented vast.ai GPUs |
+| [RulZ AI Trainer](RulzTrainer) | AI Training | Trains LoRAs for image and video models (Krea 2, Qwen-Image, FLUX, Z-Image, Wan 2.2, LTX and more) with a guided WebUI, on your GPU or on rented vast.ai GPUs |
+| [RulZ Music Trainer](Music-Trainer) | AI Training | Trains music LoRAs (ACE-Step 1.5 and Stable Audio 3), with a player for every sample and ComfyUI-ready exports |
+| [RulZ AI Trainer Optimizer](Trainer-Optimizer) | AI Training | Suggests starting settings for a character LoRA in RulZ AI Trainer, reads finished runs and suggests fixes |
+| [Rulz Training Captioner](Training-Captioner) | AI Training | Writes captions for training images with a vision model on your GPUs or a rented one |
+| [RulZ Image Preparer](Image-Preparer) | AI Training | Cleans up training images (noise, JPEG damage, dark shadows) and crops them to what you describe |
+| [RulZ Huggingface Manager](HF-Manager) | AI Training | Manages your Hugging Face repos and buckets, and sends models to a vast.ai instance |
+| [RulZ Model Library](Model-Library) | AI Training | Lists every model file on your PC, finds duplicates and damaged copies, and renames, moves or deletes them safely |
+| [RulZ Image Organizer](Image-Organizer) | Images | Groups the faces in your photo library by person and searches it, fully offline |
+| [RulZ Image Tournament](Image-Tournament) | Images | Finds your favourite picture, two at a time |
+| [RulZ Image Crawler](Image-Crawler) | Images | Saves the pictures from a website or folder that match your description |
+| [RulZ Image Grid](Image-Grid) | Images | Lays pictures out in a labelled grid and saves it as one image |
+| [RulZ Simple Video Clip Extractor](Clip-Extractor) | Video | Cuts frame-accurate clips, losslessly or with NVENC, and repairs lens distortion |
+| [RulZ LLM Suite](LLM-Suite) | LLM | Runs local language models with llama.cpp: chat, tools, writing, reverse engineering, an API server and models on rented GPUs |
 | [RulZ Coding Agent](Coding-Agent) | LLM | Describe an app in plain English and a local model builds it |
-| [RulZ Coding Agent for Android](Coding-Agent-Android-App) | LLM | Watch and control RulZ Coding Agent from your phone, over Tailscale. Not installed by the launcher: press **Coding Agent for Android** on its home page and scan the QR code with the phone |
-| [RulZ Image Organizer](Image-Organizer) | Images | Offline face grouping and search for your photo library |
-| [RulZ Image Tournament](Image-Tournament) | Images | Finds your favorite image, two at a time |
-| [RulZ Simple Video Clip Extractor](Clip-Extractor) | Video | Frame-accurate clips with lossless cuts, NVENC export and distortion repair |
-| [RulZ Image Crawler](Image-Crawler) | Images | Saves the images from a website or folder that match your description |
-| [RulZ Image Preparer](Image-Preparer) | AI Training | Cleans up training images (color noise, JPEG damage, lost detail) and crops them to what you describe with AI |
-| [RulZ Image Grid](Image-Grid) | Images | Arranges pictures into a labelled grid and saves it as one PNG or JPG |
-| [RulZ Huggingface Manager](HF-Manager) | AI Training | Manages your Hugging Face models, datasets, spaces and buckets: browse, upload, download, move, copy and rename files, and send models straight to a vast.ai instance |
-| [RulZ Model Library](Model-Library) | AI Training | Every model file on your PC in one table: training details, duplicates and damaged copies by hash, Civitai names, LoRAs linked to their training run; rename, move and delete with a holding folder you can restore from |
-| [RulZ ComfyUI Launcher](ComfyUI-Launcher) | ComfyUI | Starts and stops ComfyUI servers inside WSL, one saved configuration per server, and opens ComfyUI or the RulZFlow page |
-| [RulZ Model Merger](Model-Merger) | ComfyUI | Merges checkpoints and LoRAs through ComfyUI; version 0.1 sets up the connection (its own ComfyUI in WSL or a running server) |
+| [RulZ ComfyUI Launcher](ComfyUI-Launcher) | ComfyUI | Starts and stops ComfyUI servers that run inside WSL |
+| [RulZ Model Merger](Model-Merger) | ComfyUI | Merges, bakes and quantizes models through ComfyUI and compares the results in sample grids |
 
-Every app's source is in [apps/](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/tree/main/apps) in this repository, and its downloads are on the [Releases page](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/releases) (tagged with the app's name).
+### Phone apps
 
-## Pages
+These are not installed by the launcher: press **Coding Agent for Android** or **Writer for Android** on its home
+page and scan the QR code with your phone.
 
-- [Installing and Updating Apps](Installing-and-Updating-Apps): install, launch, update, Update all, repair, uninstall
+| App (guide) | What it does |
+| --- | --- |
+| [RulZ Coding Agent for Android](Coding-Agent-Android-App) | Follow and steer RulZ Coding Agent from your phone, over Tailscale |
+| [RulZ Writer for Android](Writer-Android-App) | Write in RulZ LLM Suite's Writing mode, and play Adventure mode stories, from your phone |
+
+Every app's source is in [apps/](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/tree/main/apps) in this
+repository, and its downloads are on the [Releases page](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/releases)
+(tagged with the app's name).
+
+## Using the launcher
+
+- [Installing and Updating Apps](Installing-and-Updating-Apps): browse, search, install, launch, update, repair,
+  uninstall
 - [Prerequisites](Prerequisites): Python, FFmpeg, Git, GPU drivers, and how the launcher installs them
-- [Settings and Launcher Updates](Settings-and-Launcher-Updates): every setting, dark and light mode, how the launcher updates itself, release history
+- [Settings and Launcher Updates](Settings-and-Launcher-Updates): every setting, dark and light mode, how the
+  launcher updates itself, release history
+- [Development and Releases](Development-and-Releases): run the launcher from source, release an app, add a new one

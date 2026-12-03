@@ -1,6 +1,27 @@
 # RulZ AI Trainer
 
-A LoRA / LoKr trainer with a WebUI for **Krea 2**, **MOSS-Image**, **Bria FIBO 2.0**, **Qwen-Image 2.1**, **FLUX 3 Klein**, **FLUX.2 Klein 9B**, **FLUX.2 Klein 4B**, **Ideogram 4**,
+RulZ AI Trainer teaches an image or video model a new person, style or thing from your own pictures (a LoRA). It
+runs in your browser: a wizard picks the settings from your GPU and your pictures, and while it trains it checks how
+much each save looks like your subject and keeps the best one. The finished files load in ComfyUI.
+
+<details>
+<summary>Which models it trains</summary>
+
+- **Image models:** Krea 2, MOSS-Image, Bria FIBO 2.0, Qwen-Image 2.1, FLUX 3 Klein, FLUX.2 Klein 9B, FLUX.2 Klein
+  4B, Z-Image, Ideogram 4, P-H3-Image, MiniMax-H3-Image and SDXL (with its fine-tunes such as Illustrious, Pony and
+  NoobAI).
+- **Video models:** MiniMax H3, PAN 2, Wan 2.2 TI2V-5B, Wan 2.2 T2V-A14B, Wan 2.2 I2V-A14B, LTX-2.3 and LTX-2.5. They
+  train on pictures and on video clips; LTX-2.3 and LTX-2.5 learn sound as well.
+- **Experimental:** the H3 models (MiniMax H3, P-H3-Image, MiniMax-H3-Image), PAN 2, the Wan 2.2 models, LTX-2.3,
+  LTX-2.5 and SDXL. Several of these have not been through a full real training run yet; the
+  [README](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/blob/main/apps/RulzTrainer/README.md#readme) says which.
+- **Where the files load:** ComfyUI, with two exceptions: FIBO 2.0 LoRAs load in diffusers, and PAN 2 needs a
+  ComfyUI build with PAN 2 support (see [ComfyUI](RulzTrainer-ComfyUI)).
+
+Model details, download sizes and how much graphics memory each needs are in
+[Models and memory](RulzTrainer-Models-and-memory).
+
+</details>
 **MiniMax H3**, **P-H3-Image**, **MiniMax-H3-Image**, **SDXL** and the video models **PAN 2**, **Wan 2.2 TI2V-5B**, **Wan 2.2 T2V-A14B**, **Wan 2.2 I2V-A14B**, **LTX-2.3** and **LTX-2.5** (all ten experimental). The seven video models, MiniMax H3, PAN 2, the three Wan 2.2 models, LTX-2.3 and LTX-2.5, also train on video clips; LTX-2.3 and LTX-2.5 train sound as well. The trained files load in ComfyUI, with two exceptions: FIBO 2.0 LoRAs load in diffusers, and PAN 2 needs a ComfyUI build with PAN 2 support (see [ComfyUI](RulzTrainer-ComfyUI)).
 
 <p align="center">
@@ -24,6 +45,33 @@ A LoRA / LoKr trainer with a WebUI for **Krea 2**, **MOSS-Image**, **Bria FIBO 2
 | Train on a rented GPU or from my phone | [Cloud and remote](RulzTrainer-Cloud-and-remote) |
 | Fix an error | [Troubleshooting](RulzTrainer-Troubleshooting) |
 
+## What it can do
+
+- **About twenty image and video models** (listed above), mostly from ComfyUI's single safetensors files (int8 by
+  default where one is published, downloaded on the first run; for PAN 2 you make them once with the included
+  converter), with each model's turbo or distilled LoRA (where one exists) for fast sample previews.
+- **Video clips**: the video models also train on clips and render clip samples and probes; LTX-2.3 and LTX-2.5
+  train sound too.
+- **LoRA, LoKr, OFT and DoRA** adapters, or a **full fine-tune** that is then extracted into a LoRA.
+- **Self-tuning optimizers**: Automagic 3 and 4 (ported from ai-toolkit, with v4's runaway learning rate fixed) and
+  Keel (Automagic 4 tuned for character LoRAs) find the learning rate themselves.
+- **Likeness probes**: every few steps it renders a headshot and a full-body image and scores them against your
+  reference photos, keeps the best checkpoint, can stop early and can steer the learning rate.
+- **Run history**: every run's likeness scores are kept, and any number of runs can be overlaid on the Previous Runs
+  tab to compare them. A **run report** (a summary picture and a PDF) sums up a finished run.
+- **Configuration races**: train several setups in one run and let the probes pick the winner, one contender per GPU
+  if you have two, or run them as a relay where every racer continues from each round's winner (the best of
+  several seeds at every probe).
+- **LoRA Isolation**: keeps your character's look off everyone else in a picture.
+- **A dataset page** to upload, caption, find face and body outliers and move them out without deleting anything.
+- **Small cards**: int8 / nvfp4 weights, block swap, selective checkpointing, two-GPU data parallel or model split.
+- **Remote**: a vast.ai template, a **Fleet** tab that runs several vast.ai instances from your own computer, and
+  Tailscale access from your phone.
+
+The full reference, with every option and the measurements behind the defaults, is the
+[README](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/blob/main/apps/RulzTrainer/README.md#readme). New releases are on the
+[Releases](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/releases) page.
+
 ## Recent versions
 
 | Version | What changed |
@@ -32,6 +80,12 @@ A LoRA / LoKr trainer with a WebUI for **Krea 2**, **MOSS-Image**, **Bria FIBO 2
 | 4.32.0 | **Element boost, INT8 attention for H3 Image previews, Keep newest N.** **Element boost** (opt-in, after Fizgig) weights the face and hair 9x in 3-on / 1-off stretches for the first 12 epochs or 600 batches, only on buckets of at least 0.75 MP. **INT8 attention in samples** (opt-in) makes MiniMax-H3-Image samples and probes use the same INT8 attention as ComfyUI, so previews match ComfyUI's renders more closely (needs `pip install comfy-kitchen`). **Keep newest N...** on the Previous Runs tab moves a finished run's older step checkpoints into a `_trimmed_<time>` folder (nothing is deleted). The Wizard recommends lr 5e-5 with Adafactor for MiniMax-H3-Image fine-tunes. None of the three new features has run on a GPU yet. See [Training options](RulzTrainer-Training-options#element-boost-4320) and [Previous runs](RulzTrainer-Previous-runs#keep-newest-n-for-a-finished-run-4320). |
 | 4.31.0 | **Model cards for publishing a LoRA.** **Model card** on the Previous Runs tab writes a Hugging Face `README.md`, Civitai's form fields, a copy of the LoRA with a cleaned header and the sample images you tick into the run's `card/` folder, and can upload them to a Hugging Face repo after a confirm that shows whether the repo is public. Local paths, your user name, dataset folder names, e-mails, tokens and (unless you allow it) the job name are kept out. Not yet tried with a real upload. See [Previous runs](RulzTrainer-Previous-runs#model-card-since-v4310). |
 | 4.30.1 | **An empty number box no longer stops the start.** A box left empty failed **Start** with "float() argument must be a string or a real number, not 'NoneType'". It now takes that setting's default, and a warning names each box that did. |
+
+<details>
+<summary>Older versions</summary>
+
+| Version | What changed |
+| --- | --- |
 | 4.30.0 | **Preset probe prompts name each person, and Keel with Isolation (opt-in).** In a multi-person LoRA Isolation run a probe preset's "the character" now becomes each person's joined trigger, instead of stopping the run at start; the presets' subject stays "a person" when the people's classes differ. New **Keep Automagic / Keel** switch (`isolation_keep_optimizer`, experimental, off by default): an Automagic or Keel pick trains as picked under Isolation, within its own min and max lr, instead of AdamW. Not yet tried in a real run. See [Dataset tools](RulzTrainer-Dataset-tools#lora-isolation). |
 | 4.29.0 | **Keel and Automagic 4 keep one sensitivity reference per Wan 2.2 A14B expert.** The reference that caps each weight's step was shared by the whole optimizer, so with A14B's two experts one expert's steps overwrote the other's. Now each expert measures and keeps its own, the waiting expert's stays untouched, and each expert's first step only measures. A run saved by 4.27.0 resumes with a reference per expert. Every other model, and an A14B run that trains one expert, trains exactly as before. The review warning about Keel on A14B is gone; adamw8bit stays the recommendation (ai-toolkit's choice). The effect on likeness is unmeasured. |
 | 4.28.0 | **One likeness check per person in LoRA Isolation runs.** With two or more people and likeness probes on, each person gets their own references (the ticked photos, split by dataset folder), probe prompts, 0-100 scale, graph line and `<job>_best_<person>.safetensors`; the run's best, early stop and lr control follow the weakest person; a bleed table shows how much each person's test pictures look like the others. `likeness_per_person: off` keeps the old single check. Some features are not available in this mode yet. Not yet tried in a real training run. See [Dataset tools](RulzTrainer-Dataset-tools#one-likeness-check-per-person-4280). |
@@ -203,28 +257,4 @@ A LoRA / LoKr trainer with a WebUI for **Krea 2**, **MOSS-Image**, **Bria FIBO 2
 | 2.15.0 | **Automagic 4** (`optimizer: automagic4`), ported from ai-toolkit with its runaway learning rate fixed: the rate no longer climbs on gradient noise, the most sensitive weights take smaller steps, and a full fine-tune's step no longer needs gigabytes of scratch memory. See [Training options](RulzTrainer-Training-options). |
 | 2.14.0 | Preview pictures need 1–2 GB less graphics memory and decode about 40% faster (MOSS-Image, FIBO and Krea 2); the text encoders load without their unused vision part (about 0.8 GB less); turbo-LoRA previews render faster; the two-GPU split works for FIBO and MOSS-Image; body scoring uses half the memory; a retry after running out of memory trains the same images. |
 
-## What it can do
-
-- **Eleven models**, from ComfyUI's single safetensors files (int8 by default where one is published, downloaded on the first run;
-  for PAN 2 you make them once with the included converter), with each model's turbo LoRA (where one exists) for fast
-  sample previews.
-- **Video clips**: PAN 2 and MiniMax H3 also train on clips, and render clip samples and probes.
-- **LoRA, LoKr, OFT and DoRA** adapters, or a **full fine-tune** that is then extracted into a LoRA.
-- **Self-tuning optimizers**: Automagic 3 and 4 (ported from ai-toolkit, with v4's runaway learning rate fixed) find
-  the learning rate themselves, per layer type if you like.
-- **Likeness probes**: every few steps it renders a headshot and a full-body image and scores them against your
-  reference photos, keeps the best checkpoint, can stop early and can steer the learning rate.
-- **Run history**: every run's likeness scores are kept, and any number of runs can be overlaid on the Previous Runs
-  tab to compare them. A **run report** (a summary picture and a PDF) sums up a finished run.
-- **Configuration races**: train several setups in one run and let the probes pick the winner, one contender per GPU
-  if you have two, or run them as a relay where every racer continues from each round's winner (the best of
-  several seeds at every probe).
-- **LoRA Isolation**: keeps your character's look off everyone else in a picture.
-- **A dataset page** to upload, caption, find face and body outliers and move them out without deleting anything.
-- **Small cards**: int8 / nvfp4 weights, block swap, selective checkpointing, two-GPU data parallel or model split.
-- **Remote**: a vast.ai template, a **Fleet** tab that runs several vast.ai instances from your own computer, and
-  Tailscale access from your phone.
-
-The full reference, with every option and the measurements behind the defaults, is the
-[README](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/blob/main/apps/RulzTrainer/README.md#readme). New releases are on the
-[Releases](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/releases) page.
+</details>

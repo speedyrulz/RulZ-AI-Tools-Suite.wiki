@@ -2,9 +2,17 @@
 
 ## Using your LoRA
 
+Copy the `.safetensors` file into `ComfyUI/models/loras/` and add a **Load LoRA** node. FIBO 2.0 and PAN 2 are the exceptions.
+
+<details>
+<summary>More details</summary>
+
 Copy the trained `.safetensors` into `ComfyUI/models/loras/` and add a standard **Load LoRA** node after *Load Diffusion
 Model*. MOSS-Image, Krea 2, Qwen-Image 2.1, FLUX 3 Klein, FLUX.2 Klein 9B, Ideogram 4, MiniMax H3, P-H3-Image and MiniMax-H3-Image are supported by current ComfyUI
-builds, so no plugin is needed. FIBO 2.0 and PAN 2 are the exceptions (below). LoKr files
+builds, so no plugin is needed. Z-Image, FLUX.2 Klein 4B, SDXL, Wan 2.2 and LTX-2.3 / LTX-2.5 LoRAs are made for ComfyUI too (SDXL below; the
+Wan 2.2 and LTX ones have not been tried in ComfyUI yet, see the
+[README](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/blob/main/apps/RulzTrainer/README.md#readme) for each). FIBO
+2.0 and PAN 2 are the exceptions (below). LoKr files
 (`lokr_w1` / `lokr_w2`) load too; diffusers has no LoKr loader, so a FIBO 2.0 LoKr loads only back into RulZ AI Trainer.
 
 **Copy to ComfyUI** (since v4.14.0, in Monitor > Log & files and Previous Runs > Saved files) does the copy for you:
@@ -28,7 +36,14 @@ it is complete, so ComfyUI never reads half a file.
 - **LoRA Isolation**: prompt with the joined trigger (`gweltman`, not `gwelt, a man`).
 - **A fine-tune's extracted LoRA** is a normal LoRA at the rank you chose.
 
+</details>
+
 ## Likeness scoring nodes
+
+A ComfyUI node pack that scores any pictures for likeness the same way the trainer's probes do.
+
+<details>
+<summary>More details</summary>
 
 The repo ships a ComfyUI node pack, `comfyui/rulztrainer_likeness`, that runs the trainer's own face and body scoring on
 **any images**, so you can score a finished LoRA's outputs the same way the probes did.
@@ -65,3 +80,5 @@ first time). When you load a trainer run's scale, pick the same recognizer the r
 not applied to AdaFace scores. *overall_face* on the Score node picks the face in the overall score: **gold** as the trainer does when its
 gold scorer is on, **arcface** as a run without it, or **auto**, which follows the trainer job folder when you give one
 and uses ArcFace otherwise. The overall with ArcFace's face is always in the details and the spreadsheet.
+
+</details>

@@ -3,7 +3,14 @@
 Training a person (or a character) is where RulZ AI Trainer does the most. It can **measure** how much the samples look
 like your references, and use that number to keep the best checkpoint, steer the learning rate and compare setups.
 
+Each step below starts with the short version; click **More details** for how it works and the settings.
+
 ## 0. How much of the person? (Wizard)
+
+The Wizard's first page asks what the likeness should cover, from **Face only** to **Body only**, and sets the training and scoring to match.
+
+<details>
+<summary>More details</summary>
 
 On the Wizard's first page (Start), the focus cards ask what the likeness should cover. Each choice sets the loss weights
 (the face region and the whole-person region), the share of the face and body scores in the overall score, the crops,
@@ -22,7 +29,14 @@ show when the **Advanced** switch is on. The face/body curriculum is on for the 
 and prompt it does not use, and switching back restores yours. A loaded config opens on the focus its weights describe.
 Face only is also the quickest: each probe renders one picture instead of two.
 
+</details>
+
 ## 1. Pick references
+
+Tick **Face ref** on photos with a clear face and **Body ref** on photos that show the body. These are what samples are compared with.
+
+<details>
+<summary>More details</summary>
 
 On the **Dataset** tab tick **Face ref** on pictures with a clear face, and **Body ref** on pictures that show the body
 from the neck to mid-thigh or lower (three-quarter and full-length shots; vary the outfits). Folders work too
@@ -30,7 +44,14 @@ from the neck to mid-thigh or lower (three-quarter and full-length shots; vary t
 references field (Likeness section or the wizard; since 3.49.0): it lists the datasets ticked for the run and adds the
 chosen one's folder as a new line, so you need not type its path.
 
+</details>
+
 ## 2. Two scores
+
+Every test picture gets a **face** score and a **body** score: how much it looks like your reference photos. A same-person face match is typically 50% or more.
+
+<details>
+<summary>More details</summary>
 
 - **Face**: the largest face in the image, embedded with InsightFace (ArcFace), compared with every reference face; the
   best match counts. A same-person match is typically 50% or more. Since 3.19.0 a probe or sample picture is left
@@ -92,7 +113,14 @@ own level reads about 64 on both, so a body at 100 and a face at 55 no longer ha
 close. Set both numbers of a kind to 1 for its old scale. Runs saved before these changes used the plain scales.
 The *anchored* body score is on the likeness scale already and is used as it is: the body span and curve don't apply.
 
+</details>
+
 ## 3. Likeness probes
+
+Every few steps (once you turn it on) the trainer makes a headshot and a full-body test picture and scores them. It can keep the best checkpoint, stop early and steer the learning rate from those scores.
+
+<details>
+<summary>More details</summary>
 
 Set **Probe every N steps** (it is off by default). Each probe renders a fixed-seed headshot and full-body image with
 the turbo LoRA (cheap), scores them, smooths the scores and records them. The last step is always probed too, so the
@@ -136,7 +164,14 @@ probe that has a score; before, a first probe without one started them at 0.
 Every run's scores are kept after it ends: overlay any number of runs on the **Previous Runs** tab (see
 [Previous runs](RulzTrainer-Previous-runs)).
 
+</details>
+
 ## 3a. Self-training on its best pictures
+
+Halfway through, the trainer makes its own pictures, keeps the ones that look most like the person and trains on those too. Off by default.
+
+<details>
+<summary>More details</summary>
 
 **Self-train on its best pictures** (`selftrain`; Likeness probes section, *Likeness-filtered self-training*; or the
 Wizard's experimental extras) runs once halfway through the steps (`selftrain_at`, `0.5`; `0.5, 0.75` for two rounds):
@@ -169,7 +204,14 @@ one picture shown twice, so it is trained about twice as often as one photo and 
 only warns: to act on it, remove one photo of the pair and start again. At the default *auto* setting, a run with two or
 more photos downloads the copy detector (about 99 MB, once).
 
+</details>
+
 ## 3b. Second stage: likeness reward fine-tuning
+
+An optional stage after training that rewards the pictures that look more like the person.
+
+<details>
+<summary>More details</summary>
 
 `reward_steps` (Likeness probes section, *Second stage*; or the Wizard's experimental extras) adds a stage after the regular
 steps that trains on likeness itself, after Flow-GRPO (NeurIPS 2025):
@@ -189,7 +231,14 @@ the best so far, `<job>_reward_best.safetensors`. A closing probe scores the sta
 wasn't already probed, so the chart always shows where the stage ended. On Krea 2 with a 16 GB card a reward step took about 77 s. With **steps 0** and a LoRA in
 *Resume from*, it runs alone, for example on a race winner's file.
 
+</details>
+
 ## 4. Race setups against each other
+
+Not sure which settings are best? A race trains several setups in one run and drops the weakest after each round of probes.
+
+<details>
+<summary>More details</summary>
 
 Not sure about rank, learning rate or LoRA vs LoKr? **Configuration race** trains several rows in one run; each trains
 until its next probe, then the next one does, and after every round the lowest-scoring one is dropped. The winner trains
@@ -247,7 +296,14 @@ The optimizer and every Keel setting are race keys too (`optimizer=keel`, `optim
 time, then `keel` against `keel_fb`, shows which of them help the likeness on your photos; `docs/keel-optimizer.md`
 lists those races.
 
+</details>
+
 ### The relay: keep the best seed at every probe
+
+A relay race lets every racer continue from the round's winner, so the run keeps the best of several seeds as it goes.
+
+<details>
+<summary>More details</summary>
 
 Instead of training whole runs on different seeds and comparing them afterwards, a **relay** (`race_follow`) keeps
 the best seed as it goes. Turn on **Relay: everyone continues from the round's winner** (or press **Add seed racers**
@@ -265,7 +321,14 @@ settings (learning rate, LoRA+, timesteps...), but not in the LoRA's shape (rank
 the relay does not run with one racer per GPU. Probe scores are a little noisy, so part of each round's pick is luck;
 more seeds per probe make it steadier. The Monitor's race table shows which racer led the last round.
 
+</details>
+
 #### Picking the leader yourself (v3.12.0)
+
+Instead of the highest score, you pick the round's winner by looking at the pictures.
+
+<details>
+<summary>More details</summary>
 
 The highest score is not always the picture you like best. Turn on **Pick the leader yourself after each round**
 (`race_pick`, under the relay switch) and the run waits at the end of every round instead:
@@ -279,7 +342,14 @@ The highest score is not always the picture you like best. Turn on **Pick the le
 you press Stop while it waits, the highest score leads as usual. The GPUs sit idle while the run waits, and a rented
 instance bills for that time, so keep the limit on for unattended runs.
 
+</details>
+
 ## 4b. Seed soup
+
+Averages two or three trainings of the same person into one LoRA, keeping the likeness and smoothing out each run's quirks.
+
+<details>
+<summary>More details</summary>
 
 Two or three trainings of the same person each learn the likeness plus some quirks of their own. The **Seed soup**
 section (Train tab) averages what they change in the model into one LoRA, so what they agree on stays and the quirks
@@ -294,7 +364,14 @@ fade: the "model soup" idea (Wortsman et al., 2022), untested here so far.
   are in `soup/soup.json`.
 - **Rank** 32 keeps what the files share; 0 keeps the average exactly (LoRA files only).
 
+</details>
+
 ## 4c. How noisy are the probes?
+
+Measures how much of a probe score is luck, so you know whether a win by a few points means anything.
+
+<details>
+<summary>More details</summary>
 
 A probe renders a few seeds and averages their scores, so part of every score is the seeds' luck. Before trusting a
 race or a best checkpoint that won by a few points, measure that luck once per model:
@@ -310,7 +387,14 @@ race or a best checkpoint that won by a few points, measure that luck once per m
 - The check also scores every face with the gold scorer (AdaFace, see 3) and reports its noise next to ArcFace's, with
   a noise band for runs where the gold face decides (`suggested_noise_band_gold`).
 
+</details>
+
 ## 5. Make the identity stick
+
+Settings that help the LoRA learn the person rather than the background: more weight on the face and body, face close-ups, a smoothed copy of the LoRA, and the Keel optimizer.
+
+<details>
+<summary>More details</summary>
 
 - **Region-weighted loss** puts more weight on the face, then the person, than the background. Since 2.44.1, changing
   a weight rebuilds the cached region maps on the next run; before, they kept the weights they were first built with.
@@ -352,3 +436,5 @@ race or a best checkpoint that won by a few points, measure that luck once per m
 
 The README sections *Identity similarity*, *Likeness probes and controller* and *Configuration race* hold every option
 and the measurements.
+
+</details>

@@ -3,7 +3,14 @@
 The **Previous Runs** tab keeps the likeness history of every run, a bit like TensorBoard, so you can lay runs over each
 other and see which setup learned the likeness faster or higher, even after a later run reused the same job name.
 
+Each section starts with the short version; click **More details** for the rest.
+
 ## What is saved
+
+Every run with likeness scores keeps a small history file, so its charts survive even after its LoRA files are deleted.
+
+<details>
+<summary>More details</summary>
 
 Every run that has likeness scores writes one small file in `output/_history/` while it trains (a crash keeps what was
 saved) and once more when it ends. It keeps what the Monitor's two likeness charts show, on the run's own normalized scale
@@ -16,7 +23,14 @@ It also keeps the run's name, start time, state, step count and the main setting
 weights, and so on). Runs from before the history existed are imported from their job folders when the tab first opens,
 or any time with **Import old runs**.
 
+</details>
+
 ## Save folder
+
+**Change save folder** moves the run history to another folder or drive.
+
+<details>
+<summary>More details</summary>
 
 Since 4.2.0, **Change save folder** on this tab moves the run history out of `output/_history/` to a folder you choose
 (another drive, say). The Fleet tab has the same button for its downloads (`~/.rulz_vast/runs` by default). If the old
@@ -25,7 +39,14 @@ picks up where it left off, and can be cancelled only before it switches over) o
 must be empty, new, or an earlier save folder of the same kind: a file that differs is never overwritten. If the chosen
 folder goes missing, for example an unplugged drive, the tab shows a banner instead of making a new empty one.
 
+</details>
+
 ## Runs on vast.ai
+
+Runs on your vast.ai instances are listed too, marked with the instance's GPU.
+
+<details>
+<summary>More details</summary>
 
 Since 3.46.0 the runs on the vast.ai instances the **Fleet** tab watches are listed too. The **Where** column says
 *This PC* or *vast.ai* with the instance's GPU, and the count line says how many came from vast.ai.
@@ -39,7 +60,14 @@ Since 3.46.0 the runs on the vast.ai instances the **Fleet** tab watches are lis
 
 Runs on instances the Fleet never watched are not listed.
 
+</details>
+
 ## Region sweeps and training maps
+
+Two more cards compare how well each ticked run learned each part of the picture.
+
+<details>
+<summary>More details</summary>
 
 Since 3.47.0 two more cards compare the ticked runs:
 
@@ -56,7 +84,14 @@ runs** while their job folder still holds them, and vast.ai runs from their down
 listed under 3.46.0 get them since 3.49.1, the next time the page reads the Fleet's records (before that their
 sweeps showed only on the Fleet tab); a run whose download holds no sweep logs has none.
 
+</details>
+
 ## Comparing runs
+
+Tick runs in the table and their likeness charts are drawn over each other, so you can see which setup learned faster or better.
+
+<details>
+<summary>More details</summary>
 
 1. Tick any number of runs in the table. It lists each run's start, state, steps, adapter, learning rate, last face, body
    and combined score, and its best combined score.
@@ -84,7 +119,14 @@ sweeps showed only on the Fleet tab); a run whose download holds no sweep logs h
    Choose **This PC** or, with a Fleet set up, **Fleet**. A run whose settings were only partly recorded is not queued.
 9. **Compare settings** (two to four runs) lists only the settings that differ, one column per run.
 
+</details>
+
 ### Experiments (since v4.16.0)
+
+Runs each setting several times with different seeds and tells you whether the difference between them is real or luck.
+
+<details>
+<summary>More details</summary>
 
 Runs of the same settings can differ by several points, so one run each is rarely enough to tell two settings apart.
 An experiment runs each setting several times with different seeds and compares them run by run:
@@ -103,7 +145,14 @@ An experiment runs each setting several times with different seeds and compares 
 
 Each run counts once. The probe seeds inside one run share its weights, so they are not counted as separate results.
 
+</details>
+
 ### Blind compare (since v4.17.0)
+
+Shows the same test picture from two runs or two steps side by side without saying which is which, so you can pick by eye.
+
+<details>
+<summary>More details</summary>
 
 The automatic face and body scores do not always agree with your eye. **Blind compare** (tick one run to compare two
 of its steps, or two runs) shows the same probe prompt and seed from both sides next to each other as *X* and *Y*, in
@@ -121,7 +170,14 @@ folder still holds the run, and vast.ai runs from the settings file the Fleet do
 
 A run that is still training updates on the page by itself.
 
+</details>
+
 ### Steps or time
+
+Draws the charts against training time instead of steps, to see which settings learn faster per minute.
+
+<details>
+<summary>More details</summary>
 
 **Charts by Steps / Time** (above the charts here, on the Monitor and in the Fleet's run comparison) draws the charts
 against training time instead of steps, so you can see which settings learn faster per minute, not just per step.
@@ -137,7 +193,14 @@ hovering a point shows its time and its step. Your choice is remembered in this 
   race's configurations all share each lockstep step's time, so their time is not comparable with a race whose
   configurations take turns.
 
+</details>
+
 ## Model card (since v4.31.0)
+
+Writes a model card and Civitai fields for publishing a LoRA, and can upload it to Hugging Face. Private details are left out.
+
+<details>
+<summary>More details</summary>
 
 **Model card** (tick one run) writes a card for publishing one of the run's LoRAs on Hugging Face or Civitai. It needs
 the run's job folder to still hold a LoRA file (a run fetched from the Fleet often has none here).
@@ -164,7 +227,14 @@ repo changed after you confirmed. It uses the Hugging Face token already on this
 which is kept only while the dialog is open. You can also upload the `card` folder with
 [Huggingface Manager](HF-Manager-Working-with-Files#uploading).
 
+</details>
+
 ## Keep newest N for a finished run (4.32.0)
+
+Frees disk space by moving a finished run's older checkpoints aside. Nothing is deleted.
+
+<details>
+<summary>More details</summary>
 
 **Keep newest N...** (tick one run) frees space from a finished run. It asks for a number (default 5), then shows how
 many step checkpoints and how many GB would move, and moves the older ones into a `_trimmed_<date-time>` folder inside
@@ -173,7 +243,14 @@ undo. The final file, the best files (`_best`, `_best_face`, `_best_body`, `_hol
 everything that is not a step checkpoint stay. Each race configuration keeps its own newest N. A running or queued job
 is refused. During a run, **Checkpoints to keep** does the same pruning as it goes.
 
+</details>
+
 ## Test LoRAs
+
+Renders your finished LoRAs side by side at several strengths on the same prompts, to find which one, at which strength, looks most like your subject.
+
+<details>
+<summary>More details</summary>
 
 Since 4.4.0 the **Test LoRAs** tab answers "which of my finished LoRAs is best, and at what strength?". It renders LoRA
 files from your runs side by side on the same prompts and seeds, with the renderer the run's probes use, and scores
@@ -200,7 +277,14 @@ pictures (8 x 8 per page), a spreadsheet and a PDF.
 Limits: clip models cannot be tested; two or more GPUs need plain LoRA or LoKr files covering the same layers; large
 models may not fit a 16 GB card (use an instance).
 
+</details>
+
 ## Scoring sample folders
+
+Scores the sample folders of finished runs from any trainer (ai-toolkit, OneTrainer, Fizgig or this one) on the same scale, in one spreadsheet.
+
+<details>
+<summary>More details</summary>
 
 The **Score sample folders** section of this tab compares finished runs from any trainer (ai-toolkit, Fizgig,
 OneTrainer, or this one) on the same scores, in one spreadsheet. It needs only their sample pictures:
@@ -243,3 +327,5 @@ Runs saved before the face scale was stretched (see [Character LoRAs](RulzTraine
 their face numbers read higher than a new run's for the same likeness; compare those with care.
 
 See [Character LoRAs](RulzTrainer-Character-LoRAs) for what the scores mean.
+
+</details>

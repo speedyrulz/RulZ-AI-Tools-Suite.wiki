@@ -33,6 +33,11 @@ Hidden files and folders inside a dataset never train (v2.46.0): any name starti
 
 ## Look consistency filter (face and body outliers)
 
+Finds the pictures that don't look like the rest of your dataset, so you can move them out. Nothing is deleted.
+
+<details>
+<summary>More details</summary>
+
 Finds the pictures that do not look like the rest, after Fizgig's tool.
 
 1. Open the dataset, expand **Look consistency filter** and choose **Face outliers** or **Body outliers**.
@@ -49,7 +54,14 @@ Finds the pictures that do not look like the rest, after Fizgig's tool.
 On the Train tab, **Warm up look outliers** keeps unusual-but-real pictures in the dataset but eases them in: they start
 at a lower loss weight and reach full weight after a few epochs, while the identity forms from the typical pictures.
 
+</details>
+
 ## Check dataset (since v4.18.0)
+
+Looks for what is known to hurt a character LoRA: near-identical photos, missing, small or cut-off faces, too few full-body shots and pictures too small for the training size. Runs on the CPU and changes nothing by itself.
+
+<details>
+<summary>More details</summary>
 
 Open a dataset and expand **Check dataset**, then press **Check**. It runs on the CPU (no GPU) and looks for what is
 known to hurt a character LoRA:
@@ -67,7 +79,14 @@ Warnings sit at the top, and the same warnings appear before a run starts while 
 set the first check took about 30 seconds and a repeat about 3 seconds: results are kept in the dataset's
 `.rulz_cache` folder (`check.json`), and only changed photos are read again. The check changes nothing by itself.
 
+</details>
+
 ## LoRA Isolation
+
+Keeps your character's face off everyone else in a picture. With it, almost no strangers took on the subject's look in Fizgig's test.
+
+<details>
+<summary>More details</summary>
 
 A character LoRA tends to put its subject's face on everyone else. Fizgig measured on Krea 2 with two people in one
 LoRA: **48 of 50 strangers looked like the subject with a normal LoRA, 0 of 50 with Isolation**, with the subject's own
@@ -92,7 +111,14 @@ It takes about 1.5 to 2 times as long to train. Each dataset row has a **Kind**:
 thing the fused trigger, a style keeps its trigger as written. Measured by Fizgig; not yet measured on RulZ AI Trainer's own
 runs.
 
+</details>
+
 ### One likeness check per person (4.28.0)
+
+With two or more people in one Isolation run, each person gets their own references, scores and best file.
+
+<details>
+<summary>More details</summary>
 
 With two or more people in an Isolation run and likeness probes on, each person gets a likeness check of their own
 (`likeness_per_person: auto`, the default; `off` keeps one check over everyone's photos). Before, a single check mixed
@@ -116,3 +142,5 @@ the people's reference photos, so a test picture of one person that looked like 
   self-training, background probes, in-process races, seed soup, the probe noise check, the block audit and the
   anchored body score. Probes render on the training machine, not on a remote render helper. Fleet races on vast.ai
   still work. Not yet tried in a real training run.
+
+</details>

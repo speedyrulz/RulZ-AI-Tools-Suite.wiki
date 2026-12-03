@@ -2,6 +2,11 @@
 
 ## Out of GPU memory
 
+Use a smaller (int8 or nvfp4) model, a lower resolution, or block swap.
+
+<details>
+<summary>More details</summary>
+
 In this order: use `int8_convrot` (or `nvfp4` on RTX 50-series) for the diffusion model; keep gradient checkpointing on and
 batch size 1; lower the training resolution; set **Block swap** to stream part of the model from system RAM; on two GPUs
 use model split. The trainer already retries a step that runs out of memory with fewer blocks kept uncheckpointed. See
@@ -14,7 +19,14 @@ the same point. Each try is written at the top of the new `train.log`, and the f
 not retry a run you killed or stopped, a race or full fine-tune past its first steps (they keep no training state),
 or system memory more than once (more block swap would take more RAM).
 
+</details>
+
 ## Training is suddenly several times slower (Windows, NVIDIA)
+
+The NVIDIA driver is probably spilling into system RAM. Set *CUDA - Sysmem Fallback Policy* to **Prefer No Sysmem Fallback** in the NVIDIA Control Panel's Global Settings.
+
+<details>
+<summary>More details</summary>
 
 The NVIDIA driver can let a run that no longer fits the card spill into system RAM instead of failing (Task Manager
 shows it as *Shared GPU memory* in use). Nothing crashes; each step just takes several times as long. It often starts
@@ -26,7 +38,14 @@ Open the NVIDIA Control Panel, *Manage 3D settings*, **Global Settings**, set *C
 fallback off, a run too large for the card stops with an out-of-memory error instead; see the section above.
 (From Fizgig's release notes of 11 November 2026; not measured with RulZ AI Trainer.)
 
+</details>
+
 ## SDXL trains slowly and the GPU load is low
+
+SDXL's many small GPU calls wait on the CPU. Training in bf16, compiling the model and using one GPU help.
+
+<details>
+<summary>More details</summary>
 
 SDXL is a small model: at 512 to 1024 px each step is thousands of small GPU calls, and on many PCs (Windows in
 particular) the CPU takes longer to start each call than the GPU takes to run it. Task Manager then shows a low GPU
@@ -38,7 +57,14 @@ load. What helps, measured on an RTX 5060 Ti at 512 px (since 3.31.0):
 - `gradient_checkpointing: false` when the card has room (about 7 GB at 512 px): 0.83 s to 0.48 s.
 - One GPU. Data parallel feeds both GPUs from one process, so a CPU-bound SDXL run gets slower with two.
 
+</details>
+
 ## A run stopped with an error
+
+The run saved its LoRA and a training state first; the log says which folder to resume from.
+
+<details>
+<summary>More details</summary>
 
 The run saves its LoRA and a training state from its last finished step first, and the log names the folder to resume
 from: put it in *Resume from training state folder*. Since 3.35.0 Start refuses a folder that is not a complete
@@ -49,6 +75,8 @@ regular one), and resuming in the same job folder keeps the earlier `train.log` 
 `train_segment<N>.log` and `console_segment<N>.log`.
 
 A failed sample, probe or self-training round does not stop the run: the log shows why, and training goes on without it.
+
+</details>
 
 ## "Step left out: its gradients are not finite"
 
@@ -70,6 +98,11 @@ more, and caption dropout must be between 0 and 1. Fix it in the config file, or
 
 ## Samples look like noise or ignore the prompt
 
+Usually an old text cache or the wrong sampler settings for a turbo LoRA.
+
+<details>
+<summary>More details</summary>
+
 - A MOSS-Image run from before v1.2.0 may have read prompts with the wrong tokenizer. Update, and the affected text caches
   are re-encoded automatically.
 - With a turbo LoRA the sampler must use its own settings (about 8 steps, guidance 1); a plain model needs its full steps
@@ -87,6 +120,8 @@ more, and caption dropout must be between 0 and 1. Fix it in the config file, or
 - Look at the Monitor's **Gradient norm** chart (since 2.26.0). A norm that climbs steadily, sits above the dashed clip
   line on most steps, or shows "not finite" means the learning rate is too high for this run; lower it or keep
   **Max grad norm** on.
+
+</details>
 
 ## "No face" in the probes or the dataset scan
 
@@ -106,6 +141,11 @@ around it on those versions; upgrading MediaPipe to 1.1 or newer removes the nee
 
 ## A run looks stuck before its first step
 
+Loading the model and preparing the pictures can take minutes. The run strip shows what it is doing.
+
+<details>
+<summary>More details</summary>
+
 Loading a model, caching latents and scoring the face references can take minutes with the step still at 0. The
 run strip's second line (3.16.0) says how long the stage has run, how far it is when the stage reports it, the
 trainer's CPU use (since 3.19.1 in cores against the CPUs the machine allows, "1.3 of 11.5 cores"), how long since its
@@ -114,6 +154,8 @@ status or log last changed, and the newest log line. A model download logs its p
 mean it is working. When the line
 turns amber (no status update and no log line for 10 minutes) and the CPU and GPU sit near 0%, the run is likely
 hung: look at the end of the log (*Log & files*), then *Kill* it and start again.
+
+</details>
 
 ## Uploading many photos fails
 
@@ -131,6 +173,11 @@ instead; you can also type the server's path, or upload on the Dataset tab.
 
 ## My LoRA does nothing in ComfyUI
 
+FIBO 2.0 LoRAs need diffusers, PAN 2 needs a ComfyUI build that knows it, and some older Krea 2 or Qwen-Image 2.1 files need a different strength.
+
+<details>
+<summary>More details</summary>
+
 - **FIBO 2.0**: RulZ AI Trainer's FIBO LoRAs are in the diffusers layout, which ComfyUI's loader does not map; use them
   in diffusers. See [ComfyUI](RulzTrainer-ComfyUI).
 - **PAN 2**: stock ComfyUI does not know the model; use a build with PAN 2 support.
@@ -139,6 +186,8 @@ instead; you can also type the server's path, or upload on the Dataset tab.
 - **MiniMax-H3-Image looks weaker than in the samples**: ComfyUI's dynamic VRAM loading applies the LoRA about 15%
   weaker (Fizgig's report); start ComfyUI with `--disable-dynamic-vram`.
 - **LoRA Isolation**: prompt with the joined trigger word (`gweltman`, not `gwelt, a man`).
+
+</details>
 
 ## Still stuck
 

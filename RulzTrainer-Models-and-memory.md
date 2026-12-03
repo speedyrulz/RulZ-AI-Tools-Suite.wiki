@@ -1,6 +1,13 @@
 # Models and memory
 
+Where the trainer gets each model, and how to make a big model fit a 12–16 GB card or use two GPUs. Each section starts with the short version; click **More details** for the rest.
+
 ## Where the models come from
+
+Each model is downloaded from Hugging Face on its first run (mostly ComfyUI's single files) and reused after that. A table lists every model's files and sizes.
+
+<details>
+<summary>More details</summary>
 
 By default (`model_source: files`) the model you pick is downloaded as ComfyUI's **single safetensors files** from
 Comfy-Org's Hugging Face repackages on the first run, and reused after that. None of those repos is gated; FLUX 3
@@ -35,7 +42,14 @@ trains as fast, under 1% error).
 Already have the files? Point the optional file fields (`transformer_file`, `text_encoder_file`, `vae_file`) at them;
 only the empty ones are downloaded. The original diffusers repos work too (`model_source: hf`).
 
+</details>
+
 ## Fitting a 16 GB card
+
+From the easiest change to the most involved: a smaller (quantized) model, gradient checkpointing, a lower resolution, then block swap, which keeps part of the model in system RAM.
+
+<details>
+<summary>More details</summary>
 
 From the cheapest change to the most involved:
 
@@ -75,7 +89,14 @@ From the cheapest change to the most involved:
    recompiles and compare the step time with a run without it.
 5. **Lower the training resolution** (0.25 to 1 megapixel).
 
+</details>
+
 ## The block swap plan from your own runs
+
+Every finished run records how much graphics memory it really used, and the Wizard uses those records to plan block swap for your card.
+
+<details>
+<summary>More details</summary>
 
 New in v3.22.0. The Wizard's block swap count was an estimate: the model's size, about 4.5 GB for a step, and the
 adapter's counted size. Since v4.1.1 the estimate also counts the 2 swapped blocks that sit on the GPU while they
@@ -118,7 +139,14 @@ logs, job folders). No training run has been planned from a measurement yet, and
 not been written by a real run. Compare the first measured pick with the run's own *Checkpointing* log line before
 relying on it.
 
+</details>
+
 ## Two GPUs
+
+**Data parallel** trains about twice as fast when each card fits the whole model; **model split** shares a model that is too big for one card.
+
+<details>
+<summary>More details</summary>
 
 | Mode | What it does |
 |---|---|
@@ -134,7 +162,14 @@ PAN 2 is measured (NVFP4, one RTX 5090, 640 x 928 pictures, batch 1, rank 16): w
 Samples and probes are rendered on both GPUs at once (`parallel_jobs`). If the two cards differ in speed, `dp_balance`
 gives the faster one more batches per step.
 
+</details>
+
 ## Speed
+
+What makes a run faster: torch.compile on longer runs, cached captions, and the attention kernel the trainer picks for your card.
+
+<details>
+<summary>More details</summary>
 
 - **torch.compile** (`compile_model: auto`) pays off on runs of 100+ steps.
 - **Text caching** (since 2.25.0) encodes up to 16 captions per pass of the text encoder instead of one at a time
@@ -167,3 +202,5 @@ open on https://pytorch.org/memory_viz.
 
 Details and measurements for every item: the README sections *Model sources and quantization*, *Using two GPUs*,
 *VRAM guidance* and *Block swap*.
+
+</details>
