@@ -285,6 +285,15 @@
 </details>
 
 <details>
+<summary>RulZ Model Library</summary>
+
+- [[Overview|Model-Library]]
+
+[README (full reference)](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/blob/main/apps/RulZ-Model-Library/README.md#readme)
+
+</details>
+
+<details>
 <summary>RulZ Simple Video Clip Extractor</summary>
 
 - [[Overview|Clip-Extractor]]

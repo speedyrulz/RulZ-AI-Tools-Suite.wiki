@@ -34,6 +34,7 @@ At startup (if the update check is on) the launcher checks its own latest GitHub
 
 | Version | What changed |
 | --- | --- |
+| 1.23.0 | Adds [RulZ Model Library](Model-Library) to the **AI Training** category: every model file on your PC in one table, with duplicates, damaged copies, Civitai names and links from LoRAs to their training runs. |
 | 1.22.1 | **Check for updates** finds the newest version again when several versions of an app came out on one day: GitHub lists them by name as text, so 0.9.0 came before 0.11.1 and an installed 0.9.0 showed no update. |
 | 1.22.0 | Adds [RulZ Music Trainer](Music-Trainer) to the **AI Training** category. |
 | 1.21.0 | Adds [RulZ Model Merger](Model-Merger) to the **ComfyUI** category. |
