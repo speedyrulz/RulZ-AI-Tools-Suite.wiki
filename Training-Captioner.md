@@ -1,6 +1,6 @@
 # Rulz Training Captioner
 
-A Windows desktop app for captioning image datasets (LoRA / fine-tune training data) with a **local vision LLM**. Nothing is uploaded anywhere: the model runs on your own GPU(s).
+A Windows desktop app for captioning image datasets (LoRA / fine-tune training data) with a **local vision LLM**. Nothing is uploaded anywhere: the model runs on your own GPU(s). Since 1.8.0 you can also rent a GPU on vast.ai for one job with [Caption on vast.ai](Training-Captioner-vast.ai) (then the images are uploaded to that instance).
 
 ![Caption grid, dark theme](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/apps/Rulz-Training-Captioner/docs/screenshots/01-main-dark.png)
 
@@ -24,6 +24,7 @@ A Windows desktop app for captioning image datasets (LoRA / fine-tune training d
 | Write and save caption prompts | [Prompts](Training-Captioner-Prompts) |
 | Pick a model and set up llama.cpp | [Models and Backends](Training-Captioner-Models-and-Backends) |
 | Use two or more GPUs | [Multi-GPU](Training-Captioner-Multi-GPU) |
+| Caption on a rented vast.ai GPU | [Caption on vast.ai](Training-Captioner-vast.ai) |
 | Look up every setting | [Settings Reference](Training-Captioner-Settings-Reference) |
 | Fix a problem | [Troubleshooting](Training-Captioner-Troubleshooting) |
 
@@ -37,6 +38,7 @@ A Windows desktop app for captioning image datasets (LoRA / fine-tune training d
 
 | Version | What changed |
 | --- | --- |
+| 1.8.0 | **Caption on vast.ai** (Server menu): rent a vast.ai GPU, download a recommended uncensored vision model (one pick per VRAM level, 16-96 GB), upload the images, caption them there and get the captions back as they finish, then destroy or stop the instance. Only offers the model fits on without offloading are listed; a safety stop on the instance and recovery of open runs (**Server ▸ vast.ai runs**). See [Caption on vast.ai](Training-Captioner-vast.ai) |
 | 1.7.0 | New look: the same dark and light colours, fonts, buttons and keyboard focus outline as the launcher. The app has its own icon, captions. |
 | 1.6.0 | **Caption check**: captions that look wrong (cut off, refusals, chat text, "This image shows…", markdown or model tokens, repeats, odd lengths, duplicates, your flagged words) get an amber **!** and a short reason on their card, with a **Needs review** filter (and **Failed**); **Edit ▸ Find and Replace** (`Ctrl+H`) and **Add Text to Captions** change many captions at once; **undo and redo** (`Ctrl+Z` / `Ctrl+Y`) of caption changes, a whole captioning run as one step. See [Using the Grid](Training-Captioner-Using-the-Grid#needs-review-caption-check) |
 | 1.5.0 | What you type in a caption box is no longer erased when the card updates (its thumbnail loading, its status dot); clicking into a box without typing no longer rewrites the file or throws away the model's new caption; captions are saved as a new file that replaces the old one, so a full disk or a crash never leaves a caption empty; a caption file another program changes during a run is kept; a caption file that can't be read is shown in red and never replaced unseen; images removed during a run are skipped; CMYK JPEGs are sent with the right colours; local servers work behind a system proxy; Stop during a server start is no longer missed; a broken `settings.json` or `prompts.json` is kept as a `.bad` copy instead of stopping the app or losing your prompts; Notepad "Unicode" caption files read correctly; clearing thousands of captions, and starting and finishing big runs, is much faster; search waits until you pause typing |

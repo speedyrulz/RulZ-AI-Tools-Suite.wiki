@@ -70,6 +70,7 @@
 **Models and GPUs**
 - [Models and Backends](Training-Captioner-Models-and-Backends)
 - [Multi-GPU](Training-Captioner-Multi-GPU)
+- [Caption on vast.ai](Training-Captioner-vast.ai)
 
 **Reference**
 - [Settings Reference](Training-Captioner-Settings-Reference)
