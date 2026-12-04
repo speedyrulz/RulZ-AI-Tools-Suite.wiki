@@ -20,7 +20,8 @@ What you need:
 The dialog: which images (all shown, or the selected ones; *Skip images that already have a caption* applies as
 for **Caption All**), the model, parallel requests (4 for the 16–48 GB models, 2 for the larger ones), context per
 request (4096), the hour cap, and what happens at the end. **Search offers** lists only offers that can hold the
-whole model on GPU, cheapest first (at the same price one GPU before several), with an estimated cost.
+whole model on GPU, cheapest first (at the same price one GPU before several), with an estimated cost. Since 1.9.1
+only machines with an x64 CPU are listed: the llama.cpp build it installs does not run on ARM hosts such as GH200.
 **Rent and caption** shows the GPU, $/h, the hour cap and the estimate once more before anything is rented.
 
 | Recommended for | Model (Hugging Face) | File | Size |
