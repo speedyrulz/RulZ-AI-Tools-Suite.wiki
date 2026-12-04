@@ -76,6 +76,7 @@ The full reference, with every option and the measurements behind the defaults, 
 
 | Version | What changed |
 | --- | --- |
+| 4.36.0 | **.7z datasets from Hugging Face.** *Add from Hugging Face zip* also takes a link to a `.7z` (plain or AES-256, with or without encrypted file names), on this computer and on a vast.ai instance, under the same safety checks as a zip. See [Dataset tools](RulzTrainer-Dataset-tools#datasets-from-a-hugging-face-zip-4350). |
 | 4.35.0 | **Datasets from password-protected zips on Hugging Face.** *Add from Hugging Face zip* takes a link and a password per zip (one dataset per zip, several at once). *Send to vast.ai* has the instance download and unpack the zip itself instead of uploading the folder from your computer, and skips a zip it already has. See [Dataset tools](RulzTrainer-Dataset-tools#datasets-from-a-hugging-face-zip-4350). |
 | 4.34.0 | **Favorite and ignored vast.ai machines.** Star a machine on the Rent GPUs tab to list it first, or ignore it to hide it from every later search. The lists are shared with the other RulZ apps that rent on vast.ai. |
 | 4.33.1 | **Readable dataset table.** Each dataset row is now two lines: the tick and the folder, then its boxes (resolutions, repeats, loss weight, per epoch, trigger, class, kind, probe prompts) at a readable width. In a narrow window or on a phone the boxes wrap onto more lines instead of being squeezed to a few letters. |

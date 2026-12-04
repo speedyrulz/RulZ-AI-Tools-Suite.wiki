@@ -55,6 +55,10 @@ fetches it instead of you uploading the pictures every time. One zip holds one d
   `.zip`) is unpacked with 7-Zip on Windows or `unzip` on Linux when they are there; otherwise it crawls at about
   1 MB/s, and the progress says so. The zip must be uploaded with the Hugging Face upload (stored with LFS/Xet), as
   every large file is.
+- **.7z works too (4.36.0).** The link may point to a `.7z` instead: plain, AES-256, or AES-256 with *Encrypt file
+  names*. It unpacks fast (no slow mode like ZipCrypto) under the same checks as a zip. It needs the `py7zr` package,
+  which install.bat installs; an older install and the instance get it by themselves the first time. Split archives
+  (`.7z.001`) are not taken.
 
 *Not tried yet with a real private repository or a real rental: built and tested against stand-ins, with the
 Hugging Face lookup checked live on a public file.*
