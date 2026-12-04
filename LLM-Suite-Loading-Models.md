@@ -42,7 +42,7 @@ CPU threads, batch sizes, parallel slots, seed and other rarely needed llama.cpp
 | **Memory-map the model file (mmap)** | On by default; loads weights lazily from disk. |
 | **Keep model in RAM (mlock)** | Prevents Windows from paging the model out. |
 | **Chat template override** | Path to a Jinja chat template, for models whose built-in one is missing or wrong. |
-| **Tensor overrides** | Custom tensor placement for llama-server's `--override-tensor`: one `pattern=buffer` rule per line, such as `blk\.(3[0-9])\.ffn_.*_exps=CPU` to keep the experts of layers 30–39 on the CPU. (0.14.0+) |
+| **Tensor overrides** | Custom tensor placement for llama-server's `--override-tensor`: one `pattern=buffer` rule per line, such as `blk\.(3[0-9])\.ffn_.*_exps=CPU` to keep the experts of layers 30–39 on the CPU. (0.14.0+) What CPU rules keep in RAM is left out of the [memory estimate](#tensor-overrides-in-the-estimate-0470)'s VRAM (0.47.0+). |
 | **Extra llama-server arguments** | Anything else, appended last, such as `--no-warmup`. |
 
 RulZ always starts `llama-server` with `--jinja` (use the model's own chat template), `--reasoning-format deepseek` (so reasoning arrives separately from the answer), `--no-webui` and a localhost-only host.
@@ -85,6 +85,23 @@ Under the totals, each GPU the model would use gets its own line: its share of t
 With [MoE expert offload](#moe-expert-offload) on, the experts kept in system RAM are left out of the GPU total and shown under **Weights**.
 
 The estimate errs on the high side and is a guide, not a guarantee; it never blocks a load. If other programs are using your GPUs, free VRAM is lower than the card's total, and the estimate accounts for that. When loading a model unloads the previous one, the memory that model is using on each GPU counts as free.
+
+</details>
+
+### Tensor overrides in the estimate (0.47.0)
+
+Tensors that your **Tensor overrides** rules keep on the CPU are counted in system RAM, not VRAM.
+
+<details>
+<summary>More details</summary>
+
+Tensors that a [Tensor overrides](#advanced) rule keeps in a CPU buffer (`CPU`, or a `*_Host` buffer), such as `per_layer_token_embd=CPU`, are taken off the GPU share and counted in system RAM, as llama.cpp places them:
+
+- The first rule whose pattern is found in a tensor's name decides where it goes, so a rule that sends a tensor to a GPU buffer before a CPU rule keeps it on the GPU.
+- Experts that [MoE expert offload](#moe-expert-offload) already moved to the CPU are not counted twice.
+- Tensor sizes are read from every shard of a split model, so a table shipped as its own shard (such as the 10+ GiB per-layer token embedding table of some Qwen4 GGUFs) counts too. Models already in the library are read again once to record them.
+
+The **Weights** tile shows how much the rules keep in RAM (with the experts, if MoE offload is on), and the Tensor overrides box shows it under its label. The RAM check, and the fits / likely out of memory verdict, include these tensors.
 
 </details>
 
