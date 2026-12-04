@@ -4,6 +4,8 @@ Press **Ctrl+L** to open the model picker. Choose a model on the left, adjust it
 
 ![The load panel](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/apps/rulz-llm-suite/docs/screenshots/load-model.png)
 
+Models show their [labels](LLM-Suite-Model-Library#labels-and-filters-0480) here. The filter button next to the search filters the list by architecture, parameters, quantization, context, size, source, tag or vision.
+
 The same settings appear in **My Models** (as that model's saved defaults) and in **Settings → Default load settings** (for models without their own).
 
 ## Settings

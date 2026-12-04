@@ -66,6 +66,16 @@ Fine-tuning tools usually save adapters in Hugging Face's PEFT format: a folder 
 
 </details>
 
+## Labels and filters (0.48.0)
+
+File names like `Qwen3-30B-A3B-Instruct-2507-UD-Q4_K_XL` are hard to read, so you can give any model a **label**: a friendly name, tags and a colour.
+
+- **Adding a label.** Click a row to open the details panel and fill in **Label** at the top, or choose **Add a label…** in the row's **⋯** menu. Type a name, tags separated by commas (for example `coding, favourite`), pick a colour and press **Save label** (or Enter). **Remove** takes the label away.
+- **Where it shows.** The label's name replaces the file name in My Models and in the model picker (Ctrl+L), with the colour dot and the tags next to it and the file name underneath. Sorting by name uses the label. The file is not renamed and its load settings stay as they are.
+- **Filters.** Under the table header is a row of filters, one per column: **Architecture**, **Params**, **Quant**, **Context** and **Size** (in ranges), and in the Model column **Source** (this PC, vast.ai, OpenRouter), **Tag** and **Vision**, when your models differ there. Each choice shows how many models have it. **Clear filters** at the top right resets them. The search box also finds label names and tags.
+- **In the model picker** the same filters are behind the filter button next to the search; the number on it says how many are set. Opening the picker with a model's **Load** button clears the picker's filters if they would hide that model.
+- Filters are kept while the app runs. Labels are saved in `model-labels.json` in the app's data folder, and are removed with a model you move to the Recycle Bin.
+
 ## Model details and defaults
 
 Click a row to open the details panel: architecture, layers, attention heads, experts, sliding window, whether a chat template is included, the sidecar files, and the file path.
@@ -97,5 +107,5 @@ Not yet tried on a real GPU.
 ## Other actions
 
 - **Load** opens the load panel with that model selected.
-- The row's **⋯** menu has **Benchmark load settings…** (see above), **Show in Explorer**, which reveals the file, and **Move to Recycle Bin**.
+- The row's **⋯** menu has **Add a label…** / **Edit label…** (see [Labels and filters](#labels-and-filters-0480)), **Benchmark load settings…** (see above), **Show in Explorer**, which reveals the file, and **Move to Recycle Bin**.
 - **Move to Recycle Bin** removes the model's files after a confirmation, and they can be restored from the Recycle Bin. A model that is currently loaded must be ejected first.
