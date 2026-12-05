@@ -129,7 +129,9 @@ likeness unchanged. Turn on **LoRA Isolation** (Train tab) and RulZ AI Trainer a
 - **A fused trigger**: `gwelt, a man` trains as `gweltman`. **Prompt with the joined word** in ComfyUI. Your caption files
   are never changed.
 - **Side-by-side pairs**: each person gets 16 pictures of their photo next to a generated stranger, so the LoRA learns
-  that the stranger stays a stranger.
+  that the stranger stays a stranger. Since 4.42.0 (after Fizgig) their captions end "a split-screen diptych of two
+  separate close-up portraits", and only the stranger themself trains on their half, not their background (a person
+  mask per stranger), so a LoRA with two people in one picture no longer draws them split down the middle.
 - **Several subjects**: one dataset each, each with its own trigger, balanced so they train equally often. A second
   person in the LoRA helps even if you only care about one.
 
