@@ -82,6 +82,7 @@ It runs on your own computer and listens only to your own computer by default.
 
 | Version | Highlights |
 | --- | --- |
+| **0.15.0** | Knows **Anima** (RulZ AI Trainer 4.45.0): its starting settings (rank 16, Muon 1e-4 for characters, 5e-5 for styles, all marked as guesses from Fizgig's and the community's values) and the trainer's settings up to 4.45.0. |
 | **0.14.0** | Knows the trainer's settings up to 4.44.0, including `reg_caption` (one caption for regularisation pictures without one) and `sample_speed_boost`. |
 | **0.13.0** | Accepts the **`came`** optimizer in settings (RulZ AI Trainer 4.38.0), and knows the trainer's settings up to 4.36.0 (Element boost, sample end and reference pictures, per-person likeness and others). No recipe recommends `came` yet. |
 | **0.11.1** | The Wan 2.2 A14B recipes no longer say Keel blends the two experts (RulZ AI Trainer 4.29.0 keeps a sensitivity reference per expert); adamw8bit stays the recommendation. |
