@@ -321,6 +321,15 @@ closer to the same seed in ComfyUI (Fizgig measured 22 dB without it and 27 dB w
 package or a suitable GPU is missing, or the kernel fails, previews use normal attention and the log says so once.
 Not yet compared against ComfyUI here.
 
+**Speed boost in samples** (`sample_speed_boost`, 4.39.0, off by default) is also for MiniMax-H3-Image. The first
+steps of each training sample (2 of the usual 6) render on a latent half as wide and half as high. The latent is then
+grown to full size, with fresh noise in the new fine detail, and the remaining steps run at full size. The early steps
+only settle the coarse shapes, and a half-size step costs about a quarter of a full one. Only training samples are
+boosted: likeness probes, self-training pictures and LoRA tests always render at full size, and other models ignore
+the switch (the log says so once). Off, samples are exactly what they were. The approach comes from SPEED (Spectral
+Progressive Diffusion), as used by the ComfyUI node LC Speed Boost and by Fizgig. **Not yet timed or compared on the
+real model.**
+
 Each model's sampling files belong to it: when you switch models, the WebUI clears a sampling model, turbo LoRA,
 sampling LoRA or training adapter whose file name names another model, and **Start** refuses a run that still has one.
 
