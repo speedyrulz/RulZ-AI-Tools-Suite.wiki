@@ -82,6 +82,7 @@ It runs on your own computer and listens only to your own computer by default.
 
 | Version | Highlights |
 | --- | --- |
+| **0.14.0** | Knows the trainer's settings up to 4.44.0, including `reg_caption` (one caption for regularisation pictures without one) and `sample_speed_boost`. |
 | **0.13.0** | Accepts the **`came`** optimizer in settings (RulZ AI Trainer 4.38.0), and knows the trainer's settings up to 4.36.0 (Element boost, sample end and reference pictures, per-person likeness and others). No recipe recommends `came` yet. |
 | **0.11.1** | The Wan 2.2 A14B recipes no longer say Keel blends the two experts (RulZ AI Trainer 4.29.0 keeps a sensitivity reference per expert); adamw8bit stays the recommendation. |
 | **0.11.0** | Knows **Wan 2.2 T2V-A14B** and **I2V-A14B** (RulZ AI Trainer 4.27.0): recipes with starting settings from Wan-AI, ai-toolkit and lightx2v (graded documented or guessed, nothing measured yet), with adamw8bit, both experts and `expert_switch_every` 10; LoRA Isolation is off, as the trainer refuses it for A14B. |

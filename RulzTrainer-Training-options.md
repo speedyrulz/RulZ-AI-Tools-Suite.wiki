@@ -992,9 +992,10 @@ the LoRA learns your subject. Set it in the Train tab's *Regularisation dataset*
 | `reg_dir` | empty (off) | The folder; its sub-folders count. |
 | `reg_weight` | 1.0 | How much one of its pictures counts in the loss against one of yours. Lower makes it a lighter anchor. |
 | `reg_per_epoch` | -1 | How many of them an epoch trains on: -1 as many as your own pictures, 0 the whole folder, N that many. Each picture size keeps the whole part of its share and the places left over are drawn again each epoch (since 4.7.0), so a size with less than one picture's share still trains, in proportion. |
+| `reg_caption` | empty | Since 4.44.0: the caption for pictures without one (no caption file, or an empty one), e.g. "a woman". Empty keeps the old rule: such a picture stops the run. Do not put your trigger word in it. |
 
 - Use real pictures, not ones the model made. Every picture needs a caption: the run stops at its start and names
-  the pictures that have none.
+  the pictures that have none, unless `reg_caption` gives one caption for all of them.
 - Each epoch takes the next pictures of a shuffled pass through the folder, so the whole folder comes up before any
   picture repeats.
 - A run is counted in steps. With the default share, half of the steps train regularisation pictures, so raise
