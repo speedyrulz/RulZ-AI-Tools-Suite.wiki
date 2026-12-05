@@ -76,6 +76,7 @@ The full reference, with every option and the measurements behind the defaults, 
 
 | Version | What changed |
 | --- | --- |
+| 4.38.1 | **Test fix only.** The LTX-2.3 log-mel check keeps its strict tolerance on normal-volume parts of a clip and allows a little more in near-silent parts, where CPU rounding differences are magnified. No change to the trainer itself. |
 | 4.38.0 | **CAME optimizer.** `came` is a new optimizer choice for LoRA, LoKr and OFT runs: Adafactor's small state with a confidence-scaled step. Its steps run larger than AdamW's at the same rate, so start near 5e-5 (the log warns above 1e-4); a full fine-tune refuses it. The Wizard does not pick it yet. Never run on a real model here. See [Training options](RulzTrainer-Training-options). |
 | 4.36.0 | **.7z datasets from Hugging Face.** *Add from Hugging Face zip* also takes a link to a `.7z` (plain or AES-256, with or without encrypted file names), on this computer and on a vast.ai instance, under the same safety checks as a zip. See [Dataset tools](RulzTrainer-Dataset-tools#datasets-from-a-hugging-face-zip-4350). |
 | 4.35.0 | **Datasets from password-protected zips on Hugging Face.** *Add from Hugging Face zip* takes a link and a password per zip (one dataset per zip, several at once). *Send to vast.ai* has the instance download and unpack the zip itself instead of uploading the folder from your computer, and skips a zip it already has. See [Dataset tools](RulzTrainer-Dataset-tools#datasets-from-a-hugging-face-zip-4350). |
