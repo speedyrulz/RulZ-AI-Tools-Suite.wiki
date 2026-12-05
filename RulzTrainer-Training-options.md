@@ -840,6 +840,13 @@ gives some rows of a matrix much bigger steps than others. NorMuon keeps a runni
 evens the rows out with it and scales the whole matrix back to Muon's step size. OneTrainer's Muon has it on by default.
 It costs one more number per row. Race it against `muon` and AdamW 8-bit before relying on it.
 
+**CAME** (`optimizer: came`, 4.38.0, **never run in a real training here**): Adafactor's small state, with each step
+scaled by how steady the update has been, from the official implementation (Luo et al., 2023, MIT). It takes the
+learning rate as set (the schedule, warm-up and LoRA+ apply as for AdamW), but its steps grow where the update holds
+steady, so at the same rate they run larger than AdamW's (4 to 30 times on Fizgig's LoRA-shaped test). Start near 5e-5,
+as Fizgig does for its Style presets; the log warns above 1e-4. It costs one full-precision number per weight, about
+Muon's size. LoRA, LoKr and OFT only: a full fine-tune refuses it (use adafactor). The Wizard does not recommend it yet.
+
 </details>
 
 ### Controlling the self-tuned rate (4.24.0)
