@@ -25,6 +25,8 @@ or system memory more than once (more block swap would take more RAM).
 
 The NVIDIA driver is probably spilling into system RAM. Set *CUDA - Sysmem Fallback Policy* to **Prefer No Sysmem Fallback** in the NVIDIA Control Panel's Global Settings.
 
+Since 4.46.0 the training log and the Monitor warn when steps get 1.6x, and again 3x, slower than at their fastest, so this shows up without watching the step times yourself.
+
 <details>
 <summary>More details</summary>
 
