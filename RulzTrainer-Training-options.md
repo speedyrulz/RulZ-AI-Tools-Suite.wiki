@@ -44,7 +44,7 @@ rows are free text and are not greyed out).
 
 ## Adapter
 
-The adapter is the kind of small add-on file the trainer makes: LoRA (the usual one), LoKr, LoHa, GLoRA, OFT, OFT + LoRA, DeLoRA, PSOFT, HRA or DoRA, or a full fine-tune that is turned into a LoRA afterwards. LoRA with the Wizard's rank is the safe choice.
+The adapter is the kind of small add-on file the trainer makes: LoRA (the usual one), LoKr, LoHa, GLoRA, OFT, a combined kind (OFT + LoRA, OFT + LoKr, LoRA + LoKr, OFT + LoRA + LoKr), DeLoRA, PSOFT, HRA or DoRA, or a full fine-tune that is turned into a LoRA afterwards. LoRA with the Wizard's rank is the safe choice.
 
 <details>
 <summary>More details</summary>
@@ -77,8 +77,26 @@ The adapter is the kind of small add-on file the trainer makes: LoRA (the usual 
   `lora_plus_ratio`. **Rotation learning rate ratio** (`oftlora_oft_lr_ratio`, 1) sets the rotation's rate as a multiple
   of the learning rate; Automagic and Keel set their own rates and ignore it. One strength scales both halves in the
   trainer's samples and probes. The saved file holds both halves under the key prefixes `rz_oft.` and `rz_lora.`, so it
-  needs the **RulZ OFT + LoRA Loader** node in ComfyUI (see [ComfyUI](RulzTrainer-ComfyUI)). No DoRA, kohya export,
+  needs the **RulZ OFT + LoRA + LoKr Loader** node in ComfyUI (called RulZ OFT + LoRA Loader before ComfyUI-RulZnodes
+  1.18.0; see [ComfyUI](RulzTrainer-ComfyUI)). No DoRA, kohya export,
   Hull, soups, post-hoc EMA or the intruder tool; weight noise touches only the LoRA half. Whether it beats LoRA or OFT
+  alone is not known yet: race them.
+- **OFT + LoKr, LoRA + LoKr and OFT + LoRA + LoKr** (`network_type: oftlokr`, `loralokr`, `oftloralokr`, since 4.69.0,
+  not yet tested on real weights): three more combined kinds, built like OFT + LoRA. Each trains its parts together on
+  the same layers and saves one file. An OFT part rotates the layer's own output; a LoRA part and a LoKr part add their
+  change on top without being rotated. The LoKr part is a plain LoKr (`lokr_factor`) and always runs at scale 1, so
+  `lora_alpha` does not touch it; OFT + LoKr has no LoRA part, so `lora_rank` and `lora_alpha` do nothing for it. Each
+  kind uses its parts' own settings: `oft_block_size`, `oft_constraint`, `oft_scaled_lr` and the rotation ratio
+  (`oftlora_oft_lr_ratio`) with an OFT part; `lora_rank`, `lora_alpha` and `lora_plus_ratio` with a LoRA part;
+  `lokr_factor` with a LoKr part. **LoKr lr ratio** (`combined_lokr_lr_ratio`, 1) sets the LoKr part's rate as a
+  multiple of the learning rate. Automagic, Keel and Hull set their own rates and ignore both ratios (the log says so);
+  prodigyplus refuses a ratio other than 1. The Train tab shows each field only for the kinds that use it. The saved
+  file uses the key prefixes `rz2_oft.`, `rz2_lora.` and `rz2_lokr.`, a second family on purpose: the 1.17.0 node,
+  which only knows OFT + LoRA files, refuses such a file instead of loading part of it. It needs the **RulZ OFT + LoRA
+  + LoKr Loader** node from ComfyUI-RulZnodes 1.18.0 or later (see [ComfyUI](RulzTrainer-ComfyUI)). The same things
+  are refused as for OFT + LoRA (DoRA, a full fine-tune, kohya export, Hull, soups, post-hoc EMA, the intruder tool,
+  SDXL and Anima); weight noise touches the LoRA and LoKr parts, never the rotation. Resume needs the same kind and
+  the same rank, LoKr factor and block size for the parts the kind has. Whether any of them beats LoRA, LoKr or OFT
   alone is not known yet: race them.
 - **DoRA** (`dora: true`, on a LoRA, LoKr, LoHa or GLoRA): splits each layer's weight into a direction, which the
   adapter changes, and a magnitude per input channel that trains on its own.
@@ -172,7 +190,7 @@ Train a new LoRA on top of a model that already has other LoRAs in it (a style L
 - **What it does.** Each LoRA in the list (`merge_loras`) is added to the model's own weights as the model loads, before it is quantized (int8, int8 ConvRot, NVFP4), in list order, each at its own strength, with the same math as ComfyUI's LoRA loader (LoRA, LoKr, LoHa, DoRA, full `diff` patches, bias and norm offsets). Nothing is written to disk. It is on for training, samples and likeness probes, on this PC and on vast.ai alike, for every model family, video models included.
 - **How to use it.** Train tab, Model section, **Merge LoRAs into the model**: press **Add a LoRA**, pick the file, set the strength (-10 to 10, default 1.0), and use the arrows to reorder or the cross to remove a row. For Wan 2.2 A14B each row also picks the high-noise expert, the low-noise one or both. In a config file: `merge_loras: [{path: style.safetensors, strength: 0.8}, {path: body.safetensors}]` (`expert` is `both`, `high` or `low`; the last two only for Wan 2.2 A14B).
 - **What is saved.** Only the new training. The LoRA file does not hold the merged LoRAs; its metadata (`rulztrainer_merged_loras`) and its model card name them (file name, size, hash, strength). Use the new LoRA in ComfyUI with the same LoRAs loaded first, in the same order, at the same strengths.
-- **What is refused.** A LoRA that matches no layer of the model (a partial fit only warns; the same holds for a separate sampling model), OFT, BOFT, OFT + LoRA and GLoRA files, and Tucker-decomposed LoKr, LoHa or LoCon files (none of these is a plain added weight). A missing file, or one that is not a LoRA, stops Start, Add to queue and Send before anything loads. The text-encoder parts of a LoRA are not merged (a warning says how many were skipped).
+- **What is refused.** A LoRA that matches no layer of the model (a partial fit only warns; the same holds for a separate sampling model), OFT, BOFT, GLoRA and combined adapter files (OFT + LoRA, OFT + LoKr, LoRA + LoKr, OFT + LoRA + LoKr), and Tucker-decomposed LoKr, LoHa or LoCon files (the merge reads only a plain added weight). A missing file, or one that is not a LoRA, stops Start, Add to queue and Send before anything loads. The text-encoder parts of a LoRA are not merged (a warning says how many were skipped).
 - **Resume.** Resuming a training state or a fine-tune with a different merge (other files, strengths, experts or order) is refused. Files are compared by content, so a file that Send renamed on the instance still matches.
 - **vast.ai.** Send uploads the merge files with the run's other model files and points the sent config at them. Remote render (samples drawn on a helper instance) is off while LoRAs are merged, because the helper has no copy of them.
 - **Limits.** SDXL LoRAs that use the original SDXL layer names (`input_blocks`, `middle_block`, `output_blocks`; most SDXL LoRAs made with kohya's sd-scripts) match no layer of the trainer's SDXL model and are refused. A file whose metadata does not name its model family is only checked against the model when the model loads, which on vast.ai is after the upload.

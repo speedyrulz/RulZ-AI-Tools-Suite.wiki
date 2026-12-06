@@ -82,6 +82,7 @@ It runs on your own computer and listens only to your own computer by default.
 
 | Version | Highlights |
 | --- | --- |
+| **0.23.0** | Knows the trainer's settings up to 4.69.0, including `combined_lokr_lr_ratio` (the LoKr part's learning rate ratio in the OFT + LoKr, LoRA + LoKr and OFT + LoRA + LoKr adapters). |
 | **0.22.0** | Knows the trainer's settings up to 4.68.0, including `merge_loras` (the LoRAs merged into the model before training), which a config built from a run's own config keeps with the model settings. |
 | **0.21.0** | Knows the trainer's settings up to 4.65.0, including `oftlora_oft_lr_ratio` (the OFT + LoRA adapter's rotation learning rate ratio). |
 | **0.20.0** | Knows the trainer's settings up to 4.64.0, including `background_kept`. |
