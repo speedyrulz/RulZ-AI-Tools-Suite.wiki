@@ -48,7 +48,7 @@ Only images inside a run folder the app has found are ever shown.
 
 ### Samples
 
-The **Samples** section shows the run's sample images step by step, with the step of the best checkpoint marked, so you can see how the pictures changed around it.
+The **Samples** section shows the run's sample images step by step, with the step of the best checkpoint marked, so you can see how the pictures changed around it. Pick a **Step** in the list (the newest is shown first, and the best checkpoint's step is tagged); up to twelve images of that step are shown. If no samples were rendered at the best checkpoint's step, the app says which step is nearest.
 
 ![Samples: the run's sample images per step](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/catalog/trainer-optimizer/screenshots/07-samples.png)
 
@@ -74,11 +74,20 @@ trainer's normalised likeness scale.
 | `lost_framing` | Body probes were missing in at least two probe rounds, or prompt checks kept less than 60% of the framing, or drifted in at least 30% of checks, at the best point |
 | `memorized` | A copy score of 0.6 or more, or a face or body overfit score above 1 |
 | `lr_collapsed` | With an Automagic or Keel optimizer, the learning rate was below 1e-5 for more than half of the logged steps |
-| `out_of_memory` | The run stopped or crawled with an out-of-memory error |
+| `out_of_memory` | The log or the run status reports an out-of-memory error (shown as a bad problem) |
+| `alpha_lr_off` | A LoRA run's alpha differs from its rank, and its learning rate, converted to alpha = rank, is more than 3 times above or below the recommendation for that model |
 | `nan_or_diverged` | The loss was not finite or went above 100, the log mentions NaN or divergence, or the trainer skipped steps (shown as a bad problem) |
 
-Two information lines can also show up: no likeness probes in the run (turn on `probe_every` with face and body
-references), and raw score scale (the run has only raw scores, so the thresholds above were skipped).
+Three information lines can also show up: no likeness probes in the run (turn on `probe_every` with face and body
+references), raw score scale (the run has only raw scores, so the thresholds above were skipped), and `alpha_lr`.
+
+`alpha_lr` appears for a plain LoRA run whose alpha differs from its rank. A LoRA's update is scaled by alpha divided by
+rank, so the line shows the learning rate the run acts like at alpha = rank, which is how RulZ AI Trainer sets its
+rates. If the run had **Scale LR to alpha = rank** on, the line says the entered rate was scaled and what it trained at.
+It is left out for full fine-tunes, LoKr and OFT, and for optimizers that set their own rate (Automagic, Keel, Hull),
+except under isolation: there Automagic and Keel runs train with AdamW, so the line appears and says so. When there is a
+recommended rate for the model, a converted rate more than 3 times from it becomes the warning `alpha_lr_off` above, and
+one within 3 times is noted on the line; without a recommendation the line makes no comparison.
 
 For a race (several racers in one run), the app analyses the winner, or each racer when there is no winner.
 

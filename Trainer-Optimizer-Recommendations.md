@@ -5,7 +5,7 @@ The **Recommend** tab turns a model, a dataset and a goal into a table of starti
 
 ![Recommend: model, dataset, goals and the settings table](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/catalog/trainer-optimizer/screenshots/01-recommend.png)
 
-> The recommendation is a starting point for **one person's character LoRA**. Version 0.1.0 has never been checked
+> The recommendation is a starting point for **one person's character LoRA**. The app has never been checked
 > against a finished training run. Read the confidence rating on each row before you trust it.
 
 ## 1. Pick a model
@@ -13,8 +13,14 @@ The **Recommend** tab turns a model, a dataset and a goal into a table of starti
 Under **Model**, choose the RulZ AI Trainer model to train on. The model's summary appears under the list, with a
 **Facts** section you can open: the things worth knowing about that model, each with a confidence rating.
 
-Some models have **variants**. MiniMax H3 has **FL2VA** and **Ref2VA**, and the variant changes the model path in the
-config.
+Some models have **variants**, chosen in the **Variant** list that appears under **Model**:
+
+- **MiniMax H3:** **FL2VA** (first-last frame) and **Ref2VA** (reference images). The variant changes the model path in
+  the config.
+- **Z-Image:** **Base** (the checkpoint to train on, no training adapter, previews at 25 steps and CFG 4) and **Turbo**
+  (8-step distilled, trained with the training adapter, previews at 8 steps and CFG 1).
+- **Anima:** **Base** with previews on Anima Turbo (the default), **Base** with previews on Base itself (20 steps, CFG
+  4.5, slower), and the community **2.9B** model (its own model path, previews on itself).
 
 How much evidence stands behind each model differs a lot, see [Knowledge Base](Trainer-Optimizer-Knowledge-Base).
 
@@ -30,7 +36,7 @@ Under **Dataset**:
 1. Type or paste the folder or folders that hold your images (or clips) and their caption files, **one folder per
    line**, for example `D:\Training\datasets\my_character`.
 2. Optionally type the **trigger word**. If you leave it empty, the app makes one from the first folder's name
-   (lower case, no spaces).
+   (lower case, with only letters, digits and `_` kept).
 3. Click **Scan folders**.
 
 The scan shows the number of images and videos, how many have a caption file, the median megapixels, the shortest side,
@@ -94,6 +100,20 @@ How the numbers come about: the model's starting recipe is adjusted by rules tha
 GPU memory, target and captions. The step count follows from the number of images, repeats and batch size, within the
 model's own minimum and maximum. Saving, sampling and likeness probes happen about ten times over the run. Probes are
 off when no dataset folder was scanned.
+
+Some rows follow from the model or the optimizer:
+
+- **LoRA Isolation** (`isolation`) starts on when there is a trigger word, except for Wan 2.2 A14B (T2V and I2V), where the
+  trainer refuses it, and for Krea 2 with OFT. A model's recipe can turn it off: Anima, Z-Image and FLUX.2 Klein 4B start
+  without it.
+- **Learning rate** is left out when the chosen optimizer sets its own rate (Automagic and Keel 3 families), except
+  for Ideogram 4.
+- **Rank and alpha** are left out for OFT, and for Ideogram 4 when it uses LoKr.
+- **Timestep shift by image size** (`resolution_shift`) is on for Krea 2, Qwen-Image 2.1, FLUX.3 Klein, MOSS-Image,
+  Ideogram 4 and FIBO 2, unless the timestep sampling is `reference`, which already carries the shift.
+- **Model source** is `hf` for LTX-2.5, which reads only its Hugging Face repository.
+- **Preview helper (turbo LoRA)** starts as `auto` for the models that have one, so previews run fast. A model's recipe
+  can leave it empty instead (for example MOSS-Image and FLUX.2 Klein 9B).
 
 </details>
 

@@ -5,6 +5,7 @@ says so under the name.
 
 | Field | Meaning |
 | --- | --- |
+| Name | The name of this configuration in the list on the left. |
 | WSL distro | The distro ComfyUI lives in. "Default distro" is what plain `wsl` opens. |
 | ComfyUI folder | The Linux path of the folder that holds `main.py`, for example `~/ComfyUI`. |
 | Python | A path inside the ComfyUI folder (`venv/bin/python`), a full path, or a command name. An `activate` script next to it is run first. |
@@ -12,13 +13,27 @@ says so under the name.
 | Linux user | Leave empty for the distro's default user. |
 | Open the browser when the server is ready | Opens the page once the server accepts connections. |
 | Open the RulZFlow page instead of ComfyUI's | See below. |
-| GPUs | Selected GPUs, all GPUs, or CPU only. With several cards, choose the primary one. |
-| ComfyUI options | Tick an option to pass it. Options with a value have a field next to them. |
-| Environment | Names and values, applied from top to bottom. `$NAME` is replaced by bash. |
+| GPUs | **Selected GPUs** (`--cuda-device`), **All GPUs** (nothing is passed) or **CPU only** (`--cpu`). With several cards, choose the **Primary** one. |
+| ComfyUI options | Tick an option to pass it. Options with a value have a field next to them. Options that exclude each other (for example `--highvram` and `--lowvram`) switch each other off. You can search the list and show only the ticked ones. **Re-read from ComfyUI** asks your install which options it has: use it after updating ComfyUI. |
+| Environment | Names and values, applied from top to bottom. `$NAME` and `${NAME}` are replaced by bash; write `\$` for a literal dollar sign. **Import from ~/.bashrc** adds the variables your terminal sets (CUDA paths and the like), because a server started from the launcher does not read `~/.bashrc`. |
 | Commands to run first | Bash lines run in the ComfyUI folder after the environment is set. |
 | Extra arguments | Added at the end of the command. |
 
-The **Command** box shows what will run.
+The **Command** box shows what will run inside WSL, with a **Copy** button.
+
+## GPU numbers
+
+Cards are picked by name, not by number. When a server starts, the launcher looks the cards up in WSL and passes the
+matching numbers to `--cuda-device`, so "GPU 1" is the card `nvidia-smi` calls GPU 1. With **Selected GPUs**, the log of each start says
+which card each number is.
+
+## Checks before starting
+
+Before **Start**, the launcher checks the configuration. Some problems stop the start: an empty name, folder or Python
+path, a port outside 1 to 65535, **Selected GPUs** with no card ticked, options that exclude each other, a ticked option with a missing or wrong value, an unclosed
+quote in the extra arguments, a bad environment variable name, a port used by two configurations, or a port another
+program already uses (the message is **Cannot start**). Other problems only ask first (**Start anyway?**): two configurations on the same GPU, a ticked option your ComfyUI does not list, or
+`--port`, `--listen`, `--cuda-device` or `--cpu` typed in the extra arguments, which can override or duplicate what the launcher sets.
 
 ## The RulZFlow page
 

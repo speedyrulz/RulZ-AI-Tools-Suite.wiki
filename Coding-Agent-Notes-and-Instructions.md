@@ -17,6 +17,9 @@ Both are limited to 4000 characters, because they're sent with every request.
 ## Order in the system prompt
 
 1. built-in instructions (the safety rules come first)
-2. your Settings instructions
-3. the project's Notes
-4. a summary of earlier work, when the conversation has been summarised
+2. how to use the extra tools from RulZ LLM Suite, when tool servers are set up (see [Extra Tools (MCP)](Coding-Agent-Extra-Tools-MCP)), and the list of reverse-engineering [skills](Coding-Agent-Extra-Tools-MCP#skills), when the task has some
+3. your Settings instructions
+4. the project's Notes
+5. a list of the PDFs attached to the conversation and how to read them, when there are any (see [PDFs](Coding-Agent-Projects-and-Tasks#pdfs))
+6. a summary of earlier work, when the conversation has been summarised
+7. the model's extra instructions from RulZ LLM Suite, when you set some for its Coding or Reverse engineering mode there (see [Settings per mode](Coding-Agent-Model-Settings#settings-per-mode)). The safety rules still come first.

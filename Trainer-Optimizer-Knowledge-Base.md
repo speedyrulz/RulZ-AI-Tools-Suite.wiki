@@ -5,7 +5,7 @@ tab shows exactly what a recommendation used, one model at a time, read-only.
 
 ![Knowledge: a model's facts, starting recipe and known flaws](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/catalog/trainer-optimizer/screenshots/05-knowledge.png)
 
-> **Recommendations are a starting point.** Version 0.3.0 has never been checked against a finished training run, and
+> **Recommendations are a starting point.** The app has never been checked against a finished training run, and
 > the evidence behind each model differs a lot. Read the confidence rating on each setting.
 
 ## What it is built from
@@ -29,6 +29,11 @@ Pick a model to see:
   proposes from
 - **Open questions** nobody has settled, and the **Sources**
 
+Below the model there is a **Dataset rules** section: advice on the dataset itself (few or many images, small images,
+near-duplicates, missing captions, a missing or odd trigger word, one outfit in every photo, watermarks and so on). It is
+informational: the recommendation does not change settings because of it. If the knowledge files had problems when they
+were loaded, a **Problems in the knowledge base** section at the top lists them, naming the file or the knowledge entry (for example a model's rule) each one is in.
+
 Hover a chip for what the rating means.
 
 ## How much evidence each model has
@@ -38,7 +43,8 @@ How much each model's recommendations rest on, from **Strong** (many reports and
 <details>
 <summary>More details</summary>
 
-The knowledge files were last updated on 2026-11-16. This is how much they stand on:
+The knowledge files were last updated between 2026-11-16 and 2026-12-05 (Anima is the newest). This is how much they
+stand on:
 
 | Model | Evidence |
 | --- | --- |
@@ -49,12 +55,16 @@ The knowledge files were last updated on 2026-11-16. This is how much they stand
 | **MOSS-Image** | **Moderate.** Many reports, but two public recipes disagree on optimizer and timesteps, so the file starts on the safer one and documents the other. |
 | **Ideogram 4** | **Moderate.** Many reports about captions (it was trained on structured JSON captions), but no character recipe newer than June. The starting numbers are partly borrowed. |
 | **FLUX.2 Klein 9B** | **Moderate.** A handful of reports. The best-supported start is a low learning rate, which differs from the trainer's default, so the file starts in between. |
-| **FLUX.2 Klein 4B** | **None.** New in the trainer, never measured. The file borrows the 9B's recipe with 4B's sampling defaults, and every setting is marked as a guess. One report says a 4B fine-tune lost its editing ability after about 20 epochs. |
-| **Z-Image** | **None** in RulZ AI Trainer. New in the trainer, never measured. The base and turbo recipes follow Fizgig's and ai-toolkit's published settings, and every setting is marked as a guess. |
+| **FLUX.2 Klein 4B** | **None.** New in the trainer, never measured. The file borrows the 9B's recipe with 4B's sampling defaults, and most settings are marked as guesses (a few as documented or reported). One report says a 4B fine-tune lost its editing ability after about 20 epochs. |
+| **Z-Image** | **None** in RulZ AI Trainer. New in the trainer, never measured. The base and turbo recipes follow Fizgig's and ai-toolkit's published settings, and most settings are marked as guesses (a few as documented or reported). |
 | **FLUX.3 Klein** | **Poor.** Several people got no likeness or a poor one on it where other models worked on the same photos. The file gives the vendor's recipe with one optimizer change. None of it is a verified character recipe. Pick another model if you can. |
 | **FIBO 2** | **Thin.** A vendor recipe for objects, one object test and a few likeness reports. Many numbers are reasoned defaults. |
 | **P-H3-Image** | **None.** No proven recipe for a person. Everything is borrowed from the MiniMax-H3 family and marked as a guess. |
 | **PAN 2** | **None from the community.** The only evidence is our own first run. |
+| **Anima** | **None.** New in the trainer, never run on real weights. The settings come from Fizgig's Anima presets and the model card; most are marked as guesses, a few as documented or reported. Train on Base; previews render on Anima Turbo. The licence is non-commercial. The community 2.9B model is a variant. |
+| **LTX-2.3** and **LTX-2.5** | **None.** Never run on the real models. The recipe is an untested starting point from Lightricks' documentation and trainer example; each setting is marked as documented or as a guess. |
+| **Wan 2.2 TI2V-5B** | **None.** Never run on the real model. An untested starting point from published defaults and ai-toolkit. |
+| **Wan 2.2 T2V-A14B** and **I2V-A14B** | **None.** Never run on the real models. An untested starting point from Wan-AI, ai-toolkit and Lightning defaults, with both experts trained and LoRA Isolation off. |
 | **SDXL** | **Old advice only.** Three public guides, and the trainer's SDXL support has never run on real weights. |
 
 A model with thin or no evidence shows many **Guess** rows and the warning that some settings are reasoned defaults.
@@ -81,9 +91,13 @@ To edit a model, change its file. To add one, copy a similar file to a new name.
 - Every setting is a key from the trainer's config with a `value`, a `why`, a `confidence` (`CONF`, `MEAS`, `DOC`,
   `REP`, `DISP` or `GUESS`) and `sources`, a list of ids from the file's `sources`. A key the trainer doesn't know is
   dropped when the config is made.
-- Optional: `facts`, `adjust` (rules with a `when` condition, such as `images_max`, `goal`, `focus`, `vram_max_gb`,
-  `target` or `has_captions`, and a `set`), `evaluate`, `flaws`, `variants`, `open_questions`, `model_preset` and
-  `model_path`.
+- Optional: `facts`, `adjust` (rules with a `when` condition and a `set`), `evaluate`, `flaws`, `variants`,
+  `open_questions`, `model_preset` and `model_path`. A `when` can use `images_min`, `images_max`, `videos_min`,
+  `videos_max`, `goal`, `focus`, `vram_min_gb`, `vram_max_gb`, `target`, `has_captions`, `variant`, `median_mp_min` and
+  `median_mp_max`; any other name is reported as a problem.
+- A setting can carry an `op` (`mul`, `add`, `min` or `max`) to change the value set before it instead of replacing it.
+  A `learning_rate` quoted from a source trained at another alpha and rank can say so with `source_alpha` and
+  `source_rank` (both, together): the app converts it to alpha = rank and says so in the reason.
 - Public wording only: no names, no handles, no personal details and no dataset names. A source names the place, the
   month and how many people agreed.
 

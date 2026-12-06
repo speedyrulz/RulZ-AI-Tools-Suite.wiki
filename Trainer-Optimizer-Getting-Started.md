@@ -40,7 +40,7 @@ In the app's folder run `./start-linux.sh`. If Ubuntu says the `venv` module is 
 
 The first time the app opens it asks you to **choose your look**: Dark (black and red, the default) or Light (white and
 red). Click one to preview it, then **Continue**. You can switch any time with the **sun / moon button** at the top
-right, or in **Settings**.
+right.
 
 ![The light look](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/catalog/trainer-optimizer/screenshots/06-light.png)
 

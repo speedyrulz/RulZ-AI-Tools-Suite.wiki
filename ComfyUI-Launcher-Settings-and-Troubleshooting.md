@@ -17,7 +17,14 @@
 
 ## Good to know
 
-- **Exiting the launcher stops the servers it started.** It asks first while something runs.
+- **Exiting the launcher stops the servers it started.** It asks first while something runs: **Stop all and exit**,
+  **Keep running in the tray** (when Windows offers a system tray) or Cancel. If the launcher crashes or is ended from Task Manager, Windows ends the
+  servers with it. There is no "detach and come back later".
+- **Stop** sends Ctrl+C to ComfyUI. After the waiting time from **Preferences** it sends a stronger stop, and the button
+  reads **Force stop** while it waits.
+- All WSL distros share one set of network ports, so two servers cannot use the same port, even in different distros.
+- The launcher does not watch free memory. Two servers that each load large models can use more than WSL has, which
+  stops the whole WSL machine.
 - A ComfyUI started somewhere else is never touched. The launcher shows **Port in use (not started here)** and does not
   start a second server on that port. **Open in browser** still works for it.
 - GPU numbers in the **Command** box are `nvidia-smi` numbers. They can differ from the number you would type by hand,
@@ -31,4 +38,7 @@
 | RulZFlow opens but the page does not load | The server did not answer within 3 seconds. Check the **Log** tab, then use **Open in browser** again. |
 | No GPUs are listed | Install the NVIDIA driver on Windows, so that `nvidia-smi` works. |
 | A server fails at start | The **Log** tab has ComfyUI's own message. Check the folder and the Python path. |
+| **Cannot start** says a port is already in use | A program that was not started from this launcher, probably another ComfyUI, holds the port. Stop that one, or pick another port. |
+| **Start anyway?** lists warnings | Read them. They are things the launcher can start with but you may not want, such as two servers on one GPU. |
+| The config file could not be read | The launcher tries to keep the damaged file next to the new one, named `config.unreadable-<number>.json` (the message says whether it could), and starts with a fresh configuration. |
 | Updating says the app is running | Exit it from its tray icon first. |

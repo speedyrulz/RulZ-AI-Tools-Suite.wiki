@@ -147,6 +147,16 @@ Models that RulZ LLM Suite runs on [vast.ai](LLM-Suite-vast-ai) are marked **on 
 - Its load settings are read-only here. Loading and unloading stay on LLM Suite's vast.ai page.
 - A [batch run](Coding-Agent-Extra-Tools-MCP#practice-tasks-and-batch-runs) there asks first, for every run.
 
+## OpenRouter models
+
+Since 0.24.0, with RulZ LLM Suite 0.36.0 or later, the model list also shows [OpenRouter](LLM-Suite-OpenRouter) models, the ones you allowed for other apps in the Suite. They are marked **OpenRouter, Free** or **OpenRouter, Paid**, and a warning says that your messages, the PDFs you attach, the files the agent reads and what its tools return are sent to OpenRouter and may cost money.
+
+- An OpenRouter model is used only when you choose it yourself, never as a stand-in. If it is no longer listed (for example the key was removed), the app says so and waits until you choose.
+- It has no load settings here. Its context limit is set on RulZ LLM Suite's OpenRouter page, and the app points you there when a task needs a bigger context.
+- A **Cost** readout next to the Memory meter shows what the task has cost so far, from OpenRouter's own numbers (it is hidden while there is no cost). Requests that were cut off are not in it; RulZ LLM Suite's OpenRouter page has them. RulZ LLM Suite's daily spending limit applies.
+- When the Suite's daily limit, the key, the credits or the rate limit refuse a request, the task ends at once with the server's sentence and is not tried again, because a retry could cost money. A [batch run](Coding-Agent-Extra-Tools-MCP#practice-tasks-and-batch-runs) stops and keeps the rest of its tasks for later.
+- A batch run on an OpenRouter model asks first, for every run, and never moves to another model by itself.
+
 ## From the phone
 
 Since [RulZ Coding Agent for Android](Coding-Agent-Android-App#model-and-settings) 0.3.0, the phone has the same Model settings (**Settings → AI model → Model settings**), except **Expert offload (MoE)**, which is only here; a value set here is kept when the phone saves other changes. Tapping the model under the project name opens a quick switch. Changes made there are saved on the computer, so both stay in sync. Older phone versions can only pick the model; their tasks still use the settings saved here.

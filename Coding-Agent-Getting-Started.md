@@ -26,7 +26,7 @@ The wizard:
 1. finds RulZ LLM Suite,
 2. lets you pick a model,
 3. explains approvals (see [Approvals and Safety](Coding-Agent-Approvals-and-Safety)),
-4. creates your first project. New projects go in `C:\coding` unless you choose another folder in **Settings → Show details**.
+4. creates your first project. New projects go in `C:\coding` by default. Click **Choose folder** to put one somewhere else, or change the default under **Settings → Show details → New projects go in**.
 
 ## 4. Ask for something
 

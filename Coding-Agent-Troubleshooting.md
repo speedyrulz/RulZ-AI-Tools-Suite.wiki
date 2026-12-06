@@ -53,7 +53,7 @@ The model's reply was cut off in the middle of a tool call, and the server rejec
 
 ## It only says "Thinking…" and no thoughts appear
 
-Open [Model Settings → Thinking](Coding-Agent-Model-Settings#thinking) for the model in use. A **Thinking budget** of 0, or **Think before answering** set to Off, makes the model skip thinking completely. Clear the budget field (no limit) or set a number, and switch thinking to **Model's default** or **On**. Since 0.10.0 the status line says *thinking is off in Model settings* when this is the cause.
+Open [Model Settings → Thinking](Coding-Agent-Model-Settings#thinking) for the model in use. A **Thinking budget** of 0, or **Think before answering** set to Off, makes the model skip thinking completely. Clear the budget field (no limit) or set a number, and switch thinking to **Model's default** or **On**. Since 0.10.0 the status line says *thinking is off in the model settings* when this is the cause.
 
 ## Thinking settings change nothing
 
@@ -62,6 +62,14 @@ The model's chat template must support thinking. Coder models such as Qwen3-Code
 ## My settings went back to the defaults
 
 The settings file couldn't be read (it was cut short or damaged). Since 0.15.0 it is kept as `settings.json.corrupt-<time>` in `%APPDATA%\RulZ Coding Agent` instead of being overwritten, so you can copy your instructions or API key back out of it. Project history files are kept the same way.
+
+## "Choose it again" or "Not on a rental now" in the top bar
+
+A model on a rented computer or on OpenRouter is only used when you choose it yourself, and it is never swapped for another model. If it is gone from the list, or a model you chose as a local one now runs on a rental, the app says so and waits. Open the model menu and choose a model. See [Model Settings](Coding-Agent-Model-Settings#models-on-a-rented-computer).
+
+## A task on an OpenRouter model ended with a sentence about a limit, key or credits
+
+RulZ LLM Suite's daily spending limit, the key, the credits or the rate limit refused the request. The task ends with the server's own sentence and is not tried again, because a retry could cost money. The sentence says what to do (usually something to change on the Suite's OpenRouter page); then start the task again. See [OpenRouter models](Coding-Agent-Model-Settings#openrouter-models).
 
 ## The phone can't connect
 

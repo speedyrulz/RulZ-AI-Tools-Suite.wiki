@@ -13,6 +13,10 @@ options, environment), then start one or several with a click and watch their lo
 - **ComfyUI options:** every command line option of your own ComfyUI, with its help text, searchable.
 - **Environment:** variables and bash commands that run before ComfyUI starts, with an import from `~/.bashrc`.
 - **Browser:** opens ComfyUI when the server is ready, or the **RulZFlow page** instead if you tick that option.
+- **Checks before starting:** a port used twice, a port another program already uses, options that exclude each other,
+  missing values and two configurations on the same GPU (a warning you can accept).
+- **Clean stop:** **Stop** sends Ctrl+C to ComfyUI and forces it only after the waiting time in **Preferences**.
+  **Force stop**, shown while it is stopping, skips the wait, and a server stopped before ComfyUI has started ends at once.
 - **Logs:** one per server, shown the way a terminal shows them.
 - **Dark or light:** black and red, or white and red, like the other RulZ apps.
 

@@ -95,7 +95,7 @@ Models that reason before they answer (such as Qwen3, Gemma 4, gpt-oss or DeepSe
 - **Click it** to open or close it at any time, including for earlier replies. The thinking is saved with the project's conversation.
 - Models that write their thinking inline as `<think>…</think>` get the same box; that text no longer appears in the reply.
 - Once thoughts start arriving, the box replaces the **Thinking…** status line, so it isn't shown twice.
-- If thinking is turned off for the model, or its **Thinking budget** is 0, nothing is thought, and the status says *Working… (thinking is off in Model settings)* instead (since 0.10.0).
+- If thinking is turned off for the model, or its **Thinking budget** is 0, nothing is thought, and the status says *Working… (thinking is off in the model settings)* instead (since 0.10.0).
 - The thinking is **only shown to you**. It is never sent back to the model, so it doesn't use up the model's memory.
 
 Coder models usually don't think, so they show no box. To turn thinking on or off or limit how long it lasts, see [Model Settings → Thinking](Coding-Agent-Model-Settings#thinking). The [Android app](Coding-Agent-Android-App) shows it too, since its 0.4.0.

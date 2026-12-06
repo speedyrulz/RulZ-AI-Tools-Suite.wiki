@@ -26,10 +26,12 @@ cryptic error.
 
 ## Ask a question
 
-1. Choose the **Provider**. Settings has a default provider (or **None**).
+1. Choose the **Provider**. The tab starts on the default provider from Settings (with **None** there, it starts on
+   Claude Code).
 2. Optionally type a **Model** name. Empty uses the tool's own default. It is passed to the tool as `--model` (or `-m`
    for Codex and Grok Build), so use a model id that tool accepts, for example one with letters, digits, `.`, `_`, `:`,
-   `/` and `-` only. The model is remembered per provider in Settings.
+   `/`, `-`, `[` and `]` only. The box starts with the model you set for that provider in Settings; a name typed on
+   this tab is not saved.
 3. Tick what to include: **Include the dataset summary**, **Include the recommendation**, **Include the run analysis**.
    Each one is only there if you have made it on the other tabs in this session.
 4. Type a question, or click one of the starting questions (review the starting settings, why a run lost likeness,
