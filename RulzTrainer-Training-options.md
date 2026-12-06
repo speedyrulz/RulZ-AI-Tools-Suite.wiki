@@ -38,7 +38,7 @@ rows are free text and are not greyed out).
 
 ## Adapter
 
-The adapter is the kind of small add-on file the trainer makes: LoRA (the usual one), LoKr, LoHa, GLoRA, OFT, DeLoRA, PSOFT, HRA or DoRA, or a full fine-tune that is turned into a LoRA afterwards. LoRA with the Wizard's rank is the safe choice.
+The adapter is the kind of small add-on file the trainer makes: LoRA (the usual one), LoKr, LoHa, GLoRA, OFT, OFT + LoRA, DeLoRA, PSOFT, HRA or DoRA, or a full fine-tune that is turned into a LoRA afterwards. LoRA with the Wizard's rank is the safe choice.
 
 <details>
 <summary>More details</summary>
@@ -64,6 +64,16 @@ The adapter is the kind of small add-on file the trainer makes: LoRA (the usual 
   activation memory. It is OFT's closest relative, and OFT is the one confirmed gain on Krea 2, which is why it is worth
   a race row; nobody has measured it here. A layer with an odd number of outputs cannot take BOFT (leave it out of the
   LoRA targets). No DoRA, kohya export, soups or post-hoc EMA, as for OFT.
+- **OFT + LoRA** (`network_type: oftlora`, since 4.65.0, not yet tested on real weights): OFT and a LoRA trained
+  together on the same layers. The rotation turns the layer's own output, as OFT does, and the LoRA adds its change on
+  top without being rotated, so the adapter keeps OFT's hold on the model's structure and can still add something new.
+  It uses OFT's `oft_block_size`, `oft_constraint` and `oft_scaled_lr`, and the LoRA's `lora_rank`, `lora_alpha` and
+  `lora_plus_ratio`. **Rotation learning rate ratio** (`oftlora_oft_lr_ratio`, 1) sets the rotation's rate as a multiple
+  of the learning rate; Automagic and Keel set their own rates and ignore it. One strength scales both halves in the
+  trainer's samples and probes. The saved file holds both halves under the key prefixes `rz_oft.` and `rz_lora.`, so it
+  needs the **RulZ OFT + LoRA Loader** node in ComfyUI (see [ComfyUI](RulzTrainer-ComfyUI)). No DoRA, kohya export,
+  Hull, soups, post-hoc EMA or the intruder tool; weight noise touches only the LoRA half. Whether it beats LoRA or OFT
+  alone is not known yet: race them.
 - **DoRA** (`dora: true`, on a LoRA, LoKr, LoHa or GLoRA): splits each layer's weight into a direction, which the
   adapter changes, and a magnitude per input channel that trains on its own.
 - **LoHa and GLoRA** (`network_type: loha` / `glora`, since 4.52.0, experimental): two more LyCORIS adapters, added

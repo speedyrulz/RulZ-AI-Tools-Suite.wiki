@@ -42,6 +42,7 @@ needs diffusers (FIBO 2.0) or a ComfyUI build with PAN 2 support.
 - **LTX-2.3 / LTX-2.5**: saved in Lightricks' format (`diffusion_model.<name>.lora_A/B`) for ComfyUI's LTX-2 workflows. Not tried in ComfyUI yet.
 - **LoRA Isolation**: prompt with the joined trigger (`gweltman`, not `gwelt, a man`).
 - **A fine-tune's extracted LoRA** is a normal LoRA at the rank you chose.
+- **OFT + LoRA** (`network_type: oftlora`): use the **RulZ OFT + LoRA Loader** node from [ComfyUI-RulZnodes](https://github.com/speedyrulz/ComfyUI-RulZnodes) 1.17.0 or later (install it with ComfyUI-Manager), not Load LoRA. The file holds an OFT half and a LoRA half under the key prefixes `rz_oft.` and `rz_lora.`; ComfyUI's own loaders keep only one adapter per layer, so they load nothing from it and log "lora key not loaded" for every key. The node applies the OFT half first and the LoRA half second, with a strength for each (`strength_oft`, `strength_lora`; 1.0 and 1.0 match the trainer's samples). Put it straight after *Load Diffusion Model*, before any other LoRA, because the OFT half rotates whatever was patched before it. Checked on CPU against ComfyUI's own code: a trained file loads to within about 5e-7 of the trainer's result. Not tried on a real model yet.
 
 </details>
 
