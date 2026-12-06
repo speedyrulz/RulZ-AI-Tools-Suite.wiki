@@ -33,7 +33,7 @@ rows are free text and are not greyed out).
 
 ## Adapter
 
-The adapter is the kind of small add-on file the trainer makes: LoRA (the usual one), LoKr, LoHa, GLoRA, OFT or DoRA, or a full fine-tune that is turned into a LoRA afterwards. LoRA with the Wizard's rank is the safe choice.
+The adapter is the kind of small add-on file the trainer makes: LoRA (the usual one), LoKr, LoHa, GLoRA, OFT, DeLoRA or DoRA, or a full fine-tune that is turned into a LoRA afterwards. LoRA with the Wizard's rank is the safe choice.
 
 <details>
 <summary>More details</summary>
@@ -61,6 +61,14 @@ The adapter is the kind of small add-on file the trainer makes: LoRA (the usual 
   it trains (the run names a layer that cannot take it), and a GLoRA file is exact for the base precision it was
   trained on. LoHa files can be souped and used as sampling LoRAs; GLoRA files cannot. Never run on real weights
   here; LoKr and DoRA tied a plain LoRA on Krea 2, so expect no gain.
+- **DeLoRA** (`network_type: delora`, since 4.53.0, experimental, after PEFT): a LoRA whose direction and size train apart.
+  `lora_rank` sets the rank; `delora_lambda` (15, PEFT's default) caps the size of each layer's change, scaled by
+  the layer's own weights; `lora_alpha` does nothing. The change reaches lambda's size within the first steps and
+  the learning rate then only turns its direction, so start at 10 to 100 times a LoRA's rate (PEFT used 1e-3) and
+  lower lambda for a smaller change. The file is a plain LoRA (it loads in ComfyUI and diffusers), so a DeLoRA run
+  resumes only from its state folder. Not with DoRA, LoRA+, Keel's face gain, races, SDXL or Anima. PEFT's own
+  FLUX.2 Klein test (one run each, 750 steps): DeLoRA 0.539 likeness against LoRA's 0.697, and more change to
+  unrelated prompts (drift 0.461 against 0.262). Never run on real weights here.
 - Measured on Krea 2 (0.25 MP, 16 GB card): a step took 3.5 s with LoKr 8, 2.6 s with OFT block 32 (a third of the
   weights) and 4.9 s with LoKr 8 + DoRA.
 - OFT, DoRA, LoHa and GLoRA files load in ComfyUI exactly as trained (checked against ComfyUI's own adapter code); diffusers cannot
