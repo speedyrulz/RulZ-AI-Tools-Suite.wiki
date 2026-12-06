@@ -22,7 +22,7 @@ A project is a plain folder of Markdown files, so you can also open it in Obsidi
 | `state.json` | Tracked state: facts per character or thing, scene by scene (see [Tracked state](#tracked-state)). |
 | `.rulz/` | History snapshots, the unsaved-text journal, the trash, and `checks.json` (dismissed check findings). |
 
-Projects live in `Documents\RulZ Novels` unless you pick another folder in **Settings → Writing**. Use **New project**, a recent project, or **Open folder…** on the left of the page.
+Projects live in `Documents\RulZ Novels` unless you pick another **Projects folder** in **Settings → Writing**. Use **New project**, a recent project, or **Open folder…** on the left of the page.
 
 </details>
 
@@ -65,7 +65,7 @@ Write the scene yourself, or have the model draft, continue or rewrite. Its sugg
 <details>
 <summary>More details</summary>
 
-Scene text is Markdown with soft wrap. `Ctrl+F` searches. The toolbar has:
+Scene text is Markdown with soft wrap. `Ctrl+F` opens a search box in the editor. The toolbar has:
 
 | Action | What it does |
 | --- | --- |
@@ -143,7 +143,7 @@ Chat with a character in their own voice; they know only what they know at the c
 <details>
 <summary>More details</summary>
 
-The **Interview** tab is a chat with a character, in their voice, who knows only what they know by the current scene: their bible entry, their tracked state, and summaries of earlier scenes where they were the POV or present. Each character has a separate conversation per scene; **Clear** starts it again. Conversations are not saved.
+The **Interview** tab is a chat with a character, in their voice, who knows only what they know by the current scene: their bible entry, their tracked state, and summaries of earlier scenes where they were the POV or present. Type a question and press `Ctrl+Enter` (or **Ask**) to ask it. Each character has a separate conversation per scene; **Clear** starts it again. Conversations are not saved.
 
 **Add to voice notes** appends an answer (or the selected part of it) to a `## Voice` section in the character's entry, through the entry's normal save. For **Dialogue**, or a selection that names a character, that character's voice notes come first in the request.
 
@@ -193,6 +193,10 @@ Cut-off, rejected, abandoned and very short outputs are left out, and a damaged 
 
 </details>
 
+## Settings per model
+
+A model can have its own sampling, load settings and extra prompt for Writing: see [Settings per mode](LLM-Suite-Loading-Models#settings-per-mode) (0.33.0+). A **new** project starts with the Writing sampling of the newest loaded model, when that model has its own; otherwise with the built-in fiction preset (projects you already have keep theirs). A model's Writing load settings are used when Writing loads the model, and its Writing prompt is added after the built-in system text, also in character interviews.
+
 ## Adapters
 
 When a project uses a LoRA adapter, the **Project** panel shows the base model it was trained on and warns if the project's model is a different one. The PEFT converter on **My Models** says where a converted adapter can be used.
@@ -204,6 +208,6 @@ Compares 2 to 6 models or settings on the same prompts; you vote blind on pairs 
 <details>
 <summary>More details</summary>
 
-**Benchmark** on the Writing start page compares 2 to 6 candidates (a model, its adapters and sampling settings). Each writes the same prompts with the same seeds; you then vote on pairs without seeing which candidate wrote which (**A**, **B**, **Tie** or **Skip**, keys 1, 2, 3 and S), and an Elo scoreboard ranks them once the run is over (**Show scores** shows them earlier). **Adjust settings** on a candidate (new in 0.24.0) changes its sampling (temperature, min P, top P and K, repeat penalty, DRY, XTC, avoid words; the Sampling list then shows **Custom**) and its load settings (the same form as loading a model, with a memory estimate). Both start from what you picked and apply to that run only: presets and the model's saved settings are not changed, and **Use the model's saved settings** undoes load changes. Every candidate is loaded with exactly its own settings, its custom ones or else the model's saved ones. **Settings for all candidates** (new in 0.25.0) sets the same sampling and load settings for every candidate in the run; a setting a candidate changed in its own Adjust settings still wins for that candidate, and the candidate shows which ones it overrides. Every output's generation speed and prompt speed are saved, and the scoreboard shows each candidate's average **Tokens/s** and **Prompt t/s**, weighted by tokens (prompt speed counts only tokens the server actually processed, not ones reused from its cache). Speeds never appear while you vote. Use the bundled prompts or your own. Each run is one file you can stop and resume; a damaged file is listed but never rewritten. While a benchmark runs, chat, batch runs, the hardware benchmark and loading or unloading models wait for it.
+**Benchmark** on the Writing start page compares 2 to 6 candidates (a model, its adapters and sampling settings). Each writes the same prompts with the same seeds; you then vote on pairs without seeing which candidate wrote which (**A is better**, **B is better**, **Tie** or **Skip**, keys 1, 2, 3 and S; after a vote **N** goes to the next pair, and the keys are ignored while you type in a field), and an Elo scoreboard ranks them once the run is over (**Show scores** shows them earlier). **Adjust settings** on a candidate (new in 0.24.0) changes its sampling (temperature, min P, top P and K, repeat penalty, DRY, XTC, avoid words; the Sampling list then shows **Custom**) and its load settings (the same form as loading a model, with a memory estimate). Both start from what you picked and apply to that run only: presets and the model's saved settings are not changed, and **Use the model's saved settings** undoes load changes. Every candidate is loaded with exactly its own settings, its custom ones or else the model's saved ones. **Settings for all candidates** (new in 0.25.0) sets the same sampling and load settings for every candidate in the run; a setting a candidate changed in its own Adjust settings still wins for that candidate, and the candidate shows which ones it overrides. Every output's generation speed and prompt speed are saved, and the scoreboard shows each candidate's average **Tokens/s** and **Prompt t/s**, weighted by tokens (prompt speed counts only tokens the server actually processed, not ones reused from its cache). Speeds never appear while you vote. Use the bundled prompts or your own. Each run is one file you can stop and resume; a damaged file is listed but never rewritten. While a benchmark runs, chat, batch runs, the hardware benchmark and loading or unloading models wait for it.
 
 </details>

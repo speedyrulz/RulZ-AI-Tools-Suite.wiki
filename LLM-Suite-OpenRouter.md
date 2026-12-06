@@ -11,7 +11,9 @@ Text, images and tool results of chats with these models go to OpenRouter and to
 1. Create a key at [openrouter.ai/keys](https://openrouter.ai/keys) and set a credit limit on it.
 2. Paste it under **Account** and press **Save**. The app checks it with OpenRouter first, and keeps it encrypted for your Windows account. It is never read from an environment variable or another file, and only sent to openrouter.ai.
 3. Under **Add models**, search OpenRouter's list and press **Add**. The list can be read without a key.
-4. Press **Use**, or choose the model in the model picker (**Ctrl+L**) and press **Connect**. Nothing is loaded on this PC, and your loaded models stay loaded.
+4. Press **Use**, or choose the model in the model picker (**Ctrl+L**) and press **Connect**. Nothing is loaded on this PC, and your loaded models stay loaded. **Disconnect** ends the connection, and **Remove** takes the model off your list (nothing is deleted at OpenRouter).
+
+Once a key is saved, the **Account** card shows whether OpenRouter accepted it, the **Limit left on the key**, what was **Used today on the key** and the **Free requests left today**; **Check the key** reads them again. **Forget saved** removes the key from this app and disconnects the OpenRouter models. In **Add models**, the **Free**, **Images** and **Tools** buttons narrow the list, prices are dollars per million tokens (input / output), and **Refresh** reads OpenRouter's list again. A long list shows the first 100 matches; refine the search to see the rest.
 
 A cloud model is only used when you choose it. Closing your local model does not switch the window to one.
 

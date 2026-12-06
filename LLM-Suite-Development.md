@@ -48,16 +48,25 @@ src/main       Electron main process
   chat/          streaming chat, context fitting, chat storage
   mcp/           MCP client: connections, tool calls
   files/         the built-in file tools (list_directory, find_files, and write_file/read_file for clone sessions)
-  re/            Reverse Engineering: session recording and export, practice tasks, finding Python for calc
+  pdf/           reading PDFs (the read_pdf tool and chat attachments), in worker threads
+  re/            Reverse Engineering: session recording and export, practice tasks and batch runs, skills, finding Python for calc
+  novel/         Writing mode: project files, history, journal, trash, tracked state and training records
+  writing/       Writing mode: the AI requests, adapters and the phone's mode info
+  wbench/        the Writing benchmark's saved runs
+  adventure/     Adventure mode: saved adventures and the passage jobs
+  phone/         phone access over Tailscale, for RulZ Writer for Android
+  bench/         the load-settings benchmark
+  remote/        vast.ai rentals: renting, transfers and the remote model server
+  cloud/         OpenRouter models
   server/        the local OpenAI/Anthropic-compatible API server
   settings/      settings, per-model defaults and presets (validated on load)
   util/          safe JSON file reading and writing
 src/preload    the contextBridge API exposed to the UI
 src/renderer   the React UI: pages, components and zustand stores
 src/shared     types, the IPC contract, defaults and helpers used on both sides
-resources      calc_mcp.py, the calculator MCP server for Reverse Engineering sessions
+resources      calc_mcp.py (the calculator MCP server for Reverse Engineering sessions) and re-skills (the bundled RE skills)
 tests          unit tests
-docs           screenshots used by the README and this wiki
+docs           screenshots used by the README and this wiki, and design notes for the larger features
 ```
 
 Key design points:
@@ -85,8 +94,8 @@ In the suite repository, GitHub Actions (`.github/workflows/apps.yml`) runs the 
 2. Tag and push, with the `llm-suite-v` prefix and the same version:
 
    ```
-   git tag llm-suite-v0.15.1
-   git push origin llm-suite-v0.15.1
+   git tag llm-suite-v<version>
+   git push origin llm-suite-v<version>
    ```
 
 3. The same workflow type-checks, tests and builds the installer on a Windows runner, then attaches `RulZ-LLM-Suite-Setup-<version>.exe` to a new GitHub Release in the suite repository, with notes listing the app's commits since its previous tag. The RulZ AI Tools Suite launcher installs and updates the app from these releases.

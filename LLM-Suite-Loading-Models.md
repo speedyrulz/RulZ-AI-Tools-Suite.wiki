@@ -19,7 +19,7 @@ The main load settings: context length (how much text the model sees at once), G
 | --- | --- |
 | **Context length** | How many tokens the model can see at once. The slider goes up to the model's trained maximum. **Auto (fit)** lets llama.cpp choose what fits in memory. Default: 8K. Longer contexts need more memory for the KV cache. |
 | **GPU offload** | **Auto (fit to VRAM)** fits as many layers as possible into free VRAM; **All layers on GPU** forces everything onto the GPU; **Custom layer count** sets an exact number. Layers that don't fit run on the CPU, which is slower. |
-| **MoE expert offload** | Shown for mixture-of-experts models (the model library lists them as "*n* of *m* experts active"). **All experts on CPU** keeps the expert weights in system RAM while attention and the shared weights stay on the GPU; **Experts of first N layers** does that for the first N layers only. A big MoE model runs much faster this way than with fewer GPU layers, because each token only uses a few experts. Set **GPU offload** to **All layers on GPU** so the freed VRAM is used. See [MoE expert offload](#moe-expert-offload). (0.14.0+) |
+| **MoE expert offload** | Shown for mixture-of-experts models (the model library lists them as "*n* of *m* experts active"). **Off** (the default) leaves the experts to **GPU offload**; **All experts on CPU** keeps the expert weights in system RAM while attention and the shared weights stay on the GPU; **Experts of first N layers** does that for the first N layers only. A big MoE model runs much faster this way than with fewer GPU layers, because each token only uses a few experts. Set **GPU offload** to **All layers on GPU** so the freed VRAM is used. See [MoE expert offload](#moe-expert-offload). (0.14.0+) |
 | **GPUs** | **Split across all GPUs (by free memory)**, **Only GPU *n*** (to keep a model on one card), or **Custom split**, which gives each GPU a slider. See [Splitting a model across GPUs](#splitting-a-model-across-gpus). |
 | **Flash attention** | Auto, On or Off. Auto is right for almost everyone. |
 | **K cache / V cache** | The numeric type of the KV cache. `Q8_0` is the default for new models and roughly halves its memory with little quality loss (`F16` is full precision); the **Save VRAM (Q8_0, about half the size)** and **Full precision (F16)** buttons set both at once, and the draft head's cache too; lower types save more at a cost. A quantized V cache needs flash attention: with **Flash attention** set to **Off**, the V cache uses `F16`. |
@@ -49,6 +49,8 @@ CPU threads, batch sizes, parallel slots, seed and other rarely needed llama.cpp
 
 RulZ always starts `llama-server` with `--jinja` (use the model's own chat template), `--reasoning-format deepseek` (so reasoning arrives separately from the answer), `--no-webui` and a localhost-only host.
 
+For a model on a [vast.ai](LLM-Suite-vast-ai) rental the settings that name this PC's hardware are left out: **GPUs**, **CPU threads**, **Keep model in RAM (mlock)** and **Chat template override**. A model at [OpenRouter](LLM-Suite-OpenRouter) has no load settings at all.
+
 </details>
 
 ### API server sampling
@@ -58,7 +60,7 @@ How the model picks its words when other programs use it through the Local API S
 <details>
 <summary>More details</summary>
 
-Since **0.9.0**, the **API server sampling** section (called **Sampling defaults** before 0.34.1; next to **Advanced**) sets how this model picks its words when **other programs** use it through the [Local API Server](LLM-Suite-Local-API-Server): **Temperature**, **Top K**, **Top P**, **Min P**, **Repeat penalty** and **Presence penalty**. Model makers often publish recommended values; this is where they go. Leave a box empty to keep llama.cpp's default.
+Since **0.9.0**, the **API server sampling** section (called **Sampling defaults** before 0.34.1; next to **Advanced**) sets how this model picks its words when **other programs** use it through the [Local API Server](LLM-Suite-Local-API-Server): **Temperature**, **Top K**, **Top P**, **Min P**, **Repeat penalty** and **Presence penalty**, and the [DRY and XTC](LLM-Suite-Chat#repetition-and-variety) samplers (0.20.0+): **DRY multiplier**, **DRY base**, **DRY allowed length**, **DRY look-back**, **DRY sequence breakers**, **XTC probability** and **XTC threshold**. Model makers often publish recommended values; this is where they go. Leave a box empty to keep llama.cpp's default.
 
 - The values are passed to `llama-server` when the model loads (`--temp`, `--top-k`, `--top-p`, `--min-p`, `--repeat-penalty`, `--presence-penalty`), so a request that leaves a value out gets yours. Reload the model after changing them.
 - **Override what programs send** also replaces the values a request sets. Turn it on for programs that always send their own, such as Claude Code with its temperature. Boxes you leave empty still keep the request's value.
@@ -308,7 +310,7 @@ Since **0.34.1** the load panel also has the mode's **Own sampling**. Changes to
 
 If the model is already loaded with other settings than the mode wants, a bar on the page offers **Reload with … settings**. Nothing reloads by itself; **Keep as is** hides the bar until the model is loaded again. A model you loaded with settings of your own is left alone in a mode that has no load settings.
 
-The [API server](LLM-Suite-Local-API-Server), the load benchmark and the writing benchmark use the model's default settings, not a mode's. Phones cannot read or change these settings.
+The [API server](LLM-Suite-Local-API-Server), the load benchmark and the writing benchmark use the model's default settings, not a mode's. Phones cannot change these settings or see their values, but [Writer for Android](Writer-Android-App) shows whether a model has its own Writing or Adventure settings and can ask for a model on this PC to be reloaded with them.
 
 </details>
 

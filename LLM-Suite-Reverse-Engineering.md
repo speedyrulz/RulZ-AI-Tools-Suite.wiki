@@ -129,7 +129,7 @@ Ready-made tasks from the RE training kit, with a count of how many the model ha
 <details>
 <summary>More details</summary>
 
-**Practice tasks** uses the tasks from the RE training kit (`build/tasks.jsonl` in the **Kit folder** you set, `C:\coding\Trainers\re-training-kit` by default). Each family shows how many of its tasks the model has solved and failed, counting the practice sessions other apps such as RulZ Coding Agent ran through the API server too (0.26.2+); click a family to practise only that one and see each of its tasks (green solved, red failed, yellow tried but not graded, gray not tried), and click it again to go back to all.
+**Practice tasks** uses the tasks from the RE training kit (`build/tasks.jsonl` in the **Kit folder** you set; the app's built-in default is `C:\coding\Trainers\re-training-kit`, so change it if your kit is elsewhere). Each family shows how many of its tasks the model has solved and failed, counting the practice sessions other apps such as RulZ Coding Agent ran through the API server too (0.26.2+); click a family to practise only that one and see each of its tasks (green solved, red failed, yellow tried but not graded, gray not tried), and click it again to go back to all.
 
 </details>
 
@@ -142,7 +142,7 @@ The practice tasks come in sets; you can generate new ones with their own seed a
 
 Since **0.37.0** the tasks come in **sets**, each with its own folder and label. The kit's original `build/` folder is the set **Original**; every set you generate goes to `sets/<id>/` in the kit folder, with its label, seed and families in `set.json`. Pick a set from the **Set** list: the families, **Start next task** and batch runs then use only that set's tasks.
 
-- **New set…** opens a form: a label, tasks per family (tiers rotate easy, medium, hard), the families to include, and a seed (random, or your own to repeat a set). **Generate** runs the kit's generator (`python -m kit.generate`), which compiles every task program with the C compiler and checks that its known answer passes and a wrong one fails. A progress bar counts the tasks; **Cancel** stops it and removes the unfinished set. It needs Python 3 and Visual Studio Build Tools (the C compiler) on this PC. A kit folder with no tasks yet can get its first set here.
+- **New set…** opens a form: a label, tasks per family (1 to 50; tiers rotate easy, medium, hard), the families to include, and a seed (random, or your own to repeat a set). **Generate** runs the kit's generator (`python -m kit.generate`), which compiles every task program with the C compiler and checks that its known answer passes and a wrong one fails. A progress bar counts the tasks; **Cancel** stops it and removes the unfinished set. It needs Python 3 and Visual Studio Build Tools (the C compiler) on this PC. A kit folder with no tasks yet can get its first set here.
 - **Remove set** moves a generated set's folder to the Recycle Bin (never the Original). Results already recorded for its tasks stay in the scores.
 - Task ids carry the set's id, so results from different sets never mix. The API server's prepare and grade calls find a task in any set, so other apps work unchanged.
 

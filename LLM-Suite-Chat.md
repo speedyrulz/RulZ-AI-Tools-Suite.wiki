@@ -15,7 +15,9 @@ The Chat page (Ctrl+1) has your chats on the left, the conversation in the middl
 
 Type in the box at the bottom and press **Enter** (Shift+Enter for a new line). **Esc** or the stop button stops a reply. If a dialog or menu is open, or you are editing a message or a title, Esc closes or cancels that instead.
 
-If the model you picked isn't loaded yet, sending a message loads it first with its saved settings. If it is already loading, the message waits for that load instead of restarting it (since 0.15.1).
+The line under the message box says which model answers, and where: for example **Chatting with ... on vast.ai** for a model on a [rental](LLM-Suite-vast-ai), or that your messages go to OpenRouter for an [OpenRouter](LLM-Suite-OpenRouter) model. Settings an OpenRouter model does not take are greyed out in the chat settings panel.
+
+If the model you picked isn't loaded yet, sending a message loads it first with its saved settings (for an OpenRouter model, it connects it). If it is already loading, the message waits for that load instead of restarting it (since 0.15.1).
 
 ### Sending while it replies
 
@@ -31,7 +33,7 @@ Since 0.5.0 you can keep typing while a reply is being written, for example when
 
 A local model can't read new input in the middle of a reply, which is why both options stop or wait for it.
 
-Each reply shows its **tokens per second**, the number of generated tokens, the time to first token, the prompt size (and how much was served from cache), and why it stopped.
+Each reply shows its **tokens per second**, the number of generated tokens, the time to first token, the prompt size (and how much was served from cache), and why it stopped (**Finished**, **Hit the token limit**, **Called tools**, **Stopped** or **Error**). A reply from an [OpenRouter](LLM-Suite-OpenRouter) model also shows its **Cost at OpenRouter** when OpenRouter reports a cost above zero.
 
 </details>
 
@@ -123,7 +125,7 @@ Each chat's system prompt, sampling, thinking and tool settings, which you can s
 | **Repetition and variety** | DRY, XTC and **Avoid words** (see below). A badge shows how many are on. |
 | **Thinking** | Thinking on or off, reasoning effort, thinking budget and budget message. See [Thinking mode](#thinking-mode). |
 | **Tools (MCP)** | **Let the model use tools** switches tool use on or off, and in on-demand mode it lists the tools loaded in this chat (click one to unload it, or **Clear**). See [MCP Tools](LLM-Suite-MCP-Tools). |
-| **Adapters** (0.18.0+) | Shown when the chat's model was loaded with [LoRA adapters](LLM-Suite-Loading-Models#lora-adapters): an on/off switch and a 0–2 strength slider for each, starting from the strengths it was loaded with. Changes apply from the next message without reloading, but the model processes the chat again from the start. |
+| **Adapters** (0.18.0+) | Shown when the chat's model was loaded with [LoRA adapters](LLM-Suite-Loading-Models#lora-adapters): an on/off switch, a 0–2 strength slider and a number box (-4 to 4) for each, starting from the strengths it was loaded with. **Use model defaults** goes back to them. Changes apply from the next message without reloading, but the model processes the chat again from the start. Models at OpenRouter have no adapters. |
 | **Structured output** | Constrain replies to a JSON schema. The schema must be valid JSON. |
 | **Context** | The overflow behaviour described above. |
 

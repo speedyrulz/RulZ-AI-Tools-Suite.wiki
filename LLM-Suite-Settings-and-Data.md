@@ -15,8 +15,11 @@ Open it with **Ctrl+5**.
 | --- | --- |
 | **Engine** | **llama.cpp folder**: the folder with `llama-server.exe` (empty = look in the usual places), with **Browse** and **Test** buttons, and the detected version and GPUs. See [Building the Engine](LLM-Suite-Building-the-Engine). |
 | **Models** | The models folder, and whether loading a model **unloads the previous one** (on by default). See [Model Library](LLM-Suite-Model-Library). |
+| **Writing** | **Projects folder**: where your novel projects live, one folder per project (default `Documents\RulZ Novels`), with **Change…** and **Open folder**. See [Writing Mode](LLM-Suite-Writing-Mode). |
+| **Phone access** | **Let my phone connect** and its **Port** (7421 by default), the QR code and pairing code, **New pairing code**, and the phones connected right now. See [Writer for Android](Writer-Android-App). |
+| **vast.ai machines** | The favorite and the ignored vast.ai machines, with **Remove favorite** and **Un-ignore**. The lists are shared with the other RulZ apps that rent on vast.ai. See [vast.ai](LLM-Suite-vast-ai#favorite-and-ignored-machines-0460). |
 | **Default load settings** | Load settings used for models that have none of their own. Press **Save load defaults** to apply. See [Loading Models](LLM-Suite-Loading-Models). |
-| **New chats** | The default system prompt, sampling values (temperature, top P, top K, min P, repeat penalty) and [thinking settings](LLM-Suite-Chat#thinking-mode) for new chats, whether reasoning blocks start expanded, and whether they stay open after the answer starts (**Keep reasoning open after the answer**, since 0.4.0). Existing chats keep their own settings. |
+| **New chats** | The default system prompt, sampling values (temperature, top P, top K, min P, repeat penalty), the [Repetition and variety](LLM-Suite-Chat#repetition-and-variety) samplers and [thinking settings](LLM-Suite-Chat#thinking-mode) for new chats, whether reasoning blocks start expanded, and whether they stay open after the answer starts (**Keep reasoning open after the answer**, since 0.4.0). Existing chats keep their own settings. |
 | **Appearance** | **Dark**, **Light** or **System**. The sun/moon button in the top bar switches between dark and light quickly. Also **Minimize to system tray** and **Close to system tray** (both off by default); see [Running in the system tray](#running-in-the-system-tray). |
 | **Keyboard shortcuts** | See [Keyboard Shortcuts](LLM-Suite-Keyboard-Shortcuts). |
 | **About** | The app version and a button that opens the data folder. |
@@ -70,6 +73,10 @@ Everything the app saves is in `%APPDATA%\RulZ LLM Suite` (usually `C:\Users\<yo
 | `settings.json` | App settings, including the Developer page's API server settings and the Reverse Engineering page's options |
 | `model-defaults.json` | Saved load settings for individual models |
 | `model-mode-defaults.json` | Saved settings per mode for individual models (load settings, sampling, system prompt) |
+| `model-labels.json` | The [labels](LLM-Suite-Model-Library#labels-and-filters-0480) you gave your models: name, tags and colour (0.48.0+) |
+| `benchmarks.json` | The runs of the [load-settings benchmark](LLM-Suite-Model-Library#benchmarking-load-settings), newest 100 |
+| `adventures\` | Your [Adventure](LLM-Suite-Adventure-Mode) stories, one file each |
+| `writing-bench\` | Runs and prompts of the [Writing benchmark](LLM-Suite-Writing-Mode#writing-benchmark) |
 | `presets.json` | Chat presets |
 | `conversations\` | One JSON file per chat |
 | `conversations-index.json` | A summary of each chat, so the chat list opens quickly; safe to delete, it is rebuilt |
@@ -91,7 +98,9 @@ Your **models are not stored here**; they stay in your models folder, and the ap
 Things to know:
 
 - **Back up** by copying the folder while the app is closed.
-- The **API key** (Developer page) and any tokens in `mcp.json` (`env` and `headers`) are stored as **plain text**. Don't share these files or post them in an issue.
+- The **API key** (Developer page), the phone **pairing code** (both in `settings.json`) and any tokens in `mcp.json` (`env` and `headers`) are stored as **plain text**. Don't share these files or post them in an issue.
+- The favorite and ignored **vast.ai machines** are not in this folder: the lists are shared with the other RulZ apps and by default live in `%APPDATA%\RulZ AI Tools Suite\vast-machines.json` (the environment variable `RULZ_VAST_MACHINES_FILE` can point to another file).
+- Your **Writing projects** are not here: new ones are created in the Projects folder set under **Settings → Writing** (default `Documents\RulZ Novels`), and **Open folder…** on the Writing page can open a project anywhere else.
 - Deleting a chat moves its file to the Recycle Bin, so a mistaken delete can be undone from Windows.
 - A file that is **damaged** (no longer valid JSON) is kept as `<name>.corrupt-<date and time>` next to it, and the app uses defaults in its place. If a file is **locked** by another program when the app starts, the app starts on defaults but won't overwrite that file; restart the app once the other program lets go of it.
 - To **reset the app's settings**, close it and delete `settings.json`. Chats, presets and models are untouched.

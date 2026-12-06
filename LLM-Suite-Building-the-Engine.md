@@ -6,7 +6,7 @@ You can use a prebuilt Windows release from the llama.cpp releases page, or buil
 
 ## Building with CUDA
 
-You need Visual Studio 2022 (with the C++ workload), CMake and the NVIDIA CUDA Toolkit. From a clone of llama.cpp:
+You need Visual Studio 2022 (with the C++ workload), CMake and the NVIDIA CUDA Toolkit. From a clone of llama.cpp (the paths below use `C:\coding\llama.cpp`, the checkout the app searches by default; if yours is elsewhere, use your own folder and set it under **Settings → Engine**):
 
 ```
 cmake -S C:\coding\llama.cpp -B C:\coding\llama.cpp\build-cuda -G "Visual Studio 17 2022" -DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES="89;120" -DLLAMA_BUILD_SERVER=ON -DLLAMA_CURL=OFF
@@ -39,8 +39,8 @@ It should list every GPU you expect.
 RulZ looks, in order, in:
 
 1. the folder set in **Settings → Engine** (a folder containing `llama-server.exe`, or the file itself);
-2. `C:\coding\llama.cpp\build-cuda\bin\Release` and `...\build-cuda\bin`;
-3. `C:\coding\llama.cpp\build\bin\Release` and `...\build\bin`.
+2. the app's default search places, which assume a llama.cpp checkout at `C:\coding\llama.cpp`: `build-cuda\bin\Release` and `build-cuda\bin` in it;
+3. `build\bin\Release` and `build\bin` in the same checkout.
 
 Use **Settings → Engine → Browse** or type the folder, then press **Test**. The card shows the engine version and the GPUs it found, or the exact error if it could not start.
 

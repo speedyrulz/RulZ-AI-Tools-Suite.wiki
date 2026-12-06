@@ -23,6 +23,9 @@
 | **Shift+Enter** | New line in the message box |
 | **Esc** | Stop the reply in the chat on screen (also cancels a running tool call and skips pending ones). An open dialog or menu, or a field you are editing, takes Esc first; in the tool approval question, Esc denies that call. |
 | **Ctrl+S** | Save, while editing `mcp.json` on the MCP Tools page |
+| **Ctrl+F** | Search in the scene editor on the Writing page |
+| **Ctrl+Enter** | In the question box of a Writing [character interview](LLM-Suite-Writing-Mode#character-interview): send the question |
+| **1**, **2**, **3**, **S**, then **N** | In the blind [Writing benchmark](LLM-Suite-Writing-Mode#writing-benchmark): vote for output A (1), output B (2), a tie (3) or skip the pair (S); after a vote, **N** shows the next pair when there is one. Not while typing in a field |
 | **F12** or **Ctrl+Shift+I** | Open or close the developer tools (for debugging the app itself) |
 
 A shorter version of this list is shown under **Settings → Keyboard shortcuts**.

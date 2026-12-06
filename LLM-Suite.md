@@ -10,7 +10,7 @@ RulZ LLM Suite is a Windows desktop app for running large language models on you
 
 ## What you can do
 
-- **Manage models** — point the app at a folder; it finds every `.gguf`, reads its metadata, and pairs vision projectors and draft heads with the right model. You can also benchmark load settings to find the fastest for your hardware. → [Model Library](LLM-Suite-Model-Library)
+- **Manage models** — point the app at a folder; it finds every `.gguf`, reads its metadata, and pairs vision projectors and draft heads with the right model. You can give models labels and filter by column, and benchmark load settings to find the fastest for your hardware. → [Model Library](LLM-Suite-Model-Library)
 - **Load models your way** — context length, GPU offload and split, flash attention, KV-cache quantization, speculative decoding, LoRA adapters and more, with a memory estimate before you load. → [Loading Models](LLM-Suite-Loading-Models)
 - **Chat** — streaming replies, reasoning blocks, Markdown and code, image and file attachments, editing and branching, presets, and a context meter. → [Chat](LLM-Suite-Chat)
 - **Hand off long chats** — when a chat nears the context limit, the model writes a summary and a new chat carries on from it. → [Chat](LLM-Suite-Chat#handoff-to-a-new-chat)

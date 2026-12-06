@@ -34,7 +34,7 @@ run.bat         # starts the app
 ## First launch
 
 1. **Choose your look.** A dialog asks for Dark or Light; dark is preselected. You can change it any time with the sun/moon button in the top bar or in **Settings → Appearance**.
-2. **Check the engine.** Open **Settings** (Ctrl+5). Under **Engine** you should see your `llama-server` version and your GPUs. If it says *not available*, set the folder that contains `llama-server.exe` and press **Test**. The app also looks in `C:\coding\llama.cpp\build-cuda\bin\Release` and `...\build\bin\Release` by itself.
+2. **Check the engine.** Open **Settings** (Ctrl+5). Under **Engine** you should see your `llama-server` version and your GPUs. If it says *not available*, set the folder that contains `llama-server.exe` and press **Test**. After that folder (or with none set), the app also looks by itself in its default search places: the `build-cuda` and `build` folders of a llama.cpp checkout at `C:\coding\llama.cpp` (`bin\Release`, then `bin`). If yours is somewhere else, set the folder here. See [Building the Engine](LLM-Suite-Building-the-Engine#telling-rulz-where-it-is).
 3. **Check the models folder.** Under **Settings → Models**, or on the **My Models** page, make sure the folder is the one that holds your `.gguf` files. Changing it rescans immediately.
 
 ![My Models page](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/apps/rulz-llm-suite/docs/screenshots/my-models.png)

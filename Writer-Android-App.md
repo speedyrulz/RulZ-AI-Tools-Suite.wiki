@@ -26,7 +26,7 @@ The APKs are also on the suite's [Releases](https://github.com/speedyrulz/RulZ-A
 
 No camera? In the app tap **Add computer**, then **No camera? Type it in instead**, and paste the pairing link or type the address, port and pairing code.
 
-The computer listens only on its Tailscale address, and every phone must show the pairing code. After 10 wrong codes from one address the computer stops listening to it for a while. **New pairing code** in Settings signs out every paired phone; **Disconnect** drops one. The app keeps the computer's address and code in its private storage, left out of Android backups.
+The computer listens only on its Tailscale address, and every phone must show the pairing code. After 10 wrong codes from one address the computer stops listening to it for 10 minutes. **New pairing code** in Settings signs out every paired phone; **Disconnect** drops one. The app keeps the computer's address and code in its private storage, left out of Android backups.
 
 ## What you can do
 

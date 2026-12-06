@@ -111,6 +111,26 @@ With **Settings → Models → Unload the previous model when loading another** 
 
 An API key is set. Send it as `Authorization: Bearer <key>` or `x-api-key: <key>`.
 
+## Reverse Engineering
+
+### "REA: not configured" or "calc: needs Python 3"
+
+The chips on the [Reverse Engineering](LLM-Suite-Reverse-Engineering#before-you-start) page tell you what is missing. **REA: not configured** means `mcp.json` has no server named `rea`; add one on the [MCP Tools](LLM-Suite-MCP-Tools) page (command `npx`, args `-y`, `rea-agents@<version>`, `mcp`). If the chip shows an error, open the server's **Log** there. **calc: needs Python 3** means Python 3.8 or later was not found on `PATH`; sessions still run, but the model has to do arithmetic itself.
+
+### Generating a practice task set fails
+
+**Generate** in **New set…** needs Python 3.8 or later and the Visual Studio Build Tools (the C compiler) on this PC, because it compiles every task program. Without Python the app says *"Python 3.8 or newer was not found"*. See [Task sets](LLM-Suite-Reverse-Engineering#task-sets).
+
+## Phone access
+
+### The switch says Tailscale isn't connected
+
+Under **Settings → Phone access**: *"Tailscale isn't connected on this computer."* Phone access listens only on this computer's Tailscale address, so start Tailscale and sign in; the app keeps checking. If it says that a port (with its number) *is already used by another program*, choose another port there. See [Writer for Android](Writer-Android-App#pair-with-the-computer).
+
+### The phone is refused after wrong codes
+
+After 10 wrong pairing codes from one address the computer stops listening to that address for 10 minutes. Wait that long, then type the code shown in **Settings → Phone access** (the eye button shows it).
+
 ## Installing
 
 ### Windows SmartScreen blocks the installer
