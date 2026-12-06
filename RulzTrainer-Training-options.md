@@ -461,7 +461,7 @@ sampling LoRA or training adapter whose file name names another model, and **Sta
 | `sample_seed`, `sample_walk_seed` | 42, on | With the walk on, prompt number i uses seed + i; off, every prompt uses the same seed. |
 | `sample_negative` | empty | A negative prompt. |
 | `sample_skip_layer` | 22 | MOSS-Image's negative-branch skip layer; -1 disables it. |
-| `turbo_lora`, `turbo_lora_strength` | `auto`, 1.0 | A LoRA used only while sampling: `auto` is the model's own, empty means none, or a `.safetensors` path. |
+| `turbo_lora`, `turbo_lora_strength` | `auto`, 1.0 | A LoRA used only while sampling: `auto` is the model's own, empty means none, or a `.safetensors` path. Since 4.63.0 a path that is no longer on disk stops Start. |
 | `turbo_lora_2` | `auto` | Wan 2.2 A14B: the low-noise expert's Lightning LoRA (`turbo_lora` is the high-noise one's). |
 | `sample_lora`, `sample_lora_strength` | `auto`, 1.0 | The Sampling LoRA described above. |
 | `training_adapter`, `training_adapter_strength` | `auto`, 1.0 | The training adapter described under [Adapter](#adapter). |
@@ -991,6 +991,16 @@ steady, so at the same rate they run larger than AdamW's (4 to 30 times on Fizgi
 as Fizgig does for its Style presets; the log warns above 1e-4. It costs one full-precision number per weight, about
 Muon's size. LoRA, LoKr and OFT only: a full fine-tune refuses it (use adafactor). The Wizard does not recommend it yet.
 
+**Prodigy + Schedule-Free** (`optimizer: prodigyplus`, 4.63.0, **never run in a real training here**): Prodigy finds its
+own learning rate, and Schedule-Free replaces the schedule with an average of the weights. The Learning rate is 1.0 (a
+multiplier on the rate it finds; the box is locked), and the schedule and warm-up are ignored. Saves, samples, probes,
+maps and sweeps use the averaged weights; training goes on with its own, and the resume state keeps those. Options go in
+`prodigyplus_args` (`key=value` words); the default is Fizgig's recipe `d0=1e-5 use_orthograd=True eps=None`, with
+weight decay from the Weight decay field. Bias correction is left out: in Fizgig it held the rate at its 1e-5 start for
+a whole 312-step Krea 2 run; `use_bias_correction=True` puts it back. Refused with it: the weight average (`lora_ema`),
+gradient clipping, races, a full fine-tune, `model_split`, per-picture and likeness lr control, LoRA+ and OFT scaled
+rates, weight noise, the reward stage and fused backward. The Wizard does not pick it.
+
 </details>
 
 ### Controlling the self-tuned rate (4.24.0)
@@ -1117,7 +1127,7 @@ Every setting of the self-tuning optimizers and of Hull with its default and lim
 <details>
 <summary>More details</summary>
 
-The optimizer choices (`optimizer`) are `adamw` (default), `adamw8bit`, `adafactor`, `came`, `automagic3`, `automagic4`, `keel`, `keel_fb`, `keel3`, `keel3_fb`, `hull`, `muon` and `normuon`. With LoRA Isolation on, an Automagic or Keel pick trains with AdamW instead (at your rate when it is between 1e-6 and 1e-3, else 2e-4) unless `isolation_keep_optimizer` is on (off by default, untested): DOP's every-other-step pull-back drove Automagic's rate to its floor.
+The optimizer choices (`optimizer`) are `adamw` (default), `adamw8bit`, `adafactor`, `came`, `automagic3`, `automagic4`, `keel`, `keel_fb`, `keel3`, `keel3_fb`, `hull`, `muon`, `normuon` and `prodigyplus`. With LoRA Isolation on, an Automagic or Keel pick trains with AdamW instead (at your rate when it is between 1e-6 and 1e-3, else 2e-4) unless `isolation_keep_optimizer` is on (off by default, untested): DOP's every-other-step pull-back drove Automagic's rate to its floor.
 
 **Automagic 3, Automagic 4 and Keel** (`automagic_*`):
 
