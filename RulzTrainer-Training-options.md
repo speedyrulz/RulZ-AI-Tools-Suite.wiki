@@ -69,6 +69,17 @@ The adapter is the kind of small add-on file the trainer makes: LoRA (the usual 
   resumes only from its state folder. Not with DoRA, LoRA+, Keel's face gain, races, SDXL or Anima. PEFT's own
   FLUX.2 Klein test (one run each, 750 steps): DeLoRA 0.539 likeness against LoRA's 0.697, and more change to
   unrelated prompts (drift 0.461 against 0.262). Never run on real weights here.
+- **EVA start** (`lora_init: eva`, 4.54.0, LoRA only, DoRA works): instead of a random `lora_down`, a short pass over
+  your training pictures (at most `eva_batches`, 32, forwards with no gradient; it stops sooner when every layer's
+  directions have settled, `eva_tau` 0.99) finds the directions each layer's input varies in most, and `lora_down`
+  starts as those. `lora_up` stays zero, so step 0 is the base model, and the base weights are never touched (unlike
+  PiSSA, which rewrites them and diverged on diffusion in the PRISM-LoRA paper). `eva_rho` (2; 1 = off) lets a layer
+  take up to rank x rho directions while the total stays the same, so the layers that explain the most get more rank
+  and the file has a rank per layer (ComfyUI reads it exactly). `eva_whiten` divides each direction by the square
+  root of its singular value. The pass has its own batches and noise, so training sees what a default run sees; the
+  log gives its seconds and extra memory, and running out of memory stops the run. Skipped on resume. In a race the
+  EVA rows share one pass and need `eva_rho: 1`. The evidence for EVA is from language models (plus image
+  classification); it has not been tested on real diffusion weights yet, so race it against the default start.
 - Measured on Krea 2 (0.25 MP, 16 GB card): a step took 3.5 s with LoKr 8, 2.6 s with OFT block 32 (a third of the
   weights) and 4.9 s with LoKr 8 + DoRA.
 - OFT, DoRA, LoHa and GLoRA files load in ComfyUI exactly as trained (checked against ComfyUI's own adapter code); diffusers cannot
