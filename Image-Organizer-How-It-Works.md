@@ -1,6 +1,6 @@
 # How It Works
 
-RulZ is written in Python with a Qt (PySide6) interface. All the "AI" runs locally using small pre-trained models through OpenCV, so no internet connection or graphics card is needed.
+RulZ is written in Python with a Qt (PySide6) interface. All the "AI" runs locally using small pre-trained models through OpenCV, so no internet connection or graphics card is needed. The one optional exception is [[AI tagging and search|Image-Organizer-AI-Tagging-and-Search]], which talks to a vision-model server you choose.
 
 ## The pipeline
 
@@ -31,6 +31,7 @@ These are small, fast models running on your own PC rather than large cloud mode
 | Body pose | `rulz/body.py` |
 | Grouping | `rulz/clustering.py` |
 | Scanning, thumbnails | `rulz/scanner.py`, `rulz/imaging.py` |
+| Optional AI tagging and Look for | `rulz/ai/` |
 | Database | `rulz/db.py` |
 | Interface | `rulz/ui/` |
 

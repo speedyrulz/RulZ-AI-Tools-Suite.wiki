@@ -47,7 +47,7 @@ screen load a sharper copy in the background, so they may look soft for a moment
 | Setting | What it does | Default |
 | --- | --- | --- |
 | Columns | How many pictures across (1 to 100). The rows follow from how many pictures there are. | 3 |
-| Padding (px) | The space between pictures and around the edge (0 to 5000). | Set by **Auto-size** (below) |
+| Padding (px) | The space between pictures and around the edge (0 to 5000). | 20, then set by **Auto-size** (below) when you add the first pictures, unless you already changed the padding or a text size |
 | Background | White, Light gray, Dark gray, Black, or Transparent (PNG). Transparent shows as a checkerboard in the editor. | White |
 | Text color | **Auto** picks black or white to stand out on the background, or choose Black, White or Gray. | Auto |
 | Enlarge smaller images to fill tiles | Tiles are as wide as the widest picture and as tall as the tallest. On: smaller pictures are enlarged to fit the tile, keeping their shape. Off: they stay at their own size. Either way a picture sits centered at the bottom of its tile, on its label. | On |
@@ -57,14 +57,14 @@ Type a number in a box, click its small arrows, or press the Up and Down arrow k
 ### File names
 
 **Show file name under each image** (on at the start) shows the name without its extension (`portrait_01.png`
-shows as `portrait_01`). **File name size (px)** sets the text size (4 to 2000).
+shows as `portrait_01`). **File name size (px)** sets the text size (4 to 2000; 24 until **Auto-size** changes it).
 
 ### Row & column labels
 
 - **Show column labels** and **Show row labels** turn each set on or off (both are on at the start).
 - Type them in the boxes, **one per line**: column labels go left to right, row labels top to bottom.
 - Or **double-click a header** on the grid to type its label there.
-- **Label size (px)** sets the text size (4 to 2000).
+- **Label size (px)** sets the text size (4 to 2000; 30 until **Auto-size** changes it).
 - A set you leave completely empty takes **no space in the saved image**. Until you type some, the grid shows faint
   *Column 1* / *Row 1* placeholders that are only there to click on; they aren't saved.
 

@@ -71,6 +71,8 @@ installs anything it needs first, and shows the progress on the page.
   `.rulz-new` or `.rulz-old` (the launcher's own working folders), isn't accepted either.
 - **Shortcuts.** Desktop and Start Menu (the Start Menu ones go in a *RulZ AI Tools Suite* folder).
 - **Optional parts**, for apps that have them.
+- **Requirements**, with what is found and what is missing (see [Prerequisites](Prerequisites)), and **Launch when
+  finished**, which is on by default and starts the app once the install is done.
 
 ![The install dialog](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/docs/screenshots/install-dialog.png)
 
@@ -131,7 +133,8 @@ one.
 
 The launcher checks GitHub for newer versions when it starts (if that setting is on) and when you click
 **Check for updates** (the circular arrow in the top bar). Answers are cached for 30 minutes so opening the launcher
-often doesn't use up GitHub's request limit; the button always asks GitHub again.
+often doesn't use up GitHub's request limit; the button asks GitHub again, unless the last check that went through
+finished less than a minute ago, when its answers are reused.
 
 An app shows **Update** when it has a newer release (or newer commits, for apps installed from source). Apps
 installed from source update with `git pull` when Git is installed; without Git, the launcher downloads the latest
@@ -174,7 +177,8 @@ What it shows depends on whether the app is installed:
 - **Repair (run setup again)** for apps installed from source, or **Reinstall** for the others (apps the launcher
   installed itself)
 - **Locate an existing install…** (apps that aren't installed): registers a copy you already have (for example a dev
-  checkout) by picking its program file
+  checkout) by picking its program file. If a located app's program file later goes missing (a drive that isn't
+  connected, say), its button changes to **Locate…** so you can point it at the file again
 - **Check for updates**: asks GitHub again for this app's latest version
 - **View on GitHub**
 - **Show last install log**

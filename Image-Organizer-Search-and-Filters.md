@@ -7,8 +7,9 @@ The search box on the **Photos** page understands people, expressions, head dire
 ## The Photos page
 - Every photo, newest first, grouped by month (by the camera's date taken, or the file date if there is none).
 - `Ctrl` + mouse wheel makes the tiles bigger or smaller.
-- Click a photo to open it in the [[Photo Viewer|Image-Organizer-Photo-Viewer]]. Right-click it for **Open**, **Show in folder**, **Open with default app** and **Copy path**.
-- Select several (tick the circle on a tile, `Ctrl`+click, `Shift`+click for a range, or `Ctrl+A`) and a bar offers **Show in folder** and **Copy paths** (one file path per line). `Esc` clears the selection.
+- Click a photo to open it in the [[Photo Viewer|Image-Organizer-Photo-Viewer]]. Right-click it for **Open**, **Show in folder**, **Open with default app**, **Copy path**, **Look for something in this photo...** and **Tag with AI...** (the last two are explained in [[AI tagging and search|Image-Organizer-AI-Tagging-and-Search]]).
+- Select several (tick the circle on a tile, `Ctrl`+click, `Shift`+click for a range, or `Ctrl+A`) and a bar offers **Show in folder**, **Copy paths** (one file path per line), **Look for...** and **Tag with AI**. `Esc` clears the selection.
+- The **AI** button next to **Filters** opens a menu: **Look for something...**, **Tag photos with AI...** and **AI settings...** (which jumps to the AI card on the Library page).
 
 ## How the search box works
 

@@ -28,6 +28,7 @@ What each source file does.
 | `src\MainForm.cs` | The main window: toolbar, picking, Losers handling, undo, drag and drop, resume. |
 | `src\KeyRouting.cs` | Decides when a key press belongs to a text box or dropdown instead of the app's shortcuts. |
 | `src\ChooseLook.cs` | The first-run "Choose your look" window. |
+| `src\ThemedControls.cs` | The rounded buttons, toggles and check boxes in the RulZ look, with a 2 px ring for keyboard focus. |
 | `src\Support.cs` | Color palettes (dark and light), settings storage, and small Windows helpers such as the folder picker and the same-file check. |
 | `src\RecycleBin.cs` | Sends a loser to the Recycle Bin, and only there: a file Windows can't recycle is left alone instead of deleted for good. |
 | `src\SingleInstance.cs` | Keeps one copy running; a later launch hands its paths to it over a pipe that only your Windows account can open. |

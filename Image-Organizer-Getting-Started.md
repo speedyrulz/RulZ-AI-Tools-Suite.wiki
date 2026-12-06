@@ -6,7 +6,7 @@
 - Nothing else to install. Python is not needed.
 
 ## Install with the launcher (recommended)
-1. Open the **RulZ AI Tools Suite** launcher and click **RulZ Image Organizer** (under **Photos**).
+1. Open the **RulZ AI Tools Suite** launcher and click **RulZ Image Organizer** (under **Images**).
 2. Click **Install**, then **Launch**.
 
 Updates show up as an **Update** button on the app's card. The app is installed in `%LOCALAPPDATA%\Programs\RulZ AI Tools\RulZ Image Organizer` unless you changed the launcher's install folder.

@@ -12,6 +12,10 @@ Open Settings with the gear button in the top bar. Most people never need to cha
 | Close the launcher when an app is opened | Closes the launcher after **Launch** starts an app | Off |
 | Get the latest READMEs and screenshots from GitHub | Downloads READMEs, README pictures, screenshots and icons that changed on GitHub and keeps them, so they are current without a launcher update. Off: shows the copies that came with the launcher | On |
 
+Below the switches, **Tools on this PC** shows whether Python, Git, FFmpeg, an NVIDIA GPU and .NET Framework are found,
+with an **Install** button for a missing one winget can install (see [Prerequisites](Prerequisites)). The last line shows
+the launcher's version and the folder its data is kept in.
+
 <details>
 <summary>Where settings and downloaded READMEs are kept</summary>
 
@@ -41,6 +45,8 @@ At startup (if the update check is on) the launcher checks its own latest GitHub
   that finish, or cancel it, first.
 - **Skip this version** stops asking about that version. Clicking **Check for updates** in the top bar offers it
   again.
+- **Later** closes the question and asks again the next time the launcher starts.
+- **See what's new** opens the release notes on GitHub.
 
 </details>
 

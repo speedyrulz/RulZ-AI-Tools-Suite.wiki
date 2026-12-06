@@ -1,6 +1,6 @@
 # Library and Scanning
 
-The **Library** page controls which folders RulZ watches and how it groups faces.
+The **Library** page controls which folders RulZ watches and how it groups faces. Further down it also has the [[AI tagging and search|Image-Organizer-AI-Tagging-and-Search]] card, **Appearance** (see [[Appearance|Image-Organizer-Appearance]]) and **About**. A line under **Scan now** counts your photos, faces and people.
 
 ![Library page](images/image-organizer/library-dark.jpg)
 
@@ -55,6 +55,6 @@ This slider sets how similar two faces must be to count as the same person. It g
 The new setting is saved straight away and used whenever faces are grouped from then on, for example during the next scan. Click **Apply and regroup** to rebuild the **unnamed** groups with it now (it is greyed out while a scan runs). Named people and all of your manual corrections are kept. **Reset to default** puts the slider back to 0.40.
 
 ## Where your data lives
-`%LOCALAPPDATA%\RulZ Image Organizer` holds the library database, thumbnails, face crops and your preferences (`settings.ini`). The **About** box at the bottom of the Library page shows the app's version and this folder, with an **Open** button for it. To start completely fresh, close the app and delete that folder. Your photos are not affected.
+`%LOCALAPPDATA%\RulZ Image Organizer` holds the library database (`library.db`), thumbnails, face crops, your preferences (`settings.ini`) and, if you use AI tagging, `ai_settings.json` and `ai.log` (see [[AI tagging and search|Image-Organizer-AI-Tagging-and-Search]]). The **About** box at the bottom of the Library page shows the app's version and this folder, with an **Open** button for it. To start completely fresh, close the app and delete that folder. Your photos are not affected.
 
 Advanced: set the environment variable `RULZ_DATA_DIR` to keep the data somewhere else.

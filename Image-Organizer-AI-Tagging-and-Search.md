@@ -11,13 +11,15 @@ Off by default. Pick your own OpenAI-compatible server with a vision model (Olla
 <details>
 <summary>More details</summary>
 
-Open **Library ▸ AI tagging and search** and pick one:
+Open **Library ▸ AI tagging and search** (or choose **AI settings...** from the **AI** button on the Photos page) and pick one:
 
 | Option | What it uses |
 | --- | --- |
 | **Off** | Nothing (the default). |
 | **My own server** | Any OpenAI-compatible server: Ollama (`http://127.0.0.1:11434/v1`, the default), LM Studio (`http://127.0.0.1:1234/v1`), vLLM or a running llama-server. Type the model name or press **Load models**. It must be a vision model; for Ollama, for example, `qwen2.5vl:7b` or `gemma3` (install with `ollama pull qwen2.5vl:7b`). Several addresses separated by commas share the work. |
 | **Training Captioner's server** | For power users who already set up the [[Rulz Training Captioner|Training-Captioner]]. RulZ reads the Captioner's server settings and never changes them. With an external server (Ollama, LM Studio...) it uses the same address and model. With the Captioner's llama.cpp setup, RulZ uses the Captioner's llama-server while it runs; otherwise it starts its own copy on its own ports (from 8190), which closes with RulZ or with **Stop AI server**. Two copies of the model need twice the VRAM. |
+
+With **My own server** you fill in **Server address**, **Model** and **API key** (the key only if your server needs one; it is stored in `ai_settings.json` in the data folder). Changes are saved as you type.
 
 **Test connection** sends a small red test picture and checks that the model names its colour, so you know it can see images.
 
@@ -55,7 +57,7 @@ The normal search box finds AI results too (see [[Search and Filters|Image-Organ
 
 ## Advanced settings
 
-**Advanced...** holds the instructions (system prompts) and questions RulZ sends to the model, the token limits, temperature, image size (1024 px), requests at a time, the reply timeout, thinking on/off and the port for RulZ's own llama-server.
+**Advanced...** has three tabs. **Tagging** holds the instructions (system prompt), the request, **Tags kept per photo** and a token limit. **Look for** holds the instructions, the question and a token limit. **Model and server** holds **Temperature**, **Image size sent** (1024 px by default), **Requests at a time**, **Reply timeout**, **Turn off thinking (recommended)** and the first port for RulZ's own llama-server (8190 by default).
 
 > **Warning:** RulZ reads the model's replies by their format. Tagging must reply with a comma-separated list, and Look for with a reply that starts with YES or NO. Changing the prompts can make every reply unreadable.
 
@@ -63,6 +65,6 @@ The page is locked until you tick *I understand*, and saving lists what changed 
 
 ## Running jobs
 
-One AI job runs at a time. Its progress shows in the sidebar with **Stop**; requests already sent finish first, and everything found so far is kept. It can run while a library scan runs.
+One AI job runs at a time. Its progress shows in the sidebar with **Stop**; requests already sent finish first, and everything found so far is kept. When a Look for job has finished, **Show results** in the sidebar searches the Photos page for its description (the first one, if the job had several) and **Dismiss** hides the box. It can run while a library scan runs.
 
 If a server doesn't accept the connection within 10 seconds, RulZ counts it as down: with several addresses the others take over its photos, and when none answers the job stops. Model replies and llama-server messages go to `ai.log` in the library data folder.

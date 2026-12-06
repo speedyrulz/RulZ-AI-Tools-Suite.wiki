@@ -38,7 +38,7 @@ Run `install.bat` again to update the installed copy later. To remove everything
 
 ## First launch
 
-The first time the app starts, it asks you to **choose your look**, Dark or Light. Closing that window without choosing keeps Dark. You can change it any time with the **Light mode** checkbox at the right end of the toolbar.
+The first time the app starts, it asks you to **choose your look**, Dark or Light. Closing that window without choosing keeps Dark. In that window `←` picks Dark, `→` picks Light and `Esc` closes it. You can change it any time with the **Light mode** checkbox at the right end of the toolbar.
 
 ![The first-run Choose your look window](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/apps/RulZ-Image-Tournament/docs/screenshots/05-choose-your-look.png)
 

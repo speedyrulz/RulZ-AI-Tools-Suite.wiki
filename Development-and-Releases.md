@@ -76,8 +76,9 @@ tags and are the only ones marked *Latest*.
 
 - **Push app tags one at a time.** GitHub starts no workflow for any of them when more than three tags arrive in one
   push.
-- **Every push and pull request builds each app whose folder changed** (`.github/workflows/apps.yml`), so a broken
-  build shows up before it is tagged.
+- **Every push to `main` and every pull request builds each app whose folder changed**
+  (`.github/workflows/apps.yml`; all of them when that file changed), so a broken build shows up before it is tagged.
+  The tag has to match the version in the app's source, or the build stops.
 - **Apps installed from source** get a release with the change notes and no files: installs still come from the
   app's branch (see below).
 - **The launcher** is released by pushing a `v<version>` tag: `release.yml` builds the installer and attaches it to the
@@ -140,14 +141,16 @@ README into `catalog/` and add 2–4 screenshots.
    `installer` (an NSIS setup .exe on its latest release) or `source` (its `app/<id>` branch plus setup commands),
    and `launch.target` is the program to start, relative to the install folder. `launch.options` adds switches to
    the app's page, each setting environment variables for the Launch button while it is on.
-3. Add a build for it to `.github/workflows/apps.yml`, and its tag prefix to the tag list there. A source app goes
-   in `app-branches.yml` too.
-4. Add it to `tools/sync_catalog.py` and run `npm run sync-catalog` to copy its README, README images and icon into
-   `catalog/<id>/`.
+3. Add a build for it to `.github/workflows/apps.yml`: its tag prefix in the tag list, its folder in the list of
+   apps in the *plan* job, an entry in the *Describe the app* step (`kind` is `source`, `python`, `dotnet`,
+   `electron` or `android`) and, if the version is not read from a `package.json`, a line in *Read the version in the
+   source*. A source app goes in `app-branches.yml` too.
+4. Add it to `tools/sync_catalog.py` (and `tools/make_app_icons.py`, which makes its icon), then run
+   `npm run sync-catalog` to copy its README, README images and icon into `catalog/<id>/`.
 5. Put 2–4 screenshots in `catalog/<id>/screenshots/` (`01-…` is the card thumbnail).
 6. List it in the suite's root `README.md`: a row in the app table as `[Name](apps/<folder>)` with a **Guide** link,
-   and its backticked tag prefix (such as ``model-library-v``) in the tag-prefix line. The app's own
-   `tests/<id>.test.ts` checks both.
+   and its backticked tag prefix (such as ``model-library-v``) in the tag-prefix line. A per-app test such as
+   `tests/model-library.test.ts` checks both, and that the workflows and the tools above list the app.
 7. Give it a page in this wiki and a section in `_Sidebar.md`.
 8. Run `npm test` before you push: the tests check the catalog, the README and the workflows.
 
