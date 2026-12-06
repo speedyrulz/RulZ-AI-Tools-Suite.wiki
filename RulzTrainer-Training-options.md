@@ -16,6 +16,12 @@ When you pick a model, the options it can't use are greyed out with an orange no
 Picking a model greys out the options it cannot use, on the Train tab and in the Wizard, with an orange line under each:
 *Not available for SDXL: ...*. Picking another model turns them back on.
 
+Since 4.65.1, picking a model of another family also puts the LoRA's layers back to that model's defaults: the
+**Target layers** boxes tick its default groups, **Blocks to train** goes back to every block, and a video model's
+**Layers photos train** and **Blocks photos train** are emptied, because each model names its layers and numbers its
+blocks its own way. A message names what was reset when you had changed it. Variants of one model (Krea-2-Raw and
+Krea-2-Turbo) keep your ticks, and loading a config or a previous run brings its own.
+
 - **Refused** settings would make the run fail or train something else: they are put back to their default (once, with
   a message naming them), and a list loses the values the model refuses. For SDXL these are training maps, activation
   offload, keeping attention outputs (`checkpoint_save_attention`), block swap, model split, kept blocks above 0,
