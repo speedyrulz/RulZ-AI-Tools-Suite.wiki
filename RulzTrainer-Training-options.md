@@ -33,7 +33,7 @@ rows are free text and are not greyed out).
 
 ## Adapter
 
-The adapter is the kind of small add-on file the trainer makes: LoRA (the usual one), LoKr, LoHa, GLoRA, OFT, DeLoRA, PSOFT or DoRA, or a full fine-tune that is turned into a LoRA afterwards. LoRA with the Wizard's rank is the safe choice.
+The adapter is the kind of small add-on file the trainer makes: LoRA (the usual one), LoKr, LoHa, GLoRA, OFT, DeLoRA, PSOFT, HRA or DoRA, or a full fine-tune that is turned into a LoRA afterwards. LoRA with the Wizard's rank is the safe choice.
 
 <details>
 <summary>More details</summary>
@@ -79,6 +79,15 @@ The adapter is the kind of small add-on file the trainer makes: LoRA (the usual 
   diffusers and kohya-style tools, also on SDXL and Anima), so a PSOFT run resumes only from its state folder. Not
   with DoRA, LoRA+, a fine-tune, Keel's face gain, Hull or races. The rotation stays inside each layer's top
   directions, which may be too narrow to learn a new face. Never run on real weights here.
+- **HRA** (`network_type: hra`, since 4.60.0, experimental, after PEFT): trains `lora_rank` Householder reflections per
+  layer (the rank must be even), a rotation-type change of each layer's input side like OFT's, starting exactly at the
+  base model with about half a LoRA's weights. It saves as a plain LoRA of its exact weight change (alpha = rank), so
+  the file loads in ComfyUI and diffusers like any LoRA, and SDXL and Anima accept it; on a base of another precision
+  than the one it trained on (trained on int8, used on bf16) the change is very slightly off. `lora_alpha` does
+  nothing; DoRA, LoRA dropout, an odd rank, Hull and a full fine-tune are refused, and weight noise is skipped. Resume
+  an HRA run from its state folder, not from the LoRA file. Ported from Hugging Face PEFT (paper: Yuan et al. 2024);
+  PEFT's Gram-Schmidt option is left out because it does not start at the base model. Never run on real weights
+  here: race it against OFT and a plain LoRA.
 - **EVA start** (`lora_init: eva`, 4.54.0, LoRA only, DoRA works): instead of a random `lora_down`, a short pass over
   your training pictures (at most `eva_batches`, 32, forwards with no gradient; it stops sooner when every layer's
   directions have settled, `eva_tau` 0.99) finds the directions each layer's input varies in most, and `lora_down`
