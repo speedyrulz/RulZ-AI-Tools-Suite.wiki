@@ -5,12 +5,14 @@ click, keep it up to date and start it, all from one window.
 
 ![The launcher's home page](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/docs/screenshots/home-dark.png)
 
-**Latest version: 1.24.1**, which describes [RulZ LLM Trainer](LLM-Trainer) 0.2: one or two 16 GB cards. What
+**Latest version: 1.24.2**, which brings app descriptions up to date (Clip Extractor's clip list, scene cuts and sound waveform). What
 changed in every version is in the [release history](Settings-and-Launcher-Updates#release-history).
 
 <details>
 <summary>What changed in recent launcher versions</summary>
 
+- **1.24.2** updates [RulZ Simple Video Clip Extractor](Clip-Extractor)'s description (clip list, scene cuts, sound
+  waveform) and the README copies of Image Organizer, Image Tournament, RulZ AI Trainer and Trainer Optimizer.
 - **1.24.1** updates [RulZ LLM Trainer](LLM-Trainer)'s description for its version 0.2: one or two 16 GB cards, with
   Two copies (faster) or Split model (larger models, such as a 14B).
 - **1.24.0** adds [RulZ LLM Trainer](LLM-Trainer): LoRA adapters for local language models on one 16 GB card,

@@ -54,6 +54,7 @@ At startup (if the update check is on) the launcher checks its own latest GitHub
 
 | Version | What changed |
 | --- | --- |
+| 1.24.2 | [RulZ Simple Video Clip Extractor](Clip-Extractor)'s description mentions the clip list, scene cuts and sound waveform. The README copies in the launcher are up to date: [RulZ Image Organizer](Image-Organizer) and [RulZ Image Tournament](Image-Tournament) say they are under **Images**, and the RulZ AI Trainer and Trainer Optimizer copies carry their text fixes. |
 | 1.24.1 | [RulZ LLM Trainer](LLM-Trainer)'s description says what its version 0.2 does: one or two 16 GB cards, with Two copies (faster) or Split model (larger models, such as a 14B), and its README copy in the launcher is up to date. |
 | 1.24.0 | New app: [RulZ LLM Trainer](LLM-Trainer), in **AI Training**. It trains LoRA adapters for local language models on one 16 GB card, including long sessions from RulZ LLM Suite, and exports them as GGUF for RulZ LLM Suite. It installs from source like RulZ AI Trainer and opens its WebUI at port 7890. |
 | 1.23.2 | Pictures in an app's README now show. The README on an app's page used to show only each picture's description, because the launcher's links to its own copies of the pictures were filtered out as unsafe. |

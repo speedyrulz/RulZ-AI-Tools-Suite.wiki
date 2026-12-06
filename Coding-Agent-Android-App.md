@@ -85,7 +85,7 @@ Above the message box a bar offers a [reload](Coding-Agent-Model-Settings#settin
 
 ### Is this OK?
 
-When the agent wants your OK, an **Is this OK?** sheet comes up over whatever you're looking at, with what it wants to do, any risks, its reason and **Show details**. Choose **Allow**, **Allow for this task** or **Don't allow**, as on the computer (see [Approvals and Safety](Coding-Agent-Approvals-and-Safety)). The back button or a swipe doesn't refuse by accident: the question stays open, here and on the computer, until someone answers it. Since 0.12.0 the buttons are dimmed for a moment when a question comes up, as on the computer, so a tap meant for something else (or a double tap that would answer the next question) can't approve anything.
+When the agent wants your OK, an **Is this OK?** sheet comes up over whatever you're looking at, with what it wants to do, any risks, its reason and **Show details**. Choose **Allow**, **Allow for this task** or **Don't allow**, as on the computer (see [Approvals and Safety](Coding-Agent-Approvals-and-Safety)). The back button or a swipe doesn't refuse by accident: the question stays open, here and on the computer, until someone answers it (the back button puts the app in the background instead). Since 0.12.0 the buttons are dimmed for a moment when a question comes up, as on the computer, so a tap meant for something else (or a double tap that would answer the next question) can't approve anything.
 
 ### The ⋮ menu
 

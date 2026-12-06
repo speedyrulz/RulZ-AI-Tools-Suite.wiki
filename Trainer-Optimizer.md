@@ -82,6 +82,7 @@ It runs on your own computer and listens only to your own computer by default.
 
 | Version | Highlights |
 | --- | --- |
+| **0.18.1** | Text fix: the first-start *Choose your look* window no longer says the look can also be changed in Settings. The sun / moon button at the top right is the only place. |
 | **0.18.0** | Knows the trainer's settings up to 4.61.0, including `ema_on_cpu` (where the weight average is kept). Like `block_swap`, it is kept from your own config when a recommendation is exported, since it depends on your machine. |
 | **0.17.0** | Knows the trainer's settings up to 4.53.0: `finetune_step_in_backward` (4.47.0), `fused_lora` (4.50.0) and `delora_lambda` (the DeLoRA adapter, 4.53.0). No recipe recommends them yet. It includes 0.16.0, which had no release of its own. |
 | **0.15.0** | Knows **Anima** (RulZ AI Trainer 4.45.0): its starting settings (rank 16, Muon 1e-4 for characters, 5e-5 for styles, all marked as guesses from Fizgig's and the community's values) and the trainer's settings up to 4.45.0. |

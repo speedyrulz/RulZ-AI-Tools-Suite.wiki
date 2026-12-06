@@ -38,6 +38,7 @@ A Windows desktop app for captioning image datasets (LoRA / fine-tune training d
 
 | Version | What changed |
 | --- | --- |
+| 1.9.2 | No change to how the app works: a code note about the pinned llama.cpp build (`b12407`) now says it was run live with the 16 GB model, as the README and [Caption on vast.ai](Training-Captioner-vast.ai) do. |
 | 1.9.1 | **Caption on vast.ai fix:** only machines with an x64 CPU are offered. An ARM machine (such as GH200) could be rented before, and the run failed with `llama-server ... Exec format error`. |
 | 1.9.0 | **Favorite and ignored vast.ai machines.** Star a machine to list it first, or ignore it to hide it from every later search. The lists are shared with the other RulZ apps that rent on vast.ai. |
 | 1.8.0 | **Caption on vast.ai** (Server menu): rent a vast.ai GPU, download a recommended uncensored vision model (one pick per VRAM level, 16-96 GB), upload the images, caption them there and get the captions back as they finish, then destroy or stop the instance. Only offers the model fits on without offloading are listed; a safety stop on the instance and recovery of open runs (**Server ▸ vast.ai runs**). See [Caption on vast.ai](Training-Captioner-vast.ai) |
