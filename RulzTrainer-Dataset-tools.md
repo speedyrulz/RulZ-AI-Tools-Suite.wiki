@@ -17,6 +17,15 @@ dataset) takes it off the list again without touching its files. Open a dataset 
 - **Copy from a folder** on the machine itself.
 - **Edit captions** in the grid; they save to the `.txt` as you type.
 - **Tick Face ref / Body ref**, see the loss watch's verdict on each image, and tick **Train on this dataset**.
+- **Delete dataset** (since 4.67.0; only for datasets in `datasets/`). A confirmation shows its images, captions
+  and size, and says where the folder goes:
+  - On Windows it goes to the Recycle Bin. Windows still deletes it for good when it is bigger than the Recycle
+    Bin's size limit (videos can be) or on a network drive.
+  - Linux, Docker and vast.ai have no Recycle Bin, so there it is deleted for good.
+  - It is unticked on the Train tab.
+  - It is refused while a run going here, a queued run, a Fleet run or a Send still reads the dataset, or while a
+    copy into it is under way.
+  - Folders added with *Add a folder* only have *Remove from list*, and Hugging Face zip datasets keep *Forget*.
 
 Several datasets can train in one run (tick them with **Train on this dataset**, or in the Train tab's Dataset
 section). Each dataset has its own row with:
