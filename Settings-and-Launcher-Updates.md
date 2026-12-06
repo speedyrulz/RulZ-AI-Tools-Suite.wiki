@@ -23,6 +23,9 @@ Settings and the list of installed apps are stored in `%APPDATA%\RulZ AI Tools S
 (`installed.json`) keeps a backup copy, `installed.json.bak`. If the list is ever damaged (for example by a power cut
 while it was being saved), the launcher sets it aside as `installed.json.damaged` and carries on from the backup.
 
+The window's size, place and whether it was maximized are kept in `settings.json` there too, so the launcher opens
+the way you left it.
+
 READMEs and screenshots fetched from GitHub are kept in the `catalog-cache` folder there. The launcher checks for
 changed ones at startup and when you click **Check for updates**, at most every 30 minutes, and downloads only the
 files that changed. Offline it shows what it already has. A launcher update clears the folder, because the new
@@ -54,6 +57,7 @@ At startup (if the update check is on) the launcher checks its own latest GitHub
 
 | Version | What changed |
 | --- | --- |
+| 1.25.0 | The home page works from the keyboard. Type a letter or digit anywhere on it and it lands in the search box. While you search, the top result has a red outline and shows **Enter Launch** or **Enter Open**; **Up** / **Down** move the outline, and **Enter** launches that app, or opens its page when the app is not installed or not ready to start. Search also finds apps by words that are not in their name (`hf`, `lora`, `comfy`, `scraper`, `collage` and more) and puts the best matches first: a word of the name, then these search words, then the one-line description and highlights, then the long description. The window opens at the size and place where it was closed, maximized included; when that place is no longer on a screen (a monitor was unplugged, say), it opens at the standard size in the middle. |
 | 1.24.2 | [RulZ Simple Video Clip Extractor](Clip-Extractor)'s description mentions the clip list, scene cuts and sound waveform. The README copies in the launcher are up to date: [RulZ Image Organizer](Image-Organizer) and [RulZ Image Tournament](Image-Tournament) say they are under **Images**, and the RulZ AI Trainer and Trainer Optimizer copies carry their text fixes. |
 | 1.24.1 | [RulZ LLM Trainer](LLM-Trainer)'s description says what its version 0.2 does: one or two 16 GB cards, with Two copies (faster) or Split model (larger models, such as a 14B), and its README copy in the launcher is up to date. |
 | 1.24.0 | New app: [RulZ LLM Trainer](LLM-Trainer), in **AI Training**. It trains LoRA adapters for local language models on one 16 GB card, including long sessions from RulZ LLM Suite, and exports them as GGUF for RulZ LLM Suite. It installs from source like RulZ AI Trainer and opens its WebUI at port 7890. |

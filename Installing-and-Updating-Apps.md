@@ -18,8 +18,13 @@ one-line description, the version and the status: installed, update available, o
   installed app has a newer release). Each button shows how many apps it lists.
 - **Cards or list:** the two buttons at the right end of that row switch between cards and a compact list with one
   row per app, which fits every app on one screen. The launcher remembers the choice.
-- **Search** with the box in the top bar (Ctrl+K, Ctrl+F or `/` puts the cursor in it). Every word you type has to
-  appear in the app's name, description, category or highlights; apps whose name matches come first. Esc clears it.
+- **Search** by just typing: on the home page the first letter or digit you type lands in the search box in the top
+  bar (Ctrl+K, Ctrl+F or `/` put the cursor in it too). Every word you type has to appear in the app's name,
+  description, category, highlights or search words (short names and other words for what the app does, such as
+  `hf` or `lora`); apps whose name matches come first. Esc clears it.
+- **Launch from the keyboard:** while you search, the top result has a red outline and shows **Enter Launch** or
+  **Enter Open**. Up / Down move the outline. Enter launches that app, or opens its page when it is not installed or
+  not ready to start.
 - **Your own order:** drag an installed app's tile to a new place in the **Installed** section (or on the
   **Installed** filter), in the cards or the list, or select it and press Alt+Left / Alt+Right. The order is
   remembered, and **Previous** / **Next** on an app's page follow it. **Reset order**, next to the Installed heading,
