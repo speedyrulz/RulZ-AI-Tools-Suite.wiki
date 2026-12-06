@@ -33,13 +33,13 @@ rows are free text and are not greyed out).
 
 ## Adapter
 
-The adapter is the kind of small add-on file the trainer makes: LoRA (the usual one), LoKr, OFT or DoRA, or a full fine-tune that is turned into a LoRA afterwards. LoRA with the Wizard's rank is the safe choice.
+The adapter is the kind of small add-on file the trainer makes: LoRA (the usual one), LoKr, LoHa, GLoRA, OFT or DoRA, or a full fine-tune that is turned into a LoRA afterwards. LoRA with the Wizard's rank is the safe choice.
 
 <details>
 <summary>More details</summary>
 
 - **LoRA** (rank and alpha; rank 16 by default on the Train tab, 32 when the Wizard sets up a character).
-  Alpha only scales the learning rate: each update is multiplied by alpha / rank. RulZ AI Trainer keeps alpha = rank (scale 1), so its rates are "at alpha = rank". A rate from a tool that trains at another alpha converts as rate x alpha / rank: OneTrainer's presets, rank 16 with alpha 1 at 3e-4, act like 1.9e-5 here, and the community keeps alpha at 1 or the square root of the rank so one rate works across ranks. Since 3.42.0 a hint under Learning rate shows this equivalent whenever alpha differs from rank and warns when it is more than 3x off the model's recommendation. It applies to LoRA and DoRA, not to LoKr, OFT or a fine-tune, and gives no number for Automagic, Keel and Hull, which set their own rate. OneTrainer's Klein presets also had a learning rate 10x too high for a while, so check Klein rates copied from them.
+  Alpha only scales the learning rate: each update is multiplied by alpha / rank. RulZ AI Trainer keeps alpha = rank (scale 1), so its rates are "at alpha = rank". A rate from a tool that trains at another alpha converts as rate x alpha / rank: OneTrainer's presets, rank 16 with alpha 1 at 3e-4, act like 1.9e-5 here, and the community keeps alpha at 1 or the square root of the rank so one rate works across ranks. Since 3.42.0 a hint under Learning rate shows this equivalent whenever alpha differs from rank and warns when it is more than 3x off the model's recommendation. It applies to LoRA, LoHa, GLoRA and DoRA, not to LoKr, OFT or a fine-tune, and gives no number for Automagic, Keel and Hull, which set their own rate. OneTrainer's Klein presets also had a learning rate 10x too high for a while, so check Klein rates copied from them.
   **Scale LR to alpha = rank** (`lr_alpha_scale`, since 3.48.0, off by default) does the conversion for you: the rate you enter is taken as the rate at alpha = rank, and the run trains at rate x rank / alpha with weight decay divided by the same. With Adam-type optimizers lora_up then moves as it would at alpha = rank; lora_down starts from the same random values, so it moves further relative to them than at alpha = rank: close, not identical. It does nothing for Automagic, Keel, Hull, LoKr, OFT or a fine-tune.
 - **LoKr** (`network_type: lokr`): a Kronecker adapter with one dial, `lokr_factor` (8 is Fizgig's measured default: its
   best likeness and more natural skin, about 20% slower steps). Files load in ComfyUI.
@@ -52,11 +52,18 @@ The adapter is the kind of small add-on file the trainer makes: LoRA (the usual 
   sizes. This gives each block size its own rate, `learning rate x sqrt(31 / (size - 1))`, so every size moves about
   as far as a block of 32 (block 32 unchanged). After OneTrainer's Scaled OFT. Ignored by the self-tuning optimizers
   and Hull. Never run in a real training here.
-- **DoRA** (`dora: true`, on a LoRA or a LoKr): splits each layer's weight into a direction, which the adapter
-  changes, and a magnitude per input channel that trains on its own.
+- **DoRA** (`dora: true`, on a LoRA, LoKr, LoHa or GLoRA): splits each layer's weight into a direction, which the
+  adapter changes, and a magnitude per input channel that trains on its own.
+- **LoHa and GLoRA** (`network_type: loha` / `glora`, since 4.52.0, experimental): two more LyCORIS adapters, added
+  for completeness. LoHa multiplies two rank-r pairs element by element, so its change can reach rank r squared
+  with twice a LoRA's weights; GLoRA adds a change that scales with the layer's own weight plus a low-rank part.
+  Both use `lora_rank` and `lora_alpha` like a LoRA. A GLoRA rank must stay below the smaller side of every layer
+  it trains (the run names a layer that cannot take it), and a GLoRA file is exact for the base precision it was
+  trained on. LoHa files can be souped and used as sampling LoRAs; GLoRA files cannot. Never run on real weights
+  here; LoKr and DoRA tied a plain LoRA on Krea 2, so expect no gain.
 - Measured on Krea 2 (0.25 MP, 16 GB card): a step took 3.5 s with LoKr 8, 2.6 s with OFT block 32 (a third of the
   weights) and 4.9 s with LoKr 8 + DoRA.
-- OFT and DoRA files load in ComfyUI exactly as trained (checked against ComfyUI's own adapter code); diffusers cannot
+- OFT, DoRA, LoHa and GLoRA files load in ComfyUI exactly as trained (checked against ComfyUI's own adapter code); diffusers cannot
   read them. Race them against LoKr 8 to see which gives your subject the best likeness.
 - **Frames per training clip** (`train_frames`, PAN 2 and MiniMax H3 only, the Train tab's Dataset section, next to the flip switch): 1 trains on pictures and leaves video files out. More trains every video file of the dataset (`.mp4`, `.mov`, `.webm`, `.mkv`, `.avi`, `.m4v`, each with a caption file of the same name) as a clip of that many frames at 24 frames per second; pictures in the same folder still train as stills. PAN 2 rounds down to 4k + 1 frames (49 is 2 seconds), MiniMax H3 up to 17n + 5 (22, 39, 56, ...). *Clip frames* (`train_video_mode`): *Real time from the start* (default) takes the first seconds of the video at their real speed; *Spread over the whole video* squeezes the whole video in, which speeds motion up, so trim videos to the part you want. *Clip size* (`video_resolution`, default 512): a clip costs about one picture per latent frame (PAN 2: one per 4 frames, MiniMax H3: 5 per 17), so keep clips small. Face crops, region weights and the identity loss work on the pictures only; LoRA Isolation cannot be used with clips. Measured on one RTX 5090: MiniMax H3 with 39-frame clips at 416 x 640 about 1.5 s per step and 27.6 GB at the peak, PAN 2 with 33-frame clips about 1.8 s per step and 28.1 GB. MiniMax-H3-Image and P-H3-Image do not take clips.
 - **Training data** and **Photos in a video dataset** (`still_lora_targets`, `still_lora_blocks`, PAN 2 and MiniMax H3 only, since 3.32.0): the LoRA layers and blocks that a batch of **photos** trains, while clips train everything `lora_targets` / `lora_blocks` name. Empty (the default) means photos train what clips train. The *Feed-forward only* button sets the feed-forward layers, so photos teach the look and stay off the layers that make motion (the mixed recipe adamanthy uses in musubi-tuner). Every batch holds only photos or only clips, because a bucket has one frame count. On a photo batch the other layers still act in the forward pass and pass the gradient through, but take none themselves (their gradient stays empty, not zero), so momentum and weight decay leave them alone on that step; a clip's gradient from the same step is kept under gradient accumulation. The **Training data** menu beside the model fills these settings in: *Video only* (clips, the whole LoRA on every block), *Photos only* (frames 1, feed-forward layers, `lora_blocks: all`) or *Photos + video (mixed)*; loading a config shows the preset it matches. A run with no clips uses the photo settings as its LoRA layout and, on MiniMax H3, skips the automatic blocks 20-49 (an empty block field there means blocks 20-49 for photo-only runs; the *All* button writes `all`). Refused for configuration races and full fine-tunes; Hull's region gains and Keel's face tap skip the weights a photo batch does not train. Unit and WebUI tested only, not yet run on a GPU.
@@ -128,7 +135,7 @@ Averages two or more finished LoRAs into one, picking the mix the likeness probe
 <details>
 <summary>More details</summary>
 
-`soup_files` (2+ LoRA / LoKr files, with `steps: 0`) averages their weight changes into one LoRA instead of training,
+`soup_files` (2+ LoRA / LoKr / LoHa files, with `steps: 0`) averages their weight changes into one LoRA instead of training,
 picked greedily by the likeness probes at `soup_strengths` (1.0, 1.15, 1.3), saved at `soup_rank` (32; 0 = exact) as
 `<job>_soup.safetensors`. `scripts/soup.py` makes the plain average without the model. See
 [Character LoRAs](RulzTrainer-Character-LoRAs).
