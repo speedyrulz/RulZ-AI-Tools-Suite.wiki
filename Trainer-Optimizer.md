@@ -82,6 +82,7 @@ It runs on your own computer and listens only to your own computer by default.
 
 | Version | Highlights |
 | --- | --- |
+| **0.20.0** | Knows the trainer's settings up to 4.64.0, including `background_kept`. |
 | **0.19.0** | Knows the trainer's settings up to 4.63.0, including the `prodigyplus` optimizer and its `prodigyplus_args`. |
 | **0.18.1** | Text fix: the first-start *Choose your look* window no longer says the look can also be changed in Settings. The sun / moon button at the top right is the only place. |
 | **0.18.0** | Knows the trainer's settings up to 4.61.0, including `ema_on_cpu` (where the weight average is kept). Like `block_swap`, it is kept from your own config when a recommendation is exported, since it depends on your machine. |
