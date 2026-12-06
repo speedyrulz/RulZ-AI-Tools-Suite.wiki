@@ -207,7 +207,8 @@ state (newest)**:
   checksum, and older downloaded states of the same run are removed.
 - **Continue:** a run with a downloaded state gets a **Continue** button on Fleet's *Past runs* and on Previous Runs:
   - *Continue on this PC* fills the Train tab with the run's settings and the state folder; training starts when you
-    press Start.
+    press Start. Settings the instance wrote (no config kept from your own Send) that name a network path are not
+    opened (4.69.1+): pick the files on the Train tab instead.
   - *Continue on an instance* sends the state to the instance you pick and queues the run there.
   - *Continue on the same instance* (a lost run) asks that instance to carry on from the state still on its disk.
   - From the command line: `python scripts/vast/rulz_fleet.py continue <run key> [--instance ID]`.
@@ -293,7 +294,7 @@ account. The tab is not shown on an instance.
 | Part of the tab | What it does |
 |---|---|
 | Instance cards | One card per instance: its run, progress, loss, time left, cost so far, the last likeness probe, a small loss and likeness chart, disk and GPU, and the RulZ AI Trainer version it runs. **Find instances** asks vast.ai which instances are running: new RulZ AI Trainer ones join, stopped and destroyed ones are marked. **Stop run** is that instance's Stop. **Open WebUI** and the card's **⋮** menu: see below. **Takes queued runs** keeps the queue off an instance when switched off. **Download files** (3.39.0) fetches files of the card's run now (its running run, else its newest), and **Region watch** folds out the run's region charts |
-| Fleet queue | A run added here goes to the first instance with nothing running and nothing waiting in its own queue; when an instance finishes its run, it takes the next one. The settings come from the Train tab, a config file or a past run, with changes like `steps=300` on top. You can tie a run to one instance |
+| Fleet queue | A run added here goes to the first instance with nothing running and nothing waiting in its own queue; when an instance finishes its run, it takes the next one. The settings come from the Train tab, a config file or a past run, with changes like `steps=300` on top. You can tie a run to one instance. Files of this computer the settings name (a sampling, turbo or merge LoRA, a model file, reference pictures, the regularisation folder) are listed with their sizes before anything is queued, and go to the instance's `models/sent/` when the run starts only after **Upload and queue** (4.69.1). A past run's settings were written by the instance, so they never upload files of this computer: a drive path in them is refused |
 | Dataset folder to send first | A local dataset folder is copied to the instance's `datasets` folder when it is not there yet, and the settings' paths into that folder are pointed at it. Model files left empty in the settings are downloaded on the instance. Since 3.18.0 the copy is unpacked beside the datasets and moved into place only once it is whole, with a note of what was sent; a folder changed here since (captions fixed, pictures added), or another folder of the same name, goes beside the old copy as `datasets/<name>_<8 hex>`, since a run there may still read the old one |
 | Split a race over the instances | Deals a race's configurations over the instances, one part each (or the number of parts you give). A part with one configuration trains as a plain run with that row's settings, a part with several as a race among them. The parts are compared by best likeness in the run's details under Past runs. A relay (`race_follow`) cannot be split |
 | Automatic downloads | Logs and settings, probe images, sample images, training maps, the best LoRA and every LoRA / checkpoint each have their own rule: never, when the run ends, or while it runs (every 300 seconds by default). Files land in `~/.rulz_vast/runs/<instance>/<job>`, or in the folder set with **Change save folder** (4.2.0, see [Previous runs](RulzTrainer-Previous-runs#save-folder)). Since 3.39.0 a run that had already ended when the fleet first saw it (say you opened RulZ AI Trainer after it finished) is downloaded by the same rules too |
@@ -413,7 +414,9 @@ python scripts/vast/rulz_fleet.py reboot 1234              # --kill even while a
 python scripts/vast/rulz_fleet.py webui 1234 --open        # its own WebUI in the browser here, signed in
 ```
 
-`queue add` runs the trainer's own checks on an instance before it queues anything. `wait` prints the events and
+`queue add` runs the trainer's own checks on an instance before it queues anything. When the settings name files of
+this computer, it lists them and queues nothing unless you add `--upload-local-files`, and with it prints the list
+before queuing (4.69.1); `--from` (a past run's settings) never uploads them. `wait` prints the events and
 ends, so an assistant sets watches, starts `wait` in the background and is woken when a number crosses its line or a
 run ends. The README's *Several instances at once: the fleet* section lists every command.
 

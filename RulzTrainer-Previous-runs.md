@@ -119,6 +119,10 @@ Tick runs in the table and their likeness charts are drawn over each other, so y
 8. **Queue again** (one or more runs) adds each run to the queue again. Leave **Seeds** empty to keep each run's seed,
    type `+1` to add one, or give a list such as `1-4` to queue every ticked run once per seed, named `<job>_s<seed>`.
    Choose **This PC** or, with a Fleet set up, **Fleet**. A run whose settings were only partly recorded is not queued.
+   On the Fleet a file this computer sent for that run before goes along again only after you confirm the list it
+   shows (4.69.1), and a run whose settings name a drive path of this computer is refused: pick the file on the Train
+   tab and queue it from there. A vast.ai run's settings were written by the instance, so a network path in them is
+   never looked up here: such a run is refused on This PC and by **Open in Train tab**.
 9. **Compare settings** (two to four runs) lists only the settings that differ, one column per run.
 10. **Continue** (a button on a row, since 4.21.0) shows for a vast.ai run whose newest training state was downloaded.
     It continues the run on this PC, on an instance or on the same instance; see
