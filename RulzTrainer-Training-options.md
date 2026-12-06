@@ -162,6 +162,23 @@ The adapter is the kind of small add-on file the trainer makes: LoRA (the usual 
 
 </details>
 
+## Merge LoRAs into the model (4.68.0)
+
+Train a new LoRA on top of a model that already has other LoRAs in it (a style LoRA, a body LoRA, a distillation LoRA of your own) without first making a merged checkpoint. Not yet run on real weights.
+
+<details>
+<summary>More details</summary>
+
+- **What it does.** Each LoRA in the list (`merge_loras`) is added to the model's own weights as the model loads, before it is quantized (int8, int8 ConvRot, NVFP4), in list order, each at its own strength, with the same math as ComfyUI's LoRA loader (LoRA, LoKr, LoHa, DoRA, full `diff` patches, bias and norm offsets). Nothing is written to disk. It is on for training, samples and likeness probes, on this PC and on vast.ai alike, for every model family, video models included.
+- **How to use it.** Train tab, Model section, **Merge LoRAs into the model**: press **Add a LoRA**, pick the file, set the strength (-10 to 10, default 1.0), and use the arrows to reorder or the cross to remove a row. For Wan 2.2 A14B each row also picks the high-noise expert, the low-noise one or both. In a config file: `merge_loras: [{path: style.safetensors, strength: 0.8}, {path: body.safetensors}]` (`expert` is `both`, `high` or `low`; the last two only for Wan 2.2 A14B).
+- **What is saved.** Only the new training. The LoRA file does not hold the merged LoRAs; its metadata (`rulztrainer_merged_loras`) and its model card name them (file name, size, hash, strength). Use the new LoRA in ComfyUI with the same LoRAs loaded first, in the same order, at the same strengths.
+- **What is refused.** A LoRA that matches no layer of the model (a partial fit only warns; the same holds for a separate sampling model), OFT, BOFT, OFT + LoRA and GLoRA files, and Tucker-decomposed LoKr, LoHa or LoCon files (none of these is a plain added weight). A missing file, or one that is not a LoRA, stops Start, Add to queue and Send before anything loads. The text-encoder parts of a LoRA are not merged (a warning says how many were skipped).
+- **Resume.** Resuming a training state or a fine-tune with a different merge (other files, strengths, experts or order) is refused. Files are compared by content, so a file that Send renamed on the instance still matches.
+- **vast.ai.** Send uploads the merge files with the run's other model files and points the sent config at them. Remote render (samples drawn on a helper instance) is off while LoRAs are merged, because the helper has no copy of them.
+- **Limits.** SDXL LoRAs that use the original SDXL layer names (`input_blocks`, `middle_block`, `output_blocks`; most SDXL LoRAs made with kohya's sd-scripts) match no layer of the trainer's SDXL model and are refused. A file whose metadata does not name its model family is only checked against the model when the model loads, which on vast.ai is after the upload.
+
+</details>
+
 ## Likeness-filtered self-training
 
 Halfway through, the trainer makes its own pictures with the LoRA, keeps the ones that look most like your subject and trains on them too. Off by default.

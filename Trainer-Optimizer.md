@@ -82,6 +82,7 @@ It runs on your own computer and listens only to your own computer by default.
 
 | Version | Highlights |
 | --- | --- |
+| **0.22.0** | Knows the trainer's settings up to 4.68.0, including `merge_loras` (the LoRAs merged into the model before training), which a config built from a run's own config keeps with the model settings. |
 | **0.21.0** | Knows the trainer's settings up to 4.65.0, including `oftlora_oft_lr_ratio` (the OFT + LoRA adapter's rotation learning rate ratio). |
 | **0.20.0** | Knows the trainer's settings up to 4.64.0, including `background_kept`. |
 | **0.19.0** | Knows the trainer's settings up to 4.63.0, including the `prodigyplus` optimizer and its `prodigyplus_args`. |
