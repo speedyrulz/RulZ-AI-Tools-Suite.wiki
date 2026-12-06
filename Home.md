@@ -5,13 +5,15 @@ click, keep it up to date and start it, all from one window.
 
 ![The launcher's home page](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/docs/screenshots/home-dark.png)
 
-**Latest version: 1.25.0**, which lets you start an app from the keyboard: type on the home page to search, then press
-Enter to launch the top result. What changed in every version is in the
+**Latest version: 1.25.1**, which stops a second Enter press or a double-click on **Launch** from starting the same
+app twice. What changed in every version is in the
 [release history](Settings-and-Launcher-Updates#release-history).
 
 <details>
 <summary>What changed in recent launcher versions</summary>
 
+- **1.25.1** starts an app once when Enter is pressed twice or **Launch** is double-clicked: for 3 seconds after a
+  start, another start of the same app does nothing.
 - **1.25.0** makes the home page work from the keyboard: start typing to search, Up / Down pick a result, and Enter
   launches it (or opens its page when it is not installed). Search also finds apps by short words such as `hf` or
   `lora`, and the window opens at the size and place where you closed it.

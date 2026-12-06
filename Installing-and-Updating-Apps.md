@@ -24,7 +24,8 @@ one-line description, the version and the status: installed, update available, o
   `hf` or `lora`); apps whose name matches come first. Esc clears it.
 - **Launch from the keyboard:** while you search, the top result has a red outline and shows **Enter Launch** or
   **Enter Open**. Up / Down move the outline. Enter launches that app, or opens its page when it is not installed or
-  not ready to start.
+  not ready to start. A second Enter (or a second click on **Launch**) within 3 seconds of a start does nothing, so
+  the app is not started twice.
 - **Your own order:** drag an installed app's tile to a new place in the **Installed** section (or on the
   **Installed** filter), in the cards or the list, or select it and press Alt+Left / Alt+Right. The order is
   remembered, and **Previous** / **Next** on an app's page follow it. **Reset order**, next to the Installed heading,
