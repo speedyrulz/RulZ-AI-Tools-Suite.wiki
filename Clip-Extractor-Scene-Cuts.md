@@ -34,7 +34,8 @@ The result is kept, so the cuts are back at once the next time you open the vide
 | Select this scene | | Shift+X | Moves the clip box to the start of the scene |
 | Add scenes to clip list | | Ctrl+Shift+X | One clip of that length per scene (see below) |
 
-- **Previous / next** move the playhead to the cut. Before the first cut, Previous goes to the start of the video.
+- The **◀S** and **S▶** buttons stay greyed out until the video has cuts. Pressing a cut key before the cuts are found says "Find the scene cuts first (X, or Scene cuts)." in the status bar.
+- **Previous / next** move the playhead to the cut. Before the first cut, Previous goes to the start of the video. After the last cut, Next says "No scene cut after this one."
 - **Select this scene** sets **In** on the first frame of the scene under the playhead and **Out** where the next scene starts. Out is exclusive, so the clip ends on the scene's last frame. In the last scene, Out is the end of the video.
 
 ## Adding scenes to the clip list

@@ -49,6 +49,10 @@ Total workers = (servers) × (concurrent requests).
 
 The servers stay loaded between runs and close when you choose **Server ▸ Stop Servers** or close the app. Since 1.3.0 they also close if the app crashes or is ended from Task Manager, so they never keep holding VRAM. Since 1.4.0 stopping them is almost instant (it used to take most of a second per server), so changing a setting and captioning again restarts the servers sooner.
 
+## Rented GPUs
+
+[Caption on vast.ai](Training-Captioner-vast.ai) does not use these settings. It runs one llama-server on the rented machine, spreads the model over its GPUs with `--split-mode layer` when it has more than one, and takes the number of parallel requests from the **Caption on vast.ai** window.
+
 ## Checking your VRAM
 
 Run `nvidia-smi` in a terminal (or look at Task Manager ▸ Performance ▸ GPU) while the model loads. Other programs can use several GB already; browsers, games and other AI tools all count. If a model that should fit does not load, close them or lower *Context per request* and *Concurrent requests*.

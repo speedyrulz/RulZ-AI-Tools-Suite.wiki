@@ -33,6 +33,9 @@ It starts its own ComfyUI in WSL (or uses one you already run), checks memory, p
   ComfyUI servers use, and whether the folders and Python exist. Anything that needs your OK has to be ticked first.
 - **GPU picker** with memory and load, a live server log, and a summary of what the server can do (models found, merge
   and save nodes, per-model block merge nodes).
+- **Pages:** Merge, LoRA merge, Quantize, Sweep, Results and History in the left bar, and Server and Settings below
+  them. **Settings** has the dark or light theme (dark is the default; the button at the top right or Ctrl+Shift+L
+  switches too), **Cloud keys**, the **vast.ai machines** lists and the version.
 
 </details>
 
@@ -49,7 +52,24 @@ Install it from the launcher, open the **Server** page, pick a GPU or the CPU, c
 3. Pick **CPU** or a GPU, click **Check**, tick anything that needs your OK, then **Start server**. The top bar shows
    **Connected** when it is ready.
 
-To use a server you already run instead, choose **Server URL**, enter its address and click **Check connection**.
+To use a server you already run instead, choose **Server URL**, enter its address (for example
+`http://127.0.0.1:8188`) and click **Check connection**.
+
+The **Own server** card has these fields (they are locked while the server runs):
+
+| Field | Meaning |
+| --- | --- |
+| WSL distro | The distro ComfyUI lives in (default `Ubuntu-24.04`). |
+| ComfyUI folder | The folder in WSL that holds `main.py` (default `~/ComfyUI`; `~` is your home folder there). |
+| Python | The interpreter that runs it: relative to the ComfyUI folder, or a full path (default `venv/bin/python`). |
+| Base folder | Where the own server keeps its `output`, `input`, `user` and `custom_nodes` folders (default `~/.rulz-model-merger/comfy`). |
+| Models folder | The models it reads. Empty means the `models` folder inside your ComfyUI folder. |
+| First port | The first free port at or above this one is used (default 8288). |
+| Extra options | Added to the ComfyUI command line, split on spaces. |
+| Minimum free memory (GiB) | Below this much free WSL memory you must confirm before starting (default 24). |
+| Stop wait (seconds) | The time between Ctrl+C and forcing the server to stop (default 20). |
+
+The **Device** picker below them chooses the GPU or the CPU (the CPU is the default).
 
 </details>
 
@@ -69,11 +89,16 @@ The **Merge** page merges two models through the connected ComfyUI and saves the
 | Add difference | `A + (B - C) x m`: adds what C changed to make B (for example a fine-tune) onto A. |
 | Per block | A different share of A per block, through ComfyUI's block merge node for that model type. The app picks the node that fits model A and shows only the blocks the model has. |
 
-1. Pick the source type, then A and B (and C for add difference).
+1. Pick the **Type of file** (**Diffusion model** or **Full checkpoint**), the way to mix (**Weighted**, **Add
+   difference**, **Per block** or **Bake LoRAs**), then A and B (and C for add difference). The files come from the
+   connected server's model folders.
 2. The check panel reads the files' headers (the weights are not loaded) and blocks the merge if A and B are different
    model types or have layers of different shapes. It also shows whether the files are quantized and how much memory
    the merge needs against what is free in WSL.
-3. Set the mix, name the result and click **Merge and save**. The jobs list shows progress; **Cancel** removes or stops
+3. Set the mix (the multiplier slider of add difference goes up to 2), pick the **Precision** (diffusion models
+   only: **Same as the files**, or `fp8_e4m3fn`, `fp8_e4m3fn_fast`, `fp8_e5m2`, which halve the file and lose some
+   detail), name the result (**Output name**: letters, digits, spaces and `- _ .` only; ComfyUI saves it as
+   `<name>_00001_.safetensors` in the server's output folder) and click **Merge and save**. The jobs list shows progress; **Cancel** removes or stops
    only this merge, also on a server you share.
 4. On the own server, **Move into models** puts the file into `models/diffusion_models/merged/` or
    `models/checkpoints/merged/` so ComfyUI lists it. An existing file is never overwritten; the new one is named `-2`,
@@ -81,8 +106,11 @@ The **Merge** page merges two models through the connected ComfyUI and saves the
 
 - **Quantized files** (int8, fp8, nvfp4) can be merged: ComfyUI unpacks the weights, merges them and saves the result in
   A's format again, which adds a little loss. Merging the bf16 originals is best when you have them.
-- **Full checkpoints:** the text encoder is merged with the same share or taken from A or B; the VAE is taken from A or
-  B, never merged.
+- **Full checkpoints:** the text encoder is merged with the same share (**Merge**) or taken from A or B (**From A**,
+  **From B**); the VAE is taken from A or B, never merged.
+- **Per block:** pick the **Block node** (the app suggests the one that fits A and shows how well each fits; when
+  none fits A at 90% or better, Per block is not available and the page says to use Weighted). **Share of A** is used for every block you do not change. **Set all** puts one value
+  on every block, **Reset to share of A** undoes your block changes, and each block group and block has its own slider.
 - **The recipe** (sources, mode, numbers, app version) is stored in the saved file's header and, on the own server, in a
   `.recipe.json` next to it. The app then checks that the saved file is this merge's and has the same layers as A.
 - One merge runs at a time. On the CPU, two 5 GB models take about three minutes.
@@ -106,6 +134,8 @@ are then applied to the merge result.
 - **After baking** (own server) the app counts the LoRA weights ComfyUI could not place (`lora key not loaded` in its
   log). If any were skipped, the result is marked as failed, with a few of the names.
 - The LoRA names and their header hashes are stored in the recipe with the saved file.
+- **Add LoRA** adds a row; the list is in the order they are applied. The strength slider covers −2 to 2 and the
+  number box takes −10 to 10.
 
 </details>
 
@@ -125,7 +155,9 @@ Each LoRA gets a weight (the slider covers −2 to 2, the number box takes −10
 | Result | What it computes |
 | --- | --- |
 | Keep every rank (exact) | The result equals the weighted sum of the LoRAs' changes exactly (up to the saved precision). Its rank is the sum of the inputs' ranks, so the file is as large as the inputs together. |
-| Shrink to a smaller rank | Reduces each layer of that exact result to the chosen rank (8 to 512). The app reports how much of each layer it kept (mean and lowest). |
+| Shrink to a smaller rank | Reduces each layer of that exact result to the **Target rank** (8, 16, 32, 48, 64, 96, 128, 192, 256, 384 or 512). The app reports how much of each layer it kept (mean and lowest). |
+
+**Precision** sets the number format of the saved file: **Same as the first LoRA** (the default), bf16, fp16 or fp32.
 
 - **Before merging** the app reads each LoRA's header and blocks the merge when a file cannot be merged (LoKr, LoHa,
   DoRA, LoCon mid weights, full diffs), when the LoRAs use different layer names (different trainers or model types),
@@ -188,14 +220,17 @@ Measures, layer by layer, how much each smaller format costs in quality and spee
 
 **Measure** finds out, layer by layer, what each format costs. It runs your own ComfyUI workflow (saved in API format)
 with your prompts and seeds inside WSL, records what goes into every layer while the image is made, then measures each
-layer's error in int8 and nvfp4 and, with **Measure speed** on, its speed in each format. The result is a report for
+layer's error in int8 and nvfp4 and, with **Measure speed too** on, its speed in each format. The result is a report for
 the **Mixes** section.
 
 1. Pick the model and a workflow with a **Load Diffusion Model** node. The app reduces the workflow to what its image
    output needs, as on the Sweep page, and checks that the text encoder, VAE and LoRAs it loads are in your models
    folder.
-2. Enter prompts and seeds, the steps, and pick a GPU (numbers as `nvidia-smi` shows them) or the CPU. Nothing is
-   picked for you. nvfp4 speed can only be timed on an RTX 50-series card.
+2. Enter 1 to 8 prompts and 1 to 8 seeds (a prompt and a seed are paired, so there are as many runs as the longer list),
+   the **Steps** (1 to 200, default 8), the **Timestep samples** (how many of the denoise steps are recorded, default
+   4), the **Tokens per layer** (16 to 4096, default 512) and whether to **Measure speed too** (on by default). Pick a GPU
+   (numbers as `nvidia-smi` shows them) or the CPU. Optional **Max RAM used** and **Keep this much RAM free** limits
+   guard the engine's memory. Nothing is picked for you. nvfp4 speed can only be timed on an RTX 50-series card.
 3. The check blocks what cannot work and asks you to tick what is risky: measuring on the CPU (hours, no speed
    numbers), a GPU the app's own server uses, a GPU with little free memory, or no memory cap. When `systemd-run`
    works in WSL, the run gets a kernel memory cap (48 GiB by default) besides the engine's own RAM guard.
@@ -251,7 +286,7 @@ compares each image with the original's.
   the `lpips` package in your ComfyUI Python: **Install lpips** on the Engine card installs it there, only when you
   click it.
 - Also shown for every model: file size, step time and the diffusion model's own VRAM while sampling.
-- **All-int8 reference** (on by default) builds an all-int8 copy in the run folder to compare a mix with plain int8;
+- **Also render an all-int8 reference** (on by default) builds an all-int8 copy in the run folder to compare a mix with plain int8;
   **Delete reference file** removes it afterwards.
 - The quantized file is used as it is, not built again, and the original must still be the file it was made from.
 - **Verify this** on a finished build opens the section with that file. The results open on the **Results** page.
@@ -285,7 +320,8 @@ up the machine and downloading.
   **Import from a .env file**, which reads `VAST_API_KEY`, `HF_TOKEN` and `CIVITAI_TOKEN`). Then **Create** the app's
   own SSH key there and **Add to my vast.ai account** (the app asks first). Keys are stored encrypted with Windows' own
   data protection, are never shown again, and are hidden in every log, error, report and History entry. Keys shorter
-  than 16 characters are refused.
+  than 16 characters are refused. The same card also holds a Hugging Face token and a Civitai token, which are sent to
+  a rental only when **Send Hugging Face and Civitai tokens** is on.
 - **Sources:** files come from this PC (uploaded, billed as traffic) or from a **remote source**
   (`hf:owner/repo/file.safetensors`, optionally `@revision`, or a Civitai version), which the rented machine downloads
   itself.
@@ -293,8 +329,9 @@ up the machine and downloading.
   downloading it, the way the rental will see it (without your tokens unless they are sent). A file that does not
   exist, or cannot be downloaded, blocks the rental and is named in the message; a lookup that cannot be made is only a
   note. **Check price** and the start check again before any machine is rented.
-- **Rental options:** GPU names (RTX 5090 by default), max $ per hour, **Spend cap** ($3 by default), **Time cap**,
-  minimum VRAM and RAM, disk, excluded countries.
+- **Rental options** and their defaults: **GPUs** (RTX 5090), **Max $ per hour** (0.90), **Spend cap (USD)** (3),
+  **Time cap (hours)** (2), **Min VRAM (GB)** (32), **Min RAM (GB)** (48), **Disk (GB)** (100) and **Excluded
+  countries** (CN).
 - **Check price** asks vast.ai for the cheapest matching offer without renting and shows the GPU, its hourly price and
   the estimated cost, for exactly the options on screen.
 - **The tick** ("Rent and spend up to $X, plus traffic") is needed for every rental, for exactly the request being
@@ -354,6 +391,9 @@ for other seeds).
   left as it is.
 - **Warnings** say what the app found and changed, for example where the prompt came from or that the workflow's own
   LoRA loaders are applied on top of the merge.
+- Each sweep is kept (images, the workflow it used and its recipe) so you can open it again on the Results page.
+  **Use this value** sets the Merge page to that column's value, keeping your output name; it is not offered for Model
+  file sweeps.
 - The images run one at a time, column by column. **Cancel** removes only this sweep's job (on a server you share, a job
   that is already running finishes and its image is dropped).
 - Speed on an RTX 4060 Ti, Krea 2 int8 at 1 megapixel and 8 steps: about 60 s for the first image with model loading,
@@ -421,6 +461,10 @@ Notes on the app's own server: GPU numbers, custom node packs, WSL memory, extra
 - **Memory:** a second ComfyUI that loads large models can use up WSL's memory, which stops the whole WSL machine. The
   app asks you to confirm when free memory is below the minimum you set (24 GiB by default).
 - **Extra options** may not repeat the flags the app sets itself (port, listen, base or models folder, GPU, CPU).
+- **How it runs:** your ComfyUI's `main.py` is started with `--base-directory`, `--models-directory`, `--port`,
+  `--listen 127.0.0.1` and `--cuda-device` or `--cpu`; the app writes the process number to `server.pid` in the base
+  folder. If the app was closed without stopping its server (a crash, for example), the next start finds the old server
+  by that file and stops it first.
 - **Stopping:** the app sends Ctrl+C, then forces the server to stop after the wait you set. It only ever signals its
   own server, recognised by its base folder and start time, never one you started yourself.
 

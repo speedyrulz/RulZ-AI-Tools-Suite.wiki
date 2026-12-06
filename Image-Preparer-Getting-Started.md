@@ -55,7 +55,10 @@ python -m venv .venv
 ```
 
 To install the AI parts by hand too, instead of from inside the app, also run
-`.venv\Scripts\python -m pip install -r requirements-ai.txt`. The model file still downloads from inside the app.
+`.venv\Scripts\python -m pip install -r requirements-ai.txt`. For [Auto crop](Image-Preparer-Auto-Crop) also run
+`.venv\Scripts\python -m pip install -r requirements-ai.txt torchvision` and then
+`.venv\Scripts\python -m pip install -r requirements-crop.txt`, in that order. The model files still download from
+inside the app.
 
 ## First run
 

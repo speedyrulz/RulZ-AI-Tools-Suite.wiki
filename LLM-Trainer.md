@@ -149,10 +149,15 @@ A run lives in a folder named after it in the output folder (set in **Settings**
 
 A **resume** refuses a run whose data, model or relevant settings changed since the checkpoint, so it can never continue
 silently on different tokens. Switching GPU mode or cards (One card, Two copies, Split) is allowed on resume; memory is
-measured again then.
+measured again then. A run on a Hugging Face model records the commit it trained on and resumes on that commit even
+after the repo moves on; a resume is refused only when **Revision (optional)** (Train page) names another commit, or the
+recorded commit can no longer be found or downloaded. Use **Revision (optional)** to start a new run on a set branch,
+tag or commit.
 
 **The logits check** compares llama.cpp (the base GGUF plus your GGUF adapter) with the trained model (the base plus the
-PEFT adapter, in full precision on the CPU). It proves that the conversion to GGUF kept the adapter's behaviour. It does
+PEFT adapter, in full precision on the CPU) on a few prompts. It passes when the gap with the adapter is at most twice
+the gap llama.cpp has on the base alone, and the adapter's own effect is far above that noise. A switch on the Train
+page turns it off. It proves that the conversion to GGUF kept the adapter's behaviour. It does
 not prove that the adapter makes the model better at your task; the held-out loss falling is a sign of learning the data,
 not of better answers. It needs a lot of RAM (about 32 GB for an 8B model) and refuses to start without it.
 
@@ -182,7 +187,24 @@ venv\Scripts\python -m rulzllm.fitplan config.yaml
 venv\Scripts\python -m rulzllm.export <run folder> --step 75 --gguf --check --out <folder>
 ```
 
-To stop a run from outside the WebUI, create an empty file named `STOP` in the run folder.
+A config is the YAML the Train page writes into the run folder; `configs\qwen3-8b-re-example.yaml` is a commented
+example. `--job-dir` puts the run folder somewhere other than the config's `output_dir`, and `--device cuda:1` picks a
+card in one-card mode (for two cards, set `gpus` in the YAML).
+
+To stop a run from outside the WebUI, create an empty file named `STOP` in the run folder. The built dataset is cached in
+the run folder (`data_cache\`), so a resume starts without reading and tokenizing the files again.
+
+## Settings
+
+The **Settings** page holds:
+
+- **Look:** dark or light.
+- **Output folder:** where run folders go. Empty means an `output` folder in the app's folder.
+- **llama.cpp folder:** used for the GGUF adapter. Empty means the `llama.cpp` folder the installer made, then RulZ LLM
+  Suite's engine folder. **Check this folder** shows what was found (the converter scripts `convert_lora_to_gguf.py` and `convert_hf_to_gguf.py`, and `llama-perplexity`).
+- **Models folder:** where **Copy GGUF to folder** starts. Empty means RulZ LLM Suite's own models folder.
+- **This server:** the host and port, shown for reading only. Set them with `--host` and `--port` when starting the
+  WebUI (the default port is 7890).
 
 ## Recent versions
 

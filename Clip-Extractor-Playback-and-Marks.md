@@ -17,6 +17,8 @@ Arrow keys step a frame, Shift+arrows jump to keyframes, Space plays and pauses.
 
 The readout shows the time, the frame number, and a red **● keyframe** tag whenever the current frame is a keyframe. Light ticks on the timeline are the keyframes.
 
+The status bar shows the video's size, frame rate, codec, keyframe count and audio codec.
+
 A video shows as soon as it opens. Its keyframes are found in the background, which takes about a second per 400 MB; until then the status bar says **finding keyframes…**, the keyframe buttons are greyed out, and keyframe stepping and Lossless export wait for it.
 
 Stepping is frame-accurate, including in camcorder `.ts` files and HEVC video. Stepping backwards re-decodes from the previous keyframe, which is fast for normal videos but can take a moment on footage with very long gaps between keyframes.
@@ -55,7 +57,7 @@ Rotation, flip, crop, scale, colour matching and distortion repair are all appli
 
 - **Ctrl+O** or drag-and-drop opens a video.
 - **File > Close video** (Ctrl+W) unloads it and clears marks, crop, selection, rotation, flip, colour match and distortion repair.
-- **File > Open last export** (Ctrl+Shift+O) closes the current video and opens the most recent file you exported. It is remembered between runs.
+- **File > Open last export** (Ctrl+Shift+O) closes the current video and opens the most recent file you exported. It is remembered between runs. The menu item and the **Open last export** button are greyed out when there is no export yet or the file has been moved or deleted.
 
 ## See also
 

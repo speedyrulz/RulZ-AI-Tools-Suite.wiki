@@ -20,7 +20,7 @@ python -m venv .venv
 .venv\Scripts\python main.py
 ```
 
-Dependencies: **PySide6** (Qt user interface and audio), **PyAV** (frame-accurate decoding), **numpy** (colour matching) and **OpenCV** (distortion repair). Without OpenCV the app still runs, with only the Distortion repair button disabled. Exports run through the **ffmpeg** command-line tool.
+Dependencies: **PySide6** (Qt user interface and audio), **PyAV** (frame-accurate decoding, and the background reads for scene cuts and the sound waveform), **numpy** (colour matching, scene cuts and the waveform) and **OpenCV** (distortion repair). Without OpenCV the app still runs, with only the Distortion repair button disabled. Exports run through the **ffmpeg** command-line tool.
 
 ## Build the Windows zip
 
@@ -29,7 +29,7 @@ Dependencies: **PySide6** (Qt user interface and audio), **PyAV** (frame-accurat
 .venv\Scripts\python packaging\build.py
 ```
 
-This produces `dist\RulZ-Simple-Video-Clip-Extractor-v<version>-win64.zip` containing the app, its assets, the MIT license, the logo notice and the third-party notices. The script leaves out OpenCV's video plugin (about 30 MB), which the app never uses. The version number comes from `simplecut/__init__.py`.
+This produces `dist\RulZ-Simple-Video-Clip-Extractor-v<version>-win64.zip` containing the app, its assets, the MIT license, the logo notice, the third-party notices and a short `README.txt`. The script leaves out OpenCV's video plugin (about 30 MB), which the app never uses. The version number comes from `simplecut/__init__.py`.
 
 ## Project layout
 
@@ -38,7 +38,11 @@ This produces `dist\RulZ-Simple-Video-Clip-Extractor-v<version>-win64.zip` conta
 | `simplecut/app.py` | Main window, Export dialog, playback and quick export |
 | `simplecut/probe.py` | ffprobe wrapper and keyframe list |
 | `simplecut/decoder.py` | PyAV frame-accurate decode, seek and step |
-| `simplecut/timeline.py` | Timeline widget: marks and fixed-length box |
+| `simplecut/timeline.py` | Timeline widget: marks, fixed-length box, clip strip and scene-cut lines |
+| `simplecut/cliplist.py` | Clip list: the panel, the per-video stored list and the batch export |
+| `simplecut/scenes.py` | Scene-cut search and the choice of cuts by sensitivity |
+| `simplecut/waveform.py` | Sound waveform strip and the background read of the sound |
+| `simplecut/npzcache.py` | Per-video results kept on disk (scene-cut scores, sound envelope) |
 | `simplecut/cropview.py` | Video preview with the interactive crop box |
 | `simplecut/export.py` | ffmpeg command builder and background job |
 | `simplecut/colormatch.py` | Skin-tone matching maths and dialog |

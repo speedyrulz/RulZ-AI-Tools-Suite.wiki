@@ -21,9 +21,17 @@ it or after 30 days. Hugging Face cache files are look-only.
 
 Needs Python 3.10 or newer, and no GPU. For folders inside WSL the distro needs `python3` (Ubuntu has it).
 
+Outside the launcher, double-click `start-windows.bat` (Windows) or run `./start-linux.sh` (WSL / Ubuntu; it opens
+your Windows browser). Options: `--port` (another port), `--host`, `--no-browser` and `--version`. Starting the app a
+second time opens the instance that is already running; if another program holds the port, the app takes the next
+free one and prints it in the console.
+
 ## Folders it scans
 
 Your ComfyUI models folder in WSL, RulZ AI Trainer's outputs, the LLM Suite models folder, the Hugging Face cache and any folder you add.
+
+It lists `.safetensors`, `.sft`, `.gguf`, `.ckpt`, `.pt`, `.pth`, `.bin` and `.onnx` files. Small `.bin`, `.pt` and
+`.pth` files (under 1 MB) are skipped: they are configs and optimizer bits, not models.
 
 <details>
 <summary>More details</summary>
@@ -37,8 +45,9 @@ Found by themselves (see **Settings > Folders to scan**):
 | RulZ AI Trainer outputs | the `output` folder of the Trainer the launcher installed |
 | LLM Suite models | the models folder set in RulZ LLM Suite (`C:\LLM` by default) |
 
-**Add folder** adds any other folder, on Windows or inside WSL (give a WSL folder as a path like
-`/home/you/models`). A folder inside one already in the list, or one that contains it, is refused. Switching a folder
+**Detect folders** looks for the default folders again and adds any new ones. **Add folder** adds any other folder:
+pick **Windows** or **WSL** as the side, give the path (for a WSL folder a path like `/home/you/models`) and an
+optional label. A folder inside one already in the list, or one that contains it, is refused. Switching a folder
 off or removing it only changes the app's list; files on disk are never touched.
 
 Folders inside WSL are read by a small helper that runs inside the distro with its own `python3`. That is much
@@ -49,12 +58,17 @@ minute.
 
 ## The Library tab
 
-- **Filter chips** by source folder, kind (LoRA, checkpoint, diffusion model, VAE, text encoder, LLM...), base model
-  and flags, plus **From a RulZ run** for LoRAs linked to a training run. The search box matches names, base models
-  and paths.
-- **The table** lists name, kind, base model, size, source, hash state, run and flags.
+- **Filter chips** by source folder and kind (LoRA, checkpoint, diffusion model, VAE, text encoder, CLIP vision,
+  ControlNet, upscaler, LLM, embedding, other), a **base model** dropdown, and flags (**Damaged?**, **Copies
+  differ**, **Hash mismatch**, **Duplicate**), plus **From a RulZ run** for LoRAs linked to a training run and
+  **Clear filters**. The search box at the top matches names, base models and paths.
+- **The table** lists name, kind, base model, size, source, hash state, run and flags, and sorts on any column.
 - **The detail panel** for the selected file shows its path, SHA-256, every training key stored in the file (the
   kohya `ss_*` keys and others), the Civitai match, the Hugging Face repo and the training run with its trigger word.
+  It has **Open folder**, **Copy path**, **Hash file** (hash just this one now, shown while it is not hashed) and the **Rename**, **Move** and
+  **Delete** buttons.
+- **The top bar** has **Rescan** (read the folders again; only new or changed files are read), **Hash all** (it
+  becomes **Pause** while hashing), a dark/light theme switch and **Settings**.
 
 ## Hashes, duplicates and damaged files
 
@@ -128,7 +142,7 @@ is there, when it was held and when it will be removed for good.
   is still one of the app's sources and switched on. Rescan afterwards to list them again.
 - **Empty** and **Empty all** remove entries for good, after a confirm that lists every file and the total size.
 - **Auto-empty:** at each start, entries older than **Settings > Keep deleted files for N days** (default 30; 0 = keep
-  until you empty them) are removed for good. Damaged or incomplete entries are shown with a note and never removed
+  until you empty them; up to 3650) are removed for good. Damaged or incomplete entries are shown with a note and never removed
   automatically.
 - Holding folders are private to your Windows account (and to your user in WSL).
 
@@ -137,8 +151,9 @@ is there, when it was held and when it will be removed for good.
 ## Civitai and Hugging Face names
 
 **Look up on Civitai** in the detail panel asks civitai.com which model and version the file is. Only the file's
-SHA-256 is sent. **Settings > Hashing and Civitai** can look up every hashed file automatically; it is off by
-default. Answers are kept for 30 days.
+SHA-256 is sent, so the file must be hashed first. **Settings > Hashing and Civitai** can look up every hashed file
+automatically (**Look up hashed files on Civitai automatically**; off by default), or once with **Look up all hashed
+files on Civitai**. Answers are kept for 30 days.
 
 Files in the Hugging Face cache are named after their repository and file from the cache's own folders. There is no
 network lookup for Hugging Face.
@@ -153,11 +168,16 @@ on purpose.
 ## Settings and data
 
 - Settings, the index and the logs are kept in `%APPDATA%\RulZ-Model-Library` (`settings.json`, `index.sqlite`,
-  `app.log`, and `actions.log` with every rename, move, delete, restore and empty), separate from the program.
+  `app.log`, and `actions.log` with every rename, move, delete, restore and empty), separate from the program. When
+  the app runs inside WSL or Linux the folder is `~/.config/rulz-model-library`; set `RULZ_ML_HOME` before starting
+  to use another one.
 - **WSL distro**: Auto-detect picks the distro that holds ComfyUI, else the default one. The distro is chosen once
   when the app starts: a change in Settings is saved and takes effect after you restart the app, which then clears
   the WSL part of the index and rebuilds it with a scan.
-- The app listens on `127.0.0.1` only and refuses requests that name another host or come from another site.
+- The app listens on `127.0.0.1` only and refuses requests that name another host or come from another site. To allow
+  another host name, set `RULZ_ML_ALLOWED_HOSTS=name1,name2` before starting. `--host 0.0.0.0` makes it listen on
+  the network (not recommended: anyone who can reach the port can see your model library).
+- **Appearance** in Settings (also the switch in the top bar) chooses the dark or light theme.
 
 ## Recent versions
 

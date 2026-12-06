@@ -17,7 +17,7 @@ The **Aspect** menu locks the shape of the box: Free, 16:9, 9:16, 4:3, 3:4, 1:1,
 ### Output size
 
 - **Crop size** exports the box at its native pixel size.
-- **Scale to** lets you type an output width and height. The box locks to that shape. With an aspect preset chosen, editing one dimension fills in the other.
+- **Scale to** lets you type an output width and height. The box locks to that shape. With an aspect preset chosen, editing one dimension fills in the other. The boxes take 2 to 16384 pixels in steps of 2, and the exported size is rounded to even numbers.
 
 Use **Reset box** to return to the full frame.
 

@@ -82,6 +82,7 @@ Edits are made directly in your dataset folder, so there is no separate "save" s
 
 - **Caption selected**
 - **Clear caption(s)**: empties the caption of every selected image (asks first)
+- **Mark as checked**: only shown when a selected caption is flagged by the [caption check](#needs-review-caption-check); the same as **Edit ▸ Mark Selected as Checked**
 - **Show in Explorer**: opens the folder with the image highlighted
 - **Remove from list**
 
@@ -95,7 +96,7 @@ The toolbar has:
 
 **Caption All** works on what is currently **shown**. Filter to *Missing captions* first if you only want to fill gaps (or just leave *Skip images that already have a caption* ticked).
 
-The status bar shows totals: images, captioned and missing.
+The status bar shows totals: images, captioned and missing, how many are flagged to review, and how many the grid shows when a filter or search hides some.
 
 ## Needs review (caption check)
 

@@ -15,7 +15,7 @@ Click **Settings** at the top.
 | Downloads | The folder **To my download folder** saves into (default `Downloads\HuggingFace`), with buttons to pick it and to open it. Files go in `<folder>\<type>s\<owner>\<name>\…`. |
 | Appearance & behaviour | **Look**: Dark or Light (same as the sun / moon button). **Show hidden files** (names starting with `.`; on by default). **Show when repo files were last updated** (on by default; the dates appear a moment after the list, a few seconds for a big folder). **Rows per page** in the file list: 50, 100 (default), 250 or 0 for all. |
 | vast.ai | Not here: the vast.ai API key, your ssh key file and the attached instance are on the **vast.ai** page (see [Sending to vast.ai](HF-Manager-Sending-to-vast.ai)). They are saved in the same settings file. |
-| Server | **Port** (8765) and **Listen on** (who can reach the app), then **Save**. Changes apply the next time you start it. Below are the app version and the settings file's location. |
+| Server | **Port** (8765; 1024 to 65535) and **Listen on** (who can reach the app), then **Save**. Changes apply the next time you start it. Below are the app version and the settings file's location. |
 
 **Keep "Listen on" at "This computer only".** "Whole network" lets anyone on your network use the app, and with it
 your token.
@@ -31,7 +31,8 @@ your token.
 | ssh known-hosts files for vast.ai instances | `ssh` folder next to the settings file, one file per instance |
 | The program (launcher install) | `%LOCALAPPDATA%\Programs\RulZ AI Tools\RulZ Huggingface Manager` |
 
-Windows and WSL keep separate settings, so add the token once in each. Downloads into the download folder include a
+To keep the settings somewhere else, set the environment variable `RULZ_HF_CONFIG_DIR` to a folder before starting the
+app. Windows and WSL keep separate settings, so add the token once in each. Downloads into the download folder include a
 small `.cache\huggingface` folder that lets the next download skip unchanged files.
 
 ## Troubleshooting

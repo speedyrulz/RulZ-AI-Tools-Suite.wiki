@@ -57,6 +57,15 @@ check finds.
 | One box per check | all on | Untick a check to stop it marking captions (for example *Much shorter or longer* on a set with deliberately mixed lengths) |
 | **Flagged words** | empty | Comma-separated. A caption containing one as a whole word, in any case, is marked |
 
+## vast.ai machines tab
+
+Since 1.9.0. Lists your **Favorites** (machine, GPU, the $/hour seen, note, when added, which app added it) and your
+**Ignored** machines, each with a **Remove favorite** or **Un-ignore** button that applies at once. The lists are
+shared with the other RulZ apps that rent on vast.ai. See [Favorite and ignored machines](Training-Captioner-vast.ai#favorite-and-ignored-machines-190).
+
+The vast.ai API key and the optional Hugging Face token are not on a Settings tab: they are set in the **Caption on
+vast.ai** window and saved in `settings.json` as `vast_api_key` and `hf_token`. See [Caption on vast.ai](Training-Captioner-vast.ai).
+
 ## Main window options
 
 These live in the left panel and toolbar rather than the dialog:
@@ -77,7 +86,7 @@ These live in the left panel and toolbar rather than the dialog:
 | **File** | Add Images, Add Folder, Add Folder (with subfolders), Remove Selected, Clear List, Exit |
 | **Edit** | Undo, Redo, Find and Replace, Add Text to Captions, Mark Selected as Checked |
 | **Captions** | Caption All, Caption Selected, Stop |
-| **Server** | Start Servers, Stop Servers, Settings |
+| **Server** | Start Servers, Stop Servers, Settings, then (since 1.8.0) Caption on vast.ai and vast.ai runs, and (since 1.9.0) Favorite this vast.ai machine and Ignore this vast.ai machine. See [Caption on vast.ai](Training-Captioner-vast.ai) |
 | **View** | Log, Light mode |
 
 ## Environment variable

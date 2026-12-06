@@ -44,7 +44,7 @@ A strip above the timeline bar shows where the clips are: solid red while a clip
 - **Remove** takes the selected clips out of the list. **Clear** empties it, after asking. Exported files are never deleted.
 - **Right-click** a clip for *Go to clip*, *Export again* (puts a saved or failed clip back in line) and *Remove*.
 
-The list is only shown while it has clips in it.
+The list is only shown while it has clips in it. Its title counts them: "Clip list 5 clips, 2 to export", or "all saved" when every clip is written.
 
 ## Exporting the list
 

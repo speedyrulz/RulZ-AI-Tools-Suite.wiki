@@ -33,6 +33,9 @@ Options go after the file name, for example `start-windows.bat --port 9000`:
 | `--port 9000` | Use another port (the default comes from **Settings ▸ Server**, normally 8765) |
 | `--no-browser` | Start without opening the browser |
 | `--host 0.0.0.0` | Listen on your whole network. Not recommended: anyone who can reach it can use your token |
+| `--version` | Print the version and exit |
+
+If something else already uses the port, the app takes the next free one and the console window says which.
 
 ### WSL / Ubuntu
 

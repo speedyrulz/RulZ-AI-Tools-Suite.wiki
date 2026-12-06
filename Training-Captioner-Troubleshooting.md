@@ -81,6 +81,25 @@ Every server stopped answering, so the app stopped the job instead of failing ea
 ### "Captioning is using the servers: stop it first"
 **Server ▸ Start Servers** is greyed out (and does nothing) while a job runs on the app's own servers, because restarting them would end the job. **Server ▸ Stop Servers** during a job asks first, then stops the job and the servers; the interrupted images go back to uncaptioned, not failed.
 
+## Caption on vast.ai
+
+More in [Caption on vast.ai](Training-Captioner-vast.ai). The log (**View ▸ Log**) shows each step.
+
+### "Add a vast.ai API key first."
+**Search offers** needs a key. Paste one in the window and press **Save key**, set `VAST_API_KEY`, or run `vastai set api-key`.
+
+### "No offer holds this model on GPU right now."
+No rentable machine has enough VRAM for the model with these settings. Try fewer **Parallel requests**, a smaller **Context per request**, or the next smaller model.
+
+### "ssh to the instance never worked"
+Your SSH key is probably not added to your vast.ai account. Add it there, and make sure Windows' OpenSSH (`ssh` and `scp`) is installed.
+
+### Only some captions came back, or the app was closed during a run
+Use **Server ▸ vast.ai runs…** to download the rest, destroy the instance, or leave it for later. See [Recovery](Training-Captioner-vast.ai#recovery).
+
+### "Only N of M layers fit on the GPU(s)"
+The run stops instead of running slowly on the CPU. Pick a smaller model or fewer parallel requests and try again.
+
 ## Files and captions
 
 ### "Images share a caption file"
@@ -108,7 +127,7 @@ Edits are saved when you **click out of the box** (or press `Tab`). Before closi
 Captions are written as UTF-8. Files that aren't UTF-8 are read as Windows-1252 (the usual Windows encoding for Western languages), so captions from older Windows tools load correctly, and Notepad's "Unicode" (UTF-16) files are read too (since 1.5.0). Other encodings (for example a Chinese or Japanese Windows code page) can still show odd characters; re-save those files as UTF-8.
 
 ### I captioned the wrong images
-**Caption Selected** always overwrites. There is no undo, so keep a backup of your `.txt` files if the old captions matter.
+**Caption Selected** always overwrites. Since 1.6.0 **Edit ▸ Undo** (`Ctrl+Z`) takes back the whole captioning run as one step, as long as the app stays open (it keeps the last 30 steps and forgets them when the app closes or the list is cleared). Keep a backup of your `.txt` files if the old captions matter.
 
 ## App problems
 

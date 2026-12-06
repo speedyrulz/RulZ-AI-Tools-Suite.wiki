@@ -27,7 +27,7 @@ A strip under the timeline draws the sound of the few seconds around the playhea
 ## Limits
 
 - The first audio track is drawn. A video with several tracks may play a different one if that one is marked as the default.
-- A video without sound says "No sound in this video" on the strip.
+- A video without sound says "No sound in this video" on the strip. If the sound can't be read, the strip says "The sound could not be read" and the reason; the rest of the app is not affected.
 - At the closest zoom each step of the drawing is 5 ms, so it looks stepped.
 
 ## See also

@@ -2,6 +2,8 @@
 
 The app talks to a vision-language model through an **OpenAI-compatible chat API**. It can either start **llama.cpp's `llama-server`** for you (*managed*) or use a server you already run (*external*). Pick one under **Settings ▸ Backend**.
 
+A third way, since 1.8.0, is [Caption on vast.ai](Training-Captioner-vast.ai): the app rents a GPU, installs llama.cpp there and downloads one of its recommended models (or a custom Hugging Face model) for that one job. It does not use the backend settings below.
+
 ## Managed backend (llama.cpp)
 
 This is the default and the only mode that can split a model across GPUs for you.

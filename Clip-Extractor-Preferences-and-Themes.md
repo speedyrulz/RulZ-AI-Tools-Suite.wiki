@@ -43,6 +43,17 @@ Dark or Light.
 
 It leaves your output folder and theme alone.
 
+## Other things the app remembers
+
+These are not in the Preferences window. They are kept between runs in the same place as the preferences (see [Where settings are stored](#where-settings-are-stored)):
+
+- The mute button and the volume.
+- Whether the [sound waveform](Clip-Extractor-Sound-Waveform) is shown, and its zoom.
+- The [scene-cut](Clip-Extractor-Scene-Cuts) sensitivity (**Scenes > Sensitivity**).
+- The last reference photo used for [colour matching](Clip-Extractor-Colour-Matching).
+- The last file you exported, for **Open last export**.
+- In the [Distortion Repair](Clip-Extractor-Distortion-Repair) window: the adjustments you saved last (**Use last saved**), the folder you last saved or loaded a file from, and the colours of the drawing tools.
+
 ## Themes
 
 <img src="https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/apps/rulz-simple-video-clip-extractor/docs/screenshots/main-light.png" alt="Light theme" width="520">

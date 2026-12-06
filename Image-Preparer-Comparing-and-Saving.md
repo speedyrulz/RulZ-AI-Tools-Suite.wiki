@@ -8,6 +8,8 @@
 - To remove pictures from the list, select them (hold **Ctrl** or **Shift** to select several) and press
   **Delete**, or right-click and choose **Remove from list**. **Clear** empties the whole list (it asks first).
   Neither touches the files on your disk.
+- Right-clicking a picture on the main screen offers **Open**, **Auto crop (N)…** for the selected pictures,
+  **Use global settings** (only when a selected picture has its own values) and **Remove from list (N)**.
 
 ## Thumbnails only show color noise and shadows
 

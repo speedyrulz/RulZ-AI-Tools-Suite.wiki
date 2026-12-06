@@ -63,12 +63,13 @@ Turn the mode on with **L**. Then:
 | Toggle fixed length | L |
 | Next clip (start right after this one) | N |
 | Start the clip at the playhead | I |
+| End the clip just before the playhead | O |
 | Move the clip one frame back / forward | Ctrl+Left / Ctrl+Right |
 | Move the clip to the previous / next keyframe | Ctrl+Shift+Left / Ctrl+Shift+Right |
 | Move the clip to the start / end of the video | Ctrl+Home / Ctrl+End |
 | Playhead to clip start | Home |
 
-In this mode the normal playback keys stay **inside** the selection.
+In this mode the normal playback keys stay **inside** the selection. **Home** and **End** go to the first and last frame of the clip. **A** adds the clip to the [clip list](Clip-Extractor-Clip-List) as usual.
 
 ## Files and app
 

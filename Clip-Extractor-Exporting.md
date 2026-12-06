@@ -2,7 +2,7 @@
 
 <img src="https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/apps/rulz-simple-video-clip-extractor/docs/screenshots/export-dialog.png" alt="Export dialog" width="520">
 
-There are two ways to export a clip: the **Export dialog** (Ctrl+E) where you choose options, and **Quick export** (Ctrl+Shift+E) which uses your saved defaults with no dialog. To export several clips in one go, add them to the [Clip List](Clip-Extractor-Clip-List) (A) and press **Export list** (Ctrl+Shift+A); it uses the Quick export settings.
+There are two ways to export a clip: the **Export dialog** (Ctrl+E) where you choose options, and **Quick export** (Ctrl+Shift+E) which uses your saved defaults with no dialog. The Export button names what the dialog will offer: **Export (lossless)…** when the clip can be cut losslessly, **Export (NVENC)…** when it has to be re-encoded. To export several clips in one go, add them to the [Clip List](Clip-Extractor-Clip-List) (A) and press **Export list** (Ctrl+Shift+A); it uses the Quick export settings.
 
 ## Lossless or re-encode
 
@@ -43,8 +43,8 @@ If you save a lossless cut in a format that can't hold one of the source's track
 | Option | Notes |
 | --- | --- |
 | Codec | H.264, HEVC (H.265) or AV1 via NVENC. AV1 needs a recent NVIDIA GPU. |
-| Quality (CQ) | Lower is better quality and a bigger file. 18 is the default; 18 to 24 is typical. |
-| Preset | p1 (fastest) to p7 (best). Default p5. |
+| Quality (CQ) | Lower is better quality and a bigger file. 0 to 51; 18 is the default and 18 to 24 is typical. |
+| Preset | p1 (fastest), p3, p4, p5 (balanced), p6 or p7 (best). There is no p2. Default p5. |
 | Audio | Copy if MP4-compatible (otherwise AAC), always AAC, or none. |
 | Frame rate | Defaults to **24**. "Same as source" keeps the original. See below. |
 
@@ -84,7 +84,7 @@ Files go next to the source video, or into the folder you chose under *Preferenc
 
 | Export | File name |
 | --- | --- |
-| A marked or fixed-length clip | `<video>_clip_<in>-<out>.<ext>` |
+| A marked or fixed-length clip | `<video>_clip_<in>-<out>.<ext>`, with In and Out in seconds to two decimals and the point written as `_` (a clip from 1.50 s to 4.00 s: `<video>_clip_1_50-4_00.mp4`) |
 | The whole video (Quick export) | `<video>_clip_full.mp4` (with the source's own extension when cut losslessly) |
 | In and Out in the name | Counted from the video's first frame, as the app shows them (camcorder `.ts` clocks often start at 1.4 s) |
 | With a crop | the name gains `_crop` (frame PNGs too) |

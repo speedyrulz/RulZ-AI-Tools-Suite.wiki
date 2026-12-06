@@ -38,6 +38,14 @@ Some HEVC video (the x265 encoder's default) has frames just before a keyframe t
 
 A box you clicked into (such as the clip length) is keeping the keyboard. Press **Enter** or **Esc**, or click the video, and the keys work again.
 
+## Page Up and Page Down do nothing
+
+The scene cuts have to be found first. Press **X** (or click **Scene cuts**); until then the status bar says "Find the scene cuts first (X, or Scene cuts)." See [Scene Cuts](Clip-Extractor-Scene-Cuts).
+
+## Export and Quick export say the clip list is being exported
+
+One export runs at a time. The status bar says "The clip list is being exported; wait for it to finish or cancel it first." Wait for the list to finish, or press **Cancel** in the status bar. See [Clip List](Clip-Extractor-Clip-List).
+
 ## A player shows a clip as much longer than it really is
 
 Clips exported by early versions could carry hidden extra audio. Players like MPC-HC and Windows Explorer then report a longer duration even though the clip plays for its real length. This was fixed. To repair an old clip without touching its video:
