@@ -33,7 +33,7 @@ rows are free text and are not greyed out).
 
 ## Adapter
 
-The adapter is the kind of small add-on file the trainer makes: LoRA (the usual one), LoKr, LoHa, GLoRA, OFT, DeLoRA or DoRA, or a full fine-tune that is turned into a LoRA afterwards. LoRA with the Wizard's rank is the safe choice.
+The adapter is the kind of small add-on file the trainer makes: LoRA (the usual one), LoKr, LoHa, GLoRA, OFT, DeLoRA, PSOFT or DoRA, or a full fine-tune that is turned into a LoRA afterwards. LoRA with the Wizard's rank is the safe choice.
 
 <details>
 <summary>More details</summary>
@@ -69,6 +69,16 @@ The adapter is the kind of small add-on file the trainer makes: LoRA (the usual 
   resumes only from its state folder. Not with DoRA, LoRA+, Keel's face gain, races, SDXL or Anima. PEFT's own
   FLUX.2 Klein test (one run each, 750 steps): DeLoRA 0.539 likeness against LoRA's 0.697, and more change to
   unrelated prompts (drift 0.461 against 0.262). Never run on real weights here.
+- **PSOFT** (`network_type: psoft`, since 4.58.0, experimental, after PEFT): an orthogonal method like OFT, kept
+  inside each layer's top-r singular directions. An SVD at the start of a fresh run finds those directions
+  (`psoft_svd`: `lowrank`, fast, the default, or `full`, exact and much slower; `psoft_svd_niter`, 10, refines
+  lowrank); training learns only an r x r rotation of them and, with `psoft_scales` (on), two scale vectors
+  (`psoft_orthogonal`, on, keeps the rotation orthogonal). `lora_rank` sets r; `lora_alpha` does nothing. The SVD's
+  time is logged: on a CPU 2.6 s for a 3072 x 3072 layer at rank 32, roughly 2 to 15 minutes for a 12B model; on a
+  GPU it should be far faster (not measured). The file is an exact plain LoRA of rank r (it loads in ComfyUI,
+  diffusers and kohya-style tools, also on SDXL and Anima), so a PSOFT run resumes only from its state folder. Not
+  with DoRA, LoRA+, a fine-tune, Keel's face gain, Hull or races. The rotation stays inside each layer's top
+  directions, which may be too narrow to learn a new face. Never run on real weights here.
 - **EVA start** (`lora_init: eva`, 4.54.0, LoRA only, DoRA works): instead of a random `lora_down`, a short pass over
   your training pictures (at most `eva_batches`, 32, forwards with no gradient; it stops sooner when every layer's
   directions have settled, `eva_tau` 0.99) finds the directions each layer's input varies in most, and `lora_down`
