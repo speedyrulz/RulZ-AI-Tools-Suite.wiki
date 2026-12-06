@@ -164,7 +164,7 @@ Mark a vast.ai machine as a favorite or ignore it. The lists are shared with eve
 
 - **Favorite:** the star on an offer lists that machine first in later searches. **Ignore** hides it from every later search. Both take an optional note, such as "slow download".
 - **Show hidden machines:** "N ignored · Show" brings the hidden ones back, with **Un-ignore** on each. A machine you ignored after searching is refused at **Rent**.
-- **Machines you already rent:** **Your instances** has **Favorite** and **Ignore this machine**. They only change the list; the instance keeps running.
+- **Machines you already rent:** **Your instances** has **Favorite** and **Ignore this machine**, and so has each Fleet card's **⋮** menu (4.66.0). They only change the list; the instance keeps running.
 - **What is marked:** the machine (vast.ai's machine id), not the single offer. A machine is on one list only.
 - **See and edit the lists:** the **vast.ai machines** card lists both, with the date, the $/hour seen for favorites and the note.
 - **Shared file:** the lists live in `%APPDATA%\RulZ AI Tools Suite\vast-machines.json`. If the file cannot be read, nothing is hidden or listed first, and the app says so.
@@ -391,6 +391,10 @@ Each instance's card opens that instance's own WebUI and can update RulZ AI Trai
   models, runs) is kept and the GPU stays yours. A run going there is killed without a final save; the dialog says so
   first. The fleet waits up to 15 minutes for it to come back before calling it out of reach or gone, and sends it no
   queued run meanwhile.
+- **Favorite this machine…** and **Ignore this machine…** (same menu, 4.66.0) put the vast.ai machine the instance
+  runs on in the shared list of favorite and ignored machines (see *Favorite and ignored machines* above), with an
+  optional note. Once it is on the list, the same item takes it off again. The instance itself is not touched: it keeps
+  running, billing and taking queued runs. The card's title shows **Favorite machine** or **Machine ignored**.
 
 The command line does the same and is made for an AI assistant with a shell as well:
 
