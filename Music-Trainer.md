@@ -168,7 +168,7 @@ The settings that matter most: crop length, rank and learning rate, model varian
   before encoding. The files are not changed.
 - **Other Train page settings:** **Scheduler** (`constant`, `cosine` or `linear`), **Warm-up steps**, **Caption dropout**,
   **Seed**, **Save every (steps)** (0 turns off the regular saves; a checkpoint is still saved at the end, at each probe set
-  of a LoRA run with probes, and when you stop the run) and a **Gradient checkpointing** switch. **Add prompt**
+  of an adapter run with probes (not a full fine-tune), and when you stop the run) and a **Gradient checkpointing** switch. **Add prompt**
   adds your own sample prompts (a name of up to 64 letters, digits, dots, dashes or underscores that starts with a letter or digit, a caption and
   lyrics); with **Probes and scores** on
   they are probed and scored too, otherwise they render as plain samples. **Config (read-only)** shows the YAML the run will use.
