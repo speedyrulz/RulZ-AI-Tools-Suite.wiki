@@ -16,7 +16,10 @@ The repo is public, so a vast.ai template only has to point at it. Everything is
    README's *Running on vast.ai* section (image `vastai/pytorch:cuda-12.8.1-auto`, ports 1111 / 7870 / 8080 / 22, the
    provisioning script URL, 120 GB of disk).
 3. Rent a GPU from the template. The instance installs RulZ AI Trainer and starts the WebUI; open it from the instance's
-   *RulzTrainer* link.
+   *RulzTrainer* link. On a host that already has the image this is usually done a minute or two after the instance
+   starts running; a host that first has to download the image (12 GB) needs several minutes more, shown as *loading*
+   on vast.ai. The Instance Portal's log viewer shows the install and how long each step took (4.69.2). If the link
+   does not load, see [Troubleshooting](RulzTrainer-Troubleshooting#the-webui-on-a-vastai-instance-does-not-load-or-takes-long-4692).
 4. Upload your dataset on the **Dataset** tab (uploads go to the instance), train, and download the LoRA.
 
 Models download from Hugging Face on the first run; none of Comfy-Org's single-file repos needs a token. A token

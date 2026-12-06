@@ -226,6 +226,36 @@ See [Cloud and remote](RulzTrainer-Cloud-and-remote).
 
 </details>
 
+## The WebUI on a vast.ai instance does not load, or takes long (4.69.2)
+
+Most of a slow start is the host downloading the image, before anything of RulZ AI Trainer runs. A page that stays on the portal's loading screen after a restart was a bug, fixed in 4.69.2.
+
+<details>
+<summary>More details</summary>
+
+- **vast.ai shows the instance as loading for many minutes.** The host is downloading the image (12 GB). A host that
+  already has it starts in about a minute; which hosts have it changes, because the image is rebuilt from time to
+  time. Hosts with a fast download (the search's *inet down*) are quicker, and a host you rented before may still
+  have the image.
+- **The instance runs, but the RulzTrainer link shows the portal's loading page.** The install is still going, or it
+  failed. Open the Instance Portal's log viewer (or `/var/log/portal/provisioning.log`): it shows each step and, since
+  4.69.2, how long the code and the requirements took. The image runs a failed install again (three tries, then once on
+  every restart of the instance).
+- **It loaded before, and after an update or a restart of the WebUI it does not.** Before 4.69.2 a WebUI restarted
+  while a browser tab was connected could come back on port 17871 instead of 17870, where the portal never looks.
+  `supervisorctl restart rulztrainer` on the instance (Jupyter's terminal, or ssh) a minute later brings it back; an
+  instance on 4.69.2 or later keeps its port. `/var/log/portal/rulztrainer.log` shows the port it listens on, or
+  why it did not start.
+- **The WebUI that loads is a very old version.** A template made before the app moved into the RulZ AI Tools Suite
+  points at the old repository, which no longer gets updates. Create the template again with
+  `bash scripts/vast/create_template.sh` and rent from the new one.
+- **The portal's tunnel link does not open.** The Cloudflare tunnel links can take a while to work or fail; the
+  instance's direct link (its IP address and the port mapped to 7870) does not depend on them.
+
+See [Cloud and remote](RulzTrainer-Cloud-and-remote#vastai).
+
+</details>
+
 ## Still stuck
 
 Open an [issue](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/issues) with the contents of `output/<job>/train.log`.
