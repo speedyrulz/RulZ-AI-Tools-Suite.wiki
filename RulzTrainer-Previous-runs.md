@@ -279,6 +279,47 @@ models may not fit a 16 GB card (use an instance).
 
 </details>
 
+## Intruder reduction (since 4.59.0)
+
+Turns down the new directions a finished LoRA added that the base model has nothing like, and saves the result as a new LoRA next to the original. Experimental: not yet tested on real weights.
+
+<details>
+<summary>More details</summary>
+
+A LoRA learns its subject, but in some layers it can also add whole new directions that nothing in the base model
+resembles. The paper behind this tool ("LoRA vs Full Fine-tuning: An Illusion of Equivalence", Shuttleworth et al.,
+2024) calls them intruder dimensions and ties them to forgetting. On a character LoRA that can show as training rooms
+and outfits leaking into the probes, or full-body probes turning into portraits. The tool is ported from PEFT 0.22.0's
+`reduce_intruder_dimension` (Apache-2.0).
+
+- **How it finds them:** in each layer, the top 10 directions of the base weight plus the LoRA's change are compared
+  with all of the base weight's own directions. One whose closest match has a cosine below 0.5 is an intruder. A quick
+  low-rank pass picks the layers that get the full check.
+- **What it changes:** each intruder is turned down to lambda of its size (0.75 by default; 0 removes it). You get one
+  new LoRA per lambda, named `<file>_intruders-l0.75.safetensors`, next to the original. It never overwrites a file.
+  The change is saved exactly: a layer with k intruders gets rank r + k, and layers without any are copied unchanged.
+  The new file keeps the original's layout (ComfyUI, PEFT, folded, comfy_ab or kohya) and loads in ComfyUI like any
+  LoRA.
+- **The cost:** PEFT warns that it "comes at a cost of task accuracy". Here that means some likeness can go with the
+  intruders. Try 0.75 first, then 0.5, and compare both with the original in Test LoRAs.
+- **What it needs:** the run's `config.yaml` next to the LoRA. The base model is loaded from it the way the run loaded
+  it, on the CPU, one layer checked at a time, so memory is the model plus a few hundred MB. On the CPU a big model
+  takes hours; you can pick a GPU to run the checks on. If the run's base model files are no longer on this PC,
+  they are fetched again as a training run would (that can be many GB).
+- **What it refuses:** DoRA, LoKr, OFT, BOFT, LoHa, GLoRA and other files that are not plain LoRAs, PEFT files whose
+  alpha is not their rank, and Wan 2.2 A14B LoRAs (two experts).
+
+In the **Test LoRAs** tab, the **Intruder reduction** section picks a LoRA of a run on this PC and runs the tool in the
+background (CPU by default; a GPU that a training job or a test uses cannot be picked). It shows progress, can be
+stopped, and reports how many directions were turned down in how many layers. **Test in LoRA tester** fills the
+tester's form with the original and the new files at strength 1.0. This works for every file layout, kohya files
+(SDXL, Anima) included: the tester fits its slots to each file's ranks.
+
+From the command line, in the trainer's folder: `python -m rulztrainer.intruders <lora> --lambda 0.75 0.5`
+(options: `--top-k`, `--threshold`, `--no-lowrank`, `--device cpu|cuda:N`, `--config`, `--quant`).
+
+</details>
+
 ## Scoring sample folders
 
 Scores the sample folders of finished runs from any trainer (ai-toolkit, OneTrainer, Fizgig or this one) on the same scale, in one spreadsheet.
