@@ -18,8 +18,25 @@ dataset) takes it off the list again without touching its files. Open a dataset 
 - **Edit captions** in the grid; they save to the `.txt` as you type.
 - **Tick Face ref / Body ref**, see the loss watch's verdict on each image, and tick **Train on this dataset**.
 
-Several datasets can train in one run, each with its own resolutions and repeats (how often each image comes up per
-epoch), and each can have its own trigger word (needed for LoRA Isolation).
+Several datasets can train in one run (tick them with **Train on this dataset**, or in the Train tab's Dataset
+section). Each dataset has its own row with:
+
+- **Own resolutions** (none picked: the run's training resolutions) and **Repeats**, how often each image comes up per
+  epoch (a dataset at 2 counts twice as much as one at 1).
+- **Loss weight** (above 0, default 1): multiplies the loss of every picture of the dataset, so 0.5 trains it half as
+  firmly without changing how often it comes up.
+- **Per epoch** (default 0 = every image times its repeats): at most that many pictures of the dataset per epoch, a
+  fresh draw each epoch.
+- **Trigger** (empty: the run's trigger word), **Is a** and **Kind** (auto, person, animal / thing or style): needed
+  for LoRA Isolation, see below.
+- **Control folder (edit pairs)**, shown for FIBO 2.0: the folder holding each picture before its edit, for edit
+  training ([Training options](RulzTrainer-Training-options#edit-training-with-fibo-20-4220)).
+- **Face probe prompt** and **Body probe prompt**, shown with LoRA Isolation (see
+  [One likeness check per person](#one-likeness-check-per-person-4280)).
+
+A folder of ordinary pictures of other subjects of the same kind can also train beside your datasets as a
+regularisation set; that is set on the Train tab, not here
+([Training options](RulzTrainer-Training-options#regularisation-dataset)).
 
 **Repeats from folder names** (`folder_repeats`, 3.35.0, off by default): a picture in a sub-folder named like
 `10_portraits` trains 10 times per epoch, times the dataset's own repeats; the nearest such folder counts, the
@@ -37,7 +54,8 @@ Keep a big dataset as a password-protected `.zip` in a Hugging Face repository (
 fetches it instead of you uploading the pictures every time. One zip holds one dataset.
 
 - **Add from Hugging Face zip** (beside *Add a folder*, on the Dataset tab and in the run's dataset list) takes one or
-  more rows of link, dataset name and password. The link is the file's page or download link on huggingface.co. The
+  more rows of link, dataset name and password. The link is the file's page or download link on huggingface.co, or
+  an `hf://datasets/<owner>/<repo>/<file>` address; it must end in `.zip` or `.7z`. The
   zip then shows in the lists as `datasets/<name>`, marked *on Hugging Face, not on this PC* until it is downloaded.
 - **Send to vast.ai** has the instance download the zip from Hugging Face and unpack it there: nothing uploads from
   your computer. Before each send the Trainer asks Hugging Face whether the zip changed; a zip the instance already
@@ -78,8 +96,13 @@ Finds the pictures that do not look like the rest, after Fizgig's tool.
    - **Face** uses the same ArcFace model as the probes: 0.45 and up is a solid match, 0.30 to 0.45 drifting, under 0.30
      likely off-look or someone else.
    - **Body** uses the DINOv2 body window; those scores sit close together, so it reads off the scan's own median and
-     fence. A picture that does not show the neck to mid-thigh gets no score.
-4. **Auto-suggest** marks the pictures under the fence (median minus 1.5 times the spread). Tick or untick others by hand.
+     fence, with no 0.25 floor. A picture that does not show the neck to mid-thigh gets no score. The body filter has
+     its own baselines, marks and saved scores, and runs on the *SAM 3 / NLF device* (Train tab, Identity similarity).
+   - The scores are saved in the dataset (`look_scores.json`, and `look_scores_body.json` for the body), which is what
+     **Warm up look outliers** reads.
+4. **Auto-suggest** marks the pictures under the fence: the median minus 1.5 times the interquartile range of the scores,
+   never under 0.25 for faces, and only when at least 4 pictures got a score. Tick or untick others by hand. **Clear
+   marks** removes the marks.
 5. **Move marked out** moves them, with their captions, to `excluded_by_look/` inside the dataset. That folder is never
    trained on, nothing is deleted, and **Move all back** restores everything.
 
@@ -98,16 +121,21 @@ Looks for what is known to hurt a character LoRA: near-identical photos, missing
 Open a dataset and expand **Check dataset**, then press **Check**. It runs on the CPU (no GPU) and looks for what is
 known to hurt a character LoRA:
 
-- **Near-identical photos.** A LoRA tends to copy photos it sees twice. Each group shows thumbnails; pick the one to
+- **Near-identical photos.** A LoRA tends to copy photos it sees twice. The same copy detector as the copy check
+  compares every pair, and pairs above its limit (0.50, or a little above the set's own typical best match when the
+  whole set already looks alike) are grouped. Each group shows thumbnails; pick the one to
   keep and **Move the others out** (they go to `excluded_by_look/` with their captions; **Move all back** in the Look
   consistency filter restores them).
-- **Faces.** Photos with no face, several faces of similar size, or a face that is too small or cut off by the frame,
-  the spread of face sizes, and how many faces look frontal, three-quarter or in profile.
+- **Faces.** Photos with no face, several faces of similar size, or a face that is too small (under 48 pixels) or cut
+  off by the frame, the spread of face sizes, and how many faces look frontal (up to 20 degrees of turn), three-quarter
+  or in profile (from 60 degrees); the turn is a rough guess from the five face keypoints.
 - **Framing.** How many photos are headshots, waist-up or full body.
 - **Resolution.** Photos that would be upscaled more than 1.25x at the Train tab's training resolution, and how many
   size buckets the set makes.
 
-Warnings sit at the top, and the same warnings appear before a run starts while the report is current. On a 20-photo
+Warnings sit at the top, and the first one is also listed with the start warnings before a run starts while the
+report is current (starting never runs the check, and a report is out of date once a photo is added, removed or
+changed). On a 20-photo
 set the first check took about 30 seconds and a repeat about 3 seconds: results are kept in the dataset's
 `.rulz_cache` folder (`check.json`), and only changed photos are read again. The check changes nothing by itself.
 

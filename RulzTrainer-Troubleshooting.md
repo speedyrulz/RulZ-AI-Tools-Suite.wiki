@@ -191,6 +191,41 @@ FIBO 2.0 LoRAs need diffusers, PAN 2 needs a ComfyUI build that knows it, and so
 
 </details>
 
+## A resume is refused (4.21.0)
+
+A training state that was trained as a different model family, network type, rank, LoKr factor, OFT block size, DoRA
+setting or target groups is refused, and so is a downloaded state with no saved settings. A different model file or
+quantization only warns. Pick the state of the same setup, or switch on **Resume even when the model, rank or targets
+differ** on the Train tab, which turns the refusals into warnings. Wan 2.2 A14B is the exception: a state whose experts
+were trained on other base weights or another expert switch stays refused even with the switch on, because it would
+train a mix of two runs. A state made on this PC that PyTorch's safe loader
+refuses loads only with the environment variable `RULZ_ALLOW_UNSAFE_STATE=1`; set it only for a state you trust. See
+[Cloud and remote](RulzTrainer-Cloud-and-remote#resume-points-off-the-instance-4210).
+
+## A vast.ai send, download or Render on this PC does not go through
+
+Read the message first: a refused send now says why, for example that a run of that name is already being sent (4.25.1).
+
+<details>
+<summary>More details</summary>
+
+- **A download list is refused.** File names an instance sends must be plain Windows file names (no `:`, no device
+  names such as `CON` or `NUL`, no trailing dot or space); a list that breaks the rule is refused before anything is
+  written, and a destroy after the send then stops the instance instead (4.15.1).
+- **A rent needs settling.** A rent whose answer was lost is never sent again: your account is searched for it, and no
+  other rent is possible until that is settled.
+- **Nothing moves on the Fleet.** The queue, the downloads and the watches work only while the WebUI on your computer
+  runs, or `python scripts/vast/rulz_fleet.py daemon`.
+- **Render on this PC says Not ready.** The message says why. Most often the two installs differ (the instance and
+  your computer must run the same RulZ AI Trainer version), or a model file the run needs is missing on this PC or has
+  a different size. The instance renders those rounds itself meanwhile.
+- **Destroy after the run turned into a stop.** It only destroys an instance this app rented, and only when every
+  run ended well and every file but the resume states is downloaded; otherwise it stops the instance and says why.
+
+See [Cloud and remote](RulzTrainer-Cloud-and-remote).
+
+</details>
+
 ## Still stuck
 
 Open an [issue](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/issues) with the contents of `output/<job>/train.log`.

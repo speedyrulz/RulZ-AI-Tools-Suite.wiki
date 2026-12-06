@@ -49,7 +49,8 @@ Runs on your vast.ai instances are listed too, marked with the instance's GPU.
 <summary>More details</summary>
 
 Since 3.46.0 the runs on the vast.ai instances the **Fleet** tab watches are listed too. The **Where** column says
-*This PC* or *vast.ai* with the instance's GPU, and the count line says how many came from vast.ai.
+*This PC* or *vast.ai* with the instance's GPU (and, since 4.20.0, the run's cost), and the count line says how many
+came from vast.ai.
 
 - **Charts and spreadsheet:** from the run's downloaded `status.json`, or, if nothing was downloaded, from the scores
   the Fleet recorded while it watched the run.
@@ -108,7 +109,8 @@ Tick runs in the table and their likeness charts are drawn over each other, so y
    runs** adds them then).
 5. **Saved files** downloads a ticked run's LoRAs (one picked in a dropdown, or all of them as a zip), its logs and
    settings as a zip, and every probe or sample image as a zip, while its job folder still holds that run. When a later run of the same job name has reused the
-   folder, the section says so instead.
+   folder, the section says so instead. **Copy to ComfyUI** (since 4.14.0) copies the picked LoRA into your ComfyUI
+   `models/loras` folder; see [ComfyUI](RulzTrainer-ComfyUI).
 6. **Make report** writes a run report for each ticked run, a summary picture and a PDF, into the run's `report/`
    folder and downloads them to your browser, while its job folder still holds that run. See [Run report](RulzTrainer-Training-options#run-report).
 7. **Open in Train tab** (one run, since v4.13.0) fills the Train tab with that run's settings under a free job name
@@ -118,6 +120,9 @@ Tick runs in the table and their likeness charts are drawn over each other, so y
    type `+1` to add one, or give a list such as `1-4` to queue every ticked run once per seed, named `<job>_s<seed>`.
    Choose **This PC** or, with a Fleet set up, **Fleet**. A run whose settings were only partly recorded is not queued.
 9. **Compare settings** (two to four runs) lists only the settings that differ, one column per run.
+10. **Continue** (a button on a row, since 4.21.0) shows for a vast.ai run whose newest training state was downloaded.
+    It continues the run on this PC, on an instance or on the same instance; see
+    [Resume points off the instance](RulzTrainer-Cloud-and-remote#resume-points-off-the-instance-4210).
 
 </details>
 
@@ -263,7 +268,8 @@ every picture the way the probes are scored. Not yet run on a real GPU: compare 
    from 0 to 2 (0.8, 1.0, 1.2 by default). Size, steps, guidance and negative are the first run's sample settings, the
    same for every LoRA. Strength scales the LoRA while rendering; 1.0 is exactly the probes' picture, and no file is
    changed.
-3. **Seed soups (optional).** Average two or more of the ticked LoRA or LoKr files into one more contestant.
+3. **Seed soups (optional).** Average two or more of the ticked LoRA, LoKr or LoHa files into one more contestant
+   (OFT, DoRA and GLoRA files cannot be averaged).
 4. **Where.** This PC's GPUs (a GPU a training job uses cannot be picked, and the training queue waits while a test
    runs), or a vast.ai instance in **Run on**, which uses the instance's own files and GPUs and is downloaded when it
    ends. A test runs as its own process: reloading the page does not stop it, and **Stop** keeps what is finished.
@@ -274,8 +280,9 @@ way, the numbers are on the run's own scale; otherwise on the references' scale,
 label on that run here in Previous Runs. Tests are kept and reopen without rendering again; **Export** saves the grid as
 pictures (8 x 8 per page), a spreadsheet and a PDF.
 
-Limits: clip models cannot be tested; two or more GPUs need plain LoRA or LoKr files covering the same layers; large
-models may not fit a 16 GB card (use an instance).
+Limits: runs that render video clips (`probe_frames` above 1) cannot be tested; two or more GPUs need plain LoRA, LoKr
+or LoHa files covering the same layers (GLoRA, OFT and DoRA files need one GPU); large models may not fit a 16 GB card
+(use an instance).
 
 </details>
 

@@ -210,6 +210,7 @@ state (newest)**:
     press Start.
   - *Continue on an instance* sends the state to the instance you pick and queues the run there.
   - *Continue on the same instance* (a lost run) asks that instance to carry on from the state still on its disk.
+  - From the command line: `python scripts/vast/rulz_fleet.py continue <run key> [--instance ID]`.
 - **On its own:** when an interruptible rental is outbid and later runs again, its run is continued there from the
   newest state, at most 3 times per run. Never after you stopped or destroyed the instance yourself, and it never
   rents, starts, stops or destroys anything.
@@ -260,9 +261,12 @@ and on the Fleet tab; it goes on when the dialog is closed, and after a restart 
    happens while anything runs, waits or downloads there.
 
 A send that fails before its run starts stops the instance it rented or started (it never destroys it), unless *Leave it
-running* was chosen. With stop or destroy a small watchdog on the instance stops it after 60 idle minutes (adjustable),
-so a closed computer does not keep the GPU billing; it needs the instance's own API key, and the send says when there is
-none. Renting, starting and destroying work only in a browser on the computer that runs the WebUI.
+running* was chosen. With stop or destroy a small watchdog on the instance stops it after 60 idle minutes (the dialog's **Stop it after this
+many idle minutes**, 10 to 1440), so a closed computer does not keep the GPU billing; it needs the instance's own API
+key, and the send says when there is none. **Destroy** is offered only for an instance this app rented. When the
+instance runs an older RulZ AI Trainer than this computer, the dialog offers **Update RulZ AI Trainer on the instance
+first**. A send that is refused shows its reason (for example a run of that name already being sent) instead of a
+general message (4.25.1). Renting, starting and destroying work only in a browser on the computer that runs the WebUI.
 
 `python scripts/vast/rulz_market.py search|account|templates|instances|rentals` prints the same as JSON (it only reads).
 The rules all of this keeps to are in [docs/vast-send-contract.md](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/blob/main/apps/RulzTrainer/docs/vast-send-contract.md).
@@ -423,6 +427,24 @@ copy (tested against fake instances and a fake tar stream only).
 
 </details>
 
+### Safe downloads, and RulZ Music Trainer instances (4.15.1, 4.12.2)
+
+Files an instance names are checked before anything is written, and instances of RulZ Music Trainer are left alone.
+
+<details>
+<summary>More details</summary>
+
+- **Plain Windows file names only (4.15.1).** A file name an instance sends (download lists and archives, remote-render
+  pictures, LoRA test images) must be a plain Windows file name: no `:` (which would write a hidden stream into a file
+  such as `status.json`), no device names such as `CON`, `NUL` or `COM1` (with any extension), no trailing dot or space,
+  no control characters. A download unpacks only the files the instance listed, with no symlinks. A list that breaks
+  these rules is refused before anything is written, and a destroy after a send then stops the instance instead.
+- **Instances of RulZ Music Trainer (4.12.2).** Finding running instances and picking one for a command skip instances
+  that RulZ Music Trainer set up (a `rulz-music-` label or `RULZMUSIC_` settings), so the two apps can share one vast.ai
+  account without taking each other's instances.
+
+</details>
+
 ## Samples and probes on your PC (3.37.0)
 
 A run on vast.ai can hand its sample pictures and likeness probes to a GPU in your own computer, so training doesn't pause for them.
@@ -437,12 +459,16 @@ each round with the trainer's own renderer and sends the pictures back. Keep the
 helper stops when it closes. The card's status line shows Connecting, Preparing, Ready, Rendering, Not ready, Stopped
 or Error, with the GPU, the rounds done and the last render time.
 
-- The instance never waits on your computer. It renders a round itself when the helper is late (90 seconds, or three
-  times its own render time for that many pictures, whichever is longer), when the helper's heartbeat is older than 30
-  seconds, after two misses in a row (then for the rest of the run), or when the two installs differ (**Not ready**).
-  Both must run the same RulZ AI Trainer version.
+- The instance never waits on your computer. It renders a round itself when the helper is late (for samples, 90
+  seconds or three times its own render time for that many pictures, whichever is longer; a probe has until about the
+  next probe is due, 1.5 times the time between the last two probes, since 3.39.1), when the helper's heartbeat is
+  older than 30 seconds, after two misses in a row (then for the rest of the run), or when the two installs differ
+  (**Not ready**). Both must run the same RulZ AI Trainer version.
+- The helper copies each round's LoRA over 4 connections at once (3.39.1), and its log shows how long each step of a
+  round took.
 - Probes are scored when their pictures come back, at most one probe interval late, and a best checkpoint saves the
-  weights that were scored. Step 0, the final samples and the final probe always render on the instance. The first
+  weights that were scored. MiniMax H3 sample clips that start from a first or last frame, or from reference pictures,
+  always render on the instance, because those pictures are files there. Step 0, the final samples and the final probe always render on the instance. The first
   probe handed out renders on both machines, and probes stay on the instance if the two scores differ by more than
   `likeness_noise_band`.
 - **Sampling model (samples only)** renders samples with another model, for example a distilled one. For probes on a

@@ -43,6 +43,23 @@ trains as fast, under 1% error).
 Already have the files? Point the optional file fields (`transformer_file`, `text_encoder_file`, `vae_file`) at them;
 only the empty ones are downloaded. The original diffusers repos work too (`model_source: hf`).
 
+**What `transformer_quant: auto` picks.** When it has to quantize on load, it counts the memory of every GPU the model
+is split over and takes bf16 from the first number below, int8 from the second, and nvfp4 under that:
+
+| Model | bf16 from | int8 from |
+|---|---|---|
+| Krea 2 | 40 GB | 22 GB |
+| Qwen-Image 2.1 | 24 GB | 11 GB |
+| FLUX 3 Klein | 15 GB | 9.5 GB |
+| FLUX.2 Klein 9B / 4B | 30 / 20 GB | 18 / 10 GB |
+| Z-Image | 22 GB | 10 GB |
+| Ideogram 4 | 30 GB | 15 GB |
+| Anima | 12 GB | 8 GB |
+| Wan 2.2 TI2V-5B / A14B | 20 / 40 GB | 10 / 20 GB |
+| LTX-2.3 / LTX-2.5 | 64 GB | 32 GB |
+
+FIBO 2.0 has only two steps: int8 below 22 GB, bf16 from there. The numbers are estimates, not measurements.
+
 </details>
 
 ## Fitting a 16 GB card
@@ -75,7 +92,8 @@ From the cheapest change to the most involved:
 3. **Batch size 1** with gradient accumulation for a bigger effective batch.
 4. **Block swap** keeps the frozen weights of some blocks in system RAM and streams them to the GPU as they run. On
    Krea 2 int8, swapping 14 of 28 blocks cut the training step's peak from 10.8 to 7.7 GB at about the same speed.
-   It needs gradient checkpointing and a single GPU, and not a fine-tune. The Wizard's Training page (Advanced) recommends a
+   It needs gradient checkpointing and a single GPU, and not a fine-tune. SDXL and Wan 2.2 T2V-A14B / I2V-A14B refuse
+   it (SDXL's 2.6B UNet fits a 12 GB card; for A14B the two experts are the swap, one on the GPU at a time). The Wizard's Training page (Advanced) recommends a
    block count when the model plus about 4.5 GB for a step does not fit your card. Since v3.20.0 it also counts the
    adapter: the 4.5 GB was set for a rank-16 LoRA, and a bigger adapter keeps more on the GPU (its weights, their
    gradients, the optimizer's state and the weight average's copy). On Krea 2 a rank-64 LoRA with AdamW counts
@@ -152,7 +170,7 @@ relying on it.
 | Mode | What it does |
 |---|---|
 | **Data parallel** | A model copy per GPU, each trains its own images, gradients are averaged. About 1.7 to 2x throughput. Each GPU must fit the whole model. |
-| **Model split** | The blocks are divided across GPUs: half the memory each, not faster. |
+| **Model split** | The blocks are divided across GPUs: half the memory each, not faster. SDXL cannot use it (data parallel only), and Wan 2.2 A14B uses neither mode. |
 
 MiniMax H3, P-H3-Image and MiniMax-H3-Image do not fit one 16 GB card whole: use model split on two cards (about 10.5 GB of weights each), or block
 swap on one card with about 25 of its 50 blocks in system RAM (64 GB of RAM advised). Both are estimates, not yet

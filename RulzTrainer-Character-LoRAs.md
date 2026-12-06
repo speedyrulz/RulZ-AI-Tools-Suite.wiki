@@ -29,6 +29,11 @@ show when the **Advanced** switch is on. The face/body curriculum is on for the 
 and prompt it does not use, and switching back restores yours. A loaded config opens on the focus its weights describe.
 Face only is also the quickest: each probe renders one picture instead of two.
 
+The first page also asks what you train: a **character / person** (this page), a **style** or an **object** (since
+4.19.0). A style or an object skips the identity recipe and the likeness probes, so there are no references, no
+automatic score and no best-checkpoint pick; samples are made at every checkpoint and you pick by eye, in **Test
+LoRAs** or with **Blind compare** (see [Previous runs](RulzTrainer-Previous-runs)).
+
 </details>
 
 ## 1. Pick references
@@ -138,6 +143,17 @@ final LoRA has its own score. The controller can, each on its own switch:
 
 The scores never enter the loss. Use the same references and prompts for a whole run so the numbers compare.
 
+Three more things shape what a probe score means; each is explained on [Training options](RulzTrainer-Training-options):
+
+- **Probe prompt presets and the prompt check** (3.2.0): preset headshot and full-body prompts with your trigger word
+  filled in, and a count of how many probe pictures still show what their prompt asks for. See
+  [Probe prompt presets and the prompt check](RulzTrainer-Training-options#probe-prompt-presets-and-the-prompt-check).
+- **Lost body renders count as zero** (`likeness_framing`, on by default, since 3.4.0): a full-body probe picture that
+  no longer shows a body scores 0 in the body score, so a best checkpoint cannot be set by the few pictures that still
+  show one. See [Trigger-off pass and probe framing](RulzTrainer-Training-options#trigger-off-pass-and-probe-framing).
+- **Noise band** (`likeness_noise_band`, 1 point by default): a change smaller than this does not count as progress.
+  Measure it for your probe seeds with the noise check (4c).
+
 **Past your references** (since 3.19.0, logged only). The normalized score stops at 100, so it cannot show a probe
 that matches your references better than they match each other, which can mean the LoRA is copying them. Each probe
 record in `likeness.jsonl` keeps `face_over` / `body_over` (and `gold_over` with the gold face scorer): 0 = the
@@ -228,7 +244,10 @@ for this stage by default: it, not the ArcFace the stage trains on, picks the be
 ArcFace runs more than 10 points further ahead of it than when the stage began. The first stage's LoRA stays
 `<job>.safetensors`; the stage saves `<job>_reward_<step>`, `<job>_reward.safetensors` and, when a probe beats
 the best so far, `<job>_reward_best.safetensors`. A closing probe scores the stage's final LoRA when its last step
-wasn't already probed, so the chart always shows where the stage ended. On Krea 2 with a 16 GB card a reward step took about 77 s. With **steps 0** and a LoRA in
+wasn't already probed, so the chart always shows where the stage ended. **Probe every (reward steps)** (`reward_probe_every`, since 4.6.0;
+needs face or body references) gives the stage its own probe cadence (1 = after each reward step), even when **Probe
+every** is 0. Those probes only watch and never end the stage; after each one the log and the Monitor say how many
+points the likeness moved since the stage began and how much the probe pictures changed. On Krea 2 with a 16 GB card a reward step took about 77 s. With **steps 0** and a LoRA in
 *Resume from*, it runs alone, for example on a race winner's file.
 
 </details>
@@ -276,6 +295,12 @@ section change that:
   seed, sit below the round leader's with that confidence; a round too close to call drops nobody and the next one
   adds its seeds to the evidence. After 3 such rounds in a row (`race_max_close_rounds`), or once it has trained all
   the steps, it leaves anyway. The log says how sure each drop was. Use 2 or more probe seeds with it.
+- **Drop one that leaves the prompt** (`race_drop_drift`, 0 = off; experimental, not with a relay): a share between 0
+  and 1. A contender whose probe pictures stop showing what their prompts ask for (the prompt check's drift share at or
+  above this value, see
+  [Training options](RulzTrainer-Training-options#probe-prompt-presets-and-the-prompt-check)) for
+  `race_drop_drift_probes` of its probes in a row (2 by default) leaves the race at the end of that round, after the
+  warm-up, and cannot win afterwards. When every contender left is over the value, the least drifted one stays.
 
 With the patience drop or without dropping the lowest, the winner is the contender with the **highest score at any point**, decided at the end: its best
 checkpoint becomes `<job>_best.safetensors` and its settings `<job>_winner.yaml`. The last one racing still trains to
@@ -355,8 +380,9 @@ Two or three trainings of the same person each learn the likeness plus some quir
 section (Train tab) averages what they change in the model into one LoRA, so what they agree on stays and the quirks
 fade: the "model soup" idea (Wortsman et al., 2022), untested here so far.
 
-- List the LoRA files (LoRA or LoKr of the same model; not OFT or DoRA), one per line: different seeds, or a race's
-  `_best` files.
+- List the LoRA files (LoRA, LoKr or LoHa of the same model; not OFT, DoRA or GLoRA, which change the weights through
+  the base weights and cannot be averaged from the files alone), one per line: different seeds, or a race's `_best`
+  files.
 - **Average now** makes the plain average at once (`<job>_soup_plain.safetensors`).
 - **Pick the soup with the probes when I press Start**: Start trains nothing; it scores each file with the likeness
   probes, then adds them best-first, keeping each only when the soup scores at least as well, at strengths 1.0, 1.15
@@ -389,6 +415,24 @@ race or a best checkpoint that won by a few points, measure that luck once per m
 
 </details>
 
+## 4d. Several people in one run (4.28.0)
+
+In a LoRA Isolation run with two or more people, each person gets a likeness check of their own.
+
+<details>
+<summary>More details</summary>
+
+With two or more people in an Isolation run and likeness probes on (`likeness_per_person`: `auto` by default, `off`
+keeps one check over everyone's photos), the **Face ref** and **Body ref** photos you tick are split by which person's
+dataset folder holds them. Each person then has their own references, probe prompts, 0-100 scale, line on the Monitor's
+likeness graph and `<job>_best_<person>.safetensors`. The run's own best checkpoint, early stop and learning-rate
+control follow the weakest person, and a bleed table shows how much each person's test pictures look like the others.
+Some features are not available in this mode yet (the run stops at start and says so). The full list and the rules for
+references and prompts are in
+[One likeness check per person](RulzTrainer-Dataset-tools#one-likeness-check-per-person-4280).
+
+</details>
+
 ## 5. Make the identity stick
 
 Settings that help the LoRA learn the person rather than the background: more weight on the face and body, face close-ups, a smoothed copy of the LoRA, and the Keel optimizer.
@@ -398,6 +442,8 @@ Settings that help the LoRA learn the person rather than the background: more we
 
 - **Region-weighted loss** puts more weight on the face, then the person, than the background. Since 2.44.1, changing
   a weight rebuilds the cached region maps on the next run; before, they kept the weights they were first built with.
+- **Element boost** (`element_boost`, 4.32.0, off by default) weights the face and hair 9 times in 3-on / 1-off
+  stretches; see [Element boost](RulzTrainer-Training-options#element-boost-4320).
 - **Automatic face and bust crops** add close-ups of every image with a face.
 - **Weight average (`lora_ema`)** makes checkpoints and probes use a smoothed copy of the LoRA.
 - **Keel optimizer** (`optimizer: keel`, v2.22.0) is Automagic 4 with identity mechanisms built in: a LoRA gauge
@@ -410,6 +456,9 @@ Settings that help the LoRA learn the person rather than the background: more we
 - **OFT** is the one confirmed likeness gain in RulZ AI Trainer's tests so far: 14 to 15 points over its own base rows on
   two seeds of one small Krea 2 set, on face and body. Check its copy score. **DoRA** showed a small gap on one seed. See
   [Training options](RulzTrainer-Training-options) and the [results](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/blob/main/apps/RulzTrainer/docs/experimental-test-results.md).
+- **Newer adapter kinds** (opt-in): LoHa and GLoRA (4.52.0), DeLoRA (4.53.0), PSOFT (4.58.0) and HRA (4.60.0), and the
+  EVA start for a LoRA (`lora_init: eva`, 4.54.0). None has a likeness measurement here yet; what each does is on
+  [Training options](RulzTrainer-Training-options#adapter).
 - **Trigger attention on the subject** (`attn_localize`) reads where the trigger word's attention lands inside the
   model and pulls it onto the person's silhouette and face box, binding the identity to the trigger rather than to
   the background or other people. In LoRA Isolation's side-by-side pictures it is pulled onto your subject's panel

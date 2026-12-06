@@ -10,7 +10,8 @@ The easy way is the RulZ AI Tools Suite launcher: it installs everything. You ne
 <summary>More details</summary>
 
 You need an NVIDIA GPU, Python 3.10 or newer (the Windows installer asks for 3.10 to 3.12) and a CUDA build of PyTorch
-(the installers handle it).
+(the installers handle it). By hand, `requirements.txt` asks for PyTorch 2.9 or newer, diffusers 0.41 or newer and
+transformers 5.14.1 or newer.
 
 **Windows:** download the source from the [latest release](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/releases),
 double-click `install.bat`, then `run_webui.bat`. It opens the WebUI in your browser. (A different CUDA build: pass its
@@ -56,7 +57,8 @@ Make a dataset of 20 to 60 varied pictures, let the Wizard pick the settings, pr
    sample prompts but no likeness score, so you pick the best checkpoint by eye from the samples, **Test LoRAs** or
    **Blind compare** on Previous Runs. For a character it sets up the run in seven pages: Start (name, trigger word and whether the
    face, the body or both should count, see [Character LoRAs](RulzTrainer-Character-LoRAs)), Model, Photos, Training,
-   Samples & probes, Extras, and Review & start. It starts from rank/alpha 32, AdamW 8-bit and a learning rate of 1e-4,
+   Samples & probes, Extras, and Review & start. It starts from rank/alpha 32, AdamW 8-bit and a learning rate of 1e-4
+   (a model can change these where its community recipe is known: rank 16 for Anima and Z-Image, for example),
    and fills in the memory, resolution and sample settings from your GPUs and photos. The **Advanced** switch on the
    first page (the same switch as on the Train tab) shows every setting on each page. **Review & start** (also a button
    at the top) lists any problems first; Start stays off until they are fixed. The Extras page asks whether you want
@@ -71,7 +73,8 @@ Make a dataset of 20 to 60 varied pictures, let the Wizard pick the settings, pr
    While a run downloads, the log shows the progress (since 3.19.1).
 4. **Start training.** First it lists the usual mistakes, with **Start anyway** (it never blocks a run): images with
    no caption, captions that already contain the trigger word (it is added to every caption, so they would have it
-   twice), and a learning rate far outside the usual range. The wizard's review shows the same list. The **Monitor** tab shows progress, the loss curve, the gradient norm, sample images and, for a character, the
+   twice), and a learning rate far outside the usual range. It also repeats the first warning of a current *Check dataset* report
+   (see [Dataset tools](RulzTrainer-Dataset-tools#check-dataset-since-v4180)). The wizard's review shows the same list. The **Monitor** tab shows progress, the loss curve, the gradient norm, sample images and, for a character, the
    likeness scores. On a screen 1640 px or wider its status tiles sit in a column on the right and the GPU, disk and
    memory tiles in one on the left, and both stay in view while you scroll. Training runs as its own process, so closing or reloading the page does not stop it. Switching to another tab and back does not reload the page.
    **Add to queue** instead lines the run up to start by itself once the current one (and any queued before it) is
@@ -137,6 +140,7 @@ A table of every model the trainer supports, its size and what to train and use 
 | **PAN 2** (IFM) | 29B | Experimental. A video model: your pictures train as one-frame videos, and video clips as clips (since 3.13.0), for use in PAN 2 video generation. Run on the real model in NVFP4: fits a 24 GB card whole, or a 16 GB card with block swap. It reads structured JSON captions only; a plain caption is wrapped into that structure automatically. An 81 GB download (or single files you make with the included converter). The LoRA needs a ComfyUI build with PAN 2 support. |
 | **FLUX.2 Klein 4B** (Black Forest Labs) | 4B | The 9B's little sibling (Apache 2.0, not gated): 7.75 GB in bf16, with the Qwen3-4B text encoder. |
 | **Z-Image** (Tongyi-MAI) | 6.15B | Base and the 8-step Turbo (Apache 2.0, not gated), LoRAs and full fine-tunes, with a training adapter for Turbo. 12 GB cards with block swap. |
+| **Anima** (CircleStone Labs) | 2B | An anime and illustration model (not gated). Train on **Base**, previews render on **Anima Turbo** (10 steps, no guidance). Also the community's 40-block **Anima 2.9B**. LoRAs from 8 GB cards, saved in kohya's format for ComfyUI. Non-commercial license, which covers your LoRA too. LoRA only: no full fine-tune, LoKr, OFT or DoRA. Not yet run on the real model. |
 | **SDXL** (Stability AI) | 2.6B | Experimental. Also its fine-tunes (Illustrious, Pony, NoobAI…), from a Hugging Face folder or one all-in-one checkpoint; saved in kohya's format for ComfyUI. Not yet run on the real model. |
 | **Wan 2.2 TI2V-5B** (Wan-AI) | 5B | Experimental. Text-to-video LoRAs from pictures and clips (Apache 2.0, not gated). Not yet run on the real model or in ComfyUI. |
 | **Wan 2.2 T2V-A14B / I2V-A14B** (Wan-AI) | 2 × 14B | Experimental. Text-to-video and image-to-video LoRAs: two experts trained in one run, saved as a high-noise and low-noise LoRA pair. Not yet run on the real models or in ComfyUI. |
@@ -145,7 +149,7 @@ A table of every model the trainer supports, its size and what to train and use 
 ![The wizard's model page: a card per model](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/apps/RulzTrainer/docs/screenshots/03-wizard-model.png)
 
 Each model has its own sample defaults and turbo LoRA (`turbo_lora: auto` downloads it), so previews take 4 to 12
-steps (Krea 2, Qwen-Image 2.1, Ideogram 4, MiniMax H3, P-H3-Image and SDXL: 8, SDXL's with the DMD2 LoRA and an LCM sampler; MiniMax-H3-Image: 6; P-H3-Image and MiniMax-H3-Image need no turbo LoRA). PAN 2 has no turbo LoRA either: its previews are single frames at 50 steps, CFG 2.5, about 20 to 30 seconds each on an RTX 5090, or short video clips when you set *Frames per sample* above 1. FLUX 3 Klein has no turbo LoRA: its previews take 50 steps
+steps (Krea 2, Qwen-Image 2.1, Ideogram 4, MiniMax H3, P-H3-Image and SDXL: 8, SDXL's with the DMD2 LoRA and an LCM sampler; Anima: 10, on the Anima Turbo checkpoint; MiniMax-H3-Image: 6; P-H3-Image and MiniMax-H3-Image need no turbo LoRA). PAN 2 has no turbo LoRA either: its previews are single frames at 50 steps, CFG 2.5, about 20 to 30 seconds each on an RTX 5090, or short video clips when you set *Frames per sample* above 1. FLUX 3 Klein has no turbo LoRA: its previews take 50 steps
 unless you set the distilled Klein as the sampling model (16 steps). FLUX.2 Klein 9B previews take 4 steps with its turbo LoRA at
 strength 1; lower the strength if they come out as static, which its author reports above 0.5. Sample size is an aspect ratio plus a resolution in megapixels.
 
