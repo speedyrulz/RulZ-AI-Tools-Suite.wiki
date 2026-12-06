@@ -269,7 +269,7 @@ every picture the way the probes are scored. Not yet run on a real GPU: compare 
    same for every LoRA. Strength scales the LoRA while rendering; 1.0 is exactly the probes' picture, and no file is
    changed.
 3. **Seed soups (optional).** Average two or more of the ticked LoRA, LoKr or LoHa files into one more contestant
-   (OFT, DoRA and GLoRA files cannot be averaged).
+   (OFT, DoRA and GLoRA files cannot be averaged, and no soup is made under a config with DoRA).
 4. **Where.** This PC's GPUs (a GPU a training job uses cannot be picked, and the training queue waits while a test
    runs), or a vast.ai instance in **Run on**, which uses the instance's own files and GPUs and is downloaded when it
    ends. A test runs as its own process: reloading the page does not stop it, and **Stop** keeps what is finished.
