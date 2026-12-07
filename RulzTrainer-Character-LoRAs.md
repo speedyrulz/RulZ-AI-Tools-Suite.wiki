@@ -272,8 +272,9 @@ The usual pages set up the base racer; below the switch you then set:
 1. **Racers:** how many, which settings may differ between them (anything a race row may change, including
    self-training and the seed), and a card per racer with a field for each, filled in with the base value. Change only
    what that racer should do differently.
-2. **Race rules:** drop the lowest after each round (and after how many warm-up rounds, and whether only when the probe
-   seeds agree), and drop a racer when it stops improving (and after how many probes), with the cost in training steps.
+2. **Race rules:** drop the lowest after each round (and after how many warm-up rounds, the smallest gap that counts,
+   and whether only when the probe seeds agree), and drop a racer when it stops improving (and after how many probes),
+   with the cost in training steps.
 
 The review offers *Start the race*, or *Adjust in all settings* to continue on the Train tab, whose Configuration race
 section has the same rows.
@@ -290,11 +291,20 @@ section change that:
   all the steps unless the patience drop ends it (up to one full run each; Steps must be a multiple of the probe
   interval).
 
-- **Drop only when the probe seeds agree** (`race_drop_confidence`, 0.9 is a good start): every racer is probed on
-  the same seeds, so each seed compares two of them like for like. The lowest leaves only when its scores, seed by
-  seed, sit below the round leader's with that confidence; a round too close to call drops nobody and the next one
-  adds its seeds to the evidence. After 3 such rounds in a row (`race_max_close_rounds`), or once it has trained all
-  the steps, it leaves anyway. The log says how sure each drop was. Use 2 or more probe seeds with it.
+- **Smallest gap to drop** (`race_drop_margin`, 7.5 points, since 4.73.0): the lowest leaves only when its smoothed
+  likeness is at least this far behind the round leader's. Training noise alone put two identical racers up to 7 points
+  apart in the middle of a test race, so a smaller gap says nothing about the settings. A round too close to call drops
+  nobody; after 3 such rounds in a row (`race_max_close_rounds`), or once it has trained all the steps, the lowest
+  leaves anyway. A round in which another racer leaves starts that count again. The log says which. The gap does not
+  tell equal racers apart: of two identical ones, one still leaves after 3 close calls, logged as too close to call
+  rather than as worse; raise the close-call limit to keep close racers longer, at the cost of their steps. 0 drops the
+  lowest however small the gap, which can cut a racer that is just as good. With more racers, equal ones spread
+  further, so 7.5 is a floor.
+- **Also drop only when the probe seeds agree** (`race_drop_confidence`, 0.9 is a good start): an extra check on top
+  of the gap. Every racer is probed on the same seeds, so each seed compares two of them like for like; the lowest
+  also needs its scores, seed by seed, to sit below the round leader's with that confidence, and the next round adds
+  its seeds to the evidence. The seeds all move together with training noise, so this check does not replace the gap.
+  The log says how sure each drop was. Use 2 or more probe seeds with it.
 - **Drop one that leaves the prompt** (`race_drop_drift`, 0 = off; experimental, not with a relay): a share between 0
   and 1. A contender whose probe pictures stop showing what their prompts ask for (the prompt check's drift share at or
   above this value, see

@@ -652,6 +652,13 @@ comes back as a portrait, and the likeness scores do not notice. The **prompt ch
 picture (a close face, waist-up, or the body at least down to the hips) and compares it with the same picture before
 training. The log and the Monitor then say how many pictures are still on-prompt.
 
+- **What counts as a headshot** (stricter since 4.73.0). The largest face must be at least 34% of the picture's height,
+  with at most one face height of picture below the chin. A big face with the chest in frame counts as
+  waist-up, so a headshot prompt that comes back chest-up is off-prompt. Measured on a race's face probes: the space
+  below the chin was 0.30 to 0.95 face heights on every head-and-shoulders picture and 1.01 to 1.73 on every chest-up
+  one, and the untrained models' headshots in 111 earlier runs never went over 0.76. Before 4.73.0 the face's size
+  alone decided. The dataset check sorts photos by the same rule.
+
 - **Presets.** Under the probe prompts on the Train tab, pick a ready-made prompt from a list. It is written with your
   trigger word and the **Subject** you type (for example "a young woman with long dark brown hair"). There are eight:
   the two short ones the trainer always used, two headshots, three full-body prompts and one waist-up prompt. Your own
@@ -1473,7 +1480,8 @@ The identity, likeness and race settings with their defaults. How to use them is
 | Setting | Default | What it does |
 | --- | --- | --- |
 | `race_drop_lowest` | on | After each round the lowest configuration leaves. `race_warmup_probes` (0) probe rounds pass before the first leaves. |
-| `race_drop_confidence`, `race_max_close_rounds` | 0, 3 | Above 0 (0.9, say): the lowest leaves only when a paired test on the shared probe seeds puts it below the leader with that confidence; after this many rounds in a row too close to call it leaves anyway. |
+| `race_drop_margin` | 7.5 | Since 4.73.0: the lowest leaves only when its smoothed combined score is at least this many points below the round leader's; 0 drops it however small the gap. Two identical configurations drifted up to 7 points apart from training noise alone, so a smaller gap is not evidence. A closer round drops nobody (a close call). |
+| `race_drop_confidence`, `race_max_close_rounds` | 0, 3 | Above 0 (0.9, say): an extra check on top of the margin; the lowest also needs a paired test on the shared probe seeds to put it below the leader with that confidence. The seeds move together with training noise, so this test cannot replace the margin. After `race_max_close_rounds` close calls in a row (from either check) the lowest leaves anyway. |
 | `race_patience_drop`, `race_patience` | off, 3 | A configuration leaves after this many probes of its own without improvement; `race_patience_rising` (off) keeps one whose smoothed score still rises. |
 | `race_drop_drift`, `race_drop_drift_probes` | 0, 2 | See [the prompt check](#probe-prompt-presets-and-the-prompt-check). |
 | `race_follow`, `race_pick`, `race_pick_minutes` | off, off, 30 | The relay: nobody is dropped and everyone continues from the round's winner; with the pick on, you choose the winner on the Monitor (0 minutes = wait until you pick). |
