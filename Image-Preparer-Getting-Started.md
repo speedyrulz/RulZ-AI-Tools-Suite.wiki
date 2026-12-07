@@ -2,12 +2,12 @@
 
 ## Install with the launcher (recommended)
 
-Click **RulZ Image Preparer** in the launcher (under **AI Training**) and **Install**.
+Click **RulZ Image Preparer** in the launcher (under **Datasets**) and **Install**.
 
 <details>
 <summary>Show the steps</summary>
 
-1. Open the **RulZ AI Tools Suite** launcher and click **RulZ Image Preparer** (under **AI Training**).
+1. Open the **RulZ AI Tools Suite** launcher and click **RulZ Image Preparer** (under **Datasets**).
 2. Click **Install** and wait. The launcher:
    - installs **Python** first if your PC doesn't have it,
    - downloads the app,

@@ -4,7 +4,7 @@
 
 ### With the launcher (easiest)
 
-In the [RulZ AI Tools Suite](https://github.com/speedyrulz/RulZ-AI-Tools-Suite) launcher, click **Rulz Training Captioner** (under **AI Training**) and **Install**. The launcher installs Python if it's missing, makes the app's Python environment and installs **PySide6** and **requests**. Under **Optional components**, **llama.cpp (CUDA 13 build)** (about 700 MB, ticked by default) is downloaded into the app's `llama.cpp` folder, so step 4 below is done for you. Untick it if you only use LM Studio, Ollama or vLLM.
+In the [RulZ AI Tools Suite](https://github.com/speedyrulz/RulZ-AI-Tools-Suite) launcher, click **Rulz Training Captioner** (under **Datasets**) and **Install**. The launcher installs Python if it's missing, makes the app's Python environment and installs **PySide6** and **requests**. Under **Optional components**, **llama.cpp (CUDA 13 build)** (about 700 MB, ticked by default) is downloaded into the app's `llama.cpp` folder, so step 4 below is done for you. Untick it if you only use LM Studio, Ollama or vLLM.
 
 Then click **Launch** and go on with step 3. The app is installed in `%LOCALAPPDATA%\Programs\RulZ AI Tools\Rulz Training Captioner` unless you chose another folder.
 

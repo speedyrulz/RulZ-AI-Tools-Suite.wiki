@@ -13,7 +13,7 @@ it or after 30 days. Hugging Face cache files are look-only.
 
 ## Getting started
 
-1. Install it from the launcher, under **AI Training**.
+1. Install it from the launcher, under **Models**.
 2. Click **Launch**. A console window opens and the app opens in your browser at `http://localhost:8785`. Closing the
    console stops it.
 3. On the first start it finds your model folders by itself and scans them. Each later start rescans; only new or

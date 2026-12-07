@@ -2,7 +2,7 @@
 
 ## Install with the launcher (recommended)
 
-1. Open the **RulZ AI Tools Suite** launcher and click **RulZ AI Trainer Optimizer** (under **AI Training**).
+1. Open the **RulZ AI Tools Suite** launcher and click **RulZ AI Trainer Optimizer** (under **Training**).
 2. Click **Install**. The launcher installs Python first if it's missing, then makes a Python environment in the app's
    folder and installs the app's three packages: NiceGUI, PyYAML and Pillow.
 3. Click **Launch**. A console window opens and the app opens in your browser at <http://localhost:8775>. **Closing the

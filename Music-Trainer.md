@@ -44,7 +44,7 @@ Install it from the launcher, pick your song folder in the Wizard, let **Prepare
 <details>
 <summary>Show the steps</summary>
 
-1. Install it from the launcher, under **AI Training**, and launch it. A console opens and the WebUI opens in your
+1. Install it from the launcher, under **Training**, and launch it. A console opens and the WebUI opens in your
    browser at `http://localhost:7880` (RulZ AI Trainer uses 7870, so both can run at once).
 2. **Wizard:** choose your song folder. It counts the songs and their lyrics and captions, reads your GPU, and fills
    in the Train page with starting settings.

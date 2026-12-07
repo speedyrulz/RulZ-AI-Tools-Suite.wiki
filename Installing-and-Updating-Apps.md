@@ -11,11 +11,14 @@ screenshots and its full guide.
 <details>
 <summary>More details</summary>
 
-The categories are **AI Training**, **Images**, **Video**, **LLM** and **ComfyUI**. Each card shows a screenshot, a
-one-line description, the version and the status: installed, update available, or running.
+The categories are **Training**, **Datasets**, **Models**, **Images**, **Video**, **LLM** and **ComfyUI**. Each card
+shows a screenshot, a one-line description, the version and the status: installed, update available, or running.
+An app that a launcher update added to the catalog shows **New** until you open its page or install it.
 
 - **Filter** with the buttons above the list: **All**, one category, **Installed**, or **Updates** (shown while an
-  installed app has a newer release). Each button shows how many apps it lists.
+  installed app has a newer release). Each button shows how many apps it lists. The row stays on one line: in a
+  narrow window the categories that do not fit are in the **More** button's menu, and while one of them is picked
+  that button is red and shows its name.
 - **Cards or list:** the two buttons at the right end of that row switch between cards and a compact list with one
   row per app, which fits every app on one screen. The launcher remembers the choice.
 - **Search** by just typing: on the home page the first letter or digit you type lands in the search box in the top

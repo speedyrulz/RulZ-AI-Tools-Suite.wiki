@@ -5,13 +5,17 @@ click, keep it up to date and start it, all from one window.
 
 ![The launcher's home page](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/docs/screenshots/home-dark.png)
 
-**Latest version: 1.25.1**, which stops a second Enter press or a double-click on **Launch** from starting the same
-app twice. What changed in every version is in the
+**Latest version: 1.26.0**, which splits **AI Training** into the categories **Training**, **Datasets** and
+**Models**, keeps the row of filter buttons on one line with a **More** menu, and marks apps that are new to the
+catalog. What changed in every version is in the
 [release history](Settings-and-Launcher-Updates#release-history).
 
 <details>
 <summary>What changed in recent launcher versions</summary>
 
+- **1.26.0** splits **AI Training** into three categories: **Training**, **Datasets** and **Models**. The row of
+  filter buttons stays on one line (categories that do not fit move into a **More** menu), and an app that is new to
+  the catalog shows a **New** badge until you open its page or install it.
 - **1.25.1** starts an app once when Enter is pressed twice or **Launch** is double-clicked: for 3 seconds after a
   start, another start of the same app does nothing.
 - **1.25.0** makes the home page work from the keyboard: start typing to search, Up / Down pick a result, and Enter
@@ -54,14 +58,14 @@ Click an app's name for its guide. The sidebar on the right lists every page of 
 
 | App (guide) | Category | What it does |
 | --- | --- | --- |
-| [RulZ AI Trainer](RulzTrainer) | AI Training | Trains LoRAs for image and video models (Krea 2, Qwen-Image, FLUX, Z-Image, Wan 2.2, LTX and more) with a guided WebUI, on your GPU or on rented vast.ai GPUs |
-| [RulZ Music Trainer](Music-Trainer) | AI Training | Trains music LoRAs (ACE-Step 1.5 and Stable Audio 3), with a player for every sample and ComfyUI-ready exports |
-| [RulZ LLM Trainer](LLM-Trainer) | AI Training | Trains LoRA adapters for local language models on one or two 16 GB cards, including long sessions from RulZ LLM Suite, and exports them as GGUF |
-| [RulZ AI Trainer Optimizer](Trainer-Optimizer) | AI Training | Suggests starting settings for a character LoRA in RulZ AI Trainer, reads finished runs and suggests fixes |
-| [Rulz Training Captioner](Training-Captioner) | AI Training | Writes captions for training images with a vision model on your GPUs or a rented one |
-| [RulZ Image Preparer](Image-Preparer) | AI Training | Cleans up training images (noise, JPEG damage, dark shadows) and crops them to what you describe |
-| [RulZ Huggingface Manager](HF-Manager) | AI Training | Manages your Hugging Face repos and buckets, and sends models to a vast.ai instance |
-| [RulZ Model Library](Model-Library) | AI Training | Lists every model file on your PC, finds duplicates and damaged copies, and renames, moves or deletes them safely |
+| [RulZ AI Trainer](RulzTrainer) | Training | Trains LoRAs for image and video models (Krea 2, Qwen-Image, FLUX, Z-Image, Wan 2.2, LTX and more) with a guided WebUI, on your GPU or on rented vast.ai GPUs |
+| [RulZ Music Trainer](Music-Trainer) | Training | Trains music LoRAs (ACE-Step 1.5 and Stable Audio 3), with a player for every sample and ComfyUI-ready exports |
+| [RulZ LLM Trainer](LLM-Trainer) | Training | Trains LoRA adapters for local language models on one or two 16 GB cards, including long sessions from RulZ LLM Suite, and exports them as GGUF |
+| [RulZ AI Trainer Optimizer](Trainer-Optimizer) | Training | Suggests starting settings for a character LoRA in RulZ AI Trainer, reads finished runs and suggests fixes |
+| [Rulz Training Captioner](Training-Captioner) | Datasets | Writes captions for training images with a vision model on your GPUs or a rented one |
+| [RulZ Image Preparer](Image-Preparer) | Datasets | Cleans up training images (noise, JPEG damage, dark shadows) and crops them to what you describe |
+| [RulZ Huggingface Manager](HF-Manager) | Models | Manages your Hugging Face repos and buckets, and sends models to a vast.ai instance |
+| [RulZ Model Library](Model-Library) | Models | Lists every model file on your PC, finds duplicates and damaged copies, and renames, moves or deletes them safely |
 | [RulZ Image Organizer](Image-Organizer) | Images | Groups the faces in your photo library by person and searches it, fully offline |
 | [RulZ Image Tournament](Image-Tournament) | Images | Finds your favourite picture, two at a time |
 | [RulZ Image Crawler](Image-Crawler) | Images | Saves the pictures from a website or folder that match your description |
