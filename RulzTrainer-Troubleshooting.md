@@ -98,6 +98,21 @@ Since 2.44.1 the trainer checks these before it loads the model, and the message
 scheduler, timestep sampling and loss weighting must be ones it knows, batch size and gradient accumulation must be 1 or
 more, and caption dropout must be between 0 and 1. Fix it in the config file, or pick it again on the Train tab.
 
+## "face_refs is set, but face scoring cannot load" (4.72.1)
+
+The face libraries (insightface and onnxruntime-gpu) do not load, and a run with face references that scores its
+pictures (samples, probes, the identity loss, self-training and the like) refuses to start rather than train without
+face scores. The usual cause is two builds of onnxruntime in the Trainer's Python: insightface 1.0 and later install
+the CPU build `onnxruntime` beside `onnxruntime-gpu`, and the two overwrite each other's files. The message says so
+when both are installed. The same mix can also leave face scoring working on the CPU only.
+
+Run the installer again: update the Trainer in the launcher (or run `install.bat`), run `install.sh` on Linux, or on a
+vast.ai instance run `bash install.sh system` in `/workspace/RulzTrainer` with `/venv/main` active. Since 4.72.1 the
+installers keep the GPU build alone. To do only that step, run `python scripts/fix_onnxruntime.py` in the Trainer's
+folder with the Trainer's Python (add `--uv uv` where uv is installed). It first checks that the GPU build can be
+downloaded and changes nothing when it cannot. To train without face scores instead, clear the face references
+(`face_refs`).
+
 ## Samples look like noise or ignore the prompt
 
 Usually an old text cache or the wrong sampler settings for a turbo LoRA.
