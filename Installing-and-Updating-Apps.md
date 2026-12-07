@@ -197,6 +197,12 @@ one starts that app the same way **Launch** does.
 When an app has a newer version, its card shows **Update**. **Update all** in the top bar updates every app that has
 one.
 
+To see what an update brings before you take it, pick the **Updates** chip on the home page. Each app with an update
+gets a row: the version you have and the new one, when it came out and how big the download is, and one line from the
+notes of each release in between (newest first, up to five, then *and N more releases*). **Full notes** opens the
+newest release on GitHub. Apps installed from source have no release notes; their row has **New commits**, which
+opens GitHub's list of the changes since your copy.
+
 <details>
 <summary>More details</summary>
 

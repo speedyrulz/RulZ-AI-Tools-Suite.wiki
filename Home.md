@@ -5,13 +5,16 @@ click, keep it up to date and start it, all from one window.
 
 ![The launcher's home page](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/docs/screenshots/home-dark.png)
 
-**Latest version: 1.29.0**, which starts apps from the taskbar: pin the launcher, right-click its icon, and pick an
-app under **Recently used** or **My apps** to start it without opening the launcher. What changed in every version is in the
+**Latest version: 1.30.0**, which shows what an update brings: the **Updates** chip lists each app's version jump,
+release date, download size and a line from every release in between, with a link to the full notes. What changed in every version is in the
 [release history](Settings-and-Launcher-Updates#release-history).
 
 <details>
 <summary>What changed in recent launcher versions</summary>
 
+- **1.30.0** turns the **Updates** chip into a list of what each update brings: the version you have and the new
+  one, date and size, one line from each release in between, and **Full notes** (or **New commits** for apps
+  installed from source).
 - **1.29.0** adds a jump list to the launcher's taskbar icon: right-click it for **Recently used** (up to 5 apps)
   and **My apps** (the next 7 in your own order). A pick starts the app without a launcher window; if the app can't
   start, the launcher opens on its page and says why.
