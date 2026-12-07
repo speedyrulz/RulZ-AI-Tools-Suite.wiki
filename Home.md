@@ -5,14 +5,15 @@ click, keep it up to date and start it, all from one window.
 
 ![The launcher's home page](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/docs/screenshots/home-dark.png)
 
-**Latest version: 1.31.0**, which can keep the launcher in the tray, start it with Windows and open a quick-launch
-search box from any program with a key combination (all three are off until you turn them on in
-[Settings](Settings-and-Launcher-Updates#settings)). What changed in every version is in the
-[release history](Settings-and-Launcher-Updates#release-history).
+**Latest version: 1.32.0**, which takes an optional GitHub token in
+[Settings](Settings-and-Launcher-Updates#settings), raising the launcher's GitHub requests from 60 an hour to 5,000.
+What changed in every version is in the [release history](Settings-and-Launcher-Updates#release-history).
 
 <details>
 <summary>What changed in recent launcher versions</summary>
 
+- **1.32.0** adds an optional **GitHub token** to Settings: 5,000 GitHub requests an hour instead of 60, kept
+  encrypted on this PC, with **Check** to see how many are left.
 - **1.31.0** adds three settings: **Keep the launcher in the tray** (closing hides it; the tray menu starts your
   apps), **Start with Windows** and a **Quick-launch shortcut** that opens a search box from any program.
 - **1.30.0** turns the **Updates** chip into a list of what each update brings: the version you have and the new
