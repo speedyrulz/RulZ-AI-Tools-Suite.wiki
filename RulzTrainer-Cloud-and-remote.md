@@ -12,7 +12,8 @@ A ready-made vast.ai template installs RulZ AI Trainer on a rented GPU, so you c
 The repo is public, so a vast.ai template only has to point at it. Everything is in `scripts/vast/`.
 
 1. Install the CLI and log in: `pip install vastai`, then `vastai set api-key <your key>`.
-2. Create the template once with `bash scripts/vast/create_template.sh`, or in the web editor with the settings in the
+2. Create the template once with `bash scripts/vast/create_template.sh` (`NAME=...`, `DISK=...` or
+   `MODEL_BUCKET=...` before the command change its name, its disk size in GB, or add a model bucket), or in the web editor with the settings in the
    README's *Running on vast.ai* section (image `vastai/pytorch:cuda-12.8.1-auto`, ports 1111 / 7870 / 8080 / 22, the
    provisioning script URL, 120 GB of disk).
 3. Rent a GPU from the template. The instance installs RulZ AI Trainer and starts the WebUI; open it from the instance's
