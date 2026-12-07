@@ -58,6 +58,8 @@ An app that a launcher update added to the catalog shows **New** until you open 
   download the phone apps (see [RulZ Coding Agent for Android](Coding-Agent-Android-App) and
   [RulZ Writer for Android](Writer-Android-App)).
 
+![The home page before anything is installed, with the Start here panel](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/docs/screenshots/home-start-here.png)
+
 ![The home page as tiles](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/docs/screenshots/home-tiles.png)
 
 ![The home page as a list](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/docs/screenshots/home-list.png)
@@ -88,6 +90,8 @@ requirements and shortcuts.
 - Coming back to the home page puts you where you left it: same filter, same place in the list.
 
 ![An app's page](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/docs/screenshots/app-page.png)
+
+![The Works with box on RulZ Coding Agent's page, with RulZ LLM Suite marked as needed](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/docs/screenshots/app-works-with.png)
 
 </details>
 
