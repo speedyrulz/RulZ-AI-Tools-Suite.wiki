@@ -521,6 +521,9 @@ files are the same runs as full fine-tunes.
 
 ## Recent versions
 
+- **0.13.1:** Nothing changes in use. The modules the Music Trainer shares with RulZ AI Trainer are in step with
+  its 4.71.0 again: the four it does not use yet were copied again, and the three it has changed for audio models
+  were checked against what changed there. The test that guards these copies passes again.
 - **0.13.0:** Favorite and ignored vast.ai machines: star a machine to list it first, or ignore it to hide it from
   every later search. The lists are shared with the other RulZ apps that rent on vast.ai.
 - **0.12.1:** Stable Audio 3 sample and probe renders load the T5Gemma text encoder only for a caption not seen
