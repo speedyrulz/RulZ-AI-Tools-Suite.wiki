@@ -5,14 +5,18 @@ click, keep it up to date and start it, all from one window.
 
 ![The launcher's home page](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/docs/screenshots/home-dark.png)
 
-**Latest version: 1.27.0**, which adds a **Tiles** view to the home page (small tiles, where one click starts an
-app), a sort menu for the installed apps (**My order**, **Recently used**, **Name**) and a **Clear launch history**
-button in Settings. What changed in every version is in the
+**Latest version: 1.28.0**, which shows how the apps go together: a **Works with** box on every app's page, a line
+in the install dialog when an app needs another one that is not installed, and a **Start here** panel on the home
+page until the first app is installed. What changed in every version is in the
 [release history](Settings-and-Launcher-Updates#release-history).
 
 <details>
 <summary>What changed in recent launcher versions</summary>
 
+- **1.28.0** adds a **Works with** box to an app's page: the other apps it is used together with, each with one
+  line on what it does there and whether it is installed. The install dialog says so when the app needs another app
+  that is not installed (RulZ Coding Agent needs RulZ LLM Suite), and until the first app is installed the home page
+  shows a **Start here** panel with three ways into the suite.
 - **1.27.0** adds a third view to the home page, **Tiles**: small tiles with the app's icon and name, where one
   click starts an installed app and the tile's **...** button holds everything else. The installed apps can be
   sorted by **My order**, **Recently used** or **Name**, and Settings has **Clear launch history**.

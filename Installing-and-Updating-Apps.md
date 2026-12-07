@@ -15,6 +15,12 @@ The categories are **Training**, **Datasets**, **Models**, **Images**, **Video**
 shows a screenshot, a one-line description, the version and the status: installed, update available, or running.
 An app that a launcher update added to the catalog shows **New** until you open its page or install it.
 
+- **Start here:** until you install your first app, a panel under the banner shows three ways into the suite:
+  **Train a LoRA** (collect images, clean them up, caption them, then train), **Chat with a local model** (run a
+  model on your own PC, then let it build apps for you) and **Work with ComfyUI** (start your ComfyUI servers, then
+  merge and compare models). Each one is a row of apps in the order you would use them; click an app to open its
+  page. The panel shows on the **All** filter while the search box is empty, and it is gone once an app is
+  installed.
 - **Filter** with the buttons above the list: **All**, one category, **Installed**, or **Updates** (shown while an
   installed app has a newer release). Each button shows how many apps it lists. The row stays on one line: in a
   narrow window the categories that do not fit are in the **More** button's menu, and while one of them is picked
@@ -72,6 +78,12 @@ requirements and shortcuts.
   its **Launch**, **Update** or **Install** button. Click the name to jump back to the top.
 - **On this page**, in the right column, lists the README's sections and marks the one you are reading. Click a
   section to jump to it, or **Top** to go back up.
+- **Works with**, in the right column, lists the other apps this one is used together with. Each row has one line
+  on what that app does here and shows its state: **Installed**, **Not installed**, **Files missing** or **Setup
+  incomplete**. Click a row to open that app's page. An app this one cannot work without comes first and is marked
+  **Needed**: RulZ Coding Agent needs RulZ LLM Suite, which runs the model server it talks to. The mark is amber
+  until that app is installed and ready to start. An app that is not used together with another one (RulZ Image
+  Grid, for example) has no such box.
 - **Phone app:** RulZ LLM Suite's and RulZ Coding Agent's pages have a box with the QR code of their Android app.
 - Coming back to the home page puts you where you left it: same filter, same place in the list.
 
@@ -101,6 +113,11 @@ installs anything it needs first, and shows the progress on the page.
   finished**, which is on by default and starts the app once the install is done.
 
 ![The install dialog](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/docs/screenshots/install-dialog.png)
+
+When the app needs another app that is not installed yet, the dialog starts with an amber line that says so, for
+example *RulZ Coding Agent needs RulZ LLM Suite, which is not installed yet. Installing RulZ Coding Agent does not
+install it.* The button under it, **Open the page of RulZ LLM Suite**, closes the dialog and opens that page. You
+can also install first and get the other app afterwards: the launcher never installs a second app by itself.
 
 Progress, download speed and the setup log show on the card and the app's page; the **×** next to the progress bar
 cancels. Missing [prerequisites](Prerequisites) are installed first.
