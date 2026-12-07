@@ -5,14 +5,16 @@ click, keep it up to date and start it, all from one window.
 
 ![The launcher's home page](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/docs/screenshots/home-dark.png)
 
-**Latest version: 1.28.0**, which shows how the apps go together: a **Works with** box on every app's page, a line
-in the install dialog when an app needs another one that is not installed, and a **Start here** panel on the home
-page until the first app is installed. What changed in every version is in the
+**Latest version: 1.29.0**, which starts apps from the taskbar: pin the launcher, right-click its icon, and pick an
+app under **Recently used** or **My apps** to start it without opening the launcher. What changed in every version is in the
 [release history](Settings-and-Launcher-Updates#release-history).
 
 <details>
 <summary>What changed in recent launcher versions</summary>
 
+- **1.29.0** adds a jump list to the launcher's taskbar icon: right-click it for **Recently used** (up to 5 apps)
+  and **My apps** (the next 7 in your own order). A pick starts the app without a launcher window; if the app can't
+  start, the launcher opens on its page and says why.
 - **1.28.0** adds a **Works with** box to an app's page: the other apps it is used together with, each with one
   line on what it does there and whether it is installed. The install dialog says so when the app needs another app
   that is not installed (RulZ Coding Agent needs RulZ LLM Suite), and until the first app is installed the home page

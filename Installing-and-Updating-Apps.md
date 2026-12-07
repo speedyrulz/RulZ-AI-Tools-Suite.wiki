@@ -170,6 +170,28 @@ yourself.
 
 </details>
 
+### From the taskbar
+
+Pin the launcher to the taskbar, then right-click its icon. **Recently used** lists up to 5 apps you started last
+and **My apps** the next 7 in your own order (the order you drag the installed apps into on the home page). Picking
+one starts that app the same way **Launch** does.
+
+<details>
+<summary>More details</summary>
+
+- If the launcher is closed, it starts the app without showing a window and closes again. If it is open, it starts
+  the app and stays as it is.
+- If the app can't start (it was uninstalled, its setup didn't finish, its files are missing or it is being
+  updated), the launcher opens on that app's page and says why.
+- Starts from this list count as **Recently used**, like starts from the launcher; starts from desktop and Start
+  Menu shortcuts don't.
+- To take an app off the list, right-click it there and choose *Remove from this list*. It stays off until you clear
+  the launch history in Settings.
+- The list is only on the launcher's own icon, so keep the launcher pinned: with *Close the launcher when an app is
+  opened* on, there is no open window to right-click.
+
+</details>
+
 ## Updating
 
 When an app has a newer version, its card shows **Update**. **Update all** in the top bar updates every app that has
