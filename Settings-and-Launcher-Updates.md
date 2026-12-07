@@ -11,6 +11,7 @@ Open Settings with the gear button in the top bar. Most people never need to cha
 | Check for updates when the launcher starts | Checks for a newer launcher and newer app versions at startup | On |
 | Close the launcher when an app is opened | Closes the launcher after **Launch** starts an app | Off |
 | Get the latest READMEs and screenshots from GitHub | Downloads READMEs, README pictures, screenshots and icons that changed on GitHub and keeps them, so they are current without a launcher update. Off: shows the copies that came with the launcher | On |
+| Launch history | **Clear launch history** empties the record behind **Recently used** on the home page (see [Browsing](Installing-and-Updating-Apps#browsing)). Your own order is not changed. The button is grey while there is nothing to clear | Empty |
 
 Below the switches, **Tools on this PC** shows whether Python, Git, FFmpeg, an NVIDIA GPU and .NET Framework are found,
 with an **Install** button for a missing one winget can install (see [Prerequisites](Prerequisites)). The last line shows
@@ -25,6 +26,10 @@ while it was being saved), the launcher sets it aside as `installed.json.damaged
 
 The window's size, place and whether it was maximized are kept in `settings.json` there too, so the launcher opens
 the way you left it.
+
+`usage.json` there holds, for each app, when it was last started through the launcher and how many times. It is
+what **Recently used** on the home page sorts by, and it never leaves this PC. **Clear launch history** empties it;
+deleting the file while the launcher is closed does the same.
 
 READMEs and screenshots fetched from GitHub are kept in the `catalog-cache` folder there. The launcher checks for
 changed ones at startup and when you click **Check for updates**, at most every 30 minutes, and downloads only the
@@ -57,6 +62,7 @@ At startup (if the update check is on) the launcher checks its own latest GitHub
 
 | Version | What changed |
 | --- | --- |
+| 1.27.0 | A third view on the home page, **Tiles**, next to Cards and List: each app is a small tile with its icon and name, so 16 installed apps fit on one screen without scrolling. One click on a tile starts an installed app (for an app that is not installed or not ready, it opens the page), and the tile's **...** button has the rest: Open page, Update, Finish setup, Locate, Open install folder, Uninstall. A menu next to the Installed heading sorts the installed apps by **My order**, **Recently used** or **Name**; dragging is offered in My order only, and **Previous** / **Next** on an app's page follow the order shown. Recently used counts the starts made through the launcher (not those from a desktop or Start menu shortcut) and keeps them in `usage.json` on this PC; **Clear launch history** in Settings empties it. The order does not move at the moment an app is started, so a double-click cannot land on another app. |
 | 1.26.0 | The **AI Training** category is split into three: **Training** ([RulZ AI Trainer](RulzTrainer), [RulZ Music Trainer](Music-Trainer), [RulZ LLM Trainer](LLM-Trainer), [RulZ AI Trainer Optimizer](Trainer-Optimizer)), **Datasets** ([Rulz Training Captioner](Training-Captioner), [RulZ Image Preparer](Image-Preparer)) and **Models** ([RulZ Model Library](Model-Library), [RulZ Huggingface Manager](HF-Manager)). The row of filter buttons on the home page always stays on one line: in a narrow window the categories that do not fit move into a **More** button with a menu, and while the picked category is in that menu the button is red and shows its name. An app that a launcher update adds to the catalog shows a **New** badge on the home page until you open its page or install it; the first start after this update marks nothing. |
 | 1.25.1 | An app starts once when you press **Enter** twice or double-click **Launch**. For 3 seconds after an app is started, another start of the same app does nothing and shows no message; after that it starts again as before. A start that failed can be tried again at once. Other apps are not held back. |
 | 1.25.0 | The home page works from the keyboard. Type a letter or digit anywhere on it and it lands in the search box. While you search, the top result has a red outline and shows **Enter Launch** or **Enter Open**; **Up** / **Down** move the outline, and **Enter** launches that app, or opens its page when the app is not installed or not ready to start. Search also finds apps by words that are not in their name (`hf`, `lora`, `comfy`, `scraper`, `collage` and more) and puts the best matches first: a word of the name, then these search words, then the one-line description and highlights, then the long description. The window opens at the size and place where it was closed, maximized included; when that place is no longer on a screen (a monitor was unplugged, say), it opens at the standard size in the middle. |

@@ -19,8 +19,15 @@ An app that a launcher update added to the catalog shows **New** until you open 
   installed app has a newer release). Each button shows how many apps it lists. The row stays on one line: in a
   narrow window the categories that do not fit are in the **More** button's menu, and while one of them is picked
   that button is red and shows its name.
-- **Cards or list:** the two buttons at the right end of that row switch between cards and a compact list with one
-  row per app, which fits every app on one screen. The launcher remembers the choice.
+- **Cards, tiles or list:** the three buttons at the right end of that row switch between cards, small tiles and a
+  compact list with one row per app. The launcher remembers the choice.
+- **Tiles** show only the app's icon and name, so many more apps fit on one screen: 16 installed apps fit without
+  scrolling at the launcher's standard window size. A status appears under the name only when there is something to
+  say: **Running**, **Update**, **Files missing**, **Setup incomplete**, **Not installed**, **New**, or the progress
+  of an install or update. One click on a tile starts an installed app; for an app that is not installed or not
+  ready to start, it opens the app's page. Point at a tile (or move to it with Tab) for its **...** button. Its menu
+  has **Open page** and, depending on the app's state, **Update**, **Finish setup**, **Locate…**, **Open install
+  folder**, **Uninstall…** (or **Remove from launcher…**), **Install** or **Cancel**.
 - **Search** by just typing: on the home page the first letter or digit you type lands in the search box in the top
   bar (Ctrl+K, Ctrl+F or `/` put the cursor in it too). Every word you type has to appear in the app's name,
   description, category, highlights or search words (short names and other words for what the app does, such as
@@ -29,13 +36,23 @@ An app that a launcher update added to the catalog shows **New** until you open 
   **Enter Open**. Up / Down move the outline. Enter launches that app, or opens its page when it is not installed or
   not ready to start. A second Enter (or a second click on **Launch**) within 3 seconds of a start does nothing, so
   the app is not started twice.
-- **Your own order:** drag an installed app's tile to a new place in the **Installed** section (or on the
-  **Installed** filter), in the cards or the list, or select it and press Alt+Left / Alt+Right. The order is
-  remembered, and **Previous** / **Next** on an app's page follow it. **Reset order**, next to the Installed heading,
-  goes back to the standard order.
+- **Your own order:** drag an installed app to a new place in the **Installed** section (or on the **Installed**
+  filter), in any of the three views, or select it and press Alt+Left / Alt+Right. The order is remembered.
+  **Reset order**, next to the Installed heading, goes back to the standard order.
+- **Sort the installed apps** with the menu next to the Installed heading: **My order** (your own order, and the
+  one the launcher starts with), **Recently used** (the app you started last comes first) or **Name**. Dragging and
+  **Reset order** are offered in **My order** only, and the other two never change your own order. **Previous** /
+  **Next** on an app's page follow the order that is shown.
+- **Recently used** counts the starts made through the launcher. A start from a desktop or Start menu shortcut is
+  not counted. So that nothing moves under the pointer, the order does not change at the moment you start an app. It
+  is brought up to date when you come back to the home page from an app's page, change the filter, the sort or the
+  search, close Settings, or switch to another window. **Clear launch history** in
+  [Settings](Settings-and-Launcher-Updates#settings) empties it; your own order stays.
 - **Coding Agent for Android** and **Writer for Android**, at the right of the banner, show the QR codes that
   download the phone apps (see [RulZ Coding Agent for Android](Coding-Agent-Android-App) and
   [RulZ Writer for Android](Writer-Android-App)).
+
+![The home page as tiles](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/docs/screenshots/home-tiles.png)
 
 ![The home page as a list](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/docs/screenshots/home-list.png)
 

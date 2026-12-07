@@ -5,14 +5,17 @@ click, keep it up to date and start it, all from one window.
 
 ![The launcher's home page](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/docs/screenshots/home-dark.png)
 
-**Latest version: 1.26.0**, which splits **AI Training** into the categories **Training**, **Datasets** and
-**Models**, keeps the row of filter buttons on one line with a **More** menu, and marks apps that are new to the
-catalog. What changed in every version is in the
+**Latest version: 1.27.0**, which adds a **Tiles** view to the home page (small tiles, where one click starts an
+app), a sort menu for the installed apps (**My order**, **Recently used**, **Name**) and a **Clear launch history**
+button in Settings. What changed in every version is in the
 [release history](Settings-and-Launcher-Updates#release-history).
 
 <details>
 <summary>What changed in recent launcher versions</summary>
 
+- **1.27.0** adds a third view to the home page, **Tiles**: small tiles with the app's icon and name, where one
+  click starts an installed app and the tile's **...** button holds everything else. The installed apps can be
+  sorted by **My order**, **Recently used** or **Name**, and Settings has **Clear launch history**.
 - **1.26.0** splits **AI Training** into three categories: **Training**, **Datasets** and **Models**. The row of
   filter buttons stays on one line (categories that do not fit move into a **More** menu), and an app that is new to
   the catalog shows a **New** badge until you open its page or install it.
