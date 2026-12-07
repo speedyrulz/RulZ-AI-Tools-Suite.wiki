@@ -3,14 +3,16 @@
 A LoRA trainer for local language models, with a WebUI. It is a sister app of RulZ AI Trainer and RulZ Music Trainer and
 installs and runs on its own.
 
-Version 0.2 trains LoRA adapters on one or two 16 GB NVIDIA cards (on Windows or Linux, including mismatched cards), and
+Version 0.3 trains LoRA adapters on one or two 16 GB NVIDIA cards (on Windows or Linux, including mismatched cards), and
 it is built for long agent sessions: you give it the Reverse Engineering export of RulZ LLM Suite (or chats, writing or
 plain text), pick a base model, and it trains at up to 16,384 tokens a sample with a base held in int8, 4 bit or bf16.
 It measures a held-out loss while it trains, saves checkpoints you can resume from exactly, and exports a PEFT folder
 and a GGUF adapter that RulZ LLM Suite and llama.cpp load. A Fit planner tells you before you start whether a setting
-fits your card or cards.
+fits your card or cards. It also evaluates a run: fixed probe prompts answered at every checkpoint, preference accuracy
+on pairs the run did not train on, blind A/B votes, and Task scores in RulZ LLM Suite (see
+[Evaluating a run](#evaluating-a-run)).
 
-The app has five pages: **Data**, **Train**, **Monitor**, **Export** and **Settings**. The WebUI opens at
+The app has six pages: **Data**, **Train**, **Monitor**, **Compare**, **Export** and **Settings**. The WebUI opens at
 `http://localhost:7890`. Pictures of every page are on the app's catalog page in the launcher.
 
 ## Install
@@ -96,7 +98,8 @@ fit on the GPU** then measures each card.
 ## Two GPUs
 
 Version 0.2 uses one or two NVIDIA cards in the same PC, on Windows or Linux; the two cards do not need to be the same
-model. On the Train page, the **GPUs** card sets Mode (**One card**, **Two copies** or **Split model**), primary and
+model. On the Train page, the **GPUs** card sets Mode (**One card**, **Two copies**, **Split model**, or **Train +
+helper**, described under [Evaluating a run](#evaluating-a-run)), primary and
 second card pickers showing free memory, **Balance** (**auto** or **even**, Two copies only) and an advanced manual
 split plan (Split only). In YAML this is `gpus: {mode, devices, balance, split_plan}`, where `devices` are the card
 numbers as `nvidia-smi` shows them and the first entry is the primary card.
@@ -141,11 +144,90 @@ this on every new length in Two copies, so their first epoch is slower.
   1% between an RTX 5060 Ti and an RTX 4060 Ti, and by about 0.5% between Windows and Linux on the same card model.
   That is rounding in the int8 kernels, not an error; runs on two cards stay within that range of one-card runs.
 
+## Evaluating a run
+
+A falling held-out loss says the model is learning the data, not that its answers are better. Version 0.3 adds ways to
+look at the answers. None of them changes training: the data order, the random numbers and the optimizer are the same
+with or without them, and a resume may change the evaluation settings.
+
+**The Evaluation card on the Train page** sets what is measured (the `eval` section in YAML:
+`eval: {probes, probe_every, max_new_tokens, pairs, pairs_every}`):
+
+- **Probes file** (optional): a JSONL file with `{id, prompt}` or `{id, messages}` per line, plus an optional
+  `max_new_tokens` and, for Reverse Engineering sessions, `tools`. **Write probes here** saves a few prompts you type
+  into a probes file for you.
+- **Probe every (checkpoints):** answer the probes at every Nth checkpoint (default 1).
+- **Max answer tokens:** the default answer length, 1 to 8192 (default 256). A probe whose prompt plus answer would not
+  fit **Longest sample** is skipped and says why.
+- **Preference pairs files** (optional) and **Preference pairs every (steps)**. 0 measures preference accuracy at the
+  held-out loss steps.
+
+**Probes.** Each probe is answered with greedy decoding (always the most likely token), so a probe gives the same
+answer twice and never touches the training's random numbers. The base model answers first (the LoRA switched off),
+saved as step 0, then the LoRA of every checkpoint that is due. Probes are answered when a checkpoint is saved, so
+**Save every (steps)** sets how often you get answers.
+
+**Preference accuracy.** Give it `pairs.jsonl` files from the Writing export of RulZ LLM Suite. For each pair the
+trainer adds up how likely the model finds the chosen answer and the rejected one, and counts the pair as right when the
+chosen answer is more likely. You get the share of right pairs and the mean margin, and both per token, so a long answer
+is not punished for being long. A pair is only scored when the run did not train on its request.
+
+**Train + helper.** In the **GPUs** card, **Train + helper** trains on the primary card and uses the second card as a
+helper: a separate process loads the same base and answers the probes and scores the pairs of each new checkpoint while
+training goes on. The run never waits for it; when the helper falls behind it skips to the newest checkpoint and notes
+which it skipped, and if it crashes the run keeps going and says so. It needs two cards. In the other GPU modes the
+probes and pairs run on the training card between steps and the run pauses for them (the Monitor shows the time).
+
+**The Monitor** shows an Evaluation card once there is something to show: a preference accuracy chart (the base model
+as a dashed line), which checkpoints have probe answers, the helper's state, and how long the run paused for evaluation.
+
+**The Compare page** has two tabs:
+
+- **Probe answers** shows two checkpoints (or the base and a checkpoint) side by side for each probe. A **blind A/B**
+  vote shuffles the sides for each probe and hides them until you vote, then tells you which was which. Votes are
+  tallied per pair of checkpoints.
+- **Task scores** scores an exported adapter on Reverse Engineering practice tasks in RulZ LLM Suite. It runs the base
+  model on a task set, then the base model plus your adapter on the same set, and shows both scoreboards side by side
+  (tasks solved out of tasks scored, the rate, and a rate per task family) with every try paired: solved by both, by
+  neither, by the adapter only or by the base only.
+
+**Before a Task scores run:**
+
+- RulZ LLM Suite 0.49.0 or newer must be open, with its [API server](LLM-Suite-Local-API-Server) on and a Reverse
+  Engineering practice kit folder set.
+- The GGUF adapter must be in the models folder RulZ LLM Suite reads (**Copy GGUF to folder** on the Export page), and
+  the base model must be one of its models on this PC.
+- Only one batch run can go on in RulZ LLM Suite at a time. The adapter is given to the second run only, and RulZ LLM
+  Suite never saves it in the model's settings.
+- Both runs use the context length from the model's load settings in RulZ LLM Suite. A practice task takes many tool
+  rounds, and a try that fills the context ends as **Cut off** or without an answer: in a test, an 8B model with a
+  16,384-token context ran out on an easy task after about 15 rounds. Give the model more context if it fits your cards.
+
+**How tries count.** A wrong answer, no answer, a try that ran out of tool rounds or time, and a try whose reply was
+cut off at the token limit all count as failed tries. Errors and stopped tries do not count, and they make the two runs
+not comparable: the page then shows the two runs apart with the reason, as it does when the runs differ in set, context
+length, tool-round limit or options. Three tasks per family and two tries are a small sample: read the gap between the
+two scoreboards with that in mind. A run that is stopped part-way cannot be continued from the trainer; start the
+comparison again on the same set.
+
+**Sample length speed.** `python -m rulzllm.bench_lengths config.yaml` is a measurement, not a feature: it times a
+forward and backward pass at sample lengths from 512 to 16,384 tokens, and with `--data` estimates what packing short
+samples into full rows would save. It loads the model, so it needs a free card.
+
+**Measured:** on a rented 2 x RTX 5060 Ti box, a Qwen3-8B int8 LoRA trained in Two copies on agent sessions exported
+from RulZ LLM Suite (190 steps of 32,768 tokens, about 1,000 tokens per second) took the held-out loss from 1.37 to
+0.83. Its probe answers changed from thinking until the 256-token limit (steps 0 and 20) to a short thought followed by
+a tool call (from step 40). One pass over a 16,384-token sample took 32 seconds on one card, and packing would have
+saved nothing on that data, because nearly every session fills the row.
+
 ## Outputs
 
 A run lives in a folder named after it in the output folder (set in **Settings**): `config.yaml`, `status.json`,
 `train.log`, `console.log`, `checkpoints/step-N/` (enough to resume exactly), `export/` (`peft/`, a GGUF adapter and
 `logits_check.json`) and `exports/step-N-<time>/` for each export started on the Export page. Nothing is overwritten.
+Evaluation adds `probes/` (`step-N.jsonl` with the answers, `step-0.jsonl` for the base model, and `prompts.jsonl`, a
+copy of what each probe asked), `preference/step-N.json`, `helper.json` and `helper.log` (Train + helper only),
+`votes.json` (your blind votes) and `taskscores/<id>.json` (one Task scores comparison, written while it runs).
 
 A **resume** refuses a run whose data, model or relevant settings changed since the checkpoint, so it can never continue
 silently on different tokens. Switching GPU mode or cards (One card, Two copies, Split) is allowed on resume; memory is
@@ -163,8 +245,10 @@ not of better answers. It needs a lot of RAM (about 32 GB for an 8B model) and r
 
 ## Limits
 
-- **Up to two cards** in 0.2.0 (one or two GPUs; more than two cards is not supported yet). `memory.vram_limit_gb` caps
+- **Up to two cards** in 0.3.0 (one or two GPUs; more than two cards is not supported yet). `memory.vram_limit_gb` caps
   each card.
+- **Evaluation:** Train + helper needs two cards. Train + helper and preference accuracy have been run in tests on the
+  CPU only, not on a real card yet; probes, the GGUF export and Task scores have been run for real.
 - **Split model limits:** Split does not combine with block swap yet (planned with 24-32B models), and refuses models
   with KV-shared layers (Gemma 4 E2B/E4B are small enough for Two copies or one card).
 - **Still planned:** MoE models, DPO and full fine-tuning (later milestones).
@@ -185,7 +269,15 @@ venv\Scripts\python -m rulzllm.train config.yaml --resume
 venv\Scripts\python -m rulzllm.prepare config.yaml --out report.json
 venv\Scripts\python -m rulzllm.fitplan config.yaml
 venv\Scripts\python -m rulzllm.export <run folder> --step 75 --gguf --check --out <folder>
+venv\Scripts\python -m rulzllm.taskscores <run folder> --model <base model> --adapter <adapter>
+venv\Scripts\python -m rulzllm.bench_lengths config.yaml --data --out bench.json
 ```
+
+`rulzllm.taskscores` takes `--set-id ID` (score on this task set; without it a new set is generated with
+`--per-family N`, default 3, and `--seed N`), `--attempts N` (tries per task, default 2), `--minutes-per-task M`
+(default 30), `--max-tasks N`, `--scale S` (the adapter's strength), `--out FILE`, and `--url` / `--api-key` for where
+RulZ LLM Suite listens. Exit codes: 0 done, 1 another error, 2 RulZ LLM Suite is not running, 3 it does not know the
+model, the adapter or the set, 4 another run is going on there, 5 a run did not finish.
 
 A config is the YAML the Train page writes into the run folder; `configs\qwen3-8b-re-example.yaml` is a commented
 example. `--job-dir` puts the run folder somewhere other than the config's `output_dir`, and `--device cuda:1` picks a
@@ -208,6 +300,11 @@ The **Settings** page holds:
 
 ## Recent versions
 
+- **0.3.0 (2026-12-07): evaluating a run.** Probe prompts answered at every checkpoint, preference accuracy on pairs the
+  run did not train on, the Train + helper GPU mode (the second card evaluates while the first trains), an Evaluation
+  card on the Monitor, and a Compare page with blind A/B votes and Task scores (the base model and the base plus your
+  adapter on the same practice tasks in RulZ LLM Suite 0.49.0 or newer). Also `rulzllm.bench_lengths`, a speed
+  measurement by sample length.
 - **0.2.1 (2026-12-07): tests only.** Nothing changes in the app. The tests that compare a tiled MLP with the plain
   model now compare in float64, so they give the same result on every CPU. In fp32 the result depended on the CPU
   of the machine running them, and one test failed on some build machines and passed on others.

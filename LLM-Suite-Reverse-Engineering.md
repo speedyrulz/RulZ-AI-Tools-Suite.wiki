@@ -191,7 +191,7 @@ Runs practice tasks on their own and keeps a score, to compare two models, or on
 
 With several tasks at once (0.29.0+), each task has its own REA process on this PC, about 1.3 GB of RAM each, and stays on one model server. The targets and the recordings stay on this PC, whichever host runs the model. A task cut off by a lost connection goes back to the queue instead of counting as failed, and the run's row shows its hosts and, for rentals, the cost and the cost per solved task.
 
-Each task is a normal recorded practice session in its own chat. A tool call that would ask for approval is **refused** instead of waiting for you; the model is told why and carries on, and the refusals are counted. The form warns when a tool every session starts with, such as `rea__open_binary`, still asks, and offers **Always allow**. A task still calling tools at the round limit or the time limit is graded **Failed**; a final reply that is already being checked is allowed to finish. If the loaded model is changed during a run, that task is marked **Not counted**.
+Each task is a normal recorded practice session in its own chat. A tool call that would ask for approval is **refused** instead of waiting for you; the model is told why and carries on, and the refusals are counted. The form warns when a tool every session starts with, such as `rea__open_binary`, still asks, and offers **Always allow**. A task still calling tools at the round limit or the time limit is graded **Failed**; a final reply that is already being checked is allowed to finish. Since 0.49.0 a task whose reply with a tool call was cut off at the token limit (the context was full, or the reply limit was reached) is graded **Failed** too and shown as **Cut off**: the cut-off tool call is not run and the task ends there. It counts in the score like the round and time limits. Before, the next request failed and the task ended as an error that did not count. If the loaded model is changed during a run, that task is marked **Not counted**.
 
 **Stop after these tasks** lets the tasks that are running finish; **Stop now** ends it at once. Either way the play button on the run's row carries on later with the tasks not run yet, including the one Stop now interrupted. A run that was going when the app closed shows as stopped.
 
@@ -218,6 +218,34 @@ Pick how the tasks are split:
 | Share the tasks | One task list; whichever model is free takes the next task, so the list is done sooner. **Only unsolved** leaves out a task only when every chosen model has solved it. |
 
 **Tasks at once** counts per model, so two models with 2 tasks at once run 4 tasks side by side; the most is 16 in all. When the run starts, each model is loaded with its own load settings, and loading one never unloads another model of the same run, even with **Unload the previous model** on. Each task's result counts for the model that ran it, on the scoreboard and in each model's practice results; the run's row shows a score for each model, and expanding it shows which model ran each task. A stopped run carries on with the same models; it refuses to if one of them is no longer in your models folder or has other adapters loaded.
+
+</details>
+
+#### Batch runs from other apps (0.49.0+)
+
+Another app on this PC can generate a task set and start a batch run through the [local API server](LLM-Suite-Local-API-Server), to score a model with and without a LoRA adapter on the same tasks.
+
+<details>
+<summary>More details</summary>
+
+RulZ LLM Trainer's **Task scores** uses this: it runs the base model on a task set, then the base model plus an adapter on the same set, and shows the two scores side by side.
+
+| Request | What it does |
+| --- | --- |
+| `GET /v1/re/sets` | Lists the kit's task sets: id, label, number of tasks, families, seed, created |
+| `POST /v1/re/sets` | With `label`, `perFamily` and optionally `families` and `seed`: starts generating a new set and returns an id |
+| `GET /v1/re/sets/{id}` | The progress of a set being generated, and the new set's id when it is done |
+| `POST /v1/re/batches` | With `label`, `setId`, `modelId`, `adapters` (a list of `{name, scale}`) and `options` (`family`, `maxTasks`, `attempts`, `minutesPerTask`, `skills`): starts a batch run of a model on this PC and returns its id. It waits while the model loads; a caller that gives up before the run starts leaves no run behind |
+| `GET /v1/re/batches`, `GET /v1/re/batches/{id}` | Recent runs, or one run with its status, adapters, model, context length, tool-round limit, set, options, a summary (solved, scored, rate, per family) and every try's result, so two runs can be paired task by task |
+| `POST /v1/re/batches/{id}/stop` | With `mode` `after` (the default: after the task under way) or `now`: stops a run |
+
+- **The adapters are for that run only.** They are never saved in the model's settings. A name must be one of the model's own adapter choices, never a path; at most 4, each with a strength within the allowed range. If the model is loaded with other adapters it is loaded again with these (`[]` means none), and when the run ends the model is unloaded if what is loaded differs from its saved settings.
+- **One batch run at a time.** A second start is refused until the first ends.
+- **Only unsolved is always off** for these runs, so a base-model run and an adapter run on one model get the same tasks.
+- **Context:** the run uses the context length from the model's load settings. A task that fills it ends as **Cut off** or without an answer, so give a model enough context for many tool rounds.
+- **Who may call:** the routes are refused for a request with an `Origin` header or a foreign `Host`, so a web page cannot start them, and a `POST` is refused with `403` when the server listens on the network without an API key. Bodies must be JSON.
+
+The runs show up in the **Batch runs** list like any other, with their adapters next to the model name.
 
 </details>
 
