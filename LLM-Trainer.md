@@ -208,6 +208,9 @@ The **Settings** page holds:
 
 ## Recent versions
 
+- **0.2.1 (2026-12-07): tests only.** Nothing changes in the app. The tests that compare a tiled MLP with the plain
+  model now compare in float64, so they give the same result on every CPU. In fp32 the result depended on the CPU
+  of the machine running them, and one test failed on some build machines and passed on others.
 - **0.2.0 (2026-12-05): two cards.** Two GPUs in one PC on Windows or Linux, including mismatched cards: Two copies
   with automatic token balancing for speed, and Split model for larger models such as Qwen3-14B int8 at 16k. Adds a
   per-card Fit planner and fit check, a per-card Monitor table with balance line, resume across GPU modes, and Linux
