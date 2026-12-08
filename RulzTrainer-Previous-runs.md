@@ -5,6 +5,26 @@ other and see which setup learned the likeness faster or higher, even after a la
 
 Each section starts with the short version; click **More details** for the rest.
 
+## Runs in the new UI (since 4.75.0)
+
+The new UI's **Runs** place (the **Try the new UI** button in the classic header, or http://127.0.0.1:7870/app/runs)
+shows the same records as this tab, together with the runs on this PC and the queue, in one list grouped by state:
+running, queued, finished, stopped or failed. Filter chips, a place filter (this PC or vast.ai) and search narrow it
+down; rename and remove work on the records as they do here.
+
+Click a run for its page, for a live run or an old one:
+
+- **Overview**: the key numbers, banners, the loss and likeness charts, a race's strip (*Continue from*, *Drop*) and the
+  newest pictures, on one screen.
+- **Pictures**, **Charts** (by steps or by training time), **Training maps**, **Log** and **Files** (downloads, *Copy to
+  ComfyUI*, the ZIPs, the likeness spreadsheet, *Make report*, *Keep newest N*), and **Settings** (the run's settings).
+- **Stop** and **Kill** for the run going on this PC. A run on vast.ai is listed, but is stopped from the classic Fleet
+  tab for now.
+
+When a run's folder is gone or holds a later run, its page draws the likeness, identity and region sweep charts from
+the record and says what was not kept (loss chart, samples, log, files). Comparing runs, model cards and Test LoRAs are
+still on this tab.
+
 ## What is saved
 
 Every run with likeness scores keeps a small history file, so its charts survive even after its LoRA files are deleted.
