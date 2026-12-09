@@ -70,6 +70,29 @@ minute.
   **Delete** buttons.
 - **The top bar** has **Rescan** (read the folders again; only new or changed files are read), **Hash all** (it
   becomes **Pause** while hashing), a dark/light theme switch and **Settings**.
+- **Export CSV** (since 0.3.0) downloads the rows the filters show, with favourite, tags and note.
+
+### Trigger words, pictures and notes (since 0.3.0)
+
+- **Trigger words:** for a file found on Civitai the detail panel shows its type and trigger words, each with a copy
+  button, plus **Copy all**. A linked run's trigger word has a copy button too.
+- **Preview picture:** a picture next to the model with its name, otherwise the sample pictures of the linked Trainer
+  run. Click it for a large view. Civitai pictures are only fetched when **Settings > Download Civitai preview
+  pictures** is on (off by default): one picture per model, at most 10 MB, only from civitai.com, kept in the app's
+  data folder, never next to your models. Pictures Civitai marks as mature stay blurred until you click **Show**.
+  **Remove downloaded previews** in Settings deletes them after a confirm. Shortcuts (links) next to a model are not
+  followed.
+- **Notes, tags and a favourite star** for each file. They belong to the file's content (its hash), so they follow it
+  through renames, moves and copies and survive **Rebuild index**; a file needs a hash first. The Library has a
+  **Favourites** filter and a tag filter, and the search also finds words in notes and tags.
+
+### Pickle warning (since 0.3.0)
+
+`.ckpt`, `.pt`, `.pth` and `.bin` files can run code when a program loads them. After hashing has finished, the app
+reads what such a file refers to, without ever loading it. A file that refers to something that can run commands gets
+the flag **Unsafe pickle**, a red icon and an entry in **Problems**. Unusual references (common in some training
+checkpoints) or a check that could not finish give an amber icon. The detail panel lists what was found. Prefer a
+`.safetensors` version where one exists; the check is a warning, not a guarantee.
 
 ## Hashes, duplicates and damaged files
 
@@ -150,6 +173,8 @@ is there, when it was held and when it will be removed for good.
   removed automatically. Damaged or incomplete entries are shown with a note, have **Restore** and **Empty** switched
   off, and are never removed automatically.
 - Holding folders are private to your Windows account (and to your user in WSL).
+- Since 0.3.0 a line says how much space **Empty all** would free, a search box filters the list by name or original
+  path, and **History** shows the last 500 file actions from `actions.log` with their result.
 
 </details>
 
@@ -194,6 +219,12 @@ on purpose.
 - `actions.log` is started afresh when it passes 5 MB; the previous one is kept as `actions.log.1`.
 - If `settings.json` lists the same folder twice under one id, the second entry is ignored and the Settings tab says
   so once.
+- **Rescan** on each folder (since 0.3.0) reads just that folder again. **Rescan automatically every N minutes**
+  (0 = never, the default; otherwise 5 to 1440) rescans in the background; it waits while a scan, a file action or
+  hashing runs.
+- Since 0.3.0 the data folder also holds `notes.json` and `notes.json.bak` (notes, tags and favourites) and `previews`
+  (downloaded Civitai pictures). If `notes.json` cannot be read, the app leaves it untouched, notes become read-only
+  and a message offers **Use the backup** when the backup is good.
 
 ## If something goes wrong
 
@@ -219,6 +250,10 @@ The app shows a message at the top of the page in these cases.
 
 ## Recent versions
 
+- **0.3.0:** Trigger words with copy buttons; preview pictures (next to the model, from the Trainer run, or from
+  Civitai when you turn that on); notes, tags and favourites that follow a file's content; a warning for `.ckpt`,
+  `.pt`, `.pth` and `.bin` files that could run code; Rescan per folder and an optional automatic rescan; space freed
+  and a search on the Holding tab; an action History; Export CSV.
 - **0.2.2:** Faster, plus small fixes from the audit. A WSL rescan reads only the files that changed (a rescan with
   nothing changed went from 2.5-2.9 s to 0.3 s on a test folder of 174 files); a WSL file changed without any change
   to its size or date is only seen by a full scan of a new index. Emptying held files starts the WSL helper a fixed
