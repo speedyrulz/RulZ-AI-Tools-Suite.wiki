@@ -82,6 +82,7 @@ It runs on your own computer and listens only to your own computer by default.
 
 | Version | Highlights |
 | --- | --- |
+| **0.24.0** | Krea 2's recipe follows our December races on a rented GPU (two or three seeds per option): the base recipe now uses automagic3 (start 1e-4, weight decay 1e-5) and trains blocks 4-23 only (files 84 MB instead of 114 MB), the likeness goal uses LoKr factor 4 (OFT block 32 on cards of 16 GB or less), and the quick goal trains at 0.25 MP only. Each change was raced alone; together they are untested. |
 | **0.23.0** | Knows the trainer's settings up to 4.69.0, including `combined_lokr_lr_ratio` (the LoKr part's learning rate ratio in the OFT + LoKr, LoRA + LoKr and OFT + LoRA + LoKr adapters). |
 | **0.22.0** | Knows the trainer's settings up to 4.68.0, including `merge_loras` (the LoRAs merged into the model before training), which a config built from a run's own config keeps with the model settings. |
 | **0.21.0** | Knows the trainer's settings up to 4.65.0, including `oftlora_oft_lr_ratio` (the OFT + LoRA adapter's rotation learning rate ratio). |
