@@ -59,13 +59,20 @@ Besides your own servers, the page always shows a built-in server called **rulz*
 | --- | --- |
 | `list_directory` | Lists a folder's files and subfolders with sizes, up to three levels deep. |
 | `find_files` | Finds files or folders by name under a folder, using a wildcard such as `*.exe` or plain text. |
+| `grep` | Searches the text inside files under a folder (or in one file), like grep: plain text or a regular expression, an optional file filter such as `*.js`, and context lines (0.50.0+). See [Searching inside files](#searching-inside-files-0500). |
 | `read_pdf` | Reads the text of a PDF, or searches it. See [Reading PDFs](#reading-pdfs). |
 
 The card also lists `write_file` and `read_file`. Those two are only offered in [clone sessions](LLM-Suite-Reverse-Engineering#cloning-a-program), where they work inside the session's output folder; ordinary chats never get them. The name `rulz` is reserved, so a server of that name in `mcp.json` shows an error.
 
 `list_directory` and `find_files` let the model find exact paths before it uses other tools. For example, given only `C:\Program Files\Some App`, it can look inside and pass the program's `.exe` to [REA](https://github.com/morluto/rea) instead of guessing the name. They show names and sizes only: they can't read or change files.
 
-All three work anywhere your Windows account can read, take absolute paths (`%VARIABLES%` such as `%ProgramData%` are expanded), and ask for approval like any other tool. Network paths (`\\server\share`) are refused, so a tool call can't make Windows send your sign-in to another computer. In on-demand mode they stay loaded, since they are small. Switch them off on their card if you don't want them.
+#### Searching inside files (0.50.0+)
+
+`grep` returns matching lines as `file:line: text`, with paths relative to the folder searched. It is not case-sensitive unless the model asks. On a very long line, such as a minified JavaScript bundle, every match is listed with its column (`file:line:column: text`), cut to about 300 characters around it. It skips binary files (the model is told to use REA's string search for those), files over 20 MB, `.git` folders and links, and reads UTF-16 text files. It stops at 100 matching lines by default (500 at most), after 15 seconds, or after reading 500 MB, and says why. It runs in its own thread with a 20-second limit, so a slow regular expression can't freeze the app.
+
+A path that goes through a link or a short 8.3 name is refused, and the answer names the real path to search instead, so approval always sees where the search really goes. In Reverse Engineering sessions with auto-approve on, `grep` runs without asking only inside the target's folder and a clone session's output folder. If the target sits straight in a drive root, your user folder, or its Desktop, Downloads, Documents or OneDrive folders, only the target file itself counts. Anywhere else it asks, and an unattended batch run refuses it. Practice sessions never get it, so their recorded data stays comparable.
+
+All four work anywhere your Windows account can read, take absolute paths (`%VARIABLES%` such as `%ProgramData%` are expanded), and ask for approval like any other tool. Network paths (`\\server\share`) are refused, so a tool call can't make Windows send your sign-in to another computer. In on-demand mode they stay loaded, since they are small. Switch them off on their card if you don't want them.
 
 </details>
 

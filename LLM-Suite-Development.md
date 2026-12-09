@@ -47,7 +47,7 @@ src/main       Electron main process
   models/        GGUF header reader, library scan and grouping, memory estimate
   chat/          streaming chat, context fitting, chat storage
   mcp/           MCP client: connections, tool calls
-  files/         the built-in file tools (list_directory, find_files, and write_file/read_file for clone sessions)
+  files/         the built-in file tools (list_directory, find_files, grep in a worker thread, and write_file/read_file for clone sessions)
   pdf/           reading PDFs (the read_pdf tool and chat attachments), in worker threads
   re/            Reverse Engineering: session recording and export, practice tasks and batch runs, skills, finding Python for calc
   novel/         Writing mode: project files, history, journal, trash, tracked state and training records
