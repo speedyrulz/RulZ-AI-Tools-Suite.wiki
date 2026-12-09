@@ -29,6 +29,7 @@ trains as fast, under 1% error).
 | FLUX.2 Klein 4B Base / distilled | Comfy-Org/Flux-2-Klein-4B (not gated) | bf16 7.75 GB (*auto* quantizes on load: nvfp4 below 10 GB, int8 from 10 GB, bf16 from 20 GB; estimates, not measured) | Qwen3-4B bf16 8.0 GB |
 | Z-Image Base / Turbo | Comfy-Org/z_image, Comfy-Org/z_image_turbo (not gated) | bf16 12.3 GB, int8_convrot 6.2 GB, nvfp4 (Turbo only); *auto* quantizes on load: nvfp4 below 10 GB, int8 from 10 GB, bf16 from 22 GB (estimates from Fizgig's measured peaks) | Qwen3-4B bf16 8.0 GB, FLUX.1 VAE |
 | Ideogram 4 | Comfy-Org/Ideogram-4 | int8 9.6 GB, fp8 9.3 GB, nvfp4 5.5 GB (no bf16 release) | Qwen3-VL-8B (Qwen-Image 2.1's file) |
+| Ideogram 4.6 | ideogram-ai/Ideogram-4.6-dev-Comfy (gated) | int8 9.59 GB, bf16 18.56 GB (nvfp4 made by the Trainer) | Qwen3-VL-8B (Qwen-Image 2.1's file) |
 | MiniMax H3 FL2VA | Comfy-Org/MiniMax-H3 | pruned int8 21.0 GB, pruned bf16 40.2 GB | Qwen3-VL-32B int8 27.1 GB, NVFP4 15.7 GB |
 | P-H3-Image | PrunaAI/P-H3-Image-Comfy | int8 21.2 GB, bf16 40.5 GB (both pruned; the w4a8 file loads if you set it yourself, untried) | Qwen3-VL-4B with its text connector, int8 5.1 GB, bf16 9.1 GB |
 | MiniMax-H3-Image | Comfy-Org/MiniMax-H3-Image | int8 21.0 GB, bf16 40.2 GB, w4a8 12.5 GB (all pruned; the 4-bit w4a8 file is a smaller download that takes int8's memory once loaded) | MiniMax H3's Qwen3-VL-32B files, from Comfy-Org/MiniMax-H3 (the same files: an H3 download is used again) |
@@ -54,6 +55,7 @@ is split over and takes bf16 from the first number below, int8 from the second, 
 | FLUX.2 Klein 9B / 4B | 30 / 20 GB | 18 / 10 GB |
 | Z-Image | 22 GB | 10 GB |
 | Ideogram 4 | 30 GB | 15 GB |
+| Ideogram 4.6 | 30 GB | 15 GB |
 | Anima | 12 GB | 8 GB |
 | Wan 2.2 TI2V-5B / A14B | 20 / 40 GB | 10 / 20 GB |
 | LTX-2.3 / LTX-2.5 | 64 GB | 32 GB |
