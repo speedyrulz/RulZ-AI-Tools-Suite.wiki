@@ -7,7 +7,8 @@ files from Civitai and the Hugging Face cache, and links each LoRA to the RulZ A
 
 Since 0.2.0 it can also **rename, move and delete** model files. Delete never removes anything at once: files go to
 a private holding folder on the same drive, where you can restore them, and are removed for good only when you empty
-it or after 30 days. Hugging Face cache files are look-only.
+it or after 30 days. Old files are only removed automatically when the app could read its settings file without a
+problem. Hugging Face cache files are look-only.
 
 ![The library](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/catalog/model-library/screenshots/01-library.png)
 
@@ -23,8 +24,8 @@ Needs Python 3.10 or newer, and no GPU. For folders inside WSL the distro needs 
 
 Outside the launcher, double-click `start-windows.bat` (Windows) or run `./start-linux.sh` (WSL / Ubuntu; it opens
 your Windows browser). Options: `--port` (another port), `--host`, `--no-browser` and `--version`. Starting the app a
-second time opens the instance that is already running; if another program holds the port, the app takes the next
-free one and prints it in the console.
+second time opens the copy that is already running and does nothing else: it does not scan, hash or remove anything.
+If another program holds the port, the app takes the next free one and prints it in the console.
 
 ## Folders it scans
 
@@ -78,7 +79,8 @@ Every file is hashed in the background, so copies of the same model and damaged 
 <summary>More details</summary>
 
 The app works out each file's SHA-256 in the background (**Hash all** in the top bar, **Pause** to stop for a
-while). A hash is remembered until the file's size or modified time changes.
+while). A hash is remembered until the file's size or modified time changes. **Hash all** and the automatic hashing
+only cover folders that are turned on in **Settings**.
 
 Hashing starts by itself after each scan while **Settings > Hashing and Civitai > Hash new or changed files
 automatically after each scan** is on, which it is by default. The first time, that means reading every model file
@@ -141,9 +143,12 @@ is there, when it was held and when it will be removed for good.
 - **Restore** puts the files back where they were (or under a new name if that name is taken), as long as that folder
   is still one of the app's sources and switched on. Rescan afterwards to list them again.
 - **Empty** and **Empty all** remove entries for good, after a confirm that lists every file and the total size.
+  **Empty all** removes the entries that can be removed and lists the ones it leaves.
 - **Auto-empty:** at each start, entries older than **Settings > Keep deleted files for N days** (default 30; 0 = keep
-  until you empty them; up to 3650) are removed for good. Damaged or incomplete entries are shown with a note and never removed
-  automatically.
+  until you empty them; up to 3650) are removed for good, but only when the settings file was read without a problem
+  at that start. On a first start, or after a settings problem (see **If something goes wrong** below), nothing is
+  removed automatically. Damaged or incomplete entries are shown with a note, have **Restore** and **Empty** switched
+  off, and are never removed automatically.
 - Holding folders are private to your Windows account (and to your user in WSL).
 
 </details>
@@ -153,7 +158,9 @@ is there, when it was held and when it will be removed for good.
 **Look up on Civitai** in the detail panel asks civitai.com which model and version the file is. Only the file's
 SHA-256 is sent, so the file must be hashed first. **Settings > Hashing and Civitai** can look up every hashed file
 automatically (**Look up hashed files on Civitai automatically**; off by default), or once with **Look up all hashed
-files on Civitai**. Answers are kept for 30 days.
+files on Civitai**. Answers are kept for 30 days. While that lookup runs, a line under the button shows how far it
+is. If Civitai asks the app to slow down, the lookup waits and tries the same file again; a run that stops says why
+on that line.
 
 Files in the Hugging Face cache are named after their repository and file from the cache's own folders. There is no
 network lookup for Hugging Face.
@@ -170,7 +177,8 @@ on purpose.
 - Settings, the index and the logs are kept in `%APPDATA%\RulZ-Model-Library` (`settings.json`, `index.sqlite`,
   `app.log`, and `actions.log` with every rename, move, delete, restore and empty), separate from the program. When
   the app runs inside WSL or Linux the folder is `~/.config/rulz-model-library`; set `RULZ_ML_HOME` before starting
-  to use another one.
+  to use another one. Since 0.2.1 the folder also holds `settings.json.bak` (a copy of the last good settings) and
+  `app.lock` (an empty file that lets the app tell it is already running).
 - **WSL distro**: Auto-detect picks the distro that holds ComfyUI, else the default one. The distro is chosen once
   when the app starts: a change in Settings is saved and takes effect after you restart the app, which then clears
   the WSL part of the index and rebuilds it with a scan.
@@ -179,7 +187,37 @@ on purpose.
   the network (not recommended: anyone who can reach the port can see your model library).
 - **Appearance** in Settings (also the switch in the top bar) chooses the dark or light theme.
 
+## If something goes wrong
+
+The app shows a message at the top of the page in these cases.
+
+- **The settings file could not be read.** `settings.json` is damaged, in use by another program, has a folder list
+  the app cannot read, or is missing while a backup of it exists. Until this is solved the app changes nothing: no
+  folders are scanned, no files are hashed or removed, and deleted files stay in the holding folders. The message
+  offers **Use the backup from <date>** (the last good copy of the settings; only when one exists) and **Start with
+  default settings** (your folders are detected again, and deleted files are not removed automatically until you set
+  the number of days in **Settings**). Both keep the file that could not be read next to it as
+  `settings.json.broken-<date>`, and both need a restart of the app. **Start with default settings** also keeps a copy
+  of the backup as `settings.json.bak.broken-<date>`, so the earlier settings are never thrown away. If the message
+  says another program may be using the file, close that program and start the app again.
+- **The library index was damaged, so a new one was made.** The damaged index is kept as
+  `index.sqlite.broken-<date>` in the data folder, and your folders are scanned again. Every file is hashed again
+  (automatically when automatic hashing is on, otherwise with **Hash all**). Your model files are not touched.
+- **Some settings could not be read.** One value in `settings.json` was not usable (for example the port). The app
+  uses the default for it. If it was the number of days to keep deleted files, deleted files are kept until you empty
+  them; confirm the number on the **Settings** tab (press Enter in the field) to save it.
+- **Starting the app twice.** The second start opens the running copy and exits. If it says the first copy did not
+  answer, close the first copy or wait until it has finished starting, then try again.
+
 ## Recent versions
+
+- **0.2.1:** Safety fixes from an audit. A settings file that cannot be read no longer falls back to defaults: the
+  app changes nothing and offers **Use the backup** or **Start with default settings**; a number of days it cannot
+  read means "keep until emptied"; old deleted files are only removed automatically after a clean read of the
+  settings. Starting the app twice opens the running copy and does nothing else. A damaged index is set aside and
+  rebuilt instead of stopping the app. **Empty all** skips entries it cannot remove and names them. A finished hash is
+  no longer lost while a scan writes, a file skipped once can be hashed again without a restart, and **Hash all**
+  keeps to folders that are turned on. Civitai lookups wait when asked to slow down, and a run that stops says why.
 
 - **0.2.0:** Rename, move and delete. Moves to another drive or between Windows and WSL copy, verify by SHA-256 and
   keep the original in a holding folder. Deleted files go to a private holding folder with Restore and Empty, and are
