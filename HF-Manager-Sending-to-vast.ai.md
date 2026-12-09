@@ -200,7 +200,7 @@ Fixes for the common problems: an ssh key the instance doesn't know, an instance
 | "the list may be incomplete" or "changed while it was read" | vast.ai's instance list came back partial or changed while the app read it. Click refresh; the app does not show a list that could hide an instance. |
 | "The instance's disk is full" | Delete files on the instance (the command prompt: `df -h /workspace`, then `rm`), then **Retry**. |
 | "No ssh program found" | Windows: *Settings ▸ System ▸ Optional features ▸ OpenSSH Client*. Ubuntu: `sudo apt install openssh-client`. |
-| A file failed with 401, 403 or "gated" | Check your token under **Settings**, and accept the model's terms on huggingface.co. Then **Retry**. |
+| A file failed with 401, 403 or "gated" | Check your token under **Settings**, and accept the model's terms on huggingface.co. Then **Retry**, or **Retry with token** when the transfer ran without your token. |
 | "Could not install huggingface_hub on the instance" | The instance has no internet access to PyPI, or no `pip`. Try another instance or template. |
 
 </details>
