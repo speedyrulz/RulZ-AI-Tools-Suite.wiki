@@ -20,7 +20,7 @@ problem. Hugging Face cache files are look-only.
 3. On the first start it finds your model folders by itself and scans them. Each later start rescans; only new or
    changed files are read again.
 
-Needs Python 3.10 or newer, and no GPU. For folders inside WSL the distro needs `python3` (Ubuntu has it).
+Needs Python 3.11 or newer, and no GPU. For folders inside WSL the distro needs `python3` (Ubuntu has it).
 
 Outside the launcher, double-click `start-windows.bat` (Windows) or run `./start-linux.sh` (WSL / Ubuntu; it opens
 your Windows browser). Options: `--port` (another port), `--host`, `--no-browser` and `--version`. Starting the app a
@@ -186,6 +186,14 @@ on purpose.
   another host name, set `RULZ_ML_ALLOWED_HOSTS=name1,name2` before starting. `--host 0.0.0.0` makes it listen on
   the network (not recommended: anyone who can reach the port can see your model library).
 - **Appearance** in Settings (also the switch in the top bar) chooses the dark or light theme.
+- **Rebuild index** (Settings, *Index*, since 0.2.2) makes a new, empty index **the next time you start the app**,
+  and that start's scan fills it again. Every file is hashed again (the confirm window says how much data that is)
+  and Civitai details are fetched again. The old index is not deleted: it stays in the data folder as
+  `index.sqlite.before-rebuild-<date>`. Your model files are never touched. Until you restart, Settings says a rebuild
+  is waiting and offers **Cancel the rebuild**.
+- `actions.log` is started afresh when it passes 5 MB; the previous one is kept as `actions.log.1`.
+- If `settings.json` lists the same folder twice under one id, the second entry is ignored and the Settings tab says
+  so once.
 
 ## If something goes wrong
 
@@ -210,6 +218,21 @@ The app shows a message at the top of the page in these cases.
   answer, close the first copy or wait until it has finished starting, then try again.
 
 ## Recent versions
+
+- **0.2.2:** Faster, plus small fixes from the audit. A WSL rescan reads only the files that changed (a rescan with
+  nothing changed went from 2.5-2.9 s to 0.3 s on a test folder of 174 files); a WSL file changed without any change
+  to its size or date is only seen by a full scan of a new index. Emptying held files starts the WSL helper a fixed
+  few times instead of three times per entry (10 entries: 31 starts before, 4 now; each start costs about 0.3-0.4 s).
+  Big GGUF language models are read about 10 to 13 times faster. While files are hashed the page no longer rebuilds
+  its filters, table and details every second (0.1 ms instead of up to 0.5 s per second at 5,000 files), so an open
+  list stays open; a search runs once after you stop typing instead of on every key. New **Rebuild index** button in Settings
+  (the rebuild happens at the next start).
+  A hash now always belongs to the file that was read, even if a file was swapped in under the same name meanwhile; a
+  half-made copy left by a failed move is removed only when it is really the copy the app made (also on Linux file
+  systems that reuse file numbers); a folder that cannot be listed refuses the action instead of leaving side files
+  behind. A source removed during a scan no longer comes back, a cancelled scan no longer counts as finished,
+  `actions.log` no longer grows without limit, and a read-only `settings.json` no longer blocks **Use the backup**.
+  Needs Python 3.11 or newer (3.10 was named before, but the app's web framework never installed on it).
 
 - **0.2.1:** Safety fixes from an audit. A settings file that cannot be read no longer falls back to defaults: the
   app changes nothing and offers **Use the backup** or **Start with default settings**; a number of days it cannot
