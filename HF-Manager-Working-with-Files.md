@@ -56,7 +56,9 @@ appears in model repos only, not in datasets, Spaces or buckets (both since 1.8.
 The card's two helper files, `card.json` and `civitai.txt`, are left out on every way of uploading (since 1.8.1):
 picked files and folders, drag and drop, **Push a whole folder** and a bucket sync upwards. A `card.json` counts as a
 helper file when its folder is named `card` or its content says it is a RulZ model card; a `civitai.txt` counts when
-such a `card.json` is next to it. The upload list says how many files were left out. A `card.json` of your own in
+such a `card.json` is next to it. Drag and drop passes no folder names, so there only a `card.json` that says so in
+its content is left out, together with a `civitai.txt` dropped with it. The upload list says how many files were left
+out. A `card.json` of your own in
 another folder is uploaded as usual.
 
 **New folder** makes a folder to upload into; it appears on the Hub once something is in it.
