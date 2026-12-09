@@ -42,14 +42,22 @@ Upload files or folders from this computer (best for big files), drag and drop s
 
 Before anything is uploaded you see the list, with files that already exist (and would be replaced) marked. Two
 picked files that would land on the same path (`a/model.bin` and `b/model.bin` picked on their own) are refused:
-pick their folders instead.
+pick their folders instead. If the app could not check which files already exist, the list says so: files with the
+same name are then overwritten (a bucket keeps no earlier version; since 1.8.1).
 
 **Model cards from RulZ AI Trainer** (since 1.8.0): pick a run's `card` folder, a file in it, or the LoRA it was made
 from, and the app offers to upload it as a model card: exactly the files the card lists (`README.md`, the cleaned
 LoRA, the sample images), at the repo root rather than the open folder. Its `README.md` replaces the repo's README.
 `card.json` and `civitai.txt` are never uploaded. The confirm warns about local paths, e-mail addresses or tokens in the
 README and about images that carry text, and Upload stays off until you tick **Upload anyway**; a public repo is
-named as public.
+named as public, and when the app could not check whether the repo is public, it says that instead. The offer
+appears in model repos only, not in datasets, Spaces or buckets (both since 1.8.1).
+
+The card's two helper files, `card.json` and `civitai.txt`, are left out on every way of uploading (since 1.8.1):
+picked files and folders, drag and drop, **Push a whole folder** and a bucket sync upwards. A `card.json` counts as a
+helper file when its folder is named `card` or its content says it is a RulZ model card; a `civitai.txt` counts when
+such a `card.json` is next to it. The upload list says how many files were left out. A `card.json` of your own in
+another folder is uploaded as usual.
 
 **New folder** makes a folder to upload into; it appears on the Hub once something is in it.
 
@@ -101,7 +109,8 @@ on. The **History** tab lists the newest 200 commits; click an id to open it on 
 
 1. Choose the direction, the local folder and the bucket folder. Optional: include or exclude patterns, separated
    by commas, such as `*.safetensors, *.json` or `logs/*`, and **Delete files at the destination that are not in
-   the source** to mirror.
+   the source** to mirror. The local folder must be a full path, such as `D:\models\run1` (since 1.8.1); going
+   upwards it must exist.
 2. Click **Preview changes** to see exactly what will be uploaded, downloaded or deleted, and how much.
 3. Click **Run sync**.
 
@@ -109,6 +118,12 @@ In a repo, **Upload ▸ Push a whole folder…** uploads a folder (a big folder 
 off continues where it stopped when you run it again). With **Mirror** it also deletes files on the Hub that are no
 longer in the folder: in a last commit, once every upload has gone through, so a push that breaks off never leaves the
 repo with files deleted and the new ones missing. A pull request can be opened only on the `main` branch.
+
+Type or browse to the folder's full path. Since 1.8.1 the app always asks you to confirm before anything is sent,
+showing the folder, how many files it holds, their total size and where they go; a Mirror push names the deletion. An
+empty box, `.`, `..` or a bare drive letter is refused (before 1.8.1 these meant the app's own folder). A folder with
+nothing to send is not pushed, also with **Mirror** ticked: nothing is deleted then. To empty a repo folder, select
+its files and use **Delete**.
 
 ## The Activity panel
 
