@@ -47,7 +47,7 @@ The **⋮** menu on each row has:
 | Send to vast.ai... / Add to vast.ai transfer list | Sends the whole repo to your vast.ai instance, or collects it to send later (see [Sending to vast.ai](HF-Manager-Sending-to-vast.ai)) |
 | Rename / transfer | A new `owner/name`. A different owner moves it to that organization. For repos the Hub keeps a redirect from the old address. |
 | Make private / Make public | Asks first |
-| Duplicate | Makes a private copy on the Hub under a new `owner/name` (`<name>-copy` in your account is suggested), then opens it. Repos only, not buckets. |
+| Duplicate | Makes a private copy on the Hub under a new `owner/name` (`<name>-copy` in your account is suggested), then opens it. Repos only, not buckets. If the Hub is still copying the large files, the message says so: they appear over the next minutes. |
 | Delete… | Deletes it forever. You must type its full name to confirm. |
 
 Buckets are Hugging Face's S3-like storage: no git history, so changes apply at once, and moves and copies inside a

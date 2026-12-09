@@ -15,7 +15,7 @@ Click folders to open them, filter and sort the list, and tick files to work on 
 - **Filter…** narrows the list as you type. Click a column heading to sort.
 - Tick files and folders to work on several at once. The bottom line shows how many and how big.
 - **Xet** and **LFS** badges mark large files stored the Hub's way for big files.
-- **Updated** shows when each file last changed; hover a date to see how long ago that was. In a repo it is the date of the last commit that changed the file, filled in a moment after the list appears (for a folder of thousands of files, the first 3,000 get a date). The Hub keeps no record of when a file was first added, so repos have no "created" date per file; the header shows when the repo itself was created. In a bucket, **Updated** is the file's own date from before the upload, and **Uploaded** is when it reached the bucket.
+- **Updated** shows when each file last changed; hover a date to see how long ago that was. In a repo it is the date of the last commit that changed the file, filled in a moment after the list appears, 500 at a time (for a folder of thousands of files, the first 3,000 get a date, in about 3 seconds since 1.8.2). The Hub keeps no record of when a file was first added, so repos have no "created" date per file; the header shows when the repo itself was created. In a bucket, **Updated** is the file's own date from before the upload, and **Uploaded** is when it reached the bucket.
 - The `hf://` path at the right copies the folder's address for the `hf` command line or Python.
 - At the top: the type, the name (with a copy button), public or private, size and other details. Repos have a
   **Branch** picker; the star adds it to your favorites; **Open on HF** opens it on huggingface.co; the gear has
@@ -73,6 +73,12 @@ Tick files or folders and click **Download (2)** (the number you ticked), or tic
 - **To my download folder** keeps the repo's folder structure there (`<folder>\models\<owner>\<name>\…`). When it's
   done, the Activity panel has an **Open folder** button.
 - **Through the browser** saves one file, or a zip for several.
+
+Since 1.8.2 a download **to my download folder** takes the list of files from the Hub at the moment it starts, and
+checks afterwards that every file arrived with the right size. If any is missing it says how many, and names the
+first, instead of "Saved to …". On Windows, a file whose name Windows cannot store (ending in a dot or a space, or
+containing `< > : " | ? *`) stops the download before anything is saved, with a message naming the first such file;
+download the other files by ticking them.
 
 Each row also has its own buttons: preview (text and image files), rename, download to your download folder, and
 delete.
