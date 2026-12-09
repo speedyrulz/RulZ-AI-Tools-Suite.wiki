@@ -62,8 +62,10 @@ Pick the folder on the instance; the dialog shows the size and the free space th
 <details>
 <summary>More details</summary>
 
-The **Send to vast.ai** dialog shows how many files and how many GB you are about to send, and the free space at the
-destination.
+The **Send to vast.ai** dialog shows how many files and how many GB you are about to send, the free space at the
+destination, and whether your Hugging Face token goes along (see [Good to know](#good-to-know)). It sends to the
+instance named at its top: if another tab attaches a different instance while the dialog is open, **Send** refuses
+and nothing is sent.
 
 **Where on the instance**: type a path, click **Browse...** to pick a folder on the instance (it shows file sizes
 and when each item last changed; **New folder** names one that is created when the files arrive), or click a
@@ -78,14 +80,14 @@ folders (`checkpoints`, `diffusion_models`, `loras`, `text_encoders`, `vae`...),
 | Keep the repo's folders | `/workspace/models/vae/diffusion_pytorch_model.safetensors` |
 | Files only, no folders | `/workspace/models/diffusion_pytorch_model.safetensors`. Best for ComfyUI model folders; chosen for you when you click one. When two files would get the same name the dialog says so and **Send** stays off until you pick another layout. |
 | In a new folder named after the repo | `/workspace/models/<repo name>/vae/diffusion_pytorch_model.safetensors` |
-| Into the Hugging Face cache | The `hub` cache under the instance's `HF_HOME` (the app fills it in, e.g. `/workspace/.hf_home`), where `from_pretrained()` and RulZ AI Trainer find the model without downloading it again. Not for buckets. |
+| Into the Hugging Face cache | The `hub` folder inside the folder in the box (the app fills in the instance's `HF_HOME`, e.g. `/workspace/.hf_home`; a folder already named `hub` is used as it is), where `from_pretrained()` and RulZ AI Trainer find the model without downloading it again. Not for buckets. |
 
 When you tick a folder, its name is kept (sending `transformer/` keeps `transformer/...`); a single file arrives
 on its own.
 
 **Only some files** (optional): *Only files matching* `*.safetensors, *.json` and *Skip files matching*
-`*.bin, *.pt, onnx/*`. Patterns match the file name or its path in the repo. Handy for repos that ship the same
-weights in several formats.
+`*.bin, *.pt, onnx/*`. Patterns match the file name or its path in the repo; letter case does not matter. Handy for
+repos that ship the same weights in several formats.
 
 Click **Send**.
 
@@ -104,13 +106,24 @@ The transfer shows in the **Activity** panel with a progress bar, size and speed
 instance** on the vast.ai page. There:
 
 - **Cancel** stops it. Files that already arrived stay.
-- **Retry** starts it again after an error or a cancel; files already there are skipped.
+- **Retry** starts it again after an error, a cancel or a stop; files already there are skipped. It sends your token
+  only if the transfer's last start did.
+- **Retry with token** appears on a failed transfer that ran without your token (for example when the app could not
+  check whether a repo is private). It starts the transfer again with the token.
 - **Follow** shows a running transfer in the Activity panel again, for example after you restarted the app.
 - The bin button removes a finished transfer from the list (and its leftover half-downloaded files); the files that
   arrived stay.
+- A transfer whose instance was stopped or restarted shows as **stopped**; **Retry** carries on from the files that
+  arrived.
 
-Sending the same thing again only fetches what is missing: a file already at the destination with the same size is
-skipped.
+These buttons act on the instance whose transfers the page shows. If another tab attaches a different instance, the
+page keeps showing the first one and says "Another tab attached ...: reload the page to see its transfers"; the
+command prompt, **Copy ssh command** and **Open terminal** refuse until you reload the page or press **Test**.
+
+Sending the same thing again only fetches what is missing: a file already at the destination with the same size
+**and** the same checksum (the Hub's sha256, or its git id) is skipped. A file of the same size with other content is
+downloaded again, and the transfer line counts every existing file it overwrote as **replaced**. Bucket files have
+no checksum the instance can check, so they are compared by size only.
 
 </details>
 
@@ -146,20 +159,25 @@ Full-screen programs (`nano`, `htop`, `vim`) need **Open terminal**: the command
 
 ## Good to know
 
-Private and gated repos work; your Hugging Face token is only handed to the transfer, never written to disk on the instance.
+Private and gated repos work; your Hugging Face token goes to the instance only for those, and is never written to disk there.
 
 <details>
 <summary>More details</summary>
 
-- **Private and gated repos** work: the app hands your Hugging Face token to the transfer over ssh. It lives only in
-  the environment of the transfer process on the instance, never on a command line and never in a file there. For
-  a gated model (Flux, Llama...) accept its terms on huggingface.co with the same account first.
+- **Private and gated repos** work: the app hands your Hugging Face token to the transfer over ssh, but only when a
+  repo or bucket in the transfer is private or gated (since 1.8.3; before, it always went). A transfer of public
+  repos runs without it. When the app cannot check a repo, the token does not go: the dialog says so, and **Retry
+  with token** is there if the transfer then fails. The token lives only in the environment of the transfer process
+  on the instance, never on a command line and never in a file there. For a gated model (Flux, Llama...) accept its
+  terms on huggingface.co with the same account first.
 - **The first transfer** on a new instance takes some seconds longer: it installs `huggingface_hub` into
   `~/.rulz-hf` on the instance (about 30 MB). The instance's own Python environments, ComfyUI's included, are not
   touched.
 - **Speed:** a vast.ai instance typically pulls from Hugging Face at hundreds of MB/s to over 2 GB/s, much faster
   than uploading from home. Some hosts charge for download traffic: the rate is in the instance's details on vast.ai.
-- **Disk space:** the dialog warns when the files don't fit. vast.ai disks cannot grow after renting.
+- **Disk space:** the dialog warns when the files don't fit. vast.ai disks cannot grow after renting. If the disk
+  fills up anyway, the transfer stops with "The instance's disk is full: N of M files done. Free space, then Retry."
+  No half-copied file is left in place of a finished one.
 - Leftovers of a cancelled or failed transfer sit in a hidden `.rulz-hf-partial-...` folder inside the destination
   until you Retry or remove the transfer from the list.
 
@@ -176,7 +194,11 @@ Fixes for the common problems: an ssh key the instance doesn't know, an instance
 | --- | --- |
 | "refused your ssh key" | Add your public key (`~/.ssh/id_ed25519.pub` or `id_rsa.pub`) under *Keys* on cloud.vast.ai. An instance rented before that needs the key added to the instance itself (its key button on vast.ai). |
 | "Could not connect" | The instance may still be starting, or stopped. Click refresh, then **Attach** again: it looks up the instance's current address. If the proxy route fails, the direct one often works (and the other way round). |
+| "answered with a different host key than last time" | vast.ai gave the address to a new rental, or the instance was rebuilt. If it is your instance, press **Forget this host's key** (or **Forget key and connect** while attaching), confirm, and the app connects again. Nothing was sent. |
 | "vast.ai refused the API key" | Make a new key at cloud.vast.ai/manage-keys and paste it under *vast.ai API key and ssh key*. |
+| "vast.ai answered 410 Gone" when listing instances | Versions before 1.8.3 used a list vast.ai has retired. Update the app. |
+| "the list may be incomplete" or "changed while it was read" | vast.ai's instance list came back partial or changed while the app read it. Click refresh; the app does not show a list that could hide an instance. |
+| "The instance's disk is full" | Delete files on the instance (the command prompt: `df -h /workspace`, then `rm`), then **Retry**. |
 | "No ssh program found" | Windows: *Settings ▸ System ▸ Optional features ▸ OpenSSH Client*. Ubuntu: `sudo apt install openssh-client`. |
 | A file failed with 401, 403 or "gated" | Check your token under **Settings**, and accept the model's terms on huggingface.co. Then **Retry**. |
 | "Could not install huggingface_hub on the instance" | The instance has no internet access to PyPI, or no `pip`. Try another instance or template. |
