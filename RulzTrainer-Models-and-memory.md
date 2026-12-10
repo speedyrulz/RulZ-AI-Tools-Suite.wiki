@@ -64,6 +64,19 @@ FIBO 2.0 has only two steps: int8 below 22 GB, bf16 from there. The numbers are 
 
 </details>
 
+## A base model from a Civitai or Hugging Face link
+
+Since 4.79.0 the diffusion model can come from a link instead of a file on this PC: under *Diffusion model file* on the Train tab (and in the setup Wizard, under Advanced) paste it into *Or a link (Civitai / Hugging Face)* (`transformer_link`). For SDXL that is the all-in-one checkpoint, such as a fine-tune from Civitai. Text encoder and VAE stay as they are.
+
+- **Links:** `civitai.com/models/<id>?modelVersionId=<version>`, `civitai.com/models/<id>` (the newest version), `civitai.com/api/download/models/<version>`, `huggingface.co/<owner>/<repo>/blob/<revision>/<file>.safetensors` (or `resolve/`).
+- **Check** shows the file's name, size and source, and pins the link to that Civitai version or Hugging Face commit, so an update by the author does not quietly change your base model.
+- **When the run starts** the file is downloaded into `models/linked/` (it resumes after a break, and its size and sha256 are checked). A pinned link whose file is already there starts without the network.
+- **On vast.ai** (Send) the rental downloads the file itself, from a short-lived download address this PC asks for. Your tokens stay on this PC.
+- **Tokens:** Hugging Face uses your usual sign-in token (`HF_TOKEN` or the saved login). Civitai uses `CIVITAI_TOKEN`, or the token you save in the *Civitai token* box next to the link (needed for models that ask you to sign in or are early access). Tokens are never put into configs, logs or a rental.
+- **Refused, with a reason:** a link and a file at the same time, the Hugging Face folder source, no model family picked, families that are not read from single files, Wan 2.2 A14B (two files), a Civitai version that is not a Checkpoint (a LoRA, say), and a base model that clearly does not match the family (an SD 1.5 file for SDXL). A link inside a race row is refused on Send.
+
+**Not yet tried with a real download, a real Send or a training run.**
+
 ## Fitting a 16 GB card
 
 From the easiest change to the most involved: a smaller (quantized) model, gradient checkpointing, a lower resolution, then block swap, which keeps part of the model in system RAM.
