@@ -498,6 +498,24 @@ the switch (the log says so once). Off, samples are exactly what they were. The 
 Progressive Diffusion), as used by the ComfyUI node LC Speed Boost and by Fizgig. **Not yet timed or compared on the
 real model.**
 
+**Big renders, saved smaller** (4.81.0). Community reports say MiniMax-H3-Image is tuned for 16 MP pictures (about
+4096 x 4096) and renders badly at 1 MP and below. When you pick the MiniMax-H3-Image family, the Train tab moves the
+sample size to 16 MP, the probe size to 2048 and *Save samples at 1/n size* (`sample_downscale`) to 2, unless you had
+already changed them. Samples and likeness probes then render big and are saved (and probes scored) at half the width
+and height, each pixel the average of a 2 x 2 block: 4096 becomes 2048 for samples, 2048 becomes 1024 for probes. The
+setup Wizard recommends the same. `sample_downscale` takes 1 to 4 and works for every model; 1 saves pictures as
+rendered. Big renders take longer: about 11 to 15 seconds a picture on an RTX 5090 at 16 MP (community figure). The
+LoRA tester renders at the sample size without the downscale.
+
+**Step count.** MiniMax-H3-Image is distilled for 6 steps. When samples or probes use another count, the log warns:
+other counts read its schedule at in-between points, and Euler overcooks.
+
+**Sampler (H3 Image)** (`sample_sampler`, 4.81.0, Euler by default). *LCM* takes the clean picture the model predicts
+at each step and puts it back at the next noise level with fresh noise, at a strength that goes from
+`sample_lcm_noise` (0.95) on the first step to `sample_lcm_noise_end` (0.90) on the last. Community users find it less
+"crusty" than Euler, but softer, and it can change the composition. Euler renders exactly as before. The 16 MP
+default and the LCM option come from community reports; **neither has been measured on the real model here.**
+
 Each model's sampling files belong to it: when you switch models, the WebUI clears a sampling model, turbo LoRA,
 sampling LoRA or training adapter whose file name names another model, and **Start** refuses a run that still has one.
 
