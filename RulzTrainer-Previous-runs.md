@@ -20,6 +20,7 @@ Click a run for its page, for a live run or an old one:
   ComfyUI*, the ZIPs, the likeness spreadsheet, *Make report*, *Keep newest N*), and **Settings** (the run's settings).
 - **Stop** and **Kill** for the run going on this PC. A run on vast.ai is listed, but is stopped from the classic Fleet
   tab for now.
+- **Run again** (since 4.84.0): opens the run's settings on the new UI's Train page under a new run name, with an Undo. Each run's menu shows only what can be done with that run.
 
 When a run's folder is gone or holds a later run, its page draws the likeness, identity and region sweep charts from
 the record and says what was not kept (loss chart, samples, log, files). Comparing runs, model cards and Test LoRAs are
