@@ -5,13 +5,15 @@ click, keep it up to date and start it, all from one window.
 
 ![The launcher's home page](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/docs/screenshots/home-dark.png)
 
-**Latest version: 1.32.0**, which takes an optional GitHub token in
-[Settings](Settings-and-Launcher-Updates#settings), raising the launcher's GitHub requests from 60 an hour to 5,000.
+**Latest version: 1.33.0**, which adds [RulZ Pose and Body Match](Pose-Match): it ranks reference images by how
+closely the body pose and facing direction match an input image.
 What changed in every version is in the [release history](Settings-and-Launcher-Updates#release-history).
 
 <details>
 <summary>What changed in recent launcher versions</summary>
 
+- **1.33.0** adds [RulZ Pose and Body Match](Pose-Match): ranks reference images by how closely the body pose and
+  facing direction match an input image, with a compare view and drag-and-drop into ComfyUI.
 - **1.32.0** adds an optional **GitHub token** to Settings: 5,000 GitHub requests an hour instead of 60, kept
   encrypted on this PC, with **Check** to see how many are left.
 - **1.31.0** adds three settings: **Keep the launcher in the tray** (closing hides it; the tray menu starts your
@@ -86,6 +88,7 @@ Click an app's name for its guide. The sidebar on the right lists every page of 
 | [RulZ Image Tournament](Image-Tournament) | Images | Finds your favourite picture, two at a time |
 | [RulZ Image Crawler](Image-Crawler) | Images | Saves the pictures from a website or folder that match your description |
 | [RulZ Image Grid](Image-Grid) | Images | Lays pictures out in a labelled grid and saves it as one image |
+| [RulZ Pose and Body Match](Pose-Match) | Images | Ranks reference images by how closely the body pose matches an input image |
 | [RulZ Simple Video Clip Extractor](Clip-Extractor) | Video | Cuts frame-accurate clips, losslessly or with NVENC, and repairs lens distortion |
 | [RulZ LLM Suite](LLM-Suite) | LLM | Runs local language models with llama.cpp: chat, tools, writing, reverse engineering, an API server and models on rented GPUs |
 | [RulZ Coding Agent](Coding-Agent) | LLM | Describe an app in plain English and a local model builds it |

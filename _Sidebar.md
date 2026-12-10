@@ -253,6 +253,15 @@
 </details>
 
 <details>
+<summary>RulZ Pose and Body Match</summary>
+
+- [[Overview|Pose-Match]]
+
+[README (full reference)](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/blob/main/apps/RulZ-Pose-and-Body-Match/README.md#readme)
+
+</details>
+
+<details>
 <summary>RulZ Huggingface Manager</summary>
 
 - [[Overview|HF-Manager]]
