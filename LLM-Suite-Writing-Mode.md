@@ -2,7 +2,20 @@
 
 The **Writing** page (`Ctrl+7`, or **Writing** in the left rail) is for writing a novel with a local model. You write; the model drafts, continues and rewrites when you ask, and nothing it writes goes into your text until you accept it.
 
-New in 0.21.0; consistency check, tracked state, character interviews and voice notes added in 0.22.0; recording, training-data export, adapter hints and the writing benchmark added in 0.23.0. Not yet tried with a real model.
+New in 0.21.0; consistency check, tracked state, character interviews and voice notes added in 0.22.0; recording, training-data export, adapter hints and the writing benchmark added in 0.23.0; guided stories added in 0.52.0. Not yet tried with a real model.
+
+## Guided stories
+
+New in 0.52.0. A guided story walks you through setting up the story bible with forms, so you know what to fill in before writing. Scene-by-scene writing with questions before each scene comes in a later version.
+
+- **Starting one:** **New project** offers **Guided story** (recommended) or **Blank project**. An existing project gets **Make this a guided story**.
+- **Guided / Editor:** the switch above the page. A guided story opens in Guided; the Editor is always one click away and shows the same files.
+- **Checklist:** the parts to set up (story overview, style, characters, places, groups, important items, world and rules, chapter guide), each marked done or not yet. **Story setup** holds the planning style; it is fixed once a scene has words.
+- **Forms:** each part opens a form. Saving writes the normal story bible files, so everything stays editable in the Editor. An entry's own settings (priority, **Always include**, aliases) are kept.
+- **Suggest:** asks the model to fill the empty fields, or on the Characters, Places, Groups and Items lists to propose new entries. Each suggestion can be taken on its own, or all at once with **Use all**. Nothing is saved until you press **Save**.
+- **Unsaved changes:** forms keep their text while you move between them. Leaving Guided, or opening, closing or creating another project, asks first when a form has unsaved changes.
+- **Changed elsewhere:** if the phone or the Editor changed the same file, or the story's title or point of view, since you opened the form, **Save** stops instead of overwriting. For a file you choose **Load the new version** or **Keep my changes**; for the title or point of view the new value is loaded and you press **Save** again.
+- **Phone:** the same setup is in [Writer for Android](Writer-Android-App) 0.5.0, in its **Guided** tab.
 
 ## Projects
 
