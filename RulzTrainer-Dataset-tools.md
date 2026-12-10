@@ -134,7 +134,9 @@ known to hurt a character LoRA:
   compares every pair, and pairs above its limit (0.50, or a little above the set's own typical best match when the
   whole set already looks alike) are grouped. Each group shows thumbnails; pick the one to
   keep and **Move the others out** (they go to `excluded_by_look/` with their captions; **Move all back** in the Look
-  consistency filter restores them).
+  consistency filter restores them). Since 4.78.2 one press finds every group: the typical best match is worked out
+  with the copies already found set aside, so a set full of copies no longer hides most of them behind a raised
+  limit (before, such a set needed Check, move, Check again, round after round).
 - **Faces.** Photos with no face, several faces of similar size, or a face that is too small (under 48 pixels) or cut
   off by the frame, the spread of face sizes, and how many faces look frontal (up to 20 degrees of turn), three-quarter
   or in profile (from 60 degrees); the turn is a rough guess from the five face keypoints.
