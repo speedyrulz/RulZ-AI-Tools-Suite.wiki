@@ -1198,6 +1198,7 @@ The optimizer choices (`optimizer`) are `adamw` (default), `adamw8bit`, `adafact
 | `automagic_sensitivity_quantile` | 0.9 | Automagic 4: weights more sensitive than this share take a smaller step (above 0, at most 1). |
 | `automagic_vote` | `graded` | Automagic 4: `graded` or `extremes` (Automagic 3's rule, a third of the gain). |
 | `automagic_max_lr_change` | 0.05 | Automagic 4: the rate moves at most this share per step. |
+| `automagic_compile_slabs` | off | Full fine-tunes with Automagic 4 or Keel (not Keel 3, not LoRA): compile the large-weight update with torch.compile. On an RTX 5090 that update took about half the time, with a few seconds of compiling on the first steps. Same results. Needs CUDA and Triton; otherwise it runs uncompiled. Since 4.80.0. |
 | `automagic_lr_reset`, `automagic_lr_reset_to` | off, 0 | The saw-tooth reset ([Controlling the self-tuned rate](#controlling-the-self-tuned-rate-4240)). |
 
 **Keel** (all of them race keys):
