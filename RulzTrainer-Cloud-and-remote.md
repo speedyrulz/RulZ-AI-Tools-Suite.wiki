@@ -197,7 +197,7 @@ run shows its cost. Nothing on the card can rent, stop or pay for anything.
 
 ### Resume points off the instance (4.21.0)
 
-The newest training state is copied to your computer (every 30 minutes on an interruptible rental, otherwise at the end), so the run can continue here or on another instance.
+The newest training state is copied to your computer (every 30 minutes on an interruptible rental, otherwise at the end), so the run can continue here or on another instance. That is the *Automatic* rule of *Training state (newest)* under **Automatic downloads** on the Fleet tab; pick *Never* there to keep states on the instance only (respected since 4.78.1; before that the card showed *Never* while Automatic was still in effect).
 
 <details>
 <summary>More details</summary>
