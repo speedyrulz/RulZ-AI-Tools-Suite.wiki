@@ -42,7 +42,7 @@ The computer listens only on its Tailscale address, and every phone must show th
 - **Adventures** (0.2.0): the list next to Projects. Start a new adventure (your own idea or from a Writing project), tap a choice or type what you do, go back to any passage and take another path, **Try again**, **New choices**, **Edit** (text, choices, inventory, stats, facts), change the adventure's settings, and share or copy the story as Markdown. Passages are written on the computer, so one is kept while the phone sleeps. The phone keeps its own place in the story. Deleting an adventure or a branch is done on the computer.
 - **The model's settings** (0.3.0, LLM Suite 0.35.0): the line under the title. **Reload** loads the model again with its [Writing or Adventure settings](LLM-Suite-Loading-Models#settings-per-mode); **Keep as is** hides the offer. They are changed on the computer. A model on a [rented computer](LLM-Suite-vast-ai) is marked **Rental**: your text is sent there, and it is loaded on the computer only.
 - **OpenRouter models** (0.4.0, LLM Suite 0.36.0): models ticked **Allow other apps** on the computer are marked **OpenRouter** with **Free** or **Paid**. Your text goes to [OpenRouter](LLM-Suite-OpenRouter) when you choose one.
-- **Guided** (0.5.0, LLM Suite 0.52.0): the guided story setup from the desktop's [Writing page](LLM-Suite-Writing-Mode#guided-stories): the checklist, the forms for each part of the story bible, and **Suggest** from the model. Leaving a project with an unsaved form asks first.
+- **Guided** (0.5.0, LLM Suite 0.52.0): the guided story setup from the desktop's [Writing page](LLM-Suite-Writing-Mode#guided-stories): the checklist, the forms for each part of the story bible, and **Suggest** from the model. Leaving a project with an unsaved form asks first. Since 0.6.0 (LLM Suite 0.53.0) also the [chapter guide](LLM-Suite-Writing-Mode#chapter-guide): story size, chapter and scene proposals to accept one by one, **Plan all remaining**, **Ready to write** (opens the first scene in the Write tab) and **Story check**.
 - **Settings**: theme, computers, device name, notifications, and the project's model.
 
 ## Good to know
@@ -56,6 +56,7 @@ The computer listens only on its Tailscale address, and every phone must show th
 
 | Version | Highlights |
 | --- | --- |
+| **0.6.0** (2026-12-10) | **Guided** tab: the chapter guide (story size, chapter and scene proposals, **Plan all remaining**, **Ready to write**, **Story check**). With a computer on LLM Suite 0.52.0 the chapter guide asks you to update it; the rest still works. Needs LLM Suite 0.53.0; installs over 0.5.0. Not yet tried on a real phone. |
 | **0.5.0** (2026-12-10) | **Guided** tab: set up a guided story's bible with forms and suggestions from the model. Needs LLM Suite 0.52.0; installs over 0.4.0. Not yet tried on a real phone. |
 | **0.4.0** (2026-11-25) | [OpenRouter](LLM-Suite-OpenRouter) models that are allowed for other apps can be chosen and are marked. Needs LLM Suite 0.36.0 for them; installs over 0.3.0. |
 | **0.3.0** (2026-11-25) | A line under the title names the model and which of its Writing or Adventure settings apply, with **Reload** when it is loaded with others. Models on a rented computer are marked. Needs LLM Suite 0.35.0; installs over 0.2.0. |

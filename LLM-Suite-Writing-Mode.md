@@ -2,7 +2,7 @@
 
 The **Writing** page (`Ctrl+7`, or **Writing** in the left rail) is for writing a novel with a local model. You write; the model drafts, continues and rewrites when you ask, and nothing it writes goes into your text until you accept it.
 
-New in 0.21.0; consistency check, tracked state, character interviews and voice notes added in 0.22.0; recording, training-data export, adapter hints and the writing benchmark added in 0.23.0; guided stories added in 0.52.0. Not yet tried with a real model.
+New in 0.21.0; consistency check, tracked state, character interviews and voice notes added in 0.22.0; recording, training-data export, adapter hints and the writing benchmark added in 0.23.0; guided stories added in 0.52.0, their chapter guide in 0.53.0. Not yet tried with a real model.
 
 ## Guided stories
 
@@ -16,6 +16,19 @@ New in 0.52.0. A guided story walks you through setting up the story bible with 
 - **Unsaved changes:** forms keep their text while you move between them. Leaving Guided, or opening, closing or creating another project, asks first when a form has unsaved changes.
 - **Changed elsewhere:** if the phone or the Editor changed the same file, or the story's title or point of view, since you opened the form, **Save** stops instead of overwriting. For a file you choose **Load the new version** or **Keep my changes**; for the title or point of view the new value is loaded and you press **Save** again.
 - **Phone:** the same setup is in [Writer for Android](Writer-Android-App) 0.5.0, in its **Guided** tab.
+
+### Chapter guide
+
+New in 0.53.0. The last item on the checklist plans the story's chapters and scenes with the model, one step at a time.
+
+- **Story size:** the **Story overview** form sets chapters, scenes per chapter and words per scene. They start from the story length (short story 3 chapters × 2 scenes × 1,800 words; novella 8 × 3 × 2,250; novel 20 × 2 × 3,750) and can be set per story (1-40 chapters, 1-12 scenes, 300-10,000 words). **Use default** goes back to the length's value.
+- **Plan chapters:** the model proposes the chapter list. **Plan scenes** on a chapter proposes its scenes. With the **Everything up front** planning style, **Plan all remaining** plans every chapter still without scenes in turn; **Stop** ends it, and starting again carries on with the chapters still left.
+- **Proposals:** each is accepted on its own, after editing if you like, or dropped. **Redo** asks again with a note. There is no accept-all. Proposals are kept with the project until you act on them.
+- **Safe to accept:** the chapter and scene lists are the same outline the Editor shows. If the outline changed since a proposal was made, **Accept** stops with a conflict instead of overwriting. Scenes a new list replaces go to the project's trash only while they have no words, no unsaved edit and no change since planning; otherwise they are kept with a note.
+- **Written chapters are locked:** a chapter with a written scene can't be redone or replanned here; plan its rest in the Editor.
+- **Ready to write:** lists what the story still lacks, each with **Fix it**, then **Start writing** opens the first scene in the Editor.
+- **Story check:** reads the whole plan and lists up to 10 problems, each with **Open** to go to it.
+- **Phone:** the same chapter guide is in [Writer for Android](Writer-Android-App) 0.6.0.
 
 ## Projects
 
