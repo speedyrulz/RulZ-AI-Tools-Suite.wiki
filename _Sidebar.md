@@ -262,6 +262,15 @@
 </details>
 
 <details>
+<summary>RulZ Studio</summary>
+
+- [[Overview|RulZ-Studio]]
+
+[README (full reference)](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/blob/main/apps/rulz-studio/README.md#readme)
+
+</details>
+
+<details>
 <summary>RulZ Huggingface Manager</summary>
 
 - [[Overview|HF-Manager]]
