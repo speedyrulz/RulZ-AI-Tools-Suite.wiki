@@ -1,16 +1,19 @@
 # RulZ Studio
 
-Renders pictures with your own models and LoRAs on your own ComfyUI servers, without building workflows. Pick a
+Renders pictures and video clips with your own models and LoRAs on your own ComfyUI servers, without building workflows. Pick a
 recipe, write a prompt, stack LoRAs, choose how many pictures and on which card, and Studio shares the work out over
 your servers, shows live previews and files every result in a gallery that remembers exactly how it was made.
 
 ## Recent versions
 
+- **0.4.0**: video. A new **Video** page makes MiniMax H3 clips with sound, from a prompt or from a prompt plus one
+  **Reference picture**. 5 seconds (124 frames) by default, up to 15 seconds, 6 steps with the Pika H3 Flex adapter,
+  video LoRAs. Video runs on an RTX 50 card only and needs about 52 GiB of free WSL RAM; a 5 second clip took about
+  4.5 minutes on an RTX 5060 Ti. Clips play in the gallery (**Videos only** filter) and keep their settings. Also
+  marks the MiniMax H3 Image edits and the base Qwen-Image 2.1 prompt edit as tested (`RulZ-Studio-Setup-0.4.0.exe`).
 - **0.3.0**: image edits. A new **Edit** page (open it from a gallery picture or a file) with **Image to image**,
   **Inpaint** (paint a mask; only the painted part changes), **Upscale** (4x-UltraSharpV2 to 2x plus a short model
-  pass, or the model alone) and **Edit with a prompt** (Qwen-Image 2.1 only). Tested on Krea 2 Turbo and Qwen-Image
-  2.1 Turbo; the MiniMax H3 Image edits and the base Qwen-Image 2.1 prompt edit are untested
-  (`RulZ-Studio-Setup-0.3.0.exe`).
+  pass, or the model alone) and **Edit with a prompt** (Qwen-Image 2.1 only) (`RulZ-Studio-Setup-0.3.0.exe`).
 - **0.2.0**: LoRA tests. A new **Test** page for strength sweeps, checkpoint compares, X/Y grids and saved prompt
   sets; each test ends in one labelled grid picture in the gallery, with every cell picture filed and tagged. Gallery
   grid badge, **Grids only** filter, **Show pictures** and **Test these settings**. Also fixes a rare second copy of a
@@ -62,6 +65,12 @@ your servers, shows live previews and files every result in a gallery that remem
    - **Edit with a prompt:** describe the change and Qwen-Image 2.1 makes it.
 
    Results go to the gallery tagged `edit`, linked to the picture they came from.
+6. **Video:** choose **Text** or **Reference picture** (a gallery picture or a file that the clip's person or scene
+   is based on), write the prompt (describe sounds too: the clip has sound), set the length in seconds and the size.
+   The length is rounded up to the nearest length the model takes (5 s becomes 124 frames, 5.2 s). Add video LoRAs,
+   then **Generate**. The page shows a live preview frame and the time left; the finished clip plays on the page and
+   goes to the gallery tagged `video`, where **Use these settings** brings it back to the Video page. Clips cannot be
+   sent to Image Tournament or Image Grid, or used as an edit input.
 
 ## How jobs are shared out
 
@@ -71,7 +80,7 @@ your servers, shows live previews and files every result in a gallery that remem
   Before a job makes a server load models, Studio checks that free WSL RAM covers what the recipe needs plus a safety
   margin (12 GiB by default, set in Settings). Otherwise the job waits and the Queue page says why.
 - A server that already has the job's models loaded gets it first. nvfp4 recipes (Krea 2 Turbo, MiniMax H3 Image)
-  prefer an RTX 50 card.
+  prefer an RTX 50 card. Video runs only on an RTX 50 card; with **Both** chosen it waits for that card.
 - Free VRAM never makes a job wait: ComfyUI keeps the last models on the card and frees them when the next job asks.
 
 ## Where things are kept
