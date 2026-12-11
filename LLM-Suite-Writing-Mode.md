@@ -2,7 +2,7 @@
 
 The **Writing** page (`Ctrl+7`, or **Writing** in the left rail) is for writing a novel with a local model. You write; the model drafts, continues and rewrites when you ask, and nothing it writes goes into your text until you accept it.
 
-New in 0.21.0; consistency check, tracked state, character interviews and voice notes added in 0.22.0; recording, training-data export, adapter hints and the writing benchmark added in 0.23.0; guided stories added in 0.52.0, their chapter guide in 0.53.0, scene-by-scene writing in 0.54.0. Not yet tried with a real model.
+New in 0.21.0; consistency check, tracked state, character interviews and voice notes added in 0.22.0; recording, training-data export, adapter hints and the writing benchmark added in 0.23.0; guided stories added in 0.52.0, their chapter guide in 0.53.0, scene-by-scene writing in 0.54.0, reopening scenes, checks, settings and book export in 0.55.0. Not yet tried with a real model.
 
 ## Guided stories
 
@@ -42,8 +42,30 @@ New in 0.54.0. Each scene is written with the model in steps, and nothing goes i
 - **Approve:** writes the scene to the manuscript. If the Editor holds different unsaved edits of that scene, Approve stops and asks.
 - **Saved for continuity:** after Approve the model saves the scene summary, every new character, place, group and item it finds, changes to tracked facts, and, after a chapter's last scene, the chapter summary. Each saved item has **Undo** and **Edit**. Undo and Edit never overwrite a change you made since; they stop and say so. Continuity can use a different model from the writing one; the two take turns.
 - **Next:** **Start the next scene** goes on in outline order, into the next chapter at the end of one. When something a plan used has changed since (a summary, an entry, a fact, the previous scene), the scene shows it with **Redo with the change**.
-- **Changed since approval:** an approved scene later edited in the Editor is marked. Its continuity is then blocked: **Stop continuity** lets the story go on.
+- **Changed since approval:** an approved scene later edited in the Editor is marked. Since 0.55.0 its **This scene** card offers **Update continuity**, **Open in the Editor** and **Reopen** (see below).
 - **Phone:** the same scene loop is in [Writer for Android](Writer-Android-App) 0.7.0.
+
+### Reopening, checks and settings
+
+New in 0.55.0.
+
+- **Check:** in Review, the model reads the scene against the story bible and earlier scenes and lists up to 20 findings, each with the quoted text, what it conflicts with and a suggestion. **Open** selects the quote, **Dismiss** hides it, **Fix** asks for that change. **Check again** after edits. Approve is always possible.
+- **Reopen:** an approved scene goes back to Review with its text. **Cancel reopen** returns to the approved scene unchanged.
+- **Approving again** reruns continuity. The result shows what **This run** saved, with **Replaces:** the earlier value and **Undo (back to the earlier value)**; facts the new text no longer mentions are kept, under **Kept from the earlier approval**. **Replaced** and **Earlier approvals** keep the history.
+- **Update continuity:** for a scene edited in the Editor after approval, takes the scene file as it is now as the approved text and reruns continuity the same way. It stops when the Editor holds unsaved edits of the scene, or when the scene file is empty.
+- **Writing settings** (per story): **Skip the questions for every scene**, **Questions per round** (1-8), **Start the next scene by itself**, and **Draft method** (**Beat by beat** or **In one go**).
+- **Phone:** the same is in [Writer for Android](Writer-Android-App) 0.8.0.
+
+### Finishing the book
+
+New in 0.55.0. When every scene is approved, Guided shows **The story is finished** with the chapters and any scene **Changed since approval**.
+
+- **Export the book:** Markdown, Word (.docx), EPUB and plain text, any or all at once. **Author** and **Language** go into the files and are saved with the story.
+- **Scenes changed since approval:** choose the approved text or the text in the scene file now.
+- **Safe to save:** an export never overwrites a file; a second one gets " (2)" names. A folder you choose inside the project is refused.
+- **Copy as Markdown** copies the whole book.
+- **Phone:** shares the book as Markdown or text, or saves all four formats on the computer in the project's `Exports` folder.
+- **Not yet checked:** the Word and EPUB files were checked for structure only, not yet opened in Word or an e-reader.
 
 ## Projects
 
