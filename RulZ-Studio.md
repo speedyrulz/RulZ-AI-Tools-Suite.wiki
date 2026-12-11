@@ -6,6 +6,11 @@ your servers, shows live previews and files every result in a gallery that remem
 
 ## Recent versions
 
+- **0.5.0**: in the launcher (category **ComfyUI**, launcher 1.34.0). New recipes **Ideogram 4.6** (good with text in
+  pictures, 12 steps) and **MOSS Image** (SFT and Base, 25 steps, negative prompt), text to image. A **prompt helper**
+  next to the prompt on the Create and Video pages: **Expand**, **Rewrite for this model** and **Variations** (tick
+  the prompts you want; they render as one batch). It asks RulZ LLM Suite on this PC. The video time-left estimate no
+  longer reads far too low at the start (`RulZ-Studio-Setup-0.5.0.exe`).
 - **0.4.0**: video. A new **Video** page makes MiniMax H3 clips with sound, from a prompt or from a prompt plus one
   **Reference picture**. 5 seconds (124 frames) by default, up to 15 seconds, 6 steps with the Pika H3 Flex adapter,
   video LoRAs. Video runs on an RTX 50 card only and needs about 52 GiB of free WSL RAM; a 5 second clip took about
@@ -31,6 +36,19 @@ your servers, shows live previews and files every result in a gallery that remem
 - The models each recipe uses, in the server's model folders. Studio checks before it sends anything and says which
   model file or node is missing.
 - For RulZ combined adapter files (OFT + LoRA and similar): the `RulZOFTLoRALoader` node from ComfyUI-RulZnodes.
+- For the prompt helper: RulZ LLM Suite running, with its local API server on (Developer tab, port 1234 by default)
+  and a model loaded.
+
+## Prompt helper
+
+- **Expand** adds detail to your prompt; **Rewrite for this model** rewrites it the way the recipe's model likes;
+  **Variations** asks for 2 to 8 different prompts and shows them as a list: untick the ones you don't want and press
+  **Generate variations** to render one picture (or clip) per prompt as one batch.
+- Expand and Rewrite replace the prompt and offer **Undo** until you type again. The prompt is locked while the helper
+  works; **Cancel** stops it, and it gives up after 2 minutes.
+- Settings, **Prompt helper**: LLM Suite's address and the model. Left empty, Studio uses the first local model LLM
+  Suite has loaded and never a cloud model; nothing leaves your PC unless you pick a cloud model yourself (the list
+  marks them).
 
 ## Using it
 

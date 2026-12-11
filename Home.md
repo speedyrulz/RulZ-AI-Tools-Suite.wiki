@@ -5,13 +5,15 @@ click, keep it up to date and start it, all from one window.
 
 ![The launcher's home page](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/docs/screenshots/home-dark.png)
 
-**Latest version: 1.33.0**, which adds [RulZ Pose and Body Match](Pose-Match): it ranks reference images by how
-closely the body pose and facing direction match an input image.
+**Latest version: 1.34.0**, which adds [RulZ Studio](RulZ-Studio): it renders pictures and video clips with your own
+models and LoRAs on your ComfyUI servers, without building workflows.
 What changed in every version is in the [release history](Settings-and-Launcher-Updates#release-history).
 
 <details>
 <summary>What changed in recent launcher versions</summary>
 
+- **1.34.0** adds [RulZ Studio](RulZ-Studio) to the **ComfyUI** category: text to image, LoRA tests, image edits,
+  video and a prompt helper on your own ComfyUI servers.
 - **1.33.0** adds [RulZ Pose and Body Match](Pose-Match): ranks reference images by how closely the body pose and
   facing direction match an input image, with a compare view and drag-and-drop into ComfyUI.
 - **1.32.0** adds an optional **GitHub token** to Settings: 5,000 GitHub requests an hour instead of 60, kept
@@ -94,6 +96,7 @@ Click an app's name for its guide. The sidebar on the right lists every page of 
 | [RulZ Coding Agent](Coding-Agent) | LLM | Describe an app in plain English and a local model builds it |
 | [RulZ ComfyUI Launcher](ComfyUI-Launcher) | ComfyUI | Starts and stops ComfyUI servers that run inside WSL |
 | [RulZ Model Merger](Model-Merger) | ComfyUI | Merges, bakes and quantizes models through ComfyUI and compares the results in sample grids |
+| [RulZ Studio](RulZ-Studio) | ComfyUI | Renders pictures and video clips with your own models and LoRAs, without building workflows |
 
 ### Phone apps
 
