@@ -10,7 +10,7 @@ New in 0.52.0. A guided story walks you through setting up the story bible with 
 
 - **Starting one:** **New project** offers **Guided story** (recommended) or **Blank project**. An existing project gets **Make this a guided story**.
 - **Guided / Editor:** the switch above the page. A guided story opens in Guided; the Editor is always one click away and shows the same files.
-- **Checklist:** the parts to set up (story overview, style, characters, places, groups, important items, world and rules, chapter guide), each marked done or not yet. **Story setup** holds the planning style; it is fixed once a scene has words.
+- **Checklist:** the parts to set up (story overview, style, characters, places, groups, important items, world and rules, canon rules, act guide, chapter guide), each marked done or not yet; canon rules and the act guide are optional (since 0.59.0). **Story setup** holds the planning style; it is fixed once a scene has words.
 - **Forms:** each part opens a form. Saving writes the normal story bible files, so everything stays editable in the Editor. An entry's own settings (priority, **Always include**, aliases) are kept.
 - **Suggest:** asks the model to fill the empty fields, or on the Characters, Places, Groups and Items lists to propose new entries. Each suggestion can be taken on its own, or all at once with **Use all**. Nothing is saved until you press **Save**.
 - **Unsaved changes:** forms keep their text while you move between them. Leaving Guided, or opening, closing or creating another project, asks first when a form has unsaved changes.
@@ -30,6 +30,21 @@ New in 0.53.0. The last item on the checklist plans the story's chapters and sce
 - **Ready to write:** lists what the story still lacks, each with **Fix it**, then shows the next scene to write with **Start this scene** (or **Write in the Editor instead**).
 - **Story check:** reads the whole plan and lists up to 10 problems, each with **Open** to go to it.
 - **Phone:** the same chapter guide is in [Writer for Android](Writer-Android-App) 0.6.0.
+
+### Act guide and canon rules
+
+New in 0.59.0. Two optional items on the checklist.
+
+- **Canon rules** (after World and rules): rules the story must never break, one per line, for example *Magic always costs blood.* They are sent with every planning, setup-help and scene-writing request, and the Story check and the scene **Check** point out breaks. Up to 50 rules, 500 characters each and 10,000 in total. If another screen changes the rules while you type, your text is kept and **Use these** takes theirs.
+- **Act guide** (before Chapter guide): **Suggest acts** (with an optional note) asks the model for the story's acts, each a name and what happens in it. The **Suggested acts** card can be edited, then accepted, redone with a note, or discarded.
+- **Chapters per act:** chosen per story. **Let the model decide** has the model split the chapters over the acts; **Set the counts myself** gives each act a number of chapters, and the counts should add up to the story's chapters.
+- **Editing the guide:** the accepted guide is edited and saved in the same pane; renaming an act renames it on its chapters. **Remove the act guide** keeps the chapters' act names. If the guide was changed on another screen in the meantime, your edits are kept: **Load the latest guide** drops them, and **Use my edits on the latest guide** keeps the fields you changed and takes the rest from the latest guide.
+- **Chapters by act:** the chapter guide groups chapters under their act's heading (with *{have} of {count} chapters* when you set the counts), and chapters in no act under **Other chapters**. **Act…** in a chapter's menu moves it to another act or to none.
+- **Plan chapters with acts:** plans the new chapters inside the acts and places each in its act. With your own counts, the dialog shows how many each act still needs and stops while the counts don't fit, offering **Use {n} chapters** or **Match the counts to the chapters**. When the model plans a different number for an act, the proposal says so.
+- **Acts in scene requests:** when writing a scene, the model is told which act the chapter is in and what happens in it.
+- **Story check:** shows *The act guide or canon rules changed since this check. Run it again.* after either changed.
+- **Older projects** open with both items empty; nothing changes until you use them.
+- **Phone:** the same is in [Writer for Android](Writer-Android-App) 0.11.0, which shows both only with LLM Suite 0.59.0 or later on the computer.
 
 ### Writing scenes
 

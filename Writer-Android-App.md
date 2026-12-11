@@ -56,6 +56,7 @@ The computer listens only on its Tailscale address, and every phone must show th
 
 | Version | Highlights |
 | --- | --- |
+| **0.11.0** (2026-12-11) | **Guided** tab: **Canon rules** and **Act guide** (suggest, edit and accept acts; chapters per act split by the model or set by you; chapters grouped by act, with **Act…** in a chapter's menu; Plan chapters inside the acts), with LLM Suite 0.59.0 or later. With an older computer neither is shown and the app says to update the computer. |
 | **0.10.0** (2026-12-11) | **Guided** tab: scene ranges per chapter (From / To in story size, **Scenes per chapter…** in a chapter's menu, Plan scenes starting at the chapter's range), with LLM Suite 0.58.0 or later; with an older computer the single number stays and the app says to update the computer. |
 | **0.9.0** (2026-12-11) | **Guided** tab: stories of up to 100 chapters (was 40), with LLM Suite 0.57.0 or later. An older computer still refuses more than 40. |
 | **0.8.0** (2026-12-11) | **Guided** tab: **Check** before approving, **Reopen**, **Update continuity** with **Undo** for replaced values, the story's writing settings, and **The story is finished** with sharing the book or saving it on the computer. With a computer on LLM Suite 0.54.0 these ask you to update it; the rest still works. Needs LLM Suite 0.55.0; installs over 0.7.0. Not yet tried on a real phone. |
