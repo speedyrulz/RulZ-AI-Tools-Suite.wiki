@@ -6,6 +6,11 @@ your servers, shows live previews and files every result in a gallery that remem
 
 ## Recent versions
 
+- **0.3.0**: image edits. A new **Edit** page (open it from a gallery picture or a file) with **Image to image**,
+  **Inpaint** (paint a mask; only the painted part changes), **Upscale** (4x-UltraSharpV2 to 2x plus a short model
+  pass, or the model alone) and **Edit with a prompt** (Qwen-Image 2.1 only). Tested on Krea 2 Turbo and Qwen-Image
+  2.1 Turbo; the MiniMax H3 Image edits and the base Qwen-Image 2.1 prompt edit are untested
+  (`RulZ-Studio-Setup-0.3.0.exe`).
 - **0.2.0**: LoRA tests. A new **Test** page for strength sweeps, checkpoint compares, X/Y grids and saved prompt
   sets; each test ends in one labelled grid picture in the gallery, with every cell picture filed and tagged. Gallery
   grid badge, **Grids only** filter, **Show pictures** and **Test these settings**. Also fixes a rare second copy of a
@@ -47,6 +52,16 @@ your servers, shows live previews and files every result in a gallery that remem
    card by default). When it ends, Studio draws one grid picture labelled with the columns, rows, test name, recipe,
    LoRAs and seeds, and files it in the gallery next to every cell picture. If a picture cannot be loaded, no grid is
    saved and the test shows **Draw grid again**; trash a grid to get a new one.
+5. **Edit:** change a picture from the gallery (**Edit** in its detail view) or from a file.
+   - **Image to image:** redraw the whole picture from a prompt; **Denoise** sets how much changes.
+   - **Inpaint:** paint where the picture should change (brush, eraser, Undo, Invert, Clear). Studio crops around
+     the mask, renders that part and pastes it back with a soft edge. **Grow the mask** (8 px) and **Soft edge**
+     (32 px) set how far the change reaches; everything further out stays exactly as it was.
+   - **Upscale:** 2x with 4x-UltraSharpV2 and a short model pass for detail (switch it off for the model alone), up
+     to about 4.2 megapixels.
+   - **Edit with a prompt:** describe the change and Qwen-Image 2.1 makes it.
+
+   Results go to the gallery tagged `edit`, linked to the picture they came from.
 
 ## How jobs are shared out
 
@@ -66,6 +81,9 @@ your servers, shows live previews and files every result in a gallery that remem
 - Pictures: the library folder (default `RulZ Studio` in your Pictures folder), one folder per day, each picture
   with a `.json` file holding everything needed to make it again. ComfyUI also keeps its own copy in its output
   folder, under `RulZ Studio`.
+- Pictures and masks an edit reads: the library folder's `Inputs` folder. Before an edit runs they are uploaded into
+  each server's ComfyUI input folder, under `rulz-studio`; Studio never removes them from there, so clear that folder
+  yourself now and then. When you change the library folder, `Inputs` is copied (not moved) to the new one.
 - After a restart, Studio collects pictures that finished while it was closed and carries on with the rest of the
   queue.
 
