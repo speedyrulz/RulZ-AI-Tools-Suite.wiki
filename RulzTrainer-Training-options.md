@@ -484,7 +484,8 @@ another one (Kijai's full rank-512 version covers every block); **Sampling LoRA 
 
 **INT8 attention in samples** (`sample_int8_attention`, 4.32.0, off by default) is for MiniMax-H3-Image: its int8 file
 asks for INT8 attention in every block, and ComfyUI uses it. With the switch on, samples and probes use the same
-kernel (from the `comfy-kitchen` package: `pip install comfy-kitchen`) in the layers the file names, so a preview is
+kernel (from the `comfy-kitchen` package; since 4.91.0 the Linux installer and so every vast.ai rental install it,
+running rentals at their next Update; on Windows `pip install comfy-kitchen`) in the layers the file names, so a preview is
 closer to the same seed in ComfyUI (Fizgig measured 22 dB without it and 27 dB with it). Training is unchanged. If the
 package or a suitable GPU is missing, or the kernel fails, previews use normal attention and the log says so once.
 Not yet compared against ComfyUI here.
