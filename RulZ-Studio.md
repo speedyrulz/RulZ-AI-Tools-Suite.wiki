@@ -6,6 +6,11 @@ your servers, shows live previews and files every result in a gallery that remem
 
 ## Recent versions
 
+- **0.2.0**: LoRA tests. A new **Test** page for strength sweeps, checkpoint compares, X/Y grids and saved prompt
+  sets; each test ends in one labelled grid picture in the gallery, with every cell picture filed and tagged. Gallery
+  grid badge, **Grids only** filter, **Show pictures** and **Test these settings**. Also fixes a rare second copy of a
+  picture after a retried collect. The gallery index is rebuilt once from the pictures' settings files at the first
+  start (`RulZ-Studio-Setup-0.2.0.exe`).
 - **0.1.0**: first release. Recipes for Krea 2 Turbo, Qwen-Image 2.1, Qwen-Image 2.1 Turbo and MiniMax H3 Image; a
   LoRA stack with trigger words; jobs shared over several servers under a RAM safety rule; gallery with filters,
   ratings, tags, **Use these settings**, Recycle Bin and handoff to RulZ Image Tournament and RulZ Image Grid. Not in
@@ -30,6 +35,18 @@ your servers, shows live previews and files every result in a gallery that remem
    setting; **Use these settings** puts them back on the Create page (same seed, same card gives the same picture),
    **Same with a new seed** does the same with a new seed. Rate, tag, move to the Recycle Bin, send to Image
    Tournament or Image Grid, or **Open in ComfyUI**.
+4. **Test:** try a LoRA in a grid.
+   - **Strength sweep:** one LoRA at several strengths (0 to 1.25 by default), same seeds in every column.
+   - **Checkpoint compare:** the files one training run saved, found by the step number at the end of their names,
+     as columns. Each file uses its own trigger words.
+   - **X/Y grid:** columns and optional rows over LoRA file, LoRA strength, variant, steps, guidance, sampler, seed or
+     a find-and-replace in the prompt.
+   - **Prompt sets:** saved lists of prompts that add rows, each prompt with each seed.
+
+   Studio shows the picture count first, asks above 64 and refuses above 400. A test runs on one card (the RTX 50
+   card by default). When it ends, Studio draws one grid picture labelled with the columns, rows, test name, recipe,
+   LoRAs and seeds, and files it in the gallery next to every cell picture. If a picture cannot be loaded, no grid is
+   saved and the test shows **Draw grid again**; trash a grid to get a new one.
 
 ## How jobs are shared out
 
@@ -44,7 +61,8 @@ your servers, shows live previews and files every result in a gallery that remem
 
 ## Where things are kept
 
-- Settings and the job list: `%APPDATA%\RulZ Studio\`.
+- Settings, the job list, tests and prompt sets: `%APPDATA%\RulZ Studio\`. A damaged test or prompt-set entry is
+  kept in a `.bad` file next to its file.
 - Pictures: the library folder (default `RulZ Studio` in your Pictures folder), one folder per day, each picture
   with a `.json` file holding everything needed to make it again. ComfyUI also keeps its own copy in its output
   folder, under `RulZ Studio`.
