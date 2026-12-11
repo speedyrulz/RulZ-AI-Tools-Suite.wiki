@@ -10,6 +10,8 @@ two people side by side with their skeletons, and a match can be dragged straigh
 
 ## Recent versions
 
+- **0.1.1** (launcher 1.34.1): a new app icon in the suite's style (two standing figures in the same pose, one red,
+  on the black tile with the red rim). The window and taskbar show it too, instead of the plain R mark.
 - **0.1.0** (launcher 1.33.0): first release in the suite, installed from source. The graphics card setting starts
   on **Automatic**: an RTX 4060 Ti if there is one, otherwise the first NVIDIA card.
 
