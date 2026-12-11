@@ -66,6 +66,8 @@ Make a dataset of 20 to 60 varied pictures, let the Wizard pick the settings, pr
    explains it and what testing found. A **race** of several setups is one of them (see
    [Character LoRAs](RulzTrainer-Character-LoRAs#4-race-setups-against-each-other)). Styles and concepts are set up on
    the Train tab.
+   Since 4.94.0 the new UI (*Try the new UI* in the classic header, then **Train**) has the same Wizard as its **Guided**
+   view, with recipes to start from (character, style, object and your own).
 3. **Pick the model.** The default is single safetensors files from Comfy-Org, downloaded on the first run (about
    10 to 20 GB depending on the model and the quantization; about 32 GB for P-H3-Image, about 50 GB for MiniMax-H3-Image and over 50 GB for MiniMax H3).
    *Download now* fetches them ahead of time. PAN 2 has no published single files: make them once with the included
