@@ -56,6 +56,7 @@ The computer listens only on its Tailscale address, and every phone must show th
 
 | Version | Highlights |
 | --- | --- |
+| **0.12.0** (2026-12-11) | **Guided** tab: what happens in each act may be up to 4,000 characters (was 2,000), as in LLM Suite 0.60.0. Writer 0.11.0 shows no act guide when an act is longer than 2,000 characters. |
 | **0.11.0** (2026-12-11) | **Guided** tab: **Canon rules** and **Act guide** (suggest, edit and accept acts; chapters per act split by the model or set by you; chapters grouped by act, with **Act…** in a chapter's menu; Plan chapters inside the acts), with LLM Suite 0.59.0 or later. With an older computer neither is shown and the app says to update the computer. |
 | **0.10.0** (2026-12-11) | **Guided** tab: scene ranges per chapter (From / To in story size, **Scenes per chapter…** in a chapter's menu, Plan scenes starting at the chapter's range), with LLM Suite 0.58.0 or later; with an older computer the single number stays and the app says to update the computer. |
 | **0.9.0** (2026-12-11) | **Guided** tab: stories of up to 100 chapters (was 40), with LLM Suite 0.57.0 or later. An older computer still refuses more than 40. |
