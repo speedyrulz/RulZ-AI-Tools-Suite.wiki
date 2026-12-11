@@ -2,11 +2,11 @@
 
 The **Writing** page (`Ctrl+7`, or **Writing** in the left rail) is for writing a novel with a local model. You write; the model drafts, continues and rewrites when you ask, and nothing it writes goes into your text until you accept it.
 
-New in 0.21.0; consistency check, tracked state, character interviews and voice notes added in 0.22.0; recording, training-data export, adapter hints and the writing benchmark added in 0.23.0; guided stories added in 0.52.0, their chapter guide in 0.53.0. Not yet tried with a real model.
+New in 0.21.0; consistency check, tracked state, character interviews and voice notes added in 0.22.0; recording, training-data export, adapter hints and the writing benchmark added in 0.23.0; guided stories added in 0.52.0, their chapter guide in 0.53.0, scene-by-scene writing in 0.54.0. Not yet tried with a real model.
 
 ## Guided stories
 
-New in 0.52.0. A guided story walks you through setting up the story bible with forms, so you know what to fill in before writing. Scene-by-scene writing with questions before each scene comes in a later version.
+New in 0.52.0. A guided story walks you through setting up the story bible with forms, so you know what to fill in before writing. Since 0.54.0 it also writes the story scene by scene with you (see [Writing scenes](#writing-scenes)).
 
 - **Starting one:** **New project** offers **Guided story** (recommended) or **Blank project**. An existing project gets **Make this a guided story**.
 - **Guided / Editor:** the switch above the page. A guided story opens in Guided; the Editor is always one click away and shows the same files.
@@ -26,9 +26,24 @@ New in 0.53.0. The last item on the checklist plans the story's chapters and sce
 - **Proposals:** each is accepted on its own, after editing if you like, or dropped. **Redo** asks again with a note. There is no accept-all. Proposals are kept with the project until you act on them.
 - **Safe to accept:** the chapter and scene lists are the same outline the Editor shows. If the outline changed since a proposal was made, **Accept** stops with a conflict instead of overwriting. Scenes a new list replaces go to the project's trash only while they have no words, no unsaved edit and no change since planning; otherwise they are kept with a note.
 - **Written chapters are locked:** a chapter with a written scene can't be redone or replanned here; plan its rest in the Editor.
-- **Ready to write:** lists what the story still lacks, each with **Fix it**, then **Start writing** opens the first scene in the Editor.
+- **Ready to write:** lists what the story still lacks, each with **Fix it**, then shows the next scene to write with **Start this scene** (or **Write in the Editor instead**).
 - **Story check:** reads the whole plan and lists up to 10 problems, each with **Open** to go to it.
 - **Phone:** the same chapter guide is in [Writer for Android](Writer-Android-App) 0.6.0.
+
+### Writing scenes
+
+New in 0.54.0. Each scene is written with the model in steps, and nothing goes into the manuscript until you approve it.
+
+- **Questions:** before a scene the model asks a few questions about it, with suggestions you can pick, **You decide**, or your own answer. **Ask me more** asks another round; **Skip questions** goes straight to the plan.
+- **Scene plan:** the model proposes the scene's beats and length. **Edit** it, **Change something** with a note, or **Write this scene**.
+- **Drafting:** the scene is written beat by beat and appears as it is written, on the computer and the phone. **Stop** keeps what was written so far.
+- **Review:** **Approve**, **Edit the text**, **Ask for changes** (to the whole scene or a selected part, shown as changes to accept or reject one by one), **Write it again**, or **Back to the plan**. Every draft, edit and accepted change is kept under **Versions**, with **Compare**.
+- **Scenes written in the Editor:** a scene that already has text can be reviewed as its first version.
+- **Approve:** writes the scene to the manuscript. If the Editor holds different unsaved edits of that scene, Approve stops and asks.
+- **Saved for continuity:** after Approve the model saves the scene summary, every new character, place, group and item it finds, changes to tracked facts, and, after a chapter's last scene, the chapter summary. Each saved item has **Undo** and **Edit**. Undo and Edit never overwrite a change you made since; they stop and say so. Continuity can use a different model from the writing one; the two take turns.
+- **Next:** **Start the next scene** goes on in outline order, into the next chapter at the end of one. When something a plan used has changed since (a summary, an entry, a fact, the previous scene), the scene shows it with **Redo with the change**.
+- **Changed since approval:** an approved scene later edited in the Editor is marked. Its continuity is then blocked: **Stop continuity** lets the story go on.
+- **Phone:** the same scene loop is in [Writer for Android](Writer-Android-App) 0.7.0.
 
 ## Projects
 
