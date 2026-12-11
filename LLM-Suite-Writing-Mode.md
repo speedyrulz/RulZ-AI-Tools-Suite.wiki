@@ -2,7 +2,7 @@
 
 The **Writing** page (`Ctrl+7`, or **Writing** in the left rail) is for writing a novel with a local model. You write; the model drafts, continues and rewrites when you ask, and nothing it writes goes into your text until you accept it.
 
-New in 0.21.0; consistency check, tracked state, character interviews and voice notes added in 0.22.0; recording, training-data export, adapter hints and the writing benchmark added in 0.23.0; guided stories added in 0.52.0, their chapter guide in 0.53.0, scene-by-scene writing in 0.54.0, reopening scenes, checks, settings and book export in 0.55.0. Not yet tried with a real model.
+New in 0.21.0; consistency check, tracked state, character interviews and voice notes added in 0.22.0; recording, training-data export, adapter hints and the writing benchmark added in 0.23.0; guided stories added in 0.52.0, their chapter guide in 0.53.0, scene-by-scene writing in 0.54.0, reopening scenes, checks, settings and book export in 0.55.0, recording of guided stories for training data in 0.56.0. Not yet tried with a real model.
 
 ## Guided stories
 
@@ -253,6 +253,17 @@ Recording is on by default and can be turned off in the **Project** panel. Every
 - `manifest.json`: what was exported and what was left out.
 
 Cut-off, rejected, abandoned and very short outputs are left out, and a damaged line is counted and skipped rather than stopping the export.
+
+### Guided stories
+
+Since 0.56.0 [guided stories](#guided-stories) are recorded too, by the same switch:
+
+- **Recorded:** the prose the model writes (drafts, beat by beat or whole, **Write it again**, changes to a selected part) and whether you accepted or rejected each part change. Questions, plans, **Check** and continuity are not recorded.
+- **At Approve:** the approved version becomes the training text, with your edits in it, and the versions it replaced become the rejected side of preference pairs.
+- **Pairs:** by default only versions written from exactly the same prompt are paired (usually **Write it again** without a note). **Pair versions written from the same plan, even with a different note** pairs more. Only the newest approval of each scene makes pairs, so reopening and approving again never gives pairs that contradict each other.
+- **Phone:** a request started on the phone is never recorded; approving on the phone still records the result of requests started on the computer.
+- **Off:** with the switch off nothing is recorded, and approvals made then are never recorded later. Approvals made with 0.55.0 or older are not recorded either.
+- Recording never makes a guided action wait or fail.
 
 </details>
 
