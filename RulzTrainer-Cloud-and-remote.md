@@ -83,6 +83,19 @@ check on vast.ai that the instance did stop.
 
 </details>
 
+### Free disk space when you switch models (4.90.0)
+
+A rental's disk has a fixed size, and every model you try stays on it. On an instance, picking a different model opens **Free disk space?** when other models are already downloaded. Picking a model means the Train page's model list, a Wizard model card, or a typed path or repo id once you leave the box or press Enter. It works in the classic page and the new UI.
+
+- Each downloaded model is listed with its size: the diffusers folders in `models/`, single files in Hugging Face's download cache, model-link downloads, files sent from your PC, and the large files of a bucket download.
+- Models the trainer knows are ticked. Link downloads, sent files, bucket files and unknown folders are not, since some of them cannot be downloaded again.
+- **Delete ticked** removes them and says how much space was freed. **Keep all** leaves everything as it is.
+- Never offered: what the new model needs (its sampling model, text encoder and VAE too), what a run waiting in the instance's queue needs, face and body scorers, tokenizers, the compile cache, and anything still downloading or uploading.
+- While a run, a LoRA test or a probe is going, nothing is deleted. When the trainer cannot tell what a model or a queued run needs, nothing can be ticked.
+- **Don't ask again** turns the question off. The same list, with **Ask when I change models** to turn it back on, is on the Monitor (**Downloaded models**) and in the new UI's Settings. The drive icon beside the disk chip opens it. There, the model set on the Train page is kept.
+- On your home PC none of this appears.
+- Runs still waiting in your PC's Fleet queue are not known to the instance until they are sent, so their models are not kept for them.
+
 ## Work on an instance from your own computer
 
 A script that reaches the trainer on an instance over ssh: read runs, logs and probes, start and stop runs, and fetch files. Made for an AI assistant to use for you.
