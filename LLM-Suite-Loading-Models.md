@@ -28,6 +28,18 @@ The main load settings: context length (how much text the model sees at once), G
 
 </details>
 
+### Thinking
+
+New in 0.57.0. The model's thinking default, set when it loads, for every request that leaves thinking on **Auto** (chats set to Auto, and programs using the [local API server](LLM-Suite-Local-API-Server)). A chat's own [Thinking setting](LLM-Suite-Chat#thinking-mode) wins over it.
+
+| Setting | What it does |
+| --- | --- |
+| **Thinking** | **Auto** (the model's template decides), **On** or **Off**. Passed as `--reasoning on` / `--reasoning off`; Auto adds nothing. |
+| **Reasoning effort** | **Default** (nothing sent) or a level, passed as `--reasoning-effort`. The model's template must accept the level or every request fails: Qwen4, for example, takes low, high and xhigh. Hidden when Thinking is Off. |
+| **Thinking budget** | The most tokens it may think before the answer is forced (`--reasoning-budget`, 0 to 1,000,000); empty = unlimited. Hidden when Thinking is Off. |
+
+Writing and Adventure always send their requests with thinking off, so on those modes' load screens a note says these settings only affect other programs that use the model. Since 0.57.0 those requests also work when the model was loaded with a reasoning effort (here or as `--reasoning-effort` in **Extra llama-server arguments**).
+
 ### Advanced
 
 CPU threads, batch sizes, parallel slots, seed and other rarely needed llama.cpp options.

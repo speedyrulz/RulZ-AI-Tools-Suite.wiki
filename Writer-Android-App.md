@@ -56,6 +56,7 @@ The computer listens only on its Tailscale address, and every phone must show th
 
 | Version | Highlights |
 | --- | --- |
+| **0.9.0** (2026-12-11) | **Guided** tab: stories of up to 100 chapters (was 40), with LLM Suite 0.57.0 or later. An older computer still refuses more than 40. |
 | **0.8.0** (2026-12-11) | **Guided** tab: **Check** before approving, **Reopen**, **Update continuity** with **Undo** for replaced values, the story's writing settings, and **The story is finished** with sharing the book or saving it on the computer. With a computer on LLM Suite 0.54.0 these ask you to update it; the rest still works. Needs LLM Suite 0.55.0; installs over 0.7.0. Not yet tried on a real phone. |
 | **0.7.0** (2026-12-10) | **Guided** tab: write scene by scene (questions, scene plan, the scene streaming in, review, **Approve**, versions, **Saved for continuity** with **Undo** and **Edit**, next scene). With a computer on LLM Suite 0.53.0 the scene steps ask you to update it; the rest still works. Needs LLM Suite 0.54.0; installs over 0.6.0. Not yet tried on a real phone. |
 | **0.6.0** (2026-12-10) | **Guided** tab: the chapter guide (story size, chapter and scene proposals, **Plan all remaining**, **Ready to write**, **Story check**). With a computer on LLM Suite 0.52.0 the chapter guide asks you to update it; the rest still works. Needs LLM Suite 0.53.0; installs over 0.5.0. Not yet tried on a real phone. |
