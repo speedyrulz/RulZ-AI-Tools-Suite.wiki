@@ -2,6 +2,8 @@
 
 Train on GPUs rented from vast.ai, run several of them at once from your own computer, or use the WebUI from your phone. Each section starts with the short version; click **More details** for the rest.
 
+Since 4.104.0 the new UI (*Try the new UI* in the classic header) does this too: the **GPUs** place rents, watches and destroys instances, **Send to vast.ai** on Train sends a run with a preview of what changes on the instance, and runs on an instance show in the Runs list with live status and log. Rent, start and destroy work only from a browser on the PC; Stop instance and Stop run also work from a phone.
+
 ## vast.ai
 
 A ready-made vast.ai template installs RulZ AI Trainer on a rented GPU, so you can train there in the same WebUI.
