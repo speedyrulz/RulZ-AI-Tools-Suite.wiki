@@ -12,6 +12,8 @@ What changed in every version is in the [release history](Settings-and-Launcher-
 <details>
 <summary>What changed in recent launcher versions</summary>
 
+- **1.36.0** adds **Other versions** and **Hold** to an installed app's page: install one of its 10 newest releases
+  (an older one too), and keep the app at that version until you release the hold.
 - **1.34.0** adds [RulZ Studio](RulZ-Studio) to the **ComfyUI** category: text to image, LoRA tests, image edits,
   video and a prompt helper on your own ComfyUI servers.
 - **1.33.0** adds [RulZ Pose and Body Match](Pose-Match): ranks reference images by how closely the body pose and
