@@ -10,6 +10,12 @@ two people side by side with their skeletons, and a match can be dragged straigh
 
 ## Recent versions
 
+- **0.1.2**: fixes and speed-ups from an audit. The **Unreadable** and **Engine error** lists no longer freeze the
+  window (4,000 entries took 32 seconds on every slider move; now a few milliseconds). A broken `settings.json`
+  is kept as `settings.json.corrupt-<time>` next to it instead of being replaced by the defaults, a file saved
+  with a BOM loads normally, and settings problems and failed saves are shown in the window. Loading a large
+  library is about twice as fast (5,000 images: 2.8 s to 1.4 s). Model setup checks each file once instead of up
+  to three times. Removing a library or pruning no longer fails when a thumbnail is open in another program.
 - **0.1.1** (launcher 1.34.1): a new app icon in the suite's style (two standing figures in the same pose, one red,
   on the black tile with the red rim). The window and taskbar show it too, instead of the plain R mark.
 - **0.1.0** (launcher 1.33.0): first release in the suite, installed from source. The graphics card setting starts
