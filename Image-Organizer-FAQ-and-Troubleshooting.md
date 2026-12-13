@@ -6,7 +6,7 @@
 No. Everything is analyzed on your PC and stored in a local folder. The app doesn't need an internet connection. The one exception is the optional [[AI tagging and search|Image-Organizer-AI-Tagging-and-Search]], which is off by default: once you turn it on, photos go to the AI server you chose (usually one on your own PC), and RulZ asks first before sending any to a server on another computer.
 
 **Will RulZ change my photos?**
-No. It only reads them. It never moves, renames, edits or deletes your files, not even when you remove a folder from the Library.
+No. It only reads them. It never edits, renames or deletes your files, not even when you remove a folder from the Library. It copies or moves photos only when you ask with **Copy to folder...**, and never overwrites a file.
 
 **Where is my data, and how do I reset it?**
 In `%LOCALAPPDATA%\RulZ Image Organizer` (Library page, **About** box, **Open**). Close the app and delete that folder to start fresh. Your photos are untouched.
@@ -36,7 +36,7 @@ Click **Scan now** (`F5`) on the Library page. Also check the folder is listed t
 It couldn't be read (corrupt, or an unsupported format). Other photos are not affected.
 
 **I moved or renamed photos; did I lose my tags?**
-No, as long as they stay inside the same library folder: RulZ recognizes moved and renamed files and keeps their faces and names. A photo moved into a different library folder is treated as a new photo.
+No, as long as they stay inside the same library folder: RulZ recognizes moved and renamed files and keeps their faces and names. A photo moved in Explorer into a different library folder is treated as a new photo. To move photos between library folders and keep their tags, use **Copy to folder...** on the Photos page with **Keep the originals where they are** unticked.
 
 **I edited a photo (or rated it in Explorer); are its tags gone?**
 No. It is analyzed again, and your names and corrections move over to the same faces found in the same places. Boxes you drew stay unless the picture was rotated, mirrored or cropped. See [Library and Scanning](Image-Organizer-Library-and-Scanning#when-scanning-happens).

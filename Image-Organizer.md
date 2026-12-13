@@ -2,7 +2,7 @@
 
 **RulZ Image Organizer** is a free Windows app that works like the People view in Google Photos. Point it at your photo folders and it finds every face, groups the same person together, and lets you search by who is in a photo, their **expression**, which way they're **facing**, and their **pose**.
 
-Everything runs on your own PC. Your photos and face data never leave your computer, and your files are never moved, renamed or changed. The optional [[AI tagging and search|Image-Organizer-AI-Tagging-and-Search]] sends photos only to an AI server you choose, and only after you turn it on.
+Everything runs on your own PC. Your photos and face data never leave your computer, and your files are never changed. They are only copied or moved when you ask with **Copy to folder...**. The optional [[AI tagging and search|Image-Organizer-AI-Tagging-and-Search]] sends photos only to an AI server you choose, and only after you turn it on.
 
 ![People page with named and unnamed groups](images/image-organizer/people-dark.jpg)
 
@@ -12,6 +12,7 @@ Everything runs on your own PC. Your photos and face data never leave your compu
 | --- | --- |
 | Install the app and add my photos | [[Getting Started|Image-Organizer-Getting-Started]] |
 | Understand scanning and my folders | [[Library and Scanning|Image-Organizer-Library-and-Scanning]] |
+| Copy or move photos to a folder on my PC | [[Library and Scanning|Image-Organizer-Library-and-Scanning#copy-or-move-photos-to-a-folder]] |
 | Name people, merge groups, fix mistakes | [[People and Corrections|Image-Organizer-People-and-Corrections]] |
 | Find photos by person, smile, direction or pose | [[Search and Filters|Image-Organizer-Search-and-Filters]] |
 | Tag photos with an AI model, or look for things like "red sweater" | [[AI Tagging and Search|Image-Organizer-AI-Tagging-and-Search]] |
@@ -34,6 +35,7 @@ Everything runs on your own PC. Your photos and face data never leave your compu
 
 | Version | What changed |
 | --- | --- |
+| 1.8.0 | **Copy to folder...**: select photos on the Photos page and copy them to a folder on your PC, or untick **Keep the originals where they are** to move them. Nothing is overwritten (a taken name becomes `photo (2).jpg`). A move into a library folder keeps names, faces and AI tags; a move to another drive removes the original only after the copy reads back identical. See [[Library and Scanning|Image-Organizer-Library-and-Scanning#copy-or-move-photos-to-a-folder]]. |
 | 1.7.0 | Fixes from an audit. A photo that can't be opened during a scan (a drive or share that went away) is tried again on the next scan instead of being counted as having no faces, and the scan says how many are waiting. Overlapping people are detected correctly again. The photo grids work from the keyboard (arrow keys, Home/End, Page Up/Down, Enter, Space, Shift+arrows, Menu key). Repeated searches on big libraries show at once; the viewer, Library page and AI panel no longer freeze the window while they work. **Merge with...** asks first and says which name is kept. AI answers like "yes, maybe" count as unclear. |
 | 1.6.0 | New look: the same dark and light colours, fonts, buttons and keyboard focus outline as the launcher. The app has its own icon, a scanned face. |
 | 1.5.0 | Optional [[AI tagging and search|Image-Organizer-AI-Tagging-and-Search]]: tag photos with a vision model and **Look for** anything you type (`red sweater`) in one, several or all photos, with answers kept for later and found by the search box. Use your own OpenAI-compatible server (Ollama by default) or the Rulz Training Captioner's server settings. The built-in prompts can be changed under **Advanced...**, behind a warning. |

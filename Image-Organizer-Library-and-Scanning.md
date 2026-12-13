@@ -11,7 +11,21 @@ The **Library** page controls which folders RulZ watches and how it groups faces
 - Each folder shows how many photos it holds, or **folder not found** if it isn't there right now.
 - Files and folders whose names start with `.` or `$` are skipped.
 
-Your files are only ever **read**. RulZ never moves, renames, edits or deletes them.
+Your files are only ever **read**. RulZ never edits or deletes them, and only copies or moves them when you ask with **Copy to folder...** (below).
+
+## Copy or move photos to a folder
+
+On the **Photos** page, select photos (tick their circles, or Shift-click a range) and click **Copy to folder...** in the bar above the grid. A photo's right-click menu has it too: it acts on the selection if that photo is selected, otherwise on that one photo.
+
+- Pick the folder with **Browse...**; Windows' folder picker can make a new folder.
+- **Keep the originals where they are** is ticked by default, so the photos are copied. Untick it to move them; the button then says **Move 12 photos** instead of **Copy 12 photos**. The folder and the tick box are remembered.
+- **Nothing is ever overwritten.** If a name is taken, the new file becomes `photo (2).jpg`, `photo (3).jpg` and so on.
+- **Copies** keep their file dates and never change the original. A copy that lands in a library folder is added as a new photo by the scan that follows (its faces are found again; names are not copied over).
+- **Moves into a library folder** (or any folder inside one) keep the photo's names, faces and AI tags. A move done in Explorer between two library folders loses them, so use **Copy to folder...** for that.
+- **Moves to a folder outside your library** take the photo out of RulZ (the file itself is moved, not deleted).
+- **Moves to another drive** copy first and remove the original only once the copy reads back identical, byte for byte. If the original can't be removed (another program has it open), both files are kept and RulZ tells you.
+- A running scan pauses while photos are copied and carries on afterwards. **Pause** (on this page, while it runs) stops a copy after the photo it is working on; nothing is left half-copied.
+- Photos that were skipped (a missing file, a move into the folder it is already in, an error) are listed with the reason when it finishes.
 
 ## When scanning happens
 
@@ -32,7 +46,7 @@ Each scan notices:
 | Edited photo (including a rating or tags another program writes into the file) | Finds its faces again. Your corrections move over to the same faces found in the same places: names, "not this person", "not a face" and profile photos. Faces you tagged by hand stay unless the picture was rotated, mirrored or cropped. |
 | Only the file date changed (a backup or copy tool, a clock change on a memory card) | Nothing: the picture is the same, so its faces and tags stay as they are. (BMP and TIFF files are analyzed again to be safe, keeping your corrections as for an edited photo.) |
 | Deleted photo | Removes it from the library |
-| Moved or renamed photo (inside the same library folder) | Recognizes it as the same photo and **keeps its face tags**, duplicate copies included. A photo moved to a different library folder counts as deleted and new. |
+| Moved or renamed photo (inside the same library folder) | Recognizes it as the same photo and **keeps its face tags**, duplicate copies included. A photo moved in Explorer to a different library folder counts as deleted and new; one moved with **Copy to folder...** keeps its tags. |
 | Folder missing (drive unplugged) | Leaves everything as it is until the folder is back |
 | Folder or file that can't be read right now (access denied, network drop) | Keeps its photos and tags, and looks again on the next scan |
 | Photo that can't be opened while it is analyzed (the drive or share went away mid-scan) | Stays waiting and is tried again on the next scan; the scan's closing message says how many are waiting |
