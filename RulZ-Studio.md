@@ -6,6 +6,12 @@ your servers, shows live previews and files every result in a gallery that remem
 
 ## Recent versions
 
+- **0.5.2**: less memory and fewer redraws. Painting large masks uses far less memory (undo history at most 256 MiB;
+  the mask picture is made without a full-size colour copy). Test grids are drawn one at a time, and their row labels
+  no longer overlap on tall grids. Gallery video tiles let go of their clip when scrolled away. The prompt helper's
+  Cancel, answers and Undo survive switching pages, separately for the image and the video prompt. **Start** on the
+  Edit page says so when the picture or mask changed while sending. Thumbnails of pictures deleted outside Studio are
+  removed after a rebuild (`RulZ-Studio-Setup-0.5.2.exe`).
 - **0.5.1**: bug fixes. Selecting a picture in the **Gallery** (Ctrl- or Shift-click) no longer turns the window
   black. Model and LoRA lists fill in once a server comes online, also when Studio started first. The gallery keeps
   loading more pictures while renders finish. Holding Ctrl+Enter queues one batch, not many. The missing-model lines
