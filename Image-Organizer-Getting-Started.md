@@ -53,6 +53,9 @@ With the launcher, click **Update** on the app's card. Without it, unzip the new
 | `Ctrl` + mouse wheel | Zoom the photo grid |
 | `Ctrl+A`, `Esc` | Select all, clear selection |
 | `Shift` + click | Select a range |
+| In a grid: arrow keys, `Home` / `End`, `Page Up` / `Page Down` | Move between photos or people |
+| In a grid: `Enter`, `Space`, `Shift` + arrows | Open, select or unselect, extend the selection |
+| In a grid: `Menu` key or `Shift+F10` | Open the right-click menu |
 | In the viewer: `←` / `→` (also `Page Up` / `Page Down`; `Space` goes forward) | Previous / next photo |
 | In the viewer: `F`, `I` | Show or hide face boxes, show or hide the info panel |
 | In the viewer: `Esc` | Close the viewer (or cancel **Tag a face**) |

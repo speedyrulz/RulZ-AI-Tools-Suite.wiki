@@ -43,7 +43,7 @@ From the same places, choose **Look for...** and type what to look for, for exam
 - Photos already tagged or checked are skipped unless you tick **Tag again** / **Check again**.
 - An edited photo counts as not tagged or checked yet. A deleted photo takes its results with it.
 - **Forget the selected search** (in the Look for dialog) and **Clear AI results...** (Library) remove results.
-- Unclear answers (neither YES nor NO, "not sure", a reply cut off) and failed requests are not kept, so the next run asks again.
+- Unclear answers (neither YES nor NO, "not sure" or "yes, maybe", a reply cut off) and failed requests are not kept, so the next run asks again.
 
 ## Searching AI results
 

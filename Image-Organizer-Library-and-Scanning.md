@@ -35,6 +35,7 @@ Each scan notices:
 | Moved or renamed photo (inside the same library folder) | Recognizes it as the same photo and **keeps its face tags**, duplicate copies included. A photo moved to a different library folder counts as deleted and new. |
 | Folder missing (drive unplugged) | Leaves everything as it is until the folder is back |
 | Folder or file that can't be read right now (access denied, network drop) | Keeps its photos and tags, and looks again on the next scan |
+| Photo that can't be opened while it is analyzed (the drive or share went away mid-scan) | Stays waiting and is tried again on the next scan; the scan's closing message says how many are waiting |
 
 Scanning runs in the background and you can **Pause** it (the button shows while a scan runs). A paused or interrupted scan continues where it left off next time.
 
