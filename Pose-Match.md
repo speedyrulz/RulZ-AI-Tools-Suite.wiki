@@ -10,6 +10,9 @@ two people side by side with their skeletons, and a match can be dragged straigh
 
 ## Recent versions
 
+- **0.1.4**: scanning a library's folders is faster, most of all on network drives: the app no longer asks the
+  drive where every subfolder really lives, only for the library folder itself and for junctions. On a local
+  disk a 3,600-folder library lists about three times faster; the list of images found is unchanged.
 - **0.1.3**: the window no longer stalls. **Settings** opens at once and fills in the graphics cards when they
   are found, and **Clear saved results** runs in the background (a large library took many seconds). Closing
   hides the window straight away while it finishes saving. Re-scoring keeps the selected tile, creating a library
