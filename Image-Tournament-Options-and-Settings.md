@@ -17,7 +17,7 @@ Windows can't recycle some files: images on a network drive or on most USB stick
 
 ### The same file under two names
 
-A file can sometimes be added twice under different names, such as a mapped drive letter and its network path, or a hard link. If it meets itself in a match, the loser is only taken out of the tournament. The file isn't moved or deleted, because it is also the winner.
+A file can sometimes be added twice under different names, such as a mapped drive letter and its network path, or a hard link. If it meets itself in a match, the loser is only taken out of the tournament. The file isn't moved or deleted, because it is also the winner. Some network drives can't tell files apart this way; there, two images with the same name, size and date count as the same file, so such a loser is left in place too.
 
 ### Choosing the Losers folder
 

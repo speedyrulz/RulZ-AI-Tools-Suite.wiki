@@ -13,7 +13,7 @@
 | Add images | **Add Images…**, or drag and drop | `Ctrl+O` |
 | Add a folder | **Add Folder…**, or drag and drop | `Ctrl+Shift+O` |
 
-`1`, `2`, `+` and `-` work on the number pad too. On the main keyboard, press `+` and `-` without Shift (on a US keyboard, `+` is the `=` key). `0` works only on the main keyboard.
+`1`, `2`, `+` and `-` work on the number pad too. On the main keyboard, `+` works with or without Shift (on a US keyboard, `+` is the `=` key). `0` works only on the main keyboard.
 
 Keyboard shortcuts are ignored while the Losers folder box or the **Loser** dropdown has the keyboard focus. Click the images to get them back.
 
