@@ -10,6 +10,12 @@ two people side by side with their skeletons, and a match can be dragged straigh
 
 ## Recent versions
 
+- **0.1.3**: the window no longer stalls. **Settings** opens at once and fills in the graphics cards when they
+  are found, and **Clear saved results** runs in the background (a large library took many seconds). Closing
+  hides the window straight away while it finishes saving. Re-scoring keeps the selected tile, creating a library
+  loads it once instead of up to three times, and Compare opens faster. A pasted image is deleted as soon as
+  another input replaces it, and a flipped copy dragged back onto the input keeps working. Closed dialogs no
+  longer use memory, and unexpected errors are written to `logs/errors.log` in the data folder.
 - **0.1.2**: fixes and speed-ups from an audit. The **Unreadable** and **Engine error** lists no longer freeze the
   window (4,000 entries took 32 seconds on every slider move; now a few milliseconds). A broken `settings.json`
   is kept as `settings.json.corrupt-<time>` next to it instead of being replaced by the defaults, a file saved
