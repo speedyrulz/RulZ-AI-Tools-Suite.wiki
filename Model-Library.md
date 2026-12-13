@@ -147,7 +147,9 @@ looked, the app shows the new plan and asks again.
 - **Rename** keeps the extension. ComfyUI workflows that use the old name need the new one, and a LoRA moved out of
   its Trainer job folder keeps its run link only through its hash.
 - **Move within one drive** is a plain move. **Move to another drive, or between Windows and WSL,** copies the files,
-  reads the copy back and checks it against an independent SHA-256 of the original (hashing it first if needed). Only
+  reads the copy back from the disk (since 0.4.1 also on Windows, past the file cache; on a network drive the server
+  may still answer from its own cache) and checks it against an independent SHA-256 of the original (hashing it first
+  if needed). Only
   then does the original go to the holding folder. If the copy does not match, the copy is removed and the original
   is kept: that can mean disk or memory damage, and **Hash the original again** lets you retry. A move can be
   cancelled; the half-made copy is removed.
@@ -256,6 +258,8 @@ The app shows a message at the top of the page in these cases.
 
 ## Recent versions
 
+- **0.4.1:** The check after a move to another drive now re-reads the copy from the disk on Windows too, not from
+  the file cache, so it really proves the copy on disk is intact. It costs about 0.3 s more per GB.
 - **0.4.0:** Fixes from an audit. A stricter pickle check (several ways to make a risky file look safe are closed;
   pickle files are checked again once). Safer holding folder: the auto-empty removes only the very files that were
   held, and Empty is off for entries whose move did not finish. Scan and hashing errors are shown; WSL file names that
