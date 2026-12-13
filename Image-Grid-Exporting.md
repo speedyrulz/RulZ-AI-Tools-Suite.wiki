@@ -37,8 +37,12 @@ Click **Save…** (or press **Enter**) and choose where to save it; the suggeste
 **Format** choice switches to match (if that format can't be used at this size, nothing is saved and a message says
 why). Other endings, such as `.bmp` or `.webp`, aren't accepted: end the name with `.png`, or `.jpg` (`.jpeg`, `.jpe` and `.jfif` work too). **Cancel** (or
 **Esc**) closes the window without saving. While it saves, the window shows its progress, and the size, format
-and quality controls are locked. The window can't be closed until the save finishes. When it's done, the bar at the
-bottom of the main window says where the file went.
+and quality controls are locked. **Cancel** turns into **Stop** while it saves: **Stop** (or **Esc**, or the window's
+close button) stops the save, nothing is written, and a file that was already there is left as it was. When it's
+done, the bar at the bottom of the main window says where the file went.
+
+A folder you can't save into is reported straight away, before the picture is drawn. You can't save the grid over
+one of its own pictures: pick another name.
 
 Saving over an existing file only replaces it once the new one is complete, so if a save fails, the old file is
 still there. The new file is first written under a random temporary name, so no other file in the folder is ever

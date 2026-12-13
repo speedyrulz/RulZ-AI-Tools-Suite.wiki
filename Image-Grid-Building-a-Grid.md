@@ -27,7 +27,7 @@ the app lists them and adds the rest. Files of other types, such as text files, 
 - **Remove** (or **Delete**) takes the selected picture out of the grid. **Delete** does nothing while you're
   holding a picture to drag it. **Right-click** a picture for *Remove from grid* and *Show in File Explorer*.
 - Adding pictures in front of the selected one keeps the same picture selected.
-- **Clear All** empties the grid (it asks first).
+- **Clear All** empties the grid (it asks first). Pictures that were still loading are dropped too.
 
 Removing a picture only takes it out of the grid. Your files are never changed or deleted.
 

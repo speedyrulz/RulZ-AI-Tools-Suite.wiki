@@ -18,7 +18,7 @@ variable to a folder before starting the app; it then uses `RULZ_IMAGEGRID_DATA\
 | Esc | Cancel a drag |
 | Ctrl + mouse wheel | Zoom |
 | Double-click a header | Edit that row or column label |
-| Enter / Esc in the Export window | Save… / Cancel |
+| Enter / Esc in the Export window | Save… / Cancel (Stop while saving) |
 | ← / → in the *Choose your look* window | Pick Dark / Light |
 
 ## Problems
