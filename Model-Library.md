@@ -316,6 +316,8 @@ The app shows a message at the top of the page in these cases.
 
 ## Recent versions
 
+- **0.6.1:** **Accept the new contents** no longer refuses a file whose modified date on disk differs from the stored one by
+  less than 2 ms (the same rule the rest of the app uses); in 0.6.0 such a file could never be accepted.
 - **0.6.0:** **Space tab** (where your disk space goes: by source, kind and base model, the 20 biggest files,
   duplicates and Holding) and **Disk health re-check** (reads files again from the disk and flags **Changed on disk**
   when the bytes differ while the size and date did not; off by default, never changes a file). See the two sections
