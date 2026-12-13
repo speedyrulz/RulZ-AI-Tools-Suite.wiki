@@ -56,6 +56,8 @@ check finds.
 | --- | --- | --- |
 | One box per check | all on | Untick a check to stop it marking captions (for example *Much shorter or longer* on a set with deliberately mixed lengths) |
 | **Flagged words** | empty | Comma-separated. A caption containing one as a whole word, in any case, is marked |
+| **Required words** | empty | Since 1.11.0. Comma-separated. A caption that lacks one (whole words, any case; the prefix counts) is marked *missing word*. Placeholders work: `{trigger}` checks every caption has the trigger word |
+| **Banned words** | empty | Since 1.11.0. Comma-separated. A caption containing one is marked *banned word*; **Edit ▸ Remove banned words** takes them out after a preview |
 
 ## vast.ai machines tab
 
@@ -72,6 +74,7 @@ These live in the left panel and toolbar rather than the dialog:
 
 | Option | Where | Notes |
 | --- | --- | --- |
+| Trigger word | Left panel ▸ Output | Since 1.11.0. Fills `{trigger}`. See [Placeholders](Training-Captioner-Prompts#placeholders-1110) |
 | Caption prefix / suffix | Left panel ▸ Output | Added to every generated caption. See [Prompts](Training-Captioner-Prompts#prefix-and-suffix) |
 | Skip images that already have a caption | Left panel ▸ Output | Applies to **Caption All** only |
 | Light mode | **View ▸ Light mode** | Dark is the default |
@@ -84,8 +87,8 @@ These live in the left panel and toolbar rather than the dialog:
 | Menu | Items |
 | --- | --- |
 | **File** | Add Images, Add Folder, Add Folder (with subfolders), Remove Selected, Clear List, Exit |
-| **Edit** | Undo, Redo, Find and Replace, Add Text to Captions, Mark Selected as Checked |
-| **Captions** | Caption All, Caption Selected, Stop |
+| **Edit** | Undo, Redo, Find and Replace, Add Text to Captions, Remove banned words (1.11.0), Mark Selected as Checked |
+| **Captions** | Caption All, Caption Selected, Re-caption flagged (1.11.0), Stop |
 | **Server** | Start Servers, Stop Servers, Settings, then (since 1.8.0) Caption on vast.ai and vast.ai runs, and (since 1.9.0) Favorite this vast.ai machine and Ignore this vast.ai machine. See [Caption on vast.ai](Training-Captioner-vast.ai) |
 | **View** | Log, Light mode |
 

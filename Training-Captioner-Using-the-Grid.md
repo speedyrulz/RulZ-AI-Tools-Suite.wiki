@@ -119,10 +119,15 @@ Since 1.6.0 every caption is checked for signs that the model got it wrong. The 
 | Length | *length* | Much shorter or longer than the other captions (needs 8 or more captions to compare) |
 | Duplicate | *duplicate* | The same caption as another image (captions of 5 words or more) |
 | Flagged word | *flagged word* | One of the words you list in Settings |
+| Missing word | *missing word* | Lacks one of your **Required words** (since 1.11.0) |
+| Banned word | *banned word* | Has one of your **Banned words** (since 1.11.0) |
 
 - **Show ▸ Needs review** lists the flagged images, plus the ones whose captioning failed.
 - Your caption prefix and suffix are left out when the check looks at how a caption starts and ends, so a
   trigger word in front doesn't hide a refusal behind it.
+- **Captions ▸ Re-caption flagged** (since 1.11.0) captions again just the marked images the grid shows (not the
+  ones marked as checked). A small window picks the prompt (the current one or a saved one) and *Max new
+  tokens* for that run only; your settings stay as they are. The run is one undo step.
 - A caption that is fine after all: select it and use **Edit ▸ Mark Selected as Checked**. The mark stays away
   until the caption changes.
 - Each check can be switched off in [Settings ▸ Caption check](Training-Captioner-Settings-Reference#caption-check-tab).
@@ -147,6 +152,12 @@ Find and replace, or add text to the start or end, across many captions at once.
 - Before you press **Apply** the dialog says how many matches and captions would change.
 - Adding text skips empty captions and ones that already start (or end) with it, whatever its case or spacing.
 - The dialog stays open for the next edit. Each **Apply** is one undo step.
+
+**Edit ▸ Remove banned words** (since 1.11.0) takes your **Banned words** out of the selected images or all images
+the grid shows. It lists each caption before and after, and changes nothing until you press **Remove**. Only the
+words go (whole words, any case), plus the commas and spaces left around them; the grammar is not repaired. A
+caption that would be left empty is skipped. If captions change while the window is open, **Remove** first shows
+the new list. Each **Remove** is one undo step.
 
 </details>
 

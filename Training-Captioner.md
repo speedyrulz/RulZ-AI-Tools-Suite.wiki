@@ -10,7 +10,8 @@ A Windows desktop app for captioning image datasets (LoRA / fine-tune training d
 - Captions are stored as `.txt` files next to each image (`photo.png` → `photo.txt`), the format trainers like kohya_ss, OneTrainer, ai-toolkit and SimpleTuner expect.
 - Edit any caption by hand; the `.txt` file is created or updated when you click away from the box.
 - Caption everything (or a selection) with a vision model through **llama.cpp**, or any OpenAI-compatible server.
-- Save your own **system prompts** for different caption styles.
+- Save your own **system prompts** for different caption styles, with placeholders for each image's folder, file name and trigger word.
+- A **caption check** marks captions that look wrong, miss a required word or contain a banned one, and re-captions just those.
 - **Multi-GPU**: split one big model across cards, or run one copy per card and caption images in parallel.
 - Dark theme (default) and light theme.
 
@@ -38,6 +39,7 @@ A Windows desktop app for captioning image datasets (LoRA / fine-tune training d
 
 | Version | What changed |
 | --- | --- |
+| 1.11.0 | **Prompt placeholders:** `{folder}`, `{filename}` and `{trigger}` in the prompts, the prefix and suffix, and the required words are filled in for each image, also on vast.ai; a new **Trigger word** field and a **Preview** button show the text one image gets. **Captions ▸ Re-caption flagged** re-captions only the images the caption check marks, with a prompt and token limit for that run. **Caption rules:** **Required words** and **Banned words** in Settings ▸ Caption check, and **Edit ▸ Remove banned words** takes banned words out after a preview, as one undo step. See [Prompts](Training-Captioner-Prompts#placeholders-1110) and [Using the Grid](Training-Captioner-Using-the-Grid#needs-review-caption-check). |
 | 1.10.1 | The shared vast.ai machine lists (favorite and ignored machines) are safer when several RulZ apps save at once: an app that finds an old, abandoned lock no longer removes a lock another app has just taken, so a starred or ignored machine is not lost. |
 | 1.10.0 | Fixes from an audit. **Caption on vast.ai:** runs no longer fail at random right at the start (the app and its safety helper could not swap their shared marker file while the other side read it); **Stop** now ends a running upload at once; a search that finishes after you changed the model, context, slots or image choice no longer fills the offer list; a locked local results file no longer makes the app download everything again and miss later captions; recovering a run whose instance is gone keeps it listed until its captions are written; Cancel before renting rents nothing. **Captions:** Find and Replace, Add Text and Clear captions leave alone a caption file another program changed, one that can't be read, and one that got a new caption while the edit was saving, and say which; big edits show a progress window; adding "a " no longer counts "apple" as already starting with it. **Settings:** the GPU choice is kept when the GPUs can't be listed, the Hugging Face token is not saved after Cancel, and a settings file that can't be saved no longer stops the app from closing its servers. |
 | 1.9.2 | No change to how the app works: a code note about the pinned llama.cpp build (`b12407`) now says it was run live with the 16 GB model, as the README and [Caption on vast.ai](Training-Captioner-vast.ai) do. |

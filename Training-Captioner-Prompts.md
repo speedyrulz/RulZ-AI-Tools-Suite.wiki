@@ -39,6 +39,27 @@ Under **Output** in the same panel:
 
 They are added by the app, not the model, so they are always exact. They are only added to a real caption: if the model returns nothing, or stops while still thinking, the image fails instead of being saved as just the prefix.
 
+## Placeholders (1.11.0)
+
+Since 1.11.0 the prompts can name things that differ per image. Each image gets its own text:
+
+| Placeholder | Becomes | Example |
+| --- | --- | --- |
+| `{folder}` | The name of the image's folder, underscores as spaces | folder `red_dress` → "red dress" |
+| `{filename}` | The file name without its extension, underscores as spaces | `beach_03.png` → "beach 03" |
+| `{trigger}` | The **Trigger word** field under **Output** | "ohwx" |
+
+- They work in the **System prompt**, the **User message**, the **Caption prefix** and **Caption suffix**, and in
+  **Required words** ([Settings ▸ Caption check](Training-Captioner-Settings-Reference#caption-check-tab)).
+- Only these three exact words in braces are replaced. Any other `{...}`, such as a JSON example in a prompt,
+  stays as written.
+- **Preview**, next to Save and Delete, shows the text the first selected image gets (or the first image in the
+  grid).
+- They work on [Caption on vast.ai](Training-Captioner-vast.ai) too.
+
+Example for a dataset sorted into one folder per outfit: prefix `{trigger}, `, user message "Caption this image.
+The outfit is {folder}."
+
 ## Writing good caption prompts
 
 - **Say what to leave out.** "Do not mention that this is an image or photo" and "no preamble, lists or markdown" remove most unwanted filler.

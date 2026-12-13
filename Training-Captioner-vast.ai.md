@@ -4,6 +4,8 @@
 model from Hugging Face, uploads your images, captions them there and brings the captions back: they are written
 next to the images exactly as in a local run (the same prefix, suffix, caption check, "kept your edit" rules, and
 the whole run is one undo step). At the end the instance is destroyed or stopped, as you chose before renting.
+Since 1.11.0 the [placeholders](Training-Captioner-Prompts#placeholders-1110) `{folder}`, `{filename}` and
+`{trigger}` work here too: each image gets its own prompt, prefix and suffix.
 
 **Tested live with the 16 GB model only.** A full run (one RTX A4000, 10 images) rented, installed llama.cpp `b12407`
 (the Linux CUDA 12.8 release packages, no checksum pinned), downloaded the model, captioned every image, wrote the
