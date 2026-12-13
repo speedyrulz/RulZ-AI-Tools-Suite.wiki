@@ -17,7 +17,11 @@ options, environment), then start one or several with a click and watch their lo
   missing values and two configurations on the same GPU (a warning you can accept).
 - **Clean stop:** **Stop** sends Ctrl+C to ComfyUI and forces it only after the waiting time in **Preferences**.
   **Force stop**, shown while it is stopping, skips the wait, and a server stopped before ComfyUI has started ends at once.
-- **Logs:** one per server, shown the way a terminal shows them.
+- **Crash restart:** a configuration can restart by itself after a crash, a set number of times.
+- **Notifications:** Windows messages when a server is ready, crashes, is restarted or stops, and when WSL runs low on RAM.
+- **WSL RAM:** how much RAM WSL has left, next to the GPU readings, and a warning before a start when it is low.
+- **Logs:** one per server, shown the way a terminal shows them, with search (Ctrl+F), error lines in red,
+  **Save log...** and, if you want, a file for every run.
 - **Dark or light:** black and red, or white and red, like the other RulZ apps.
 
 ## Start here
@@ -44,6 +48,7 @@ options, environment), then start one or several with a click and watch their lo
 
 | Version | Highlights |
 | --- | --- |
+| **1.4.0** | **Restart if it crashes** (per configuration, off by default): at most 3 restarts in 10 minutes unless you change it, never after a **Stop**, a clean exit or a failed start check, and with the settings the server was started with. Several crashes at once restart one after the other, and a restart is skipped when something would normally ask you first (low RAM, two servers on one GPU). **Notifications** for ready, crash and restart, stopped and low WSL RAM, each switchable in **Preferences**. A **WSL RAM** bar next to the GPU readings while a server runs, and a warning in **Start anyway?** when RAM is low. The log gets search (Ctrl+F), error lines in red, **Save log...**, and **Save the log of each run to a file** with **Open log folder**. |
 | **1.3.0** | The option list builds only the sections you open, so switching configurations is several times faster. While the window is in the tray, GPU readings pause and ports are checked less often. Signing out of Windows or shutting down saves the configuration and stops the servers cleanly instead of being held up by the tray or a question. Deleting a configuration no longer redraws the whole list. |
 | **1.2.0** | Fixes and speed-ups from an audit. A config file that cannot be read is never saved over: if it cannot be set aside either, changes are not saved until it can. A config file of the wrong shape no longer stops the launcher from starting. Typing in the ComfyUI folder, Python, user or distro field no longer rebuilds the option list on every key (it follows 0.6 s after you stop typing), switching configurations builds it once, and **Move up/down** is faster. Selecting several GPUs on an older ComfyUI that takes only one is refused before the start, with an explanation. A newly typed port is checked at once. Repeated errors no longer open a pile of error boxes. |
 | **1.1.1** | The buttons of the question shown when you close the launcher with instances still running (**Keep running in the tray**, **Stop all and exit**) are no longer cut off; every dialog's buttons are now as wide as their labels. |

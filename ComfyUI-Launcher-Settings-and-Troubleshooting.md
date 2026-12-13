@@ -7,6 +7,11 @@
 - **Closing the window keeps the launcher in the tray:** the close button hides the window, and **Exit** in the tray
   menu quits. While the window is in the tray, the GPU readings pause and ports are checked less often; both pick up
   again when you open the window.
+- **Notifications:** when a server is ready, crashes or is restarted (on by default), stops, or when WSL RAM runs low.
+  They need a notification area.
+- **Warn when WSL RAM available is below** a percentage (10% by default): used for the RAM bar, the warning before a
+  start, and to skip a crash restart.
+- **Log files:** start a new file after a size (20 MB) and keep the last files of each configuration (10).
 
 ## Where things are kept
 
@@ -15,6 +20,7 @@
 | `%APPDATA%\RulZ ComfyUI Launcher\config.json` | Configurations and preferences |
 | `%APPDATA%\RulZ ComfyUI Launcher\catalogs.json` | The option lists read from your ComfyUI installs |
 | `%APPDATA%\RulZ ComfyUI Launcher\error.log` | Details of unexpected errors, if any happened |
+| `%APPDATA%\RulZ ComfyUI Launcher\logs\<name> (<id>)\` | Log files of a configuration with **Save the log of each run to a file** on. Only the launcher's own files are cleaned up there. |
 
 ## Good to know
 
@@ -26,8 +32,9 @@
 - **Stop** sends Ctrl+C to ComfyUI. After the waiting time from **Preferences** it sends a stronger stop, and the button
   reads **Force stop** while it waits.
 - All WSL distros share one set of network ports, so two servers cannot use the same port, even in different distros.
-- The launcher does not watch free memory. Two servers that each load large models can use more than WSL has, which
-  stops the whole WSL machine.
+- The launcher shows WSL's free RAM while a server runs and warns before a start when it is low, but it cannot stop
+  servers from using more than WSL has, which stops the whole WSL machine. Set `memory=` in `.wslconfig` to give WSL more.
+- Crash restarts are counted while the launcher runs; exiting it resets the count.
 - A ComfyUI started somewhere else is never touched. The launcher shows **Port in use (not started here)** and does not
   start a second server on that port. **Open in browser** still works for it.
 - GPU numbers in the **Command** box are `nvidia-smi` numbers. They can differ from the number you would type by hand,
