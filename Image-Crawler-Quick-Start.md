@@ -33,7 +33,8 @@ The model turns your description into a checklist in four parts:
 ![The checklist the model wrote](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/catalog/rulz-image-crawler/screenshots/02-checklist.png)
 
 Read it and change anything you don't agree with; it's just text. Adding things to EXCLUDE is the quickest way to
-stop wrong matches. Leave the other settings as they are for your first search
+stop wrong matches. Happy with it? **Save checklist** keeps it for next time
+([saved checklists](Image-Crawler-Searches-and-Settings#saved-checklists)). Leave the other settings as they are for your first search
 ([what they do](Image-Crawler-Searches-and-Settings)).
 
 ## 4. Start

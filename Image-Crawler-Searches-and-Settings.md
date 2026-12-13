@@ -14,6 +14,17 @@ adult and lists children and teenagers under EXCLUDE, unless your description it
 **Tag name** is a short name for the search, made from your description. It's used in the name of the results folder.
 If you change it, use only lowercase letters, digits and underscores (up to 64), such as `red_hair_women`.
 
+## Saved checklists
+
+A checklist you have tuned can be kept for next time. Under the checklist, type a name in **Save this description
+and checklist as** and click **Save checklist** (if the name is taken, the app asks before replacing it). Next time,
+pick it from **Saved checklists** under the description and click **Use**: the description, tag name and checklist
+are filled in and no checklist is generated. **Rename** and **Delete** act on the one picked; deleting a saved
+checklist never touches your past searches.
+
+They are kept in `checklists.json` in the app's folder. If that file is ever damaged, the app moves it aside (as
+`checklists.json.bad-<date>`) and starts a new list instead of overwriting it.
+
 ## Settings
 
 Every setting of a search: how sure the model must be to save a picture, how far to crawl, how many pictures to collect, and more.
@@ -33,6 +44,8 @@ Every setting of a search: how sure the model must be to save a picture, how far
 | Min size (megapixels, 0 = any) | Skip pictures smaller than this. 1 megapixel is about 1000 × 1000 pixels | 0 |
 | Get full-size originals | Website only: see below | On |
 | Stay in this folder | Website only: only visit pages in the start address's folder and below. See below | Off |
+| Only follow links containing | Website only: see [Link patterns](#link-patterns) | Empty (every link) |
+| Never follow links containing | Website only: see [Link patterns](#link-patterns) | Empty |
 | Respect robots.txt | Website only: skip pages and pictures the site asks robots not to visit. A picture is checked against the robots.txt of the site that serves it; if a full-size original is ruled out, the page's own copy is used | Off |
 
 Tiny pictures (under 96 pixels on their short side, such as icons and buttons) are always skipped. Pictures in
@@ -71,6 +84,26 @@ if the site stores them somewhere else.
 With or without this option, a link that turns out to redirect to another website (or, with it, out of the folder)
 is skipped as soon as the app sees where it landed, and so is a page **Respect robots.txt** rules out at its new
 address. These count as **pages skipped** and toward **Max pages**.
+
+## Link patterns
+
+Two boxes limit which links a website search follows, one pattern per line:
+
+- **Only follow links containing**: a link is followed only if it contains at least one of these.
+- **Never follow links containing**: a link that contains any of these is never followed, even if it also matches
+  the first box.
+
+A pattern is plain text found anywhere in the link's address, upper or lower case alike; `*` stands for anything.
+
+| Pattern | Matches | Doesn't match |
+| --- | --- | --- |
+| `/gallery/` | `example.com/gallery/cats` | `example.com/blog/cats` |
+| `/photos/*2024` | `example.com/photos/trip-2024` | `example.com/photos/trip-2023` |
+| `login` | `example.com/login?next=/` | `example.com/gallery` |
+
+The patterns only apply to links found on pages: the start address is always visited, and pictures are never
+filtered. Progress shows **links filtered out**. If no link on the start page passes, only the start page is read
+and **Problems** says so. Folder searches don't use these boxes.
 
 ## Confidence
 
