@@ -243,6 +243,11 @@ page turns it off. It proves that the conversion to GGUF kept the adapter's beha
 not prove that the adapter makes the model better at your task; the held-out loss falling is a sign of learning the data,
 not of better answers. It needs a lot of RAM (about 32 GB for an 8B model) and refuses to start without it.
 
+The check converts the base model to GGUF once and keeps it in a cache (about 16 GB for an 8B model). The cache keeps
+the 2 most recently used base models and deletes older ones, but never one used in the last 6 hours. The Export page
+shows its size and has a **Clear GGUF cache** button (off while an export or a training run is going). A fit check or an
+export that takes too long can be ended with **Force stop**; nothing it had not finished is kept.
+
 ## Limits
 
 - **Up to two cards** in 0.3.0 (one or two GPUs; more than two cards is not supported yet). `memory.vram_limit_gb` caps
@@ -273,6 +278,9 @@ venv\Scripts\python -m rulzllm.taskscores <run folder> --model <base model> --ad
 venv\Scripts\python -m rulzllm.bench_lengths config.yaml --data --out bench.json
 ```
 
+Without `--out`, `rulzllm.export` writes a new `<run folder>/exports/step-N-<time>` folder, like the Export page, and
+never touches the adapter the trainer wrote to `<run folder>/export`.
+
 `rulzllm.taskscores` takes `--set-id ID` (score on this task set; without it a new set is generated with
 `--per-family N`, default 3, and `--seed N`), `--attempts N` (tries per task, default 2), `--minutes-per-task M`
 (default 30), `--max-tasks N`, `--scale S` (the adapter's strength), `--out FILE`, and `--url` / `--api-key` for where
@@ -300,6 +308,13 @@ The **Settings** page holds:
 
 ## Recent versions
 
+- **0.4.0 (2026-12-13): Force stop and a tidy GGUF cache.** Force stop for a fit check or an export, with a confirm.
+  The logits check's base GGUF cache keeps the 2 most recently used models, and the Export page shows its size with a
+  Clear button. A command-line export without `--out` gets its own folder instead of replacing the trainer's adapter.
+  Long conversations cut to their middle now train with Gemma-style templates that need strict user/assistant turns
+  (those samples were dropped before). Preference evals score both answers of a pair together (faster; off for
+  dynamic/LongRoPE models; `RULZLLM_EVAL_BATCH_PAIRS=0` turns it off), and the Monitor checks a job another WebUI started
+  about 50 times faster on Windows.
 - **0.3.1 (2026-12-13): fixes and speed-ups.** Stop pressed while a run is still starting now stops it (before, the
   run could delete the STOP file and keep going). Task scores survive a brief LLM Suite hiccup: status polls retry up
   to 5 times instead of ending the run, and progress saves retry when Windows locks the file. Saving settings keeps
