@@ -35,7 +35,8 @@ Upload files or folders from this computer (best for big files), drag and drop s
 
 - **Files or folders from this computer:** pick them in the app's own file browser. Best for big files: they're
   read straight from disk. Folders keep their structure. Jump to a place on the left (Home, Desktop, Downloads,
-  your drives) or paste a path in the box at the top, tick files and folders, then click **Select**. `.git`,
+  your drives) or paste a path in the box at the top, tick files and folders, then click **Select**. A folder with
+  more than 5,000 items shows 5,000 at a time; type in **Filter** to search the whole folder. `.git`,
   `__pycache__`, `.ipynb_checkpoints` and `.cache\huggingface` folders are left out.
 - **Drag & drop files:** through the browser. Fine for small files.
 - **Push a whole folder** (repos) or **Sync a folder** (buckets): see below.
