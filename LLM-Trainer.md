@@ -300,6 +300,13 @@ The **Settings** page holds:
 
 ## Recent versions
 
+- **0.3.1 (2026-12-13): fixes and speed-ups.** Stop pressed while a run is still starting now stops it (before, the
+  run could delete the STOP file and keep going). Task scores survive a brief LLM Suite hiccup: status polls retry up
+  to 5 times instead of ending the run, and progress saves retry when Windows locks the file. Saving settings keeps
+  changes made on other pages; a damaged settings or votes file is moved aside instead of crashing the page. Clearer
+  messages for data files that are not UTF-8, and more robust format detection. Faster: repeat GGUF exports skip
+  re-hashing the base model (about 19 s down to under 0.1 s on an 8B model), the Task scores page refreshes in about
+  5 ms, and the WebUI finds the GPU without loading torch when nvidia-smi answers.
 - **0.3.0 (2026-12-07): evaluating a run.** Probe prompts answered at every checkpoint, preference accuracy on pairs the
   run did not train on, the Train + helper GPU mode (the second card evaluates while the first trains), an Evaluation
   card on the Monitor, and a Compare page with blind A/B votes and Task scores (the base model and the base plus your
