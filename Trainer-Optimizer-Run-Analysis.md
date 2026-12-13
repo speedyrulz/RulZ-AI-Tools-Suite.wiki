@@ -31,8 +31,9 @@ as not finished), and how many probe points and checkpoints were found.
 
 ### The likeness chart
 
-A line chart of **face**, **body** and **combined** likeness against the step. The three lines differ in colour, dash
-and marker, so they stay readable in both looks. Hover for the values. Without probes (the trainer's `probe_every` was
+A line chart of **face**, **body** and **combined** likeness against the step. The lines use the same neutral tones as the
+trainer's own chart (face solid, body dashed, combined thicker), so they stay readable in both looks. For a race, the
+chart, best checkpoints and probe images all come from one racer: the winner, or the racer probed last when there is none yet. Hover for the values. Without probes (the trainer's `probe_every` was
 off) the chart is replaced by a note.
 
 The chart uses the trainer's normalised scores where the run has them, and falls back to the raw ones otherwise.

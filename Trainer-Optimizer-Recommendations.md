@@ -161,7 +161,8 @@ It starts as your trigger word plus the model id.
 
 ![Export: save, validate and queue](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/catalog/trainer-optimizer/screenshots/02-export.png)
 
-Every button saves the file first. Under the buttons the app shows which trainer it found and its version, and the
+Every button saves the file first. If a file with that name is already there and this page did not just write it, the
+app asks **Replace?** first; **Cancel** keeps the old file. Under the buttons the app shows which trainer it found and its version, and the
 vast.ai instances the trainer's fleet knows about (number, label, GPU, state).
 
 </details>
