@@ -91,7 +91,7 @@ Files go next to the source video, or into the folder you chose under *Preferenc
 | With distortion repair | the name gains `_repair` (frame PNGs too) |
 | Name already taken | `_1`, `_2`, ... is added, so earlier clips are kept |
 
-The Export dialog suggests a name that isn't taken yet. If you pick an existing file yourself, it asks before replacing it. It never writes over the source video, even when the name differs only in capital letters. **Cancel** (or Esc) while an export is running stops it and deletes the half-written file.
+The Export dialog suggests a name that isn't taken yet. If you pick an existing file yourself, it asks before replacing it. It never writes over the source video, even when the name differs only in capital letters. **Cancel** (or Esc) while an export is running stops it and deletes the half-written file. The clip is written as `<name>.partial<ext>` first and only replaces an existing file once it is complete, so Cancel or a failed export leaves the old file as it was (since 1.11.0).
 
 Use **Open last export** (Ctrl+Shift+O) to jump straight to the file you just made.
 
