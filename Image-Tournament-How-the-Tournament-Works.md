@@ -45,7 +45,7 @@ The undo history lasts until you close the app. After you resume a saved tournam
 
 ## Saving and resuming
 
-Progress is saved a moment after every pick, and when the app closes. If you close the app mid-tournament, it offers to resume the next time it starts; answering **No** to that question discards the saved tournament.
+Progress is saved a moment after every pick, and when the app closes. If you close the app mid-tournament, it offers to resume the next time it starts; answering **No** to that question discards the saved tournament. If saving fails (another program, such as a backup or sync tool, holds the file, or the folder is read-only or full), the app keeps trying and tells you once: after three failed tries in a row, or when you close it with the last save failed.
 
 If some images can't be found when you resume (moved or deleted outside the app, or on a drive that isn't connected yet), the app says how many and asks whether to go on without them. **Yes** drops them from the bracket. **No** starts with an empty window but keeps the saved tournament until you start a new one, so you can connect the drive and start the app again. If you add images meanwhile, the app asks before they replace the kept tournament.
 
