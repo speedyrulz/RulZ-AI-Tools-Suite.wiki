@@ -78,8 +78,40 @@ Edits are made directly in your dataset folder, so there is no separate "save" s
 - **Caption Selected** (`Ctrl+Shift+Enter`) captions the selection and **overwrites** existing captions.
 - **Remove Selected** (`Del`) takes them out of the list (files stay on disk).
 
+## Large preview (1.12.0)
+
+Press `Space` on the grid, or double-click a thumbnail (not the caption box), to open the image at full size
+next to its caption. **View ▸ Preview** and the right-click menu open it too. The window stays open while
+captioning runs.
+
+- `Page Down` / `Page Up`: next / previous image, in the order and filter the grid shows. `Right` / `Left` do the
+  same when the caption box is not selected.
+- `Ctrl+Enter`: save and go to the next image. `Tab`: switch between the image and the caption box. `Esc`: close.
+- Only text you type is saved, when you move on or close, the same way as in a card's caption box (undo and the
+  caption check included). A caption that arrives from a run while you type does not replace your text; what
+  you typed counts as your edit.
+- If a caption file can't be written, the window stays on that image with your text. Closing again asks before
+  the text is dropped.
+
+## Tags and words (1.12.0)
+
+**View ▸ Tags and words** opens a panel on the right with every tag in the captions and how many captions use
+it, with their share. Use it to spot a misspelled trigger word, a tag in nearly every caption, or rare junk.
+
+- **Tags (comma separated)** counts the parts between commas (also semicolons and line breaks), ignoring case,
+  extra spaces and a closing period. **Words** counts single words; **Hide common words** leaves out words such
+  as *a*, *the*, *and*.
+- The counts cover every image in the list, not just the shown ones. Each caption counts once per term.
+- Click a term to show only the images that have it (together with **Show** and **Search**); **Clear** shows all
+  again.
+- **Rename…** and **Delete…** change the selected term in every caption after a preview, as one undo step. A
+  rename that makes a tag appear twice in a caption keeps it once. A caption that would become empty is left
+  alone. Captions a running job changes while the confirm dialog is open are left as they are, and the app says
+  how many.
+
 ## Right-click menu
 
+- **Preview**: the [large preview](#large-preview-1120) of this image
 - **Caption selected**
 - **Clear caption(s)**: empties the caption of every selected image (asks first)
 - **Mark as checked**: only shown when a selected caption is flagged by the [caption check](#needs-review-caption-check); the same as **Edit ▸ Mark Selected as Checked**
@@ -179,6 +211,7 @@ menu names the step and how many captions it holds.
 | `Ctrl+O` | Add images |
 | `Ctrl+Shift+O` | Add folder |
 | `Del` | Remove selected from list |
+| `Space` | Large preview of the current image |
 | `Ctrl+Enter` | Caption all |
 | `Ctrl+Shift+Enter` | Caption selected |
 | `Esc` | Stop captioning |
