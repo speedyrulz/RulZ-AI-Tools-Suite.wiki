@@ -124,9 +124,63 @@ test, 208 LoRAs and cache files (87 GB) took about 2 minutes on a fast SSD with 
   - **Copies differ**: the same file (same name, size and header) in two sources, or in folders of the same name,
     with different bytes. One of the copies may be damaged.
   - **Hash mismatch**: a Hugging Face cache file whose SHA-256 differs from the one the cache stored for it.
+  - **Changed on disk** (since 0.6.0): the disk health re-check read the file again and got a different SHA-256,
+    while its size and modified date stayed the same. See *Disk health re-check* below.
 
 Files listed there are only reported, never removed. Some Hugging Face caches store files under a name that is not
 their SHA-256; those files are not checked.
+
+</details>
+
+## The Space tab (since 0.6.0)
+
+Shows where your disk space goes: the total, then size and file count by source, by kind and by base model, the 20
+biggest files, the space duplicates waste and what **Empty all** in **Holding** would free.
+
+<details>
+<summary>More details</summary>
+
+- Each list has a bar for its share of the total. Files with no base model are under *Unknown*.
+- Click one of the 20 biggest files to open it in the Library. The duplicates line shows the 10 groups that waste the
+  most and links to **Duplicates**; the Holding line links to **Holding**.
+- Each real file counts once: a link (symlink or junction) to another listed file adds nothing. **Hard links count as
+  copies**, because the app sees them as separate files.
+- Only folders that are turned on in **Settings** are counted. The tab only looks: nothing on it changes a file.
+
+</details>
+
+## Disk health re-check (since 0.6.0)
+
+Finds files whose bytes changed on the disk while their size and modified date did not: a sign of a failing disk or
+memory errors. It never changes a file. It is off until you turn it on in **Settings**.
+
+<details>
+<summary>More details</summary>
+
+- **What it does:** files that already have a hash are read again and compared with the stored hash.
+  - The read comes **from the disk, not from the operating system's cache**: on Windows with unbuffered reads, in WSL
+    by telling the system to drop the file from its cache first. Otherwise a damaged file could look fine because a
+    good copy is still in memory.
+  - Files are taken oldest check first, then smallest first, until the run has read its budget (200 GB by default).
+    The next run carries on where this one stopped.
+- **How it runs:** it uses the hash worker, but only while no file is waiting to be hashed. **Pause** works for it
+  too, and the top bar says *Re-checking*.
+- **What it writes:** only its own result in the index. It never changes a file and never changes a stored hash.
+  - A file that changed while it was read, or could not be read, is reported as an error, never as "changed".
+- **When it finds a change:** the file gets **Changed on disk** in **Problems**, and the detail panel shows both hashes
+  and when the file was last re-checked. In **Problems**:
+  - **Hash again** re-checks just that file, to rule out a one-off read error.
+  - **Accept the new contents** (after a confirm) makes the new hash the file's hash, but only if the file on disk
+    still has exactly the size and date the re-check saw. Notes, tags and favourite are copied to the new hash when it
+    has none. The old hash keeps them too, because another copy may still have the old, good contents.
+  - The app does not repair or delete the file. If **Duplicates** shows another copy with the old hash, that copy may
+    be the good one.
+- **Settings, Disk health re-check:**
+  - **Re-check every N days**: 0 means never, the default; otherwise 1 to 365.
+  - **Read at most N GB** per run: 10 to 100,000.
+  - **Re-check now** starts a run.
+  - A line shows the last run (date, files checked, GB read, changes found) and when the next one is due.
+  - A scheduled run starts only when nothing else is running, and never in the first minute after start.
 
 </details>
 
@@ -232,6 +286,8 @@ on purpose.
 - **Rescan** on each folder (since 0.3.0) reads just that folder again. **Rescan automatically every N minutes**
   (0 = never, the default; otherwise 5 to 1440) rescans in the background; it waits while a scan, a file action or
   hashing runs.
+- **Disk health re-check** (since 0.6.0): **Re-check every N days** (0 = never, the default), **Read at most N GB**
+  per run (200 by default), **Re-check now** and the last run's result. See *Disk health re-check* above.
 - Since 0.3.0 the data folder also holds `notes.json` and `notes.json.bak` (notes, tags and favourites) and `previews`
   (downloaded Civitai pictures). If `notes.json` cannot be read, the app leaves it untouched, notes become read-only
   and a message offers **Use the backup** when the backup is good.
@@ -260,6 +316,10 @@ The app shows a message at the top of the page in these cases.
 
 ## Recent versions
 
+- **0.6.0:** **Space tab** (where your disk space goes: by source, kind and base model, the 20 biggest files,
+  duplicates and Holding) and **Disk health re-check** (reads files again from the disk and flags **Changed on disk**
+  when the bytes differ while the size and date did not; off by default, never changes a file). See the two sections
+  above.
 - **0.5.0:** **Tray icon instead of a console window.** The app now runs with an icon in the system tray (notification area) instead of a console window on the taskbar. Right-click the icon for **Open in browser**, **Open log** and **Quit**; Quit asks first while a file action (move, copy, rename or delete) is running; a scan or hashing is simply redone next time, then stops the app and everything it started. Starting it a second time opens the browser instead of a second copy. Output goes to a log file in the app's `logs` folder. The launcher's **Show console window** switch (or `--console`) brings the console back. An install made before this version keeps the console until its next update. In tray mode a port taken by another program gives an error naming the port; with `--console` the app still moves to the next free port.
 - **0.4.2:** Closing the app now waits until background hashing and the pickle check have really finished, so the
   index is always fully written and released when the app stops. Several tests that failed now and then are fixed.
