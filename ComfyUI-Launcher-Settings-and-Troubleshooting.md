@@ -40,5 +40,5 @@
 | A server fails at start | The **Log** tab has ComfyUI's own message. Check the folder and the Python path. |
 | **Cannot start** says a port is already in use | A program that was not started from this launcher, probably another ComfyUI, holds the port. Stop that one, or pick another port. |
 | **Start anyway?** lists warnings | Read them. They are things the launcher can start with but you may not want, such as two servers on one GPU. |
-| The config file could not be read | The launcher tries to keep the damaged file next to the new one, named `config.unreadable-<number>.json` (the message says whether it could), and starts with a fresh configuration. |
+| The config file could not be read | The launcher tries to keep the damaged file next to the new one, named `config.unreadable-<number>.json` (the message says whether it could), and starts with a fresh configuration. If it could not keep the file, nothing is saved over it: changes are not saved until the file can be set aside (for example once another program lets go of it). |
 | Updating says the app is running | Exit it from its tray icon first. |
