@@ -6,6 +6,13 @@ your servers, shows live previews and files every result in a gallery that remem
 
 ## Recent versions
 
+- **0.5.1**: bug fixes. Selecting a picture in the **Gallery** (Ctrl- or Shift-click) no longer turns the window
+  black. Model and LoRA lists fill in once a server comes online, also when Studio started first. The gallery keeps
+  loading more pictures while renders finish. Holding Ctrl+Enter queues one batch, not many. The missing-model lines
+  always belong to the model chosen now. Finished jobs in the Queue show their picture, not the last preview. A
+  picture whose download is interrupted is fetched again (up to 5 tries) instead of failing the job, and a job is
+  not sent when the queue file cannot be saved. A damaged trigger words file is kept aside instead of overwritten
+  (`RulZ-Studio-Setup-0.5.1.exe`).
 - **0.5.0**: in the launcher (category **ComfyUI**, launcher 1.34.0). New recipes **Ideogram 4.6** (good with text in
   pictures, 12 steps) and **MOSS Image** (SFT and Base, 25 steps, negative prompt), text to image. A **prompt helper**
   next to the prompt on the Create and Video pages: **Expand**, **Rewrite for this model** and **Variations** (tick
