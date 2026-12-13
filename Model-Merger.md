@@ -479,6 +479,13 @@ Notes on the app's own server: GPU numbers, custom node packs, WSL memory, extra
 
 ## Recent versions
 
+- **0.17.0:** Fixes from an audit. A move to another drive copies to a hidden part file and renames it only when
+  complete, so a stopped move never leaves a cut-off model file under the real name; the original stays until the
+  copy is checked. A vast.ai rental check that could not finish counts as "not confirmed gone". Quitting the app
+  stops a running LoRA merge cleanly. A model or LoRA added to the server in the last minute is found without a
+  restart, and **Refresh models** reloads the lists by hand. Grids survive a single failed image fetch, and a
+  cancel marks the running cell as cancelled. Edited quantization mixes are no longer lost when a save fails.
+  Keyboard use is better: visible focus rings, arrow keys in option groups, Esc closes the model list.
 - **0.16.0:** Favorite and ignored vast.ai machines: a rental never uses an ignored machine, and a favorite is picked
   over the cheapest offer when it costs at most 15% more per hour. The lists are shared with the other RulZ apps that
   rent on vast.ai.
