@@ -5,7 +5,8 @@
 - **Theme:** Dark or Light. The button at the bottom left and Ctrl+Shift+L switch it too.
 - **Pause between simultaneous starts**, **Wait for a clean stop** and **Log lines kept per instance**.
 - **Closing the window keeps the launcher in the tray:** the close button hides the window, and **Exit** in the tray
-  menu quits.
+  menu quits. While the window is in the tray, the GPU readings pause and ports are checked less often; both pick up
+  again when you open the window.
 
 ## Where things are kept
 
@@ -19,7 +20,9 @@
 
 - **Exiting the launcher stops the servers it started.** It asks first while something runs: **Stop all and exit**,
   **Keep running in the tray** (when Windows offers a system tray) or Cancel. If the launcher crashes or is ended from Task Manager, Windows ends the
-  servers with it. There is no "detach and come back later".
+  servers with it. There is no "detach and come back later". When you sign out of Windows or shut down, the
+  launcher saves its configuration, sends Ctrl+C to its servers (a forced stop after a few seconds) and closes without
+  asking.
 - **Stop** sends Ctrl+C to ComfyUI. After the waiting time from **Preferences** it sends a stronger stop, and the button
   reads **Force stop** while it waits.
 - All WSL distros share one set of network ports, so two servers cannot use the same port, even in different distros.
