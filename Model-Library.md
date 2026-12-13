@@ -94,6 +94,10 @@ the flag **Unsafe pickle**, a red icon and an entry in **Problems**. Unusual ref
 checkpoints) or a check that could not finish give an amber icon. The detail panel lists what was found. Prefer a
 `.safetensors` version where one exists; the check is a warning, not a guarantee.
 
+Since 0.4.0 the check is stricter: it reads the whole file the way Python's own loader would, also for files that look
+like safetensors or GGUF, and a check that hits a size limit gives amber, never "ok". Every pickle file is checked
+again once after updating, so some icons may change.
+
 ## Hashes, duplicates and damaged files
 
 Every file is hashed in the background, so copies of the same model and damaged copies are found.
@@ -171,7 +175,9 @@ is there, when it was held and when it will be removed for good.
   until you empty them; up to 3650) are removed for good, but only when the settings file was read without a problem
   at that start. On a first start, or after a settings problem (see **If something goes wrong** below), nothing is
   removed automatically. Damaged or incomplete entries are shown with a note, have **Restore** and **Empty** switched
-  off, and are never removed automatically.
+  off, and are never removed automatically. Since 0.4.0 the auto-empty removes a file only if it is the very file that
+  was held (same size, date and file id); an entry whose move into holding did not finish keeps **Restore** but has
+  **Empty** off; an entry with files missing can still be emptied by hand.
 - Holding folders are private to your Windows account (and to your user in WSL).
 - Since 0.3.0 a line says how much space **Empty all** would free, a search box filters the list by name or original
   path, and **History** shows the last 500 file actions from `actions.log` with their result.
@@ -250,6 +256,12 @@ The app shows a message at the top of the page in these cases.
 
 ## Recent versions
 
+- **0.4.0:** Fixes from an audit. A stricter pickle check (several ways to make a risky file look safe are closed;
+  pickle files are checked again once). Safer holding folder: the auto-empty removes only the very files that were
+  held, and Empty is off for entries whose move did not finish. Scan and hashing errors are shown; WSL file names that
+  are not valid UTF-8 are skipped and reported instead of failing the folder. Civitai NSFW levels sent as text are
+  understood and unknown levels are blurred. The picture list of a Trainer run with thousands of samples loads in
+  under a quarter of a second instead of 6-8 s. A file and its link under a linked source folder count as one file.
 - **0.3.0:** Trigger words with copy buttons; preview pictures (next to the model, from the Trainer run, or from
   Civitai when you turn that on); notes, tags and favourites that follow a file's content; a warning for `.ckpt`,
   `.pt`, `.pth` and `.bin` files that could run code; Rescan per folder and an optional automatic rescan; space freed
