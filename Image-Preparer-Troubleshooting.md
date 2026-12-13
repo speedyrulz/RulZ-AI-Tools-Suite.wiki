@@ -43,8 +43,9 @@ Then restart the app and pick **Best quality (AI)** again; it only downloads the
 ## Best quality (AI) is very slow
 
 About 1 second for a 2-megapixel picture and 6–8 seconds for 24 megapixels is normal on a recent NVIDIA card. If
-it's much slower, the model is probably running on the **processor (CPU)** instead of the graphics card. That
-happens when:
+it's much slower, the model is probably running on the **processor (CPU)** instead of the graphics card (about a
+minute per megapixel). Since version 0.8.0 the editor and Save all say so: *It runs on the CPU and is very slow
+(minutes per picture)*. That happens when:
 
 - **There's no NVIDIA graphics card**, or it's older than the GeForce 20-series. Use **Balanced** instead.
 - **The NVIDIA driver is too old** for the CUDA 13 version of PyTorch the app installs. Update the driver from
