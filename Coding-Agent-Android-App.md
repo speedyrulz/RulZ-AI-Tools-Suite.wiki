@@ -38,9 +38,9 @@ Turn on **Let my phone connect** in the computer's Settings, then scan the QR co
 2. Settings shows a QR code with the computer's Tailscale address, the port (7420) and a pairing code (the eye button shows the code).
 3. Scan the QR code with the phone's camera and tap the link. The app opens, saves the computer and connects.
 
-No camera, or scanning doesn't work? In the app tap **Add computer**, then **No camera? Type it in instead**. Paste the pairing link if you copied it, or type the **Address**, **Port** and **Pairing code** shown on the computer, give it a **Name** if you like, and tap **Connect**.
+No camera, or scanning doesn't work? In the app tap **Add computer**, then **No camera? Type it in instead**. Paste the pairing link if you copied it, or type the **Address**, **Port** and **Pairing code** shown on the computer, give it a **Name** if you like, and tap **Connect**. The address must be the computer's Tailscale address (IPv4 or IPv6) or its Tailscale name; anything else is refused with a message (since 0.14.0).
 
-The app remembers the computers you paired. The start screen lists them under **Your computers**: tap one to connect, or the bin button to forget it.
+The app remembers the computers you paired. The start screen lists them under **Your computers**: tap one to connect, or the bin button to forget it. **Forget this computer** in Settings asks first, too (since 0.14.0).
 
 </details>
 
@@ -85,7 +85,7 @@ Above the message box a bar offers a [reload](Coding-Agent-Model-Settings#settin
 
 ### Is this OK?
 
-When the agent wants your OK, an **Is this OK?** sheet comes up over whatever you're looking at, with what it wants to do, any risks, its reason and **Show details**. Choose **Allow**, **Allow for this task** or **Don't allow**, as on the computer (see [Approvals and Safety](Coding-Agent-Approvals-and-Safety)). The back button or a swipe doesn't refuse by accident: the question stays open, here and on the computer, until someone answers it (the back button puts the app in the background instead). Since 0.12.0 the buttons are dimmed for a moment when a question comes up, as on the computer, so a tap meant for something else (or a double tap that would answer the next question) can't approve anything.
+When the agent wants your OK, an **Is this OK?** sheet comes up over whatever you're looking at, with what it wants to do, any risks, its reason and **Show details**. Choose **Allow**, **Allow for this task** or **Don't allow**, as on the computer (see [Approvals and Safety](Coding-Agent-Approvals-and-Safety)). The back button or a swipe doesn't refuse by accident: the question stays open, here and on the computer, until someone answers it (the back button puts the app in the background instead). Since 0.12.0 the buttons are dimmed for a moment when a question comes up, as on the computer, so a tap meant for something else (or a double tap that would answer the next question) can't approve anything. Since 0.14.0 the first line of the real command (or file) shows under what it wants to do, with how many more lines there are, so you can see what will run before you tap **Allow**.
 
 ### The ⋮ menu
 
