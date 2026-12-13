@@ -47,7 +47,7 @@ make REQUIRE less strict. Check **Save if confidence ≥** and **Min size** too.
 ## A website gives few or no pictures
 
 - Some sites block automatic visitors or need you to log in; the app can't see those pictures.
-- **Respect robots.txt** skips pages the site asks robots not to visit.
+- **Respect robots.txt** skips pages, and pictures, the site asks robots not to visit. Pictures often come from a separate picture server, whose own robots.txt counts for them.
 - Raise **Max pages** and **Max link depth** to go further into the site.
 - **Stay in this folder** keeps the app out of pages above or beside the start address; untick it to roam the whole site.
 - "Asked us to slow down" under **Problems** means the site is slowing the app down; raise **Delay between pages**.
@@ -73,6 +73,7 @@ They're about single pictures or pages; the search carries on.
 | *… asked us to slow down; using the page's copies …* | The site refused a full-size original, so the app saves the page's own copies for a while |
 | *robots.txt on … answered HTTP 5xx* | With **Respect robots.txt** on, the site counts as closed while its robots.txt is broken; untick it to search the site anyway |
 | *blocked by robots.txt: … (redirected from …)* | A link led somewhere robots.txt rules out, so that page is skipped |
+| *pictures on … blocked by robots.txt (first: …)* | With **Respect robots.txt** on, that site asks robots not to download some of its pictures, so they're skipped (counted as *pictures skipped*); shown once per site |
 | *could not save …* | That match couldn't be written to disk (a path too long, or another program holding the file); the search carries on without it |
 | *could not write matches.json* | The list of matches couldn't be saved, so this search may be missing from **Past searches** after a restart; its pictures are still in its folder |
 

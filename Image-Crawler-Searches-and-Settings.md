@@ -33,7 +33,7 @@ Every setting of a search: how sure the model must be to save a picture, how far
 | Min size (megapixels, 0 = any) | Skip pictures smaller than this. 1 megapixel is about 1000 × 1000 pixels | 0 |
 | Get full-size originals | Website only: see below | On |
 | Stay in this folder | Website only: only visit pages in the start address's folder and below. See below | Off |
-| Respect robots.txt | Website only: skip pages the site asks robots not to visit | Off |
+| Respect robots.txt | Website only: skip pages and pictures the site asks robots not to visit. A picture is checked against the robots.txt of the site that serves it; if a full-size original is ruled out, the page's own copy is used | Off |
 
 Tiny pictures (under 96 pixels on their short side, such as icons and buttons) are always skipped. Pictures in
 the newer AVIF format, which many sites now use, are kept like JPEG, PNG and WebP ones.
