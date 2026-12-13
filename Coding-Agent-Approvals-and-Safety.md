@@ -48,7 +48,7 @@ The agent refuses these and explains why:
 
 It sees through how a command is written: quotes, escape characters (`` ` `` and `^`), aliases, line breaks, typographic dashes and encoded scripts (since 0.15.0).
 
-Since 0.25.0 "outside the project" also covers paths written with forward slashes from the root of the drive (`/Users/me`, `"/Program Files/x"`, or a folder of your own such as `/Projects` when it is there), the root of the drive itself (`cd \`, `Get-ChildItem /`), `..` after a value (`$pwd\..`), a parent folder looked up while the command runs (`Split-Path $pwd`, `(Get-Item .).Parent`), and drive-relative paths such as `C:Windows`. A web address inside a one-line script (`fetch('/api/users')`) is not taken for a folder, unless a folder of that name is really there at the root of the drive (`/Users` always is): put the delete and such a script in two commands.
+Since 0.25.0 "outside the project" also covers paths written with forward slashes from the root of the drive (`/Users/me`, `"/Program Files/x"`, or a folder of your own such as `/Projects` when it is there), the root of the drive itself (`cd \`, `Get-ChildItem /`), `..` after a value (`$pwd\..`), a parent folder looked up while the command runs (`Split-Path $pwd`, `(Get-Item .).Parent`), and drive-relative paths such as `C:Windows`. Since 0.27.0 the same goes for the drive root or the temp folder looked up while the command runs (`(Get-Item .).Root`, `$pwd.Drive.Root`, `[IO.Path]::GetPathRoot($pwd)`, `[IO.Path]::GetTempPath()`). A web address inside a one-line script (`fetch('/api/users')`) is not taken for a folder, unless a folder of that name is really there at the root of the drive (`/Users` always is): put the delete and such a script in two commands.
 
 </details>
 
