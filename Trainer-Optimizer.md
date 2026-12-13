@@ -82,6 +82,7 @@ It runs on your own computer and listens only to your own computer by default.
 
 | Version | Highlights |
 | --- | --- |
+| **0.26.3** | Listening on IPv6 works: with `--host ::1` (or `[::1]`) the app starts on the port you asked for, opens at `http://[::1]:<port>`, and a second start finds the running one. When listening on a specific network address, the app now also checks for a running copy at that address. |
 | **0.26.2** | The host-name check from 0.26.1 now also turns on when the listen address is another spelling of this PC (`[::1]`, `localhost.` or any `127.x.x.x`), and the app then also answers at that address. |
 | **0.26.1** | Security: while the app listens on this PC only (the default), it answers only requests addressed to `localhost`, `127.0.0.1` or `[::1]`, so a web page cannot reach it through a look-alike host name. Probe image links now use random codes instead of ones worked out from the folder path. |
 | **0.26.0** | Fixes and speed-ups from an audit. Run analysis now reads the trainer's normalised likeness scores correctly, so the "no likeness", "peaked early", "slow" and "unstable" diagnoses work on real runs. A race run's chart, best checkpoints and probe images stay with one racer. **Save YAML** asks before replacing a file it did not write. Timeouts of the AI helper and the trainer stop the whole command. A damaged settings file is never written over. Scanning a dataset is about three times faster. The chart uses the trainer's neutral tones. |
