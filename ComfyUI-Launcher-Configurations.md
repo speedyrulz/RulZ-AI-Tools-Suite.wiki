@@ -15,13 +15,22 @@ says so under the name.
 | Open the RulZFlow page instead of ComfyUI's | See below. |
 | Restart if it crashes | Off by default. Starts the server again when it ends by itself with an error, at most the number of times you set within the minutes you set (3 in 10 by default). Never after a **Stop** you pressed, a clean exit, or a start check that failed (folder, Python, port, GPU). The restart uses the settings the server was started with, and is skipped when something would normally ask you first: low WSL RAM, two servers on one GPU, or a warning from the checks. |
 | Save the log of each run to a file | Off by default. Writes each run's log to its own file; see [Settings and Troubleshooting](ComfyUI-Launcher-Settings-and-Troubleshooting). |
-| GPUs | **Selected GPUs** (`--cuda-device`), **All GPUs** (nothing is passed) or **CPU only** (`--cpu`). With several cards, choose the **Primary** one. |
+| GPUs | **Selected GPUs** (`--cuda-device`), **All GPUs** (nothing is passed), **CPU only** (`--cpu`) or **Least used** (see below). With several cards, choose the **Primary** one. |
+| Stop when idle for | Off by default. Stops the server with a normal stop (Ctrl+C) after its queue has been empty for this many minutes (1 to 1440), with a warning one minute before. Time when the server does not answer, or before its first answer, never counts as idle. A change applies from the next start. |
 | ComfyUI options | Tick an option to pass it. Options with a value have a field next to them. Options that exclude each other (for example `--highvram` and `--lowvram`) switch each other off. You can search the list and show only the ticked ones. **Re-read from ComfyUI** asks your install which options it has: use it after updating ComfyUI. |
 | Environment | Names and values, applied from top to bottom. `$NAME` and `${NAME}` are replaced by bash; write `\$` for a literal dollar sign. **Import from ~/.bashrc** adds the variables your terminal sets (CUDA paths and the like), because a server started from the launcher does not read `~/.bashrc`. |
 | Commands to run first | Bash lines run in the ComfyUI folder after the environment is set. |
 | Extra arguments | Added at the end of the command. |
 
 The **Command** box shows what will run inside WSL, with a **Copy** button.
+
+## Least used GPU
+
+With **Least used**, the cards you tick are the ones it may choose from (none ticked: any card). When the server
+starts, the launcher picks the one with the most free memory that its other servers are not using, and the log
+says which card and why. If every allowed card is in use, it takes the one with the most free memory anyway. With
+**Start checked**, the configurations of one batch get different cards where possible. A crash restart keeps the
+card of the first start; **Restart** picks again.
 
 ## GPU numbers
 

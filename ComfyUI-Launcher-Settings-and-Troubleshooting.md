@@ -35,6 +35,8 @@
 - The launcher shows WSL's free RAM while a server runs and warns before a start when it is low, but it cannot stop
   servers from using more than WSL has, which stops the whole WSL machine. Set `memory=` in `.wslconfig` to give WSL more.
 - Crash restarts are counted while the launcher runs; exiting it resets the count.
+- The launcher asks each running server for its status every 5 seconds (every 15 while the window is in the
+  tray). **Not responding** often only means ComfyUI is busy loading a large model; the server is not stopped.
 - A ComfyUI started somewhere else is never touched. The launcher shows **Port in use (not started here)** and does not
   start a second server on that port. **Open in browser** still works for it.
 - GPU numbers in the **Command** box are `nvidia-smi` numbers. They can differ from the number you would type by hand,
@@ -51,4 +53,5 @@
 | **Cannot start** says a port is already in use | A program that was not started from this launcher, probably another ComfyUI, holds the port. Stop that one, or pick another port. |
 | **Start anyway?** lists warnings | Read them. They are things the launcher can start with but you may not want, such as two servers on one GPU. |
 | The config file could not be read | The launcher tries to keep the damaged file next to the new one, named `config.unreadable-<number>.json` (the message says whether it could), and starts with a fresh configuration. If it could not keep the file, nothing is saved over it: changes are not saved until the file can be set aside (for example once another program lets go of it). |
+| A server shows **Not responding** | Check its **Log** tab. A large model load can take a while; if it stays like that, **Stop** it. |
 | Updating says the app is running | Exit it from its tray icon first. |

@@ -9,7 +9,8 @@ options, environment), then start one or several with a click and watch their lo
 
 - **Configurations:** create, duplicate, reorder and delete them. Tick the ones that belong together and start them all
   with **Start checked**.
-- **GPUs by name:** pick one or more cards, all cards or CPU only. Memory use, load and temperature are shown live.
+- **GPUs by name:** pick one or more cards, all cards, CPU only, or the least used card at start. Memory use, load
+  and temperature are shown live.
 - **ComfyUI options:** every command line option of your own ComfyUI, with its help text, searchable.
 - **Environment:** variables and bash commands that run before ComfyUI starts, with an import from `~/.bashrc`.
 - **Browser:** opens ComfyUI when the server is ready, or the **RulZFlow page** instead if you tick that option.
@@ -20,6 +21,9 @@ options, environment), then start one or several with a click and watch their lo
 - **Crash restart:** a configuration can restart by itself after a crash, a set number of times.
 - **Notifications:** Windows messages when a server is ready, crashes, is restarted or stops, and when WSL runs low on RAM.
 - **WSL RAM:** how much RAM WSL has left, next to the GPU readings, and a warning before a start when it is low.
+- **Server status:** each running server shows its queue and the VRAM it holds, and **Not responding** when it
+  stops answering.
+- **Stop when idle:** a configuration can stop its server after its queue has been empty for a set time.
 - **Logs:** one per server, shown the way a terminal shows them, with search (Ctrl+F), error lines in red,
   **Save log...** and, if you want, a file for every run.
 - **Dark or light:** black and red, or white and red, like the other RulZ apps.
@@ -48,6 +52,7 @@ options, environment), then start one or several with a click and watch their lo
 
 | Version | Highlights |
 | --- | --- |
+| **1.5.0** | **Server status**: the list shows each running server's queue and VRAM ("2 running · 5 waiting · 14.2 GB"), and the header the VRAM per card. **Not responding** (amber, with a log line and a tray message) when a server that answered before misses 3 answers in a row; it is never stopped for that. **Stop when idle for ... minutes** (per configuration, off by default): a normal stop after the queue has been empty that long, with a warning one minute before; time without answers never counts as idle. **Least used GPU**: a fourth GPU choice that picks, at start, the allowed card with the most free memory that the launcher's other servers do not use; **Start checked** spreads a batch over different cards. |
 | **1.4.0** | **Restart if it crashes** (per configuration, off by default): at most 3 restarts in 10 minutes unless you change it, never after a **Stop**, a clean exit or a failed start check, and with the settings the server was started with. Several crashes at once restart one after the other, and a restart is skipped when something would normally ask you first (low RAM, two servers on one GPU). **Notifications** for ready, crash and restart, stopped and low WSL RAM, each switchable in **Preferences**. A **WSL RAM** bar next to the GPU readings while a server runs, and a warning in **Start anyway?** when RAM is low. The log gets search (Ctrl+F), error lines in red, **Save log...**, and **Save the log of each run to a file** with **Open log folder**. |
 | **1.3.0** | The option list builds only the sections you open, so switching configurations is several times faster. While the window is in the tray, GPU readings pause and ports are checked less often. Signing out of Windows or shutting down saves the configuration and stops the servers cleanly instead of being held up by the tray or a question. Deleting a configuration no longer redraws the whole list. |
 | **1.2.0** | Fixes and speed-ups from an audit. A config file that cannot be read is never saved over: if it cannot be set aside either, changes are not saved until it can. A config file of the wrong shape no longer stops the launcher from starting. Typing in the ComfyUI folder, Python, user or distro field no longer rebuilds the option list on every key (it follows 0.6 s after you stop typing), switching configurations builds it once, and **Move up/down** is faster. Selecting several GPUs on an older ComfyUI that takes only one is refused before the start, with an explanation. A newly typed port is checked at once. Repeated errors no longer open a pile of error boxes. |
