@@ -6,6 +6,14 @@ your servers, shows live previews and files every result in a gallery that remem
 
 ## Recent versions
 
+- **0.6.0**: safer job list and fewer double actions. When the job list file is locked or damaged, Studio tries
+  again, then says so and does not start, instead of starting with an empty list that would overwrite it; a damaged
+  file is kept aside under its own `.bad` name. A picture is filed only after its finish time is saved, so a crash or
+  quit never files it twice. Pictures filed before a later failure show up in the Gallery. A download the server
+  refuses (403, 404) fails the job at once. Tags added quickly are all kept, **Grids only** and **Videos only**
+  exclude each other, and Previous/Next stop at the ends. Double clicks on **Same with a new seed**, **Add server**
+  and **Save** do the job once. A seed typed in random mode switches to fixed. Escape closes the Add LoRA panel
+  (`RulZ-Studio-Setup-0.6.0.exe`).
 - **0.5.2**: less memory and fewer redraws. Painting large masks uses far less memory (undo history at most 256 MiB;
   the mask picture is made without a full-size colour copy). Test grids are drawn one at a time, and their row labels
   no longer overlap on tall grids. Gallery video tiles let go of their clip when scrolled away. The prompt helper's
