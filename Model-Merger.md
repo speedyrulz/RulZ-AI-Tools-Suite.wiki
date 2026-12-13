@@ -479,6 +479,15 @@ Notes on the app's own server: GPU numbers, custom node packs, WSL memory, extra
 
 ## Recent versions
 
+- **0.17.2:** The shared vast.ai machine lists (favorite and ignored machines) are safer when several RulZ apps save
+  at once: an app that finds an old, abandoned lock no longer removes a lock another app has just taken, so a
+  starred or ignored machine is not lost.
+- **0.17.1:** Open items from the audit, and fixes from its reviews. Quantization mix edits not yet saved when you
+  close the window, reload it (Ctrl+R) or quit are saved, and quitting waits for a save still being written; a save
+  that fails shows an error box. Two moves of models with the same name from different folders no longer share a
+  part file, and models with very long names move to another drive. Quitting during a LoRA merge can no longer hang.
+  Grid exports fetch at most four images at a time. A grid cell whose ComfyUI history could not be read says so.
+  Favourites clicked quickly in a grid from an earlier session are saved in the order clicked.
 - **0.17.0:** Fixes from an audit. A move to another drive copies to a hidden part file and renames it only when
   complete, so a stopped move never leaves a cut-off model file under the real name; the original stays until the
   copy is checked. A vast.ai rental check that could not finish counts as "not confirmed gone". Quitting the app

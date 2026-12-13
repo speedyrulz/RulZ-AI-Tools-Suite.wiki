@@ -520,6 +520,9 @@ files are the same runs as full fine-tunes.
 
 ## Recent versions
 
+- **0.14.1:** The shared vast.ai machine lists (favorite and ignored machines) are safer when several RulZ apps save
+  at once: an app that finds an old, abandoned lock no longer removes a lock another app has just taken, so a
+  starred or ignored machine is not lost.
 - **0.14.0:** **Tray icon instead of a console window.** The app now runs with an icon in the system tray (notification area) instead of a console window on the taskbar. Right-click the icon for **Open in browser**, **Open log** and **Quit**; Quit asks first while a job is running (it ends that job), then stops the app and everything it started. Starting it a second time opens the browser instead of a second copy. Output goes to a log file in the app's `logs` folder. The launcher's **Show console window** switch (or `--console`) brings the console back. An install made before this version keeps the console until its next update.
 - **0.13.1:** Nothing changes in use. The modules the Music Trainer shares with RulZ AI Trainer are in step with
   its 4.71.0 again: the four it does not use yet were copied again, and the three it has changed for audio models
