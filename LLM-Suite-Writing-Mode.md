@@ -72,6 +72,18 @@ New in 0.55.0.
 - **Writing settings** (per story): **Skip the questions for every scene**, **Questions per round** (1-8), **Start the next scene by itself**, and **Draft method** (**Beat by beat** or **In one go**).
 - **Phone:** the same is in [Writer for Android](Writer-Android-App) 0.8.0.
 
+### Models
+
+New in 0.61.0. The **Models** group in the story settings has two pickers:
+
+- **Planning model** (or **Same as the Writing model**): runs the bible wizards, act, chapter and scene planning, the questions before each scene, Story check, and the updates after Approve.
+- **Writing model** (or the model that is active on the computer): writes and rewrites scene text, and the style wizard's writing sample. It is also the project's model in Writing mode.
+- Each job loads the model it needs by itself. When both fit in memory together, both stay loaded; otherwise the other one is unloaded first. A model in use, an OpenRouter model or a rental model is never unloaded.
+- With a separate Planning model, choose a Writing model too: a draft is refused while the Writing model is left on the active model, since that could be the Planning model.
+- The story's adapters go to the Writing model only.
+- A new story starts from the pair the last guided job used.
+- **Phone:** the same is in [Writer for Android](Writer-Android-App) 0.13.0.
+
 ### Finishing the book
 
 New in 0.55.0. When every scene is approved, Guided shows **The story is finished** with the chapters and any scene **Changed since approval**.
