@@ -258,6 +258,8 @@ The app shows a message at the top of the page in these cases.
 
 ## Recent versions
 
+- **0.4.2:** Closing the app now waits until background hashing and the pickle check have really finished, so the
+  index is always fully written and released when the app stops. Several tests that failed now and then are fixed.
 - **0.4.1:** The check after a move to another drive now re-reads the copy from the disk on Windows too, not from
   the file cache, so it really proves the copy on disk is intact. It costs about 0.3 s more per GB.
 - **0.4.0:** Fixes from an audit. A stricter pickle check (several ways to make a risky file look safe are closed;
