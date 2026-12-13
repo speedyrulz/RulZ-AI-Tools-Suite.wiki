@@ -5,8 +5,8 @@
 1. Open the **RulZ AI Tools Suite** launcher and click **RulZ Huggingface Manager** (under **Models**).
 2. Click **Install**. The launcher installs Python first if it's missing, then makes a Python environment in the
    app's folder and installs the app's two packages (about 110 MB).
-3. Click **Launch**. A console window opens and the app opens in your browser at <http://localhost:8765>.
-   **Closing the console window stops the app.**
+3. Click **Launch**. The app starts with an icon in the system tray (notification area) and opens in your browser at
+   <http://localhost:8765>. Right-click the icon and choose **Quit** to stop it. First-run setup still shows a console.
 
 > RulZ Huggingface Manager is in launcher version **1.10.0** and later. If you don't see it, update the launcher
 > first (see [Settings and Launcher Updates](Settings-and-Launcher-Updates)).
@@ -35,7 +35,9 @@ Options go after the file name, for example `start-windows.bat --port 9000`:
 | `--host 0.0.0.0` | Listen on your whole network. Not recommended: anyone who can reach it can use your token |
 | `--version` | Print the version and exit |
 
-If something else already uses the port, the app takes the next free one and the console window says which.
+If another program already uses the port, the app started from the tray icon does not start and says so in an error box that names the port. With `--console` (see below) it takes the next free port instead and the console says which.
+
+To run the app in a console window as before, turn on **Show console window** on its page in the launcher, or start it with `start-windows.bat --console`. Closing that console window stops the app.
 
 ### WSL / Ubuntu
 

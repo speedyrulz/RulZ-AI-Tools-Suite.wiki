@@ -5,8 +5,10 @@
 1. Open the **RulZ AI Tools Suite** launcher and click **RulZ AI Trainer Optimizer** (under **Training**).
 2. Click **Install**. The launcher installs Python first if it's missing, then makes a Python environment in the app's
    folder and installs the app's three packages: NiceGUI, PyYAML and Pillow.
-3. Click **Launch**. A console window opens and the app opens in your browser at <http://localhost:8775>. **Closing the
-   console window stops the app.**
+3. Click **Launch**. The app starts with an icon in the system tray (notification area) and opens in your browser at
+   <http://localhost:8775>. Right-click the icon for **Open in browser**, **Open log** and **Quit**; **Quit** asks first while an AI helper
+   question or a queued run is still being sent. To run it in a console window as before, turn on **Show console window** in the launcher or start it
+   with `start-windows.bat --console`.
 
 **Updates** show up as an **Update** button on the app's card. With Git installed the launcher updates it with
 `git pull`; without Git it downloads the new version.
@@ -29,7 +31,7 @@ Options go after the file name, for example `start-windows.bat --port 9000`:
 | `--no-browser` | Start without opening the browser |
 | `--host 0.0.0.0` | Listen on your whole network. Not recommended: anyone who can reach it can read your run folders and start the AI helpers |
 
-If port 8775 is busy the app uses the next free one and the console window says which.
+If another program holds port 8775, the app started from the tray icon does not start and an error box names the port; with `--console` it uses the next free one and the console window says which.
 
 ### WSL / Ubuntu
 

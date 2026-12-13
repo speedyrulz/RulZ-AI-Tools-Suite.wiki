@@ -4,9 +4,9 @@
 
 | Problem | What to do |
 | --- | --- |
-| The browser didn't open | Open <http://localhost:8775> yourself. If port 8775 was busy, the console window shows the port it used instead. |
-| Nothing happens in the page | The console window was closed, which stops the app. Launch it again. |
-| The console says it is already running | Launching twice just opens the running app. Use the address it prints. |
+| The browser didn't open | Open <http://localhost:8775> yourself. If another program held port 8775, the tray app did not start and an error box named the port: free it, or start the app with `--console`, which uses the next free port and shows it in the console. |
+| Nothing happens in the page | The app was quit from its tray icon (or, in a console window, the window was closed). Launch it again. To see why it stopped, right-click the tray icon and choose **Open log** (`logs\optimizer.log` in the app's folder). To get a console window back, turn on **Show console window** in the launcher or start the app with `start-windows.bat --console`. |
+| Launching again just opens the running app | Launching twice opens the running copy in your browser instead of starting a second one. |
 | The page only says "Invalid Host header" | The app answers only addresses for this PC: open `http://localhost:8775` (or `127.0.0.1`) instead of the PC's name or another host name. This guards against web pages that try to reach the app through a look-alike address. Listening on the network (`--host`, or `host` in the settings file) turns the check off, so only do that on a network you trust. |
 | The settings are gone, and there is a `settings.json.broken-…` file | The settings file was damaged. The app kept the broken copy and started with defaults. Enter your settings again. |
 | "settings.json is damaged and could not be kept aside" | The damaged file could not be renamed or copied (another program may have it open), so the app writes nothing over it. Close other programs that use it and save again. |

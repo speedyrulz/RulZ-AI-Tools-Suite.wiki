@@ -2,19 +2,19 @@
 
 ## The page says "The model isn't running"
 
-The AI model isn't loaded. Close the app's console window and launch it again from the launcher. If it happens
-again, read the console window and the log files (below).
+The AI model isn't loaded. Right-click the tray icon, choose **Quit**, and launch the app again from the launcher. If it happens
+again, read the log (tray icon > **Open log**) and the other log files (below). To get a console window back, turn on **Show console window** in the launcher or start the app with `--console`.
 
 If the model stops during a search, the page says **The model stopped** and the search pauses; nothing it saved is
-lost. If the model doesn't come back so that **Resume** works, close the console window and launch again. The search
+lost. If the model doesn't come back so that **Resume** works, quit the app from its tray icon and launch again. The search
 then shows as **Interrupted** under Past searches with its matches kept.
 
-**Can't reach the app server** means the app itself has stopped, usually because its console window was closed.
+**Can't reach the app server** means the app itself has stopped, usually because it was quit from its tray icon (or, in a console window, because that window was closed). **Open log** on the tray icon shows why it stopped.
 Launch it again.
 
-## The console window shows red text
+## The log or console shows red text
 
-Read the red lines: this table explains the common ones and what to do.
+Read the error lines in the log (tray icon > **Open log**), or in the console if you started the app with **Show console window** on: this table explains the common ones and what to do.
 
 <details>
 <summary>Show the messages</summary>

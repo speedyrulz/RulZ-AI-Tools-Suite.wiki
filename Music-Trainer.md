@@ -44,7 +44,7 @@ Install it from the launcher, pick your song folder in the Wizard, let **Prepare
 <details>
 <summary>Show the steps</summary>
 
-1. Install it from the launcher, under **Training**, and launch it. A console opens and the WebUI opens in your
+1. Install it from the launcher, under **Training**, and launch it. An icon appears in the system tray (notification area) and the WebUI opens in your
    browser at `http://localhost:7880` (RulZ AI Trainer uses 7870, so both can run at once).
 2. **Wizard:** choose your song folder. It counts the songs and their lyrics and captions, reads your GPU, and fills
    in the Train page with starting settings.
@@ -55,8 +55,7 @@ Install it from the launcher, pick your song folder in the Wizard, let **Prepare
 5. **Monitor:** follow the loss and listen to the samples as they arrive. **Stop** ends early after saving a
    checkpoint and exporting the LoRA.
 
-Closing the console stops the WebUI but not a running training job; the WebUI picks the job up again when you start
-it.
+Right-click the tray icon for **Open in browser**, **Open log** and **Quit**. **Quit** asks first while a job is running, because it ends that job. The log is `logs\webui.log`. To run the WebUI in a console window as before, turn on **Show console window** in the launcher or start it with `run_webui.bat --console`.
 
 The WebUI has eight tabs: **Wizard**, **Dataset**, **Train**, **Monitor**, **Compare**, **Rent GPUs**, **Fleet** and
 **Settings**. Rent GPUs and Fleet are the vast.ai tabs; they are hidden when the WebUI runs on a vast.ai
@@ -521,6 +520,7 @@ files are the same runs as full fine-tunes.
 
 ## Recent versions
 
+- **0.14.0:** **Tray icon instead of a console window.** The app now runs with an icon in the system tray (notification area) instead of a console window on the taskbar. Right-click the icon for **Open in browser**, **Open log** and **Quit**; Quit asks first while a job is running (it ends that job), then stops the app and everything it started. Starting it a second time opens the browser instead of a second copy. Output goes to a log file in the app's `logs` folder. The launcher's **Show console window** switch (or `--console`) brings the console back. An install made before this version keeps the console until its next update.
 - **0.13.1:** Nothing changes in use. The modules the Music Trainer shares with RulZ AI Trainer are in step with
   its 4.71.0 again: the four it does not use yet were copied again, and the three it has changed for audio models
   were checked against what changed there. The test that guards these copies passes again.

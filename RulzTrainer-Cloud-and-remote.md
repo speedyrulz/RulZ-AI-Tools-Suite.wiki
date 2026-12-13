@@ -524,7 +524,7 @@ Turn on *Tailscale remote access* on the app's page in the launcher and the WebU
 
 Start the WebUI with Tailscale: turn on *Tailscale remote access* on RulZ AI Trainer's page in the launcher (1.13.0 or
 newer) and press **Launch**, double-click `run_webui_tailscale.bat` on Windows, or run `./run_webui.sh 7870 127.0.0.1
-tailscale` on Linux. The console window shows the address. It runs `tailscale serve`, so the WebUI stays on `127.0.0.1` and Tailscale publishes it over HTTPS at
+tailscale` on Linux. The tray icon's menu has **Open Tailscale address** (the address is also in the log, tray icon > **Open log**). It runs `tailscale serve`, so the WebUI stays on `127.0.0.1` and Tailscale publishes it over HTTPS at
 `https://<machine>.<tailnet>.ts.net:7870`. Only devices logged in to your tailnet can open it. You need Tailscale
 installed and logged in, and HTTPS certificates turned on for the tailnet.
 

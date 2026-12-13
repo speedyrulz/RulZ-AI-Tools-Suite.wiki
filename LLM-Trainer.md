@@ -31,8 +31,7 @@ You need Python 3.12 and an NVIDIA GPU. Setup downloads about 4 GB. Git is optio
 a llama.cpp folder you name in **Settings**, or the one RulZ LLM Suite already has. Base models come from Hugging Face
 the first time a run needs them (Qwen3-8B is about 16 GB), or from a folder on your disk.
 
-Closing the WebUI's console window stops the WebUI; a training run keeps going in its own process, and the WebUI picks it
-up again when you start it.
+The WebUI runs with an icon in the system tray (notification area) and no console window. Right-click the icon for **Open in browser**, **Open log** and **Quit**. **Quit** asks first while a job is running, because it ends that job. The log is `logs\webui.log`. To run the WebUI in a console window as before, turn on **Show console window** on its page in the launcher or start it with `run_webui.bat --console`.
 
 ## A first LoRA
 
@@ -308,6 +307,7 @@ The **Settings** page holds:
 
 ## Recent versions
 
+- **0.5.0:** **Tray icon instead of a console window.** The app now runs with an icon in the system tray (notification area) instead of a console window on the taskbar. Right-click the icon for **Open in browser**, **Open log** and **Quit**; Quit asks first while a job is running (it ends that job), then stops the app and everything it started. Starting it a second time opens the browser instead of a second copy. Output goes to a log file in the app's `logs` folder. The launcher's **Show console window** switch (or `--console`) brings the console back. An install made before this version keeps the console until its next update.
 - **0.4.0 (2026-12-13): Force stop and a tidy GGUF cache.** Force stop for a fit check or an export, with a confirm.
   The logits check's base GGUF cache keeps the 2 most recently used models, and the Export page shows its size with a
   Clear button. A command-line export without `--out` gets its own folder instead of replacing the trainer's adapter.

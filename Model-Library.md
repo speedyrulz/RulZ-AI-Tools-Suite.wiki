@@ -15,8 +15,10 @@ problem. Hugging Face cache files are look-only.
 ## Getting started
 
 1. Install it from the launcher, under **Models**.
-2. Click **Launch**. A console window opens and the app opens in your browser at `http://localhost:8785`. Closing the
-   console stops it.
+2. Click **Launch**. The app starts with an icon in the system tray (notification area) and opens in your browser at
+   `http://localhost:8785`. Right-click the icon for **Open in browser**, **Open log** and **Quit**; **Quit** asks first while a file
+   action (move, copy, rename or delete) is running. The log is `logs\model-library.log`. To run it in a console window as
+   before, turn on **Show console window** in the launcher or start it with `start-windows.bat --console`.
 3. On the first start it finds your model folders by itself and scans them. Each later start rescans; only new or
    changed files are read again.
 
@@ -25,7 +27,7 @@ Needs Python 3.11 or newer, and no GPU. For folders inside WSL the distro needs 
 Outside the launcher, double-click `start-windows.bat` (Windows) or run `./start-linux.sh` (WSL / Ubuntu; it opens
 your Windows browser). Options: `--port` (another port), `--host`, `--no-browser` and `--version`. Starting the app a
 second time opens the copy that is already running and does nothing else: it does not scan, hash or remove anything.
-If another program holds the port, the app takes the next free one and prints it in the console.
+If another program holds the port, the app started from the tray icon does not start and an error box names the port; with `--console` it takes the next free one and prints it in the console.
 
 ## Folders it scans
 
@@ -258,6 +260,7 @@ The app shows a message at the top of the page in these cases.
 
 ## Recent versions
 
+- **0.5.0:** **Tray icon instead of a console window.** The app now runs with an icon in the system tray (notification area) instead of a console window on the taskbar. Right-click the icon for **Open in browser**, **Open log** and **Quit**; Quit asks first while a file action (move, copy, rename or delete) is running; a scan or hashing is simply redone next time, then stops the app and everything it started. Starting it a second time opens the browser instead of a second copy. Output goes to a log file in the app's `logs` folder. The launcher's **Show console window** switch (or `--console`) brings the console back. An install made before this version keeps the console until its next update. In tray mode a port taken by another program gives an error naming the port; with `--console` the app still moves to the next free port.
 - **0.4.2:** Closing the app now waits until background hashing and the pickle check have really finished, so the
   index is always fully written and released when the app stops. Several tests that failed now and then are fixed.
 - **0.4.1:** The check after a move to another drive now re-reads the copy from the disk on Windows too, not from
