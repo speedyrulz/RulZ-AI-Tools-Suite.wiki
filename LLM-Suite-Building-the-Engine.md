@@ -67,7 +67,7 @@ New llama.cpp versions add model architectures and speed-ups, and RulZ passes re
 
 1. **Check** shows the build you run, the build your checkout is at, and the newest llama.cpp build release (`b<N>`).
 2. **Update** asks once to add the official repository as a remote named `upstream`, then moves your checkout forward to that release. It only ever fast-forwards: it never merges, rebases, resets or pushes, and it stops without changing anything if your checkout has uncommitted changes or commits of its own. Untracked files are listed as a warning.
-3. It builds `llama-server` into a new folder next to the old one, `build-cuda-b<N>`, with the same CMake options as the build you run. The confirm dialog shows them. The build takes about 10 to 30 minutes, uses the CPU and the CUDA compiler (no GPU work), and needs Visual Studio Build Tools and the CUDA toolkit. A live log shows progress; **Cancel** works while CMake runs, and the half-built folder goes to the Recycle Bin.
+3. It builds `llama-server` into a new folder next to the build folder in use, `build-cuda-b<N>`, with the same CMake options as the build you run. The confirm dialog shows them. The build takes about 10 to 30 minutes, uses the CPU and the CUDA compiler (no GPU work), and needs Visual Studio Build Tools and the CUDA toolkit. Builds made with Ninja or NMake (0.66.1) also work, including ones in a folder outside the checkout: the checkout is found from the build's `CMakeCache.txt`, and the build uses the same compiler version as the build in use. If that compiler has since been updated or removed, the updater stops and asks you to reconfigure the build once by hand. A live log shows progress; **Cancel** works while CMake runs, and the half-built folder goes to the Recycle Bin.
 4. The new `llama-server.exe` is tested (`--version` and `--list-devices`). Your engine is not touched until you press **Switch now**.
 5. **Switch now** moves the app to the new build. Loaded models must be unloaded first; the dialog offers to do that. If the new build doesn't start, the app stays on the old one.
 6. **Switch back** returns to the previous build in one click. It does not move the checkout back, so the [PEFT adapter converter](LLM-Suite-Model-Library#converting-a-peft-adapter) keeps the newer conversion script.
@@ -75,4 +75,4 @@ New llama.cpp versions add model architectures and speed-ups, and RulZ passes re
 
 Rentals on [vast.ai](LLM-Suite-vast-ai) install the official release with the same build number as this PC's engine, so after a switch the next rental installs the new build too.
 
-Not yet run for real: the first real update is still to be done.
+First real update (2026-12-14, 0.66.1): a Ninja + ccache build moved from build 12990 to 13264 in about 25 minutes, the switch worked, and a model loaded and answered on the new build.

@@ -34,6 +34,7 @@ All pages are listed in the sidebar. [Keyboard Shortcuts](LLM-Suite-Keyboard-Sho
 
 | Version | Highlights |
 | --- | --- |
+| **0.66.1** | **Updater for Ninja builds.** The llama.cpp updater also works when your engine was built with Ninja (and ccache) in a folder outside the checkout: it finds the checkout from the build's own settings, builds next to the build in use with the same compiler, and shows the generator and new folder before it starts. First real update done: build 12990 to 13264. |
 | **0.66.0** | **llama.cpp updater.** **Settings → Engine** updates your llama.cpp checkout to the newest build release, rebuilds `llama-server` into a new folder with the same options, tests it, and switches to it when you say so; **Switch back** is one click ([Building the Engine](LLM-Suite-Building-the-Engine#update-from-the-app-0660)). |
 | **0.65.0** | **Discover.** Search Hugging Face for GGUF models, see each quantization's size and whether it fits your GPUs before you download, and download into your models folder with pause, resume and a checksum check ([Model Library](LLM-Suite-Model-Library#discover-and-download)). |
 | **0.64.1** | **Maintenance.** No change to the app itself: a test that compared folder paths wrongly on GitHub's build machines is fixed, and the release is now only built when every test passes. |
