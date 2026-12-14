@@ -83,6 +83,10 @@ Click **Recommend settings**.
 
 Each row is one setting with its value, the reason for it, a confidence rating and its sources.
 
+With likeness probes on, the table also has `likeness_patience` 5 (0.29.0): RulZ AI Trainer's own early stop, which
+ends a run after five probes without a new best so it does not wear past its peak. The trainer's own wizard sets the
+same value. A model whose recipe sets its own value keeps it; with probes off it is left out.
+
 <details>
 <summary>More details</summary>
 

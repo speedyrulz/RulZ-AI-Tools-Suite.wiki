@@ -29,6 +29,40 @@ empty sections, not an error.
 The header shows the job name, the model, whether the run finished (a run that is still going, or stopped early, shows
 as not finished), and how many probe points and checkpoints were found.
 
+### Live check
+
+A run that is not finished gets a **Live check** section above its chart (0.29.0). It says how old the run's newest
+data is and lists warnings, each with a word (**Warning** or **Problem**) and an icon:
+
+- likeness peaked and is now falling (two or more probes after the best, and 8 points or more below it)
+- a loss that is not a number, or steps the trainer skipped for non-finite gradients
+- an out-of-memory error
+- an Automagic learning rate that collapsed (checked once 20 rates are logged)
+
+Findings that are normal in the middle of a run, such as "still rising" or "low likeness so far", are not shown here.
+The section re-reads the run every minute and updates only itself, so the flaws and fixes you have ticked stay;
+**Reload run** re-opens the run in full. When the run is seen finished it says so and stops checking. These are
+warnings only: stop a run in RulZ AI Trainer's Monitor or Fleet pages. A vast.ai run is only as fresh as its last pull
+to this PC.
+
+### Did the fix work?
+
+Every time you save, validate or queue a next config from this tab (see [Make the next config](#make-the-next-config)),
+the app adds a line to `exports.jsonl` beside its `settings.json`: the new job name, the run it was made from, the fixes
+you ticked and the config file. When you later open the run with that job name, a **Did the fix work?** section sits
+under its chart (0.29.0):
+
+- a verdict: **Better** or **Worse** when the best combined likeness moved 4 points or more (more when the probe seeds
+  disagree with each other by more than that), **Too close to call** below that. It says so instead when a run has too
+  few probes or the two runs' scores are on different scales. A run still going is compared as it is so far.
+- a Before / After / Change table for face, body, combined and the best step
+- the fixes applied, in words, and the settings that differ (40 rows at most)
+
+The parent run is the folder named in the log, else a folder found under **Find runs** with its job name (never the run
+itself). If it cannot be found, the section names the job the config was made from and asks you to add its folder under
+**Find runs**. A run with no log line shows no section. To see both runs' likeness on one chart, open them on RulZ AI
+Trainer's Previous Runs page.
+
 ### The likeness chart
 
 A line chart of **face**, **body** and **combined** likeness against the step. The lines use the same neutral tones as the
