@@ -277,6 +277,49 @@ is there, when it was held and when it will be removed for good.
 
 </details>
 
+## Keep one copy of each and the Runs tab (since 0.9.0)
+
+Move many files to Holding in one go: all but one copy of each duplicate, or the epochs of a Trainer run you do not
+want to keep. The same plan, confirm and checks as **Delete** apply to every file.
+
+<details>
+<summary>More details</summary>
+
+**Keep one copy of each** (on the **Duplicates** tab) picks one copy of every duplicate group to keep and moves the
+others to Holding. Choose how the kept copy is picked:
+
+- **Keep the copy in a folder**: the copy in the source you choose (if a group has none there, the oldest).
+- **Oldest**, **Newest** or **Shortest path**.
+
+The plan lists every group, the kept copy, the copies that go, and the copies left alone with the reason. Untick a
+copy to leave it where it is. Left alone are:
+
+- Hugging Face cache files: they are look-only, never kept and never moved, because the cache can remove its own
+  files and taking one out breaks its download. A model that is both in the cache and in a model folder keeps both
+  copies; free that space with Hugging Face's own `hf cache delete`.
+- Links (the file they point to is handled instead), files with a problem flag, files whose hash is not current, and
+  files in sources that are turned off.
+- A copy that is the kept file seen through another path. Hard-linked copies show **Frees no space**.
+
+**The Runs tab** shows each RulZ Trainer run that saved at least two model files, with its job name, date, trigger
+word and model type. Each epoch has a tick: ticked ones are kept, and **Move the others to Holding** moves the rest.
+A copy of a kept epoch found elsewhere (same SHA-256) can be ticked with **Move this copy too**.
+
+How a batch runs:
+
+- The app never moves the last copy of a model, checks every file again just before it moves it, and refuses the
+  whole batch if the files changed since the plan (it shows the new plan).
+- Files are moved one at a time. **Cancel** stops after the file being moved now; files already moved stay in
+  Holding. The batch stops at the first file that fails, and the result lists what was moved, not moved and why.
+- After each move the app checks that the kept copy is still there and is the same file. If the kept copy turns out
+  to be the moved file itself (two paths to one file), the file is put back at once.
+- **Not checked:** when that check cannot be finished (for example WSL stopped answering), the moved file stays in
+  Holding marked **Not checked**, the batch stops, and History lists it. Such entries are never removed by
+  auto-empty or **Empty all**; **Empty** on one asks first. Check that the kept copy is fine, then restore or empty
+  it by hand.
+
+</details>
+
 ## Civitai and Hugging Face names
 
 **Look up on Civitai** in the detail panel asks civitai.com which model and version the file is. Only the file's
@@ -370,6 +413,7 @@ The app shows a message at the top of the page in these cases.
 
 ## Recent versions
 
+- **0.9.0:** **Keep one copy of each** on the Duplicates tab (keep the copy in a folder, oldest, newest or shortest path; the others go to Holding in one batch) and the **Runs** tab (tick the Trainer epochs to keep, **Move the others to Holding**). Every move is checked against the kept copy; a move whose check could not finish stays in Holding as **Not checked** and is never emptied automatically. Hugging Face cache files are left alone.
 - **0.8.1:** **Quit stops the app properly.** Tray **Quit** now asks the app to shut down on its own first and waits for it (up to 10 seconds) before it falls back to ending it by force, so the app can close its connections and clean up. Then it ends anything the app started that is still running.
 - **0.8.0:** **Check Civitai for newer versions** (opt-in): **Update available** in the detail panel with a link to
   the new version, an **Update available** chip and an `update_version` CSV column. With it on, the Civitai model
