@@ -82,6 +82,28 @@ Hover a message for its actions: **copy**, **edit**, **regenerate** (or resend, 
 
 **Copy** copies the message's text without its reasoning. **Delete** on your own message also deletes the reply that answers it, so no answer is left without its question; on a reply it deletes only that reply. Since 0.6.0 a pop-up offers **Undo**, which puts the deleted messages back where they were. Delete is unavailable while a reply is being written.
 
+## Export and training data
+
+Since 0.63.0. **Export** in the chat header, in a chat's menu, or in a folder's menu:
+
+- **Export as Markdown** or **Export as JSON** saves the chat (or every chat in the folder) into a folder you pick. The
+  Markdown has the model's thinking in a collapsed block, names the attachments and summarises tool calls. An existing
+  file is never overwritten: a number is added to the name. Files never go into the app's own data folder.
+- **Thumbs up / thumbs down** under a reply rate it. Click the same thumb again to take the rating back.
+- **Export training data…** (also **from all chats**) writes into a new, empty folder:
+  - `train.jsonl`: replies you rated up, kept after regenerating others away, or edited (your text is used), each with
+    the conversation before it.
+  - `pairs.jsonl`: preference pairs: the kept or rated-up reply over the ones you regenerated away or rated down, and
+    your edited text over the model's own.
+  - `manifest.json`: what was exported, and how many replies were left out and why.
+
+  RulZ LLM Trainer reads the folder as it is. RulZ LLM Trainer learns from every reply in a training row, so a reply
+  that comes after one you rated down, stopped, or that ended on an error or the token limit is left out of
+  `train.jsonl` (its pairs are still exported). Replies that were cut off, stopped, ended on an error or are empty are
+  never training targets; prompts with images are left out, and email addresses are replaced.
+
+Regenerated and edited replies are recorded from 0.63.0 on; older chats have only what you rate in them.
+
 ## Context
 
 A meter above the conversation shows how much of the model's context window the chat uses, for example `3.3K / 8K`. It includes the tool descriptions sent with every message, so it matches what the model actually receives.
