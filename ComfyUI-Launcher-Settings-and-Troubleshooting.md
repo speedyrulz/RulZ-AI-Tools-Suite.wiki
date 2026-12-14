@@ -11,6 +11,13 @@
   They need a notification area.
 - **Warn when WSL RAM available is below** a percentage (10% by default): used for the RAM bar, the warning before a
   start, and to skip a crash restart.
+- **Start the launcher when I sign in to Windows** and **Then start the checked configurations**: a shortcut
+  in your Startup folder (one per config file) that opens the launcher in the tray; with the second box, it
+  waits for WSL (up to 2 minutes) and starts the ticked configurations. One that would have needed a
+  question (low WSL RAM, two servers on one GPU, a port in use) is not started; a tray message and its log
+  say why.
+- **Control service:** an HTTP service on 127.0.0.1 for scripts, off by default, with its port and token; see
+  [Remote control](ComfyUI-Launcher-Remote-Control).
 - **Log files:** start a new file after a size (20 MB) and keep the last files of each configuration (10).
 
 ## Where things are kept
@@ -20,6 +27,8 @@
 | `%APPDATA%\RulZ ComfyUI Launcher\config.json` | Configurations and preferences |
 | `%APPDATA%\RulZ ComfyUI Launcher\catalogs.json` | The option lists read from your ComfyUI installs |
 | `%APPDATA%\RulZ ComfyUI Launcher\error.log` | Details of unexpected errors, if any happened |
+| `%APPDATA%\RulZ ComfyUI Launcher\config.control-token` | The control service's token, readable only by your Windows user (made when you switch the service on) |
+| Your Startup folder, `RulZ ComfyUI Launcher.lnk` | The shortcut of **Start the launcher when I sign in to Windows** (another config file gets its own, with a code in the name) |
 | `%APPDATA%\RulZ ComfyUI Launcher\logs\<name> (<id>)\` | Log files of a configuration with **Save the log of each run to a file** on. Only the launcher's own files are cleaned up there. |
 
 ## Good to know
@@ -54,4 +63,7 @@
 | **Start anyway?** lists warnings | Read them. They are things the launcher can start with but you may not want, such as two servers on one GPU. |
 | The config file could not be read | The launcher tries to keep the damaged file next to the new one, named `config.unreadable-<number>.json` (the message says whether it could), and starts with a fresh configuration. If it could not keep the file, nothing is saved over it: changes are not saved until the file can be set aside (for example once another program lets go of it). |
 | A server shows **Not responding** | Check its **Log** tab. A large model load can take a while; if it stays like that, **Stop** it. |
+| Nothing started at sign-in | Read the tray message and the configuration's **Log** tab. "WSL did not answer" means a distro did not answer within 2 minutes; otherwise the log says which check refused it. |
+| `rcl` exits with 5 | The launcher could not be reached, is closing, or has a question open in its window. Answer it, or check that `rcl.exe` is from the same version. |
+| The control service stays off | Preferences shows why: the port is taken, or the token file could not be made readable only by you. Pick another port, or move the config to a folder of your own. |
 | Updating says the app is running | Exit it from its tray icon first. |
