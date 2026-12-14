@@ -30,6 +30,12 @@ Code that is hidden or put together while it runs can't be checked before it run
 
 Since 0.19.0 that also covers names put together with `+=`, `-replace`, `-split`, `.Substring()`, reversing, character codes or a wildcard lookup (`Get-Command *-Computer`), an alias set to such a name, a name called after `return` or inside another PowerShell's `-Command "…"`, and cmd's own variables (`cmd /c "set a=…&& call %a%…"`).
 
+## Saved checks
+
+*New in 0.28.0.* Saving a [saved check](Coding-Agent-Run-and-Share#saved-checks) needs no approval. Trying out its page the first time asks at the careful level, like the agent's own page checks (one question per run when the app runs them).
+
+Starting your app for a check is asked like any command: at balanced and careful, and every time when the command has risks. It is never remembered, and **Allow for this task** on these questions counts only once. It never covers the agent's own commands. A start command the safety rules refuse never runs, and a check that needed it says it could not run. If the start script (the `package.json` scripts, or the file the command names) changes between your yes and the start, the app is not started.
+
 ## Always refuses
 
 Some things the agent never does, whatever you allow: formatting disks, deleting outside the project, editing the registry, turning off security software and more.

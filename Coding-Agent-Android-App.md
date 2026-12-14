@@ -102,6 +102,7 @@ Run or share your app, undo the last task, reverse engineering and more.
 
 - **Run my app** (or **Stop my app**)
 - **Share my app**: package the project into one file on the computer ([Run and Share](Coding-Agent-Run-and-Share#share-my-app))
+- **Check my app** (since phone app 0.17.0): the computer tries your app out and lists what is broken, without changing any file ([Check my app](Coding-Agent-Run-and-Share#check-my-app)). When it finds problems, **Fix these** starts a task that fixes them.
 - **Undo last task**
 - **Reverse engineering** (also on a card on a new project's first screen): the same **Start**, **Practice** and **Done** tabs as [on the computer](Coding-Agent-Extra-Tools-MCP#reverse-engineering-tasks). Type the target's path on the computer, or browse its folders. **Record for training in RulZ LLM Suite** is on by default. Since phone app 0.9.0, **Practice** also has the kit folder, family tiles, **Start next task**, [batch runs](Coding-Agent-Extra-Tools-MCP#practice-tasks-and-batch-runs) with live progress and Stop, and the scoreboard. A batch run keeps going on the computer when the phone disconnects. Since 0.13.0 practice tasks and batch runs have a **Skills** switch, off by default (see [Skills](Coding-Agent-Extra-Tools-MCP#skills)).
 - **History**: every task, with **Go back to before this**
@@ -149,6 +150,7 @@ Tap the model under the project name to pick another one (not while a task runs)
 
 The phone can't change phone access, the RulZ LLM Suite address or its API key (the phone never receives the API key, and the computer doesn't send the pairing code back after pairing), and it can't open dialogs, the browser or Explorer on the computer. A few things are also only in the computer's window:
 
+- The **Checks** list of [saved checks](Coding-Agent-Run-and-Share#saved-checks) (run, run all, delete). The phone only shows the notice after a task, such as "3 of 4 saved checks still work.", with **Fix these** and **This changed on purpose**.
 - **Expert offload (MoE)** in Model settings,
 - **Record tasks for reverse-engineering training**.
 
@@ -175,6 +177,8 @@ Most of the app works with RulZ Coding Agent 0.6.0 or later on the computer. The
 | Skills switch for practice and batch runs (phone app 0.13.0) | RulZ Coding Agent 0.26.0 and RulZ LLM Suite 0.44.0 |
 | Notes while a task runs (phone app 0.15.0) | RulZ Coding Agent 0.11.0 |
 | Delete, Run again and Edit on messages (phone app 0.15.0) | RulZ Coding Agent 0.12.0 |
+| **Check my app** with **Fix these** (phone app 0.17.0) | RulZ Coding Agent 0.28.0 |
+| Saved-checks notice with **Fix these** and **This changed on purpose** (phone app 0.17.0) | RulZ Coding Agent 0.28.0 |
 
 What changed in each version of the phone app is listed under [What's new](Coding-Agent#whats-new), in the rows marked *Android*.
 
