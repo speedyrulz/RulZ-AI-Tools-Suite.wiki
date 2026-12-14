@@ -113,6 +113,7 @@ it, with their share. Use it to spot a misspelled trigger word, a tag in nearly 
 
 - **Preview**: the [large preview](#large-preview-1120) of this image
 - **Caption selected**
+- **Compare prompts…**: try 2-3 prompts on 1-4 selected images side by side (see [Prompts](Training-Captioner-Prompts#compare-prompts-1130))
 - **Clear caption(s)**: empties the caption of every selected image (asks first)
 - **Mark as checked**: only shown when a selected caption is flagged by the [caption check](#needs-review-caption-check); the same as **Edit ▸ Mark Selected as Checked**
 - **Show in Explorer**: opens the folder with the image highlighted

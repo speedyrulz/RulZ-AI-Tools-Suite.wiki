@@ -60,6 +60,38 @@ Since 1.11.0 the prompts can name things that differ per image. Each image gets 
 Example for a dataset sorted into one folder per outfit: prefix `{trigger}, `, user message "Caption this image.
 The outfit is {folder}."
 
+## Folder settings (1.13.0)
+
+When one list mixes datasets (two people, or a person and a style), **Captions ▸ Folder settings…** gives a
+folder its own **system prompt**, **user message**, **caption prefix**, **caption suffix** and **trigger word**.
+Tick **Override** next to a field to set it for that folder; a field left unticked uses the main setting.
+
+- A folder's settings also cover its subfolders, unless a subfolder has its own. The list also offers the common
+  parent folders of the listed ones, so one setting can cover several subfolders.
+- The folder's trigger word fills `{trigger}` for its images, in the prompts, the prefix and suffix and the
+  required words.
+- They apply everywhere a caption is made or checked: **Caption All** and **Caption Selected**, **Caption on
+  vast.ai** (also when results are read after a restart), **Preview** (which says which folder's settings apply)
+  and the [caption check](Training-Captioner-Using-the-Grid#needs-review-caption-check).
+- They are kept in the app's own settings, keyed by the folder's path. Nothing is written into your dataset
+  folders. Moving or renaming a folder means setting it up again.
+
+## Compare prompts (1.13.0)
+
+**Captions ▸ Compare prompts…** (also in the grid's right-click menu) tries prompts on a few images before you
+caption a whole dataset.
+
+1. Select 1 to 4 images.
+2. Choose **Different prompts** (2 or 3 columns: pick a saved prompt or edit the text; edits are for this run
+   only) or **Same prompt, several tries** (2 or 3 tries; a temperature of 0 is raised to 0.8 for this run so the
+   tries differ).
+3. **Run**, then pick **Keep this** for the caption you want per image, or **Use column for all**.
+4. **Save kept captions** writes them as one undo step. Nothing is written before that.
+
+Compare runs on the managed server or your external endpoints (not on vast.ai). If the model is not loaded it
+offers to load it. Each image's folder prefix, suffix and trigger word still apply, so every caption shown is
+exactly what would be saved.
+
 ## Writing good caption prompts
 
 - **Say what to leave out.** "Do not mention that this is an image or photo" and "no preamble, lists or markdown" remove most unwanted filler.
