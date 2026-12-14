@@ -60,6 +60,15 @@ written into the config.
 
 </details>
 
+### Dataset check
+
+Under the scan, each dataset folder shows RulZ AI Trainer's own dataset check: how many photos are headshots, waist-up
+and full body, the trainer's warnings (near-duplicates, faces too small or cut off) and the dataset rules that apply
+(few close-ups, one framing only, no distant shots). It reads the check the trainer saved in the dataset's
+`.rulz_cache` folder and says when the photos changed since. **Run the trainer's dataset check** runs it the way the
+trainer's Dataset page does: on the CPU, never the GPU; it can take many minutes, writes `.rulz_cache` inside the
+dataset folder and downloads the face and pose detector models the first time. Needs RulZ AI Trainer 4.18.0 or newer.
+
 ## 3. Set your goals
 
 Choose **Likeness**, **Balanced** (the default) or **Quick test**, face only or face and body, where it will train and how much GPU memory it has.
@@ -180,6 +189,19 @@ brings back the recommendation. Nothing changes unless you click.
 
 Needs a RulZ AI Trainer with run history; blind votes need 4.17.0 or newer and the common likeness scale 4.75.0 or
 newer (older trainers: runs are listed and ranked by marks and votes, without scores).
+
+### Race a disputed setting
+
+Where the sources disagree about a setting (**Disputed**) and one of them gives a concrete other value, the row gets
+**Race these**. It writes one RulZ AI Trainer race config with your settings as row `current`, one row per side you
+tick, and a `twin` row identical to `current`. The twin is the noise ruler: two equal runs drift a few points apart,
+so a gap counts only when it is larger than the twin's and at least 4 points of mean combined likeness over the second
+half of the run. Nothing is dropped early: every row trains all the steps, and the dialog shows rows x steps with the
+time and cost. One race is one seed; tick **Also save a second-seed copy** and trust a row only when it is ahead on
+both. The race needs likeness probes. Save, Validate and Queue work as for the normal config; **Queue on vast.ai**
+checks the race in the trainer first. Some sides cannot race in one run and the dialog says why: a side that changes
+settings a race shares, automagic or Keel while LoRA Isolation is on (the trainer trains them as AdamW then), and
+Prodigy. The result shows on the Runs tab as a [Race verdict](Trainer-Optimizer-Run-Analysis#race-verdict).
 
 ## 5. Export
 

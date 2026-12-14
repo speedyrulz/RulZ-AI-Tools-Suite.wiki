@@ -94,6 +94,13 @@ choice, even one that appears while the copy runs. The copy runs the trainer's o
 
 Only images inside a run folder the app has found are ever shown.
 
+### Race verdict
+
+A race run gets a **Race verdict** card: each row's mean combined likeness over the second half of the run, its gap
+to `current`, the ruler (4 points or the twin row's gap, whichever is larger) and **ahead**, **behind** or **too close
+to call**. It always says it is one seed and names the seed to race next, and never names a winner when the gap is too
+small. A row the trainer stopped early is shown as having left the race.
+
 ### Samples
 
 The **Samples** section shows the run's sample images step by step, with the step of the best checkpoint marked, so you can see how the pictures changed around it. Pick a **Step** in the list (the newest is shown first, and the best checkpoint's step is tagged); up to twelve images of that step are shown. If no samples were rendered at the best checkpoint's step, the app says which step is nearest.
@@ -146,6 +153,16 @@ For a race (several racers in one run), the app analyses the winner, or each rac
 Some flaws the numbers cannot show. Under **What do you see in the images?** tick the ones you see in the probe or
 sample images, for example plastic skin, washed colours, identity bleed or the same face for everyone. Hover a label for
 its description. Ticked flaws are added to the detected ones.
+
+### Ask AI to look at your images
+
+**Ask AI to look at these images** sends up to 6 probe or sample images of one step to the AI helper you choose
+(Claude Code, Codex, Grok Build or Antigravity) and asks which flaws from the list it sees. Every time, a dialog first
+shows exactly the images that will leave this PC and which company's servers they go to; nothing is sent until you
+press **Send**, and nothing is remembered. The images are re-saved without metadata at most 1024 px; no paths, run
+names, prompts or trigger words are sent. Suggested flaws show with the images and a reason and are ticked only when
+you press **Add to my ticks**. If the AI declines (for example because of nudity) or answers in another form, the tab
+says so: that never means no flaws.
 
 ## Proposed fixes
 
