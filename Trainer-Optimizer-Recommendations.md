@@ -150,6 +150,37 @@ data, which may not match yours.
 
 </details>
 
+### Your runs
+
+Under **Recommended settings** a **Your runs** section reads RulZ AI Trainer's run history and compares your earlier runs
+of **this model and this subject**. The subject is the trigger word, else the first dataset folder's name, compared in
+lower case without spaces or punctuation, so "Elena Smith" and "elenasmith" are one subject. The first read can take a
+few seconds on a big history; the rest of the page does not wait for it.
+
+Runs of the same model but another subject are only counted ("3 runs of this model are of other subjects; they are not
+compared"). Inside the group the runs are ordered by:
+
+1. **your mark** from the Runs tab: Good, then OK, then no mark, then Bad (a Bad run is never the best);
+2. **blind comparisons** (the trainer's Blind compare) between runs of this subject, once a run has at least two;
+3. **combined likeness** on one common scale, only among runs scored the same way (same face model and body score);
+4. the newer run first.
+
+A run with nothing to go by (no mark, comparison or score) is still listed, last, and is never named the best.
+
+The section names the best run and why ("Best: elena_v3 (marked Good)"), lists up to five runs, and each row of the
+settings table gets a line such as "Your runs on this model: 3 runs; best (Good, combined 78) used 16."
+
+**Use this run's recipe** lists every change first (current value -> the run's value). The optimizer, learning rate,
+scheduler, rank, alpha, EMA, gradient clipping and the other optimizer and adapter settings travel together; one the run
+did not record takes the trainer's default (marked **default**). RulZ AI Trainer then checks the resulting config, as
+**Validate** does: if it refuses it, the reason shows and nothing changes; without a trainer, or when the check cannot
+run, the recipe is used and marked **Not checked**. Steps, save and probe intervals, batch size and datasets stay as
+recommended. Copied rows show a **Your run** chip, the exported YAML names the run in its first lines, and **Undo**
+brings back the recommendation. Nothing changes unless you click.
+
+Needs a RulZ AI Trainer with run history; blind votes need 4.17.0 or newer and the common likeness scale 4.75.0 or
+newer (older trainers: runs are listed and ranked by marks and votes, without scores).
+
 ## 5. Export
 
 Save the config, check it with RulZ AI Trainer, or queue it on this PC or on vast.ai.

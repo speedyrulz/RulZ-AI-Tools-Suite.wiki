@@ -29,6 +29,11 @@ empty sections, not an error.
 The header shows the job name, the model, whether the run finished (a run that is still going, or stopped early, shows
 as not finished), and how many probe points and checkpoints were found.
 
+**Your mark**: **Good**, **OK** or **Bad** in the header, with **Clear**, is your own verdict on the run. A click saves
+at once, on this PC only (`marks.json` beside `settings.json`). The Recommend tab uses it to pick your best run (see
+[Your runs](Trainer-Optimizer-Recommendations#your-runs)). Re-running the same job name in the same folder does not
+pass the mark on to the new run.
+
 ### Live check
 
 A run that is not finished gets a **Live check** section above its chart (0.29.0). It says how old the run's newest
