@@ -300,8 +300,18 @@
 
 **Help**
 - [Settings and Troubleshooting](ComfyUI-Launcher-Settings-and-Troubleshooting)
+- [ComfyUI Remote for Android](ComfyUI-Android-Remote)
 
 [README (full reference)](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/blob/main/apps/RulZ-ComfyUI-Launcher/README.md#readme)
+
+</details>
+
+<details>
+<summary>RulZ Workflow to Bucket Helper</summary>
+
+- [[Overview|Workflow-to-Bucket]]
+
+[README (full reference)](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/blob/main/apps/RulZ-Workflow-to-Bucket-Helper/README.md#readme)
 
 </details>
 

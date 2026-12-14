@@ -103,6 +103,7 @@ Click an app's name for its guide. The sidebar on the right lists every page of 
 | [RulZ Coding Agent](Coding-Agent) | LLM | Describe an app in plain English and a local model builds it |
 | [RulZ ComfyUI Launcher](ComfyUI-Launcher) | ComfyUI | Starts and stops ComfyUI servers that run inside WSL |
 | [RulZ Model Merger](Model-Merger) | ComfyUI | Merges, bakes and quantizes models through ComfyUI and compares the results in sample grids |
+| [RulZ Workflow to Bucket Helper](Workflow-to-Bucket) | ComfyUI | Turns a ComfyUI workflow into a Hugging Face bucket with its models, custom nodes and install script, for a cloud GPU pod |
 | [RulZ Studio](RulZ-Studio) | ComfyUI | Renders pictures and video clips with your own models and LoRAs, without building workflows |
 
 ### Phone apps
@@ -115,6 +116,7 @@ page and scan the QR code with your phone.
 | [RulZ Coding Agent for Android](Coding-Agent-Android-App) | Follow and steer RulZ Coding Agent from your phone, over Tailscale |
 | [RulZ Writer for Android](Writer-Android-App) | Write in RulZ LLM Suite's Writing mode, and play Adventure mode stories, from your phone |
 | [RulZ Studio for Android](Studio-Android-App) | Start renders, watch the queue and browse the gallery of RulZ Studio from your phone |
+| [RulZ ComfyUI Android Remote](ComfyUI-Android-Remote) | Run your saved ComfyUI workflows from your phone and follow the live preview, over Tailscale |
 
 Every app's source is in [apps/](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/tree/main/apps) in this
 repository, and its downloads are on the [Releases page](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/releases)
