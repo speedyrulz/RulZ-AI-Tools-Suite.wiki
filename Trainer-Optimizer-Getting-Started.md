@@ -65,8 +65,9 @@ Open **Settings** and fill in what you need, then click **Save settings**. Nothi
 | Folders | **Export folder:** where **Save YAML** writes configs. Empty means the trainer's `configs` folder, or `Documents\RulZ AI Trainer Optimizer` when no trainer is set. **Extra folders to search for runs**, one per line, for the **Runs** tab. |
 | Knowledge base | How many model files were loaded, and **Reload knowledge** after you edit one (then reload the browser page). See [Knowledge Base](Trainer-Optimizer-Knowledge-Base). |
 
-The **Runs** tab always searches the trainer's `output` folder and the runs pulled from vast.ai instances
-(`.rulz_vast\runs` and `.rulz_vast\fleet\runs` in your user folder), plus any extra folders you list.
+The **Runs** tab always searches the trainer's `output` folder and the runs downloaded from vast.ai instances
+(the download folder chosen on RulZ AI Trainer's **Fleet** page, else `.rulz_vast\runs` in your user folder, one folder
+per instance), plus any extra folders you list.
 
 </details>
 

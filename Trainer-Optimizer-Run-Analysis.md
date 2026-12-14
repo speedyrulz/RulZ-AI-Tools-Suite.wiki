@@ -12,7 +12,8 @@ It only reads the files the trainer wrote. It does not change a run folder.
 Under **Find runs**, click **Find runs**. The app searches:
 
 - the trainer's `output` folder (the trainer folder from [Settings](Trainer-Optimizer-Getting-Started#settings))
-- runs pulled from vast.ai instances: `.rulz_vast\runs` and `.rulz_vast\fleet\runs` in your user folder
+- runs downloaded from vast.ai instances: the download folder chosen on RulZ AI Trainer's **Fleet** page, else
+  `.rulz_vast\runs` in your user folder (one folder per instance)
 - the extra folders you listed in Settings
 - one more folder you type in the box on this tab, for example `D:\Training\output`: either a run folder or a folder
   of runs
