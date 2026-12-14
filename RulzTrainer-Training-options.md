@@ -867,6 +867,8 @@ Not yet run on a GPU: whether it helps likeness here is unknown.
 
 Experimental: tests which picture regions matter for likeness, scored against photos the LoRA never trained on. The most useful of the region settings so far.
 
+**On the Monitor** (since 4.112.0): **Details** shows the held-out photos as thumbnails under the held-out charts, each with its file name and how much of its own starting error (face, hair and skin) is gone at its last sweep. Click one to see it large.
+
 <details>
 <summary>More details</summary>
 
