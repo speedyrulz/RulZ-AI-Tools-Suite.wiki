@@ -307,6 +307,7 @@ The **Settings** page holds:
 
 ## Recent versions
 
+- **0.6.0:** **Quit stops the app properly.** Tray **Quit** now asks the app to shut down on its own first and waits for it (up to 10 seconds) before it falls back to ending it by force, so the app can close its connections and clean up. Then it ends anything the app started that is still running.
 - **0.5.0:** **Tray icon instead of a console window.** The app now runs with an icon in the system tray (notification area) instead of a console window on the taskbar. Right-click the icon for **Open in browser**, **Open log** and **Quit**; Quit asks first while a job is running (it ends that job), then stops the app and everything it started. Starting it a second time opens the browser instead of a second copy. Output goes to a log file in the app's `logs` folder. The launcher's **Show console window** switch (or `--console`) brings the console back. An install made before this version keeps the console until its next update.
 - **0.4.0 (2026-12-13): Force stop and a tidy GGUF cache.** Force stop for a fit check or an export, with a confirm.
   The logits check's base GGUF cache keeps the 2 most recently used models, and the Export page shows its size with a

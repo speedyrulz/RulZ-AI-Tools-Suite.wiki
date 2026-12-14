@@ -520,6 +520,7 @@ files are the same runs as full fine-tunes.
 
 ## Recent versions
 
+- **0.15.0:** **Quit stops the app properly.** Tray **Quit** now asks the app to shut down on its own first and waits for it (up to 10 seconds) before it falls back to ending it by force, so the app can close its connections and clean up. Then it ends anything the app started that is still running. Quit now also asks first while a **Compare export** or a **Fleet download** is running.
 - **0.14.1:** The shared vast.ai machine lists (favorite and ignored machines) are safer when several RulZ apps save
   at once: an app that finds an old, abandoned lock no longer removes a lock another app has just taken, so a
   starred or ignored machine is not lost.

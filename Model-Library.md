@@ -370,6 +370,7 @@ The app shows a message at the top of the page in these cases.
 
 ## Recent versions
 
+- **0.8.1:** **Quit stops the app properly.** Tray **Quit** now asks the app to shut down on its own first and waits for it (up to 10 seconds) before it falls back to ending it by force, so the app can close its connections and clean up. Then it ends anything the app started that is still running.
 - **0.8.0:** **Check Civitai for newer versions** (opt-in): **Update available** in the detail panel with a link to
   the new version, an **Update available** chip and an `update_version` CSV column. With it on, the Civitai model
   number of matched files is also sent to civitai.com.
