@@ -111,3 +111,17 @@ Not yet tried on a real GPU.
 - **Load** opens the load panel with that model selected.
 - The row's **⋯** menu has **Add a label…** / **Edit label…** (see [Labels and filters](#labels-and-filters-0480)), **Benchmark load settings…** (see above), **Show in Explorer**, which reveals the file, and **Move to Recycle Bin**.
 - **Move to Recycle Bin** removes the model's files after a confirmation, and they can be restored from the Recycle Bin. A model that is currently loaded must be ejected first.
+
+## Discover and download
+
+Since 0.65.0 the **Discover** page finds GGUF models on Hugging Face and downloads them into your models folder.
+
+- **Search** by name, sorted by most downloaded, recently updated or most liked. Gated and private repositories are marked.
+- **Open a repository** to see one row per quantization, smallest first, with its size. Split files (`-00001-of-00003.gguf`) are one row; vision projectors (`mmproj`) and MTP draft files are offered as extras under the model and are ticked when they belong to it. A row whose split files are incomplete on Hugging Face can't be downloaded. **On disk** marks one you already have.
+- **Fits your GPUs?** Each row is rated **Fits**, **Partly on CPU**, **Won't fit** or **Unknown**, using the same memory estimate as the load panel with your default load settings and the GPU memory free now. Only the start of the file (the GGUF header) is read for this, not the model. When the header can't be read, the rating is estimated from the file size and says so.
+- **Download** saves the files to `<models folder>\<owner>\<repository>\`. Large files are fetched over several connections. The downloads list shows progress and speed, with **Pause**, **Resume** and **Cancel**. Downloads that were running when the app closed come back paused, and **Resume** continues where they stopped.
+- **Checks:** free disk space is checked first. When the download ends, the file is checked against Hugging Face's sha256 before it is added; a file that doesn't match goes to the Recycle Bin and is not added. An existing file is never overwritten. **Cancel** sends the partial file to the Recycle Bin.
+- The new model appears in **My Models** by itself.
+- **Gated repositories** use the Hugging Face token set on the [vast.ai page](LLM-Suite-vast-ai). Accept the repository's terms on huggingface.co first. The token is sent only to huggingface.co.
+
+Not yet tried with a real download in the app.
