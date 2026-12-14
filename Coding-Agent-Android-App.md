@@ -77,6 +77,12 @@ The project's name is at the top, with the model in use underneath it. Tap the m
 
 **PDFs** (0.10.0): the paperclip next to the arrow attaches up to 10 PDFs of 50 MB each to the next task. They are sent to the computer in pieces; each shows its progress and can be cancelled or tried again. See [PDFs](Coding-Agent-Projects-and-Tasks#pdfs).
 
+**Notes while a task runs** (0.15.0, needs RulZ Coding Agent 0.11.0): while the agent works, the box becomes **Note for the agent**. **Add note** gives the agent your note before its next step; **Send now** also cuts its current reply short so the note applies at once (commands already running go on). Notes still waiting show above the box, each with **Send now** and an X to take it back. The red square still stops the task. With an older RulZ Coding Agent the box stays as it was.
+
+**Message actions** (0.15.0): the ⋮ button beside a message, or pressing and holding it, opens a sheet. **Copy** puts its text on the phone's clipboard. **Delete** asks first; deleting a request also deletes your notes and the replies to it, and a request that changed files must be undone first. On your latest request, when no task runs, **Run again** and **Edit and run again** first undo that task's file changes, then run it again. Delete, Run again and Edit need RulZ Coding Agent 0.12.0; Copy works with any version. See [Working with messages](Coding-Agent-Projects-and-Tasks#working-with-messages).
+
+**Quick prompts** (0.15.0): a row of chips above the message box. **Save** keeps what you typed; tap a chip to put its text in the box (on a new line when the box already has text; nothing is sent). Press and hold a chip, or turn on the pencil, to edit or delete it. One list of up to 30, kept on the phone for every project and computer.
+
 Above the message box a bar offers a [reload](Coding-Agent-Model-Settings#settings-per-mode) when the model runs with other settings than its Coding settings. Models on a rented computer are marked **On a rental**.
 
 [OpenRouter](LLM-Suite-OpenRouter) models (0.11.0) are marked **OpenRouter, Free** or **Paid**. They are only used when you choose one, and your code and messages then go to OpenRouter. **Steps** shows what a task cost.
@@ -143,7 +149,6 @@ Tap the model under the project name to pick another one (not while a task runs)
 
 The phone can't change phone access, the RulZ LLM Suite address or its API key (the phone never receives the API key, and the computer doesn't send the pairing code back after pairing), and it can't open dialogs, the browser or Explorer on the computer. A few things are also only in the computer's window:
 
-- adding a note while a task runs, and the **Copy**, **Edit**, **Run again** and **Delete** buttons on messages ([Projects and Tasks](Coding-Agent-Projects-and-Tasks#working-with-messages)),
 - **Expert offload (MoE)** in Model settings,
 - **Record tasks for reverse-engineering training**.
 
@@ -168,6 +173,8 @@ Most of the app works with RulZ Coding Agent 0.6.0 or later on the computer. The
 | PDFs from the phone, settings per mode, reload bar, rentals, practice per model (phone app 0.10.0) | RulZ Coding Agent 0.23.0; the mode settings also need RulZ LLM Suite 0.35.0 |
 | OpenRouter models and the cost of a task (phone app 0.11.0) | RulZ Coding Agent 0.24.0 and RulZ LLM Suite 0.36.0 |
 | Skills switch for practice and batch runs (phone app 0.13.0) | RulZ Coding Agent 0.26.0 and RulZ LLM Suite 0.44.0 |
+| Notes while a task runs (phone app 0.15.0) | RulZ Coding Agent 0.11.0 |
+| Delete, Run again and Edit on messages (phone app 0.15.0) | RulZ Coding Agent 0.12.0 |
 
 What changed in each version of the phone app is listed under [What's new](Coding-Agent#whats-new), in the rows marked *Android*.
 
