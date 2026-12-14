@@ -45,6 +45,14 @@ saved nearest to that step (if one lies within about 5% of the step, or 50 steps
 saved at that step. If the run did not keep images at exactly that step, the nearest saved step is used, and the app
 says so. Click an image to enlarge it.
 
+**Copy to ComfyUI** (0.28.0), next to each best checkpoint file, copies it into ComfyUI's loras folder as
+`<job>_step<step>_<face|body|combined>.safetensors`, in a sub-folder named for the model, so it shows up in ComfyUI's
+LoRA list under a clear name. The folder is the one set in RulZ AI Trainer, else the first one the RulZ ComfyUI
+Launcher knows. If the same file is already there, nothing is copied. If a different file has that name, the app asks:
+**Keep both** (the copy gets `_2`, `_3` ...), **Replace**, or **Cancel**. It never replaces a file without that
+choice, even one that appears while the copy runs. The copy runs the trainer's own code, so it needs RulZ AI Trainer
+4.14.0 or newer; with an older one the app says so.
+
 Only images inside a run folder the app has found are ever shown.
 
 ### Samples

@@ -29,7 +29,13 @@ Pick a model to see:
   proposes from
 - **Open questions** nobody has settled, and the **Sources**
 
-Below the model there is a **Dataset rules** section: advice on the dataset itself (few or many images, small images,
+**Where the knowledge is thin** (0.28.0) comes next. For the model you picked it counts the settings that are still a
+**Guess**, only **Reported** (one source) or **Disputed**, the sources more than six months old, and the open
+questions, and says whether anything is **Measured**, with a plain line for each gap. A table below compares all models
+(Guess, Reported, Disputed, Measured, newest source), the thinnest first. Use it to aim a test run at the gap that
+teaches most.
+
+Below that there is a **Dataset rules** section: advice on the dataset itself (few or many images, small images,
 near-duplicates, missing captions, a missing or odd trigger word, one outfit in every photo, watermarks and so on). It is
 informational: the recommendation does not change settings because of it. If the knowledge files had problems when they
 were loaded, a **Problems in the knowledge base** section at the top lists them, naming the file or the knowledge entry (for example a model's rule) each one is in.

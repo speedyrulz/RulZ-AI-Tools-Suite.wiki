@@ -50,6 +50,11 @@ It warns you about:
 - possible near-duplicate pairs
 - a trigger word in the captions that differs from the one you typed
 
+Under the scan, **Caption checks** (0.28.0) list captions that lack the trigger word you typed, are very short (fewer
+than 3 words) or very long (over 200 words), or describe traits that never change, such as hair or eye colour or freckles
+(the model then ties those to the words instead of to your trigger). Each check has a **Show files** list of the file
+names (the first 50). Change the trigger word and the checks run again.
+
 The scan is optional. Without one, the recommendation uses defaults for the dataset size, and no dataset folders are
 written into the config.
 
@@ -164,6 +169,15 @@ It starts as your trigger word plus the model id.
 Every button saves the file first. If a file with that name is already there and this page did not just write it, the
 app asks **Replace?** first; **Cancel** keeps the old file. Under the buttons the app shows which trainer it found and its version, and the
 vast.ai instances the trainer's fleet knows about (number, label, GPU, state).
+
+**Time and cost estimate (0.28.0).** Under **Queue locally** a line says about how long the run will train; under
+**Queue on vast.ai** it adds a cost range from the hourly prices of the fleet's instances. It is the median seconds per
+step of your earlier runs of the same model (runs with the same resolution and batch size first, and the same place,
+this PC or vast.ai, when there are any) times the step count. A second line says what it leaves out: model download and
+loading are not counted, and a rented GPU may be faster or slower than your own. With no earlier run of the model it
+says there is no estimate yet; it never makes one up. Not counted: runs from RulZ AI Trainer older than 4.10.0 (they
+have no training clock), race runs, and runs started with the model family on **Auto** (their saved config does not
+name the model).
 
 </details>
 
