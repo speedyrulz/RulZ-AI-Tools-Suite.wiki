@@ -66,13 +66,14 @@ Four tabs follow the agent live: **Chat**, **Steps**, **Files** and **App**. Tap
 <details>
 <summary>More details</summary>
 
-The project's name is at the top, with the model in use underneath it. Tap the model to [switch models](#model-and-settings). Four tabs sit below:
+The project's name is at the top, with the model in use underneath it. Tap the model to [switch models](#model-and-settings). Tabs sit below:
 
 | Tab | What it shows |
 | --- | --- |
 | **Chat** | What you asked and what the agent says, live. Type the next task and tap the arrow; the red square stops the task. When the agent asks a question, the box answers it. When it is stuck, choose **Keep going**, **Try another way** or **Stop**; with RulZ Coding Agent 0.29.0 on the computer there is also **Get help from another model**. The model's thinking shows in a **Thinking…** box that folds into **Thought process** when it answers; tap it to open or close it. |
 | **Steps** | Each step the agent took, with its command and output. When the agent keeps a checklist for the task, **Plan** at the top shows it with "N of M done": a tick for done, a spinner for the step it is on, a dot for one started but not finished, an empty circle for one not started (since 0.7.0). When the task used a draft model (MTP), **Drafts** at the top shows how many drafted tokens were accepted and about how much time that saved; tap it for the counts. |
 | **Files** | Every file the task created, changed or deleted, as a diff. Long diffs show the first 2,000 lines. |
+| **Browse** | (0.21.0, needs RulZ Coding Agent 0.30.0; the tab only shows then) The project's folders and files, read-only. Tap a folder to open it, a file to read it with colours (the first 5000 lines); back closes the file or goes up a folder. Only projects opened or created on the computer at least once; never a whole drive, your user folder or its Desktop, Documents, Downloads and similar folders. Sensitive files (`.env`, keys, `.ssh`, `.git`, names with secret, credential, token or password) show a lock and don't open, installed folders such as `node_modules` are dimmed, and files over 1 MB or that aren't text say so. See [Browse from the phone](Coding-Agent-Phone-Access#browse-from-the-phone). |
 | **App** | **Run my app** on the computer and watch what it prints. **Fix this** hands an error to the agent. For a web app, **Open on this phone** opens it in the phone's browser through the computer's Tailscale address; the app's server must accept visits from other devices (for Vite, start it with `--host`). If the agent doesn't know how to start the app yet, **Ask the AI to work it out** or type the command yourself. |
 
 **PDFs** (0.10.0): the paperclip next to the arrow attaches up to 10 PDFs of 50 MB each to the next task. They are sent to the computer in pieces; each shows its progress and can be cancelled or tried again. See [PDFs](Coding-Agent-Projects-and-Tasks#pdfs).
@@ -202,6 +203,7 @@ Most of the app works with RulZ Coding Agent 0.6.0 or later on the computer. The
 | **Get help from another model** on the stuck card (phone app 0.19.0) | RulZ Coding Agent 0.29.0 |
 | **Queue** bar and sheet (phone app 0.19.0) | RulZ Coding Agent 0.29.0 |
 | Picture chips (phone app 0.19.0) | RulZ Coding Agent 0.29.0 |
+| **Browse** tab (phone app 0.21.0) | RulZ Coding Agent 0.30.0 |
 
 What changed in each version of the phone app is listed under [What's new](Coding-Agent#whats-new), in the rows marked *Android*.
 

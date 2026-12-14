@@ -26,6 +26,22 @@ Settings lists the phones connected now, by the name each phone gives itself. Th
 
 What the phone app can do (projects, the chat with its thinking box, steps, changed files, approvals, running your app, notifications, model settings and reverse engineering) is described on [Android App](Coding-Agent-Android-App), with the RulZ Coding Agent version each feature needs on the computer.
 
+## Browse from the phone
+
+*New in 0.30.0.* The Android app's **Browse** tab (phone app 0.21.0) lists the open project's files and shows a file's text. It can't change anything.
+
+<details>
+<summary>More details</summary>
+
+- Only projects opened or created in this window at least once can be browsed. Projects already in the recent list before 0.30.0 count. A folder opened only from the phone says to open it here once.
+- Never browsable: a whole drive, your user folder or a folder above it, its Desktop, Documents, Downloads, Pictures, Music, Videos, OneDrive and AppData folders (also inside OneDrive), and folders such as `.ssh`, `.aws` or `.gnupg` in it.
+- Inside a project, sensitive names are listed with a lock and never shown: `.env` and `.env.*`, `*.pem`, `*.key`, `*.pfx`, `*.p12`, `id_*`, `.ssh`, `.aws`, `.gnupg`, `.git`, `.npmrc`, `.netrc`, and names with secret, credential, token or password. Installed and generated folders such as `node_modules` aren't opened.
+- Files over 1 MB, or that aren't text, aren't shown. A folder shows at most 2000 entries.
+- Since 0.30.0 the phone's view of a task's changes ([Files](Coding-Agent-Android-App#working-on-a-project)) also only shows files that task changed, and never sensitive names.
+- These limits apply to browsing only. A paired phone can still start tasks, and the agent can read files and run commands, so the pairing code is still the key to this computer.
+
+</details>
+
 ## Security
 
 Only your own devices can reach the app (it listens on your Tailscale address only), and every connection needs the pairing code.
