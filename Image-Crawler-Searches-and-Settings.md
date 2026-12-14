@@ -25,6 +25,43 @@ checklist never touches your past searches.
 They are kept in `checklists.json` in the app's folder. If that file is ever damaged, the app moves it aside (as
 `checklists.json.bad-<date>`) and starts a new list instead of overwriting it.
 
+## Several descriptions
+
+One search can look for up to 8 things at once. Click **Add another description** under the first one; each
+description gets its own **Generate checklist**, checklist, tag name and **Save if confidence**. **Remove** takes a
+description out. Tag names must all be different (the app adds `_2`, `_3` to generated ones that clash).
+
+With more than one description, choose **Keep a picture when**:
+
+- **any description matches**: a picture is saved if at least one description matches it.
+- **all descriptions match**: a picture is saved only if every description matches it.
+
+Each description is checked in its own model call, so a search with 3 descriptions takes about 3 times as long per
+new picture. (Checking several in one call was measured on the real model and changed some answers.)
+
+In the results, the chips **All** and one per description filter the cards; the confidence slider applies to the
+chosen description, and each card lists the descriptions it matched. **Download shown as zip** puts each
+description's pictures in a folder named after its tag (a picture that matched two descriptions is in both
+folders); with a description's chip chosen, only that folder. **Saved checklists → Use** fills the first empty
+description, or adds one.
+
+## Near-duplicates
+
+The same picture often appears on a site several times: as a thumbnail, a medium size and the full size, or saved
+again at a different quality. **Near-duplicates** finds these copies by what the picture looks like, not by its
+exact bytes:
+
+| Choice | What it does |
+| --- | --- |
+| Off | Every copy is checked and saved |
+| Strict (default) | Only copies that look the same at a glance are treated as one picture |
+| Loose | Also groups copies that differ a little more; it can occasionally group two different but very similar photos |
+
+A copy the same size or smaller than one already checked is skipped without asking the model (Progress shows
+**near-duplicates skipped**). A larger copy is checked, and if it matches everything the smaller saved copy matched,
+the smaller one is hidden from the results and the zip. Hidden files stay in the run folder; nothing is deleted.
+Cropped versions of a picture are not detected as copies.
+
 ## Settings
 
 Every setting of a search: how sure the model must be to save a picture, how far to crawl, how many pictures to collect, and more.
@@ -46,6 +83,8 @@ Every setting of a search: how sure the model must be to save a picture, how far
 | Stay in this folder | Website only: only visit pages in the start address's folder and below. See below | Off |
 | Only follow links containing | Website only: see [Link patterns](#link-patterns) | Empty (every link) |
 | Never follow links containing | Website only: see [Link patterns](#link-patterns) | Empty |
+| Keep a picture when | With several descriptions: any or all must match. See [Several descriptions](#several-descriptions) | Any |
+| Near-duplicates | Off, Strict or Loose. See [Near-duplicates](#near-duplicates) | Strict |
 | Respect robots.txt | Website only: skip pages and pictures the site asks robots not to visit. A picture is checked against the robots.txt of the site that serves it; if a full-size original is ruled out, the page's own copy is used | Off |
 
 Tiny pictures (under 96 pixels on their short side, such as icons and buttons) are always skipped. Pictures in
@@ -113,7 +152,7 @@ useful for subtle ones.
 
 ## Speed and graphics cards
 
-Each new picture takes about 1 to 2 seconds. The app remembers its answers, so pictures it checked before with the
+Each new picture takes about 1 to 2 seconds for each description. The app remembers its answers, so pictures it checked before with the
 same checklist are instant and running a search again is quick. Changing the checklist means pictures are checked
 again.
 
