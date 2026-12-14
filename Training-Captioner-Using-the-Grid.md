@@ -114,6 +114,7 @@ it, with their share. Use it to spot a misspelled trigger word, a tag in nearly 
 - **Preview**: the [large preview](#large-preview-1120) of this image
 - **Caption selected**
 - **Compare prompts…**: try 2-3 prompts on 1-4 selected images side by side (see [Prompts](Training-Captioner-Prompts#compare-prompts-1130))
+- **Export selected…**: copy the selected images and captions into a new dataset folder (see [Export dataset](#export-dataset-1140))
 - **Clear caption(s)**: empties the caption of every selected image (asks first)
 - **Mark as checked**: only shown when a selected caption is flagged by the [caption check](#needs-review-caption-check); the same as **Edit ▸ Mark Selected as Checked**
 - **Show in Explorer**: opens the folder with the image highlighted
@@ -193,6 +194,30 @@ caption that would be left empty is skipped. If captions change while the window
 the new list. Each **Remove** is one undo step.
 
 </details>
+
+## Export dataset (1.14.0)
+
+**File ▸ Export dataset…** (or **Export selected…** in the right-click menu) copies the images and their captions
+into a **new dataset folder**, ready for training. Your original images and caption files are only read, never
+moved or changed.
+
+1. **Dataset name** and **In folder**: by default the new folder goes in RulZ Trainer's datasets folder, so it
+   shows up in the Trainer's dataset list. **Trainer datasets** switches back to it, **Browse…** picks any other
+   folder. The Captioner finds RulZ Trainer next to itself in the suite; if it can't, **Find RulZ Trainer…** lets
+   you point to it once.
+2. **All listed images** or **Only the selected images**. Images without a caption are always left out. Tick
+   **Leave out flagged images** to also leave out the ones the [caption check](#needs-review-caption-check) flags.
+3. **Repeats** per folder: each source folder keeps its name in the dataset; a count above 1 exports it as
+   `N_name` (for example `10_anna`). RulZ Trainer reads these names only when its **Folder repeats** setting is
+   on (off by default); Kohya and OneTrainer read the same names. A subfolder set to 1 inside a repeated folder
+   is exported as `1_name`, so it is not repeated too.
+4. **Also write metadata.jsonl** (off by default) adds one line per image (`file_name`, `text`) for trainers that
+   use that format. RulZ Trainer doesn't need it: it reads the `.txt` next to each image.
+5. **Export**. The copy goes into a temporary `<name>.rulz-partial` folder that is renamed when everything is
+   copied; **Cancel** or an error removes only that folder. Export checks the free space first and refuses a
+   folder inside one of the folders the images come from.
+
+The captions exported are the ones the list shows at that moment, also while captioning is running.
 
 ## Undo and redo
 
