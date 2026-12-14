@@ -286,6 +286,20 @@ files on Civitai**. Answers are kept for 30 days. While that lookup runs, a line
 is. If Civitai asks the app to slow down, the lookup waits and tries the same file again; a run that stops says why
 on that line.
 
+### Update available (since 0.8.0)
+
+Turn on **Check Civitai for newer versions** in **Settings > Hashing and Civitai** (off by default) and the app tells
+you when Civitai has a newer version of a model you have. It only checks files it already found on Civitai, asks at
+most once a day per model, and sends only the Civitai model number (no file names, paths or contents).
+
+- The detail panel shows **Newer version on Civitai** with its name and date, "+N more" when there are several, a note
+  when the base model differs, and **Open the new version** (opens civitai.com in your browser).
+- The **Update available** chip on the Library tab lists those files. **Export CSV** has an `update_version` column.
+- It runs after each Civitai lookup and once a day while the app is open (not in the first 2 minutes), never while
+  a lookup is running. **Check for updates now** starts it at once; the line below it shows progress and the last
+  check. Turning the switch off stops a running check before its next request.
+- Nothing is downloaded and no file is changed: download the new version yourself.
+
 Files in the Hugging Face cache are named after their repository and file from the cache's own folders. There is no
 network lookup for Hugging Face.
 
@@ -356,6 +370,9 @@ The app shows a message at the top of the page in these cases.
 
 ## Recent versions
 
+- **0.8.0:** **Check Civitai for newer versions** (opt-in): **Update available** in the detail panel with a link to
+  the new version, an **Update available** chip and an `update_version` CSV column. With it on, the Civitai model
+  number of matched files is also sent to civitai.com.
 - **0.7.0:** **Workflow folders** in Settings, **Used by** in the detail panel, the **Never used** chip, workflow
   names in the Rename, Move and Delete warnings, a `used_by` CSV column, and **Check a workflow** (which models a
   workflow or ComfyUI picture needs, which you have, and links for the missing ones). Workflow files are only read.
