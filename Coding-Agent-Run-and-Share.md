@@ -58,6 +58,15 @@ When the running app stops with an error, or prints one while it runs, **Fix thi
 
 </details>
 
+### Page screenshots
+
+*New in 0.29.0.* When the model can see images, the page check can also take a screenshot. The option is not offered to a model that can't see images.
+
+- The picture is taken after the page's steps, scaled to at most 1,280 pixels, and given to the model together with the step results.
+- Only the newest screenshot of a task goes to the model. Older ones are deleted from disk and become text.
+- **Check my app** and saved checks take no screenshots.
+- See also [Pictures](Coding-Agent-Projects-and-Tasks#pictures) for pictures you attach yourself.
+
 ## Saved checks
 
 *New in 0.28.0.* Once the agent gets a feature of a web app working, it can save a short check for it. After later tasks, the app runs these checks again by itself, so a feature that worked keeps working.

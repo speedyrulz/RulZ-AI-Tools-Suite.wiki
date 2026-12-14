@@ -81,6 +81,17 @@ Since **0.23.0** you can attach PDFs to the message that starts a task: the pape
 - Practice tasks don't get the tool.
 - With a model on a [rented computer](Coding-Agent-Model-Settings#models-on-a-rented-computer), what is read goes there.
 
+## Pictures
+
+*New in 0.29.0.* You can attach pictures to the message that starts a task, with the same paperclip as for PDFs (or drop them on the message box). PNG, JPEG or WebP, up to 4 per message, 10 MB each.
+
+- The model must be able to see images. If it can't, the message is refused with a sentence that says so, and nothing is sent.
+- A picture is checked by what is in the file, not by its name. It is scaled down to at most 1,536 pixels on its long side and saved again, so camera and place data (GPS) are not kept. A WebP is saved as a PNG or JPEG.
+- The model sees the pictures of the task you send them with. In later tasks a picture is replaced by a line of text. Each picture counts as about 1,000 tokens of the model's memory.
+- Pictures are kept in the app's data folder, not in the conversation or your project. They are removed when the message is deleted, with **Run again**, or when older history is folded into a summary. Pictures you attached but never sent are removed about a day after the project opens.
+- Pictures can only be attached on this computer. The [Android app](Coding-Agent-Android-App#working-on-a-project) shows them as name chips.
+- The agent can also see a [screenshot of your page](Coding-Agent-Run-and-Share#page-screenshots) when the model can see images.
+
 ## Thinking
 
 Models that reason before answering show their thinking in a box above each reply, live, folding away when they start answering.
@@ -140,6 +151,30 @@ Deleting asks for confirmation and can't be undone.
 
 </details>
 
+## The queue
+
+*New in 0.29.0.* Line up several requests for the open project and let the agent work through them one after another while you do something else. Type a request and press **Add to queue** (beside **Send**, also while a task is running) instead of sending it.
+
+The **Queue** list above the message box shows each request and its state: waiting, running, done, stopped or failed. A request that has started a task has a button to show that task in the conversation. Requests that have not started can be moved up or down and removed.
+
+<details>
+<summary>More details</summary>
+
+- **Start queue** runs the waiting requests in order. Each one is an ordinary task, with its own restore point and **Undo last task**.
+- Nothing is approved for you. At the careful and balanced levels every command waits for your yes, a question waits for your answer and a pause waits for you, here or on the phone. Choose hands-off if you will be away. The conversation says so when the queue starts.
+- After a task that finished, the next request starts at once. The queue **pauses**, and says why, when a task was stopped or failed, when the model's replies kept getting cut off, or when the [saved checks](Coding-Agent-Run-and-Share#saved-checks) after it found something broken or could not run. Later requests usually build on earlier ones, so have a look, then press **Start again** to go on with the next request. The one that failed is not run again; add it again if you want it.
+- When the problem was not the request's own (the connection or the server, the model could not be used, or a rented computer or OpenRouter refused), the queue also pauses, but **Start again** runs that request again.
+- **Pause** pauses once the running task has finished. **Stop queue** stops it now and pauses. **Clear finished** takes the done, stopped and failed requests off the list. When the list is done, the conversation says "The queue is finished."
+- While the queue runs, also between two requests, anything that would start other work is refused with "The queue is running. Pause it first.": typing a task, Undo, Redo, Delete, Run again, Fix this, Share my app, Check my app, Fix these, Run now in Checks, batch runs and opening another project. Answering approvals and questions, notes, Stop and adding to the queue keep working.
+- Settings stay open, but the model, the server address and the API key can only be changed once the queue is paused.
+- With a model on a [rented computer](Coding-Agent-Model-Settings#models-on-a-rented-computer) or at [OpenRouter](Coding-Agent-Model-Settings#openrouter-models), **Start queue** asks for your yes first, every time. Before each request the model is checked again, and the queue pauses if it moved off this computer without that yes.
+- The computer is kept from going to sleep while the queue runs. The screen may still turn off.
+- Up to 30 requests of up to 4,000 characters each, text only (no attachments). The list is saved with the project. If the app is closed while the queue runs, it opens paused, and the request that was running is marked stopped. It never carries on by itself.
+- The phone can add requests to the queue, start, pause and stop it. See the [Android app](Coding-Agent-Android-App#working-on-a-project).
+- **Known limit:** a task that ends by asking you something in its last message (instead of using the question tool) counts as done, and the queue goes on with the next request.
+
+</details>
+
 ## Stopping
 
 **Stop** or **Esc** stops the task right away, even in the middle of a command, and kills the command's whole process tree. Whatever was done so far is kept, and **Undo last task** can remove it.
@@ -181,6 +216,17 @@ The agent pauses and asks whether to keep going, try another way, or stop when i
 - reaches the step limit (40 by default; change it in **Settings → Show details → Most steps per task**).
 
 Choose **Keep going**, **Try another way** (you can type what to try instead) or **Stop**. At the step limit the choice is only **Keep going**, which allows the same number of steps again, or **Stop**.
+
+### Get help from another model
+
+*New in 0.29.0.* When the agent is stuck (it goes round in circles, or fails five times in a row), the pause also offers **Get help from another model**. It does not appear at the step limit.
+
+- Pick one of the other models in the list and confirm. That model carries on this task from where it is, for the rest of this task only. The conversation notes "Switched to ... for the rest of this task."
+- Your model setting is not changed, so the next task uses your usual model again.
+- A model on a [rented computer](Coding-Agent-Model-Settings#models-on-a-rented-computer) or at [OpenRouter](Coding-Agent-Model-Settings#openrouter-models) (which costs money) shows the same warning as the model list and needs your yes. The app checks that yes itself.
+- If the model can't be loaded, the task stays with its first model and asks you again.
+- A task that is being recorded for [reverse-engineering training](Coding-Agent-Extra-Tools-MCP#recording-tasks-for-reverse-engineering-training) stops recording at the switch, so a training sample never mixes two models.
+- Not offered in batch runs, practice tasks, **Check my app**, saved checks or phone notifications (on the phone, use the pause card in the app).
 
 ## Long conversations
 

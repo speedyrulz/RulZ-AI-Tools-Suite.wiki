@@ -8,6 +8,8 @@ Click the **model name in the top bar** to open a menu of the models in RulZ LLM
 
 The menu's models are greyed out while a task is running, and a task always finishes with the model it started with. The same choice is also in **Settings → AI model**; a model picked there during a task is used from the next task.
 
+While the [queue](Coding-Agent-Projects-and-Tasks#the-queue) runs, the model, the server address and the API key can't be changed. Pause the queue first (since 0.29.0).
+
 **Model settings…** at the bottom of the menu opens Settings. Under the model picker, click **Model settings** to expand it. It has two parts.
 
 ## How it writes
@@ -146,6 +148,7 @@ Models that RulZ LLM Suite runs on [vast.ai](LLM-Suite-vast-ai) are marked **on 
 - If it is gone, or a model you chose as a local one runs on a rental now, the app says so and waits until you choose.
 - Its load settings are read-only here. Loading and unloading stay on LLM Suite's vast.ai page.
 - A [batch run](Coding-Agent-Extra-Tools-MCP#practice-tasks-and-batch-runs) there asks first, for every run.
+- Since 0.29.0, [Get help from another model](Coding-Agent-Projects-and-Tasks#get-help-from-another-model) and **Start queue** ask for your yes first when the model is on a rental.
 
 ## OpenRouter models
 
@@ -156,6 +159,7 @@ Since 0.24.0, with RulZ LLM Suite 0.36.0 or later, the model list also shows [Op
 - A **Cost** readout next to the Memory meter shows what the task has cost so far, from OpenRouter's own numbers (it is hidden while there is no cost). Requests that were cut off are not in it; RulZ LLM Suite's OpenRouter page has them. RulZ LLM Suite's daily spending limit applies.
 - When the Suite's daily limit, the key, the credits or the rate limit refuse a request, the task ends at once with the server's sentence and is not tried again, because a retry could cost money. A [batch run](Coding-Agent-Extra-Tools-MCP#practice-tasks-and-batch-runs) stops and keeps the rest of its tasks for later.
 - A batch run on an OpenRouter model asks first, for every run, and never moves to another model by itself.
+- Since 0.29.0, [Get help from another model](Coding-Agent-Projects-and-Tasks#get-help-from-another-model) and **Start queue** ask first when the model is at OpenRouter.
 
 ## From the phone
 

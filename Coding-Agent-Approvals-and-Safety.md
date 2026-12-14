@@ -36,6 +36,12 @@ Since 0.19.0 that also covers names put together with `+=`, `-replace`, `-split`
 
 Starting your app for a check is asked like any command: at balanced and careful, and every time when the command has risks. It is never remembered, and **Allow for this task** on these questions counts only once. It never covers the agent's own commands. A start command the safety rules refuse never runs, and a check that needed it says it could not run. If the start script (the `package.json` scripts, or the file the command names) changes between your yes and the start, the app is not started.
 
+## The queue and other-model help
+
+*New in 0.29.0.* The [queue](Coding-Agent-Projects-and-Tasks#the-queue) approves nothing for you: every request is an ordinary task, so commands, questions and pauses wait for you exactly as at your approval level. Choose hands-off if you will be away.
+
+[Get help from another model](Coding-Agent-Projects-and-Tasks#get-help-from-another-model) and **Start queue** both ask for your yes first when the model is on a rented computer or at OpenRouter, because your code and messages then go there. The app checks that yes itself, whatever the screen sends.
+
 ## Always refuses
 
 Some things the agent never does, whatever you allow: formatting disks, deleting outside the project, editing the registry, turning off security software and more.

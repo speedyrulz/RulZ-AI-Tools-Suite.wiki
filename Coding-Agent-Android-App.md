@@ -70,12 +70,18 @@ The project's name is at the top, with the model in use underneath it. Tap the m
 
 | Tab | What it shows |
 | --- | --- |
-| **Chat** | What you asked and what the agent says, live. Type the next task and tap the arrow; the red square stops the task. When the agent asks a question, the box answers it. When it is stuck, choose **Keep going**, **Try another way** or **Stop**. The model's thinking shows in a **Thinking…** box that folds into **Thought process** when it answers; tap it to open or close it. |
+| **Chat** | What you asked and what the agent says, live. Type the next task and tap the arrow; the red square stops the task. When the agent asks a question, the box answers it. When it is stuck, choose **Keep going**, **Try another way** or **Stop**; with RulZ Coding Agent 0.29.0 on the computer there is also **Get help from another model**. The model's thinking shows in a **Thinking…** box that folds into **Thought process** when it answers; tap it to open or close it. |
 | **Steps** | Each step the agent took, with its command and output. When the agent keeps a checklist for the task, **Plan** at the top shows it with "N of M done": a tick for done, a spinner for the step it is on, a dot for one started but not finished, an empty circle for one not started (since 0.7.0). When the task used a draft model (MTP), **Drafts** at the top shows how many drafted tokens were accepted and about how much time that saved; tap it for the counts. |
 | **Files** | Every file the task created, changed or deleted, as a diff. Long diffs show the first 2,000 lines. |
 | **App** | **Run my app** on the computer and watch what it prints. **Fix this** hands an error to the agent. For a web app, **Open on this phone** opens it in the phone's browser through the computer's Tailscale address; the app's server must accept visits from other devices (for Vite, start it with `--host`). If the agent doesn't know how to start the app yet, **Ask the AI to work it out** or type the command yourself. |
 
 **PDFs** (0.10.0): the paperclip next to the arrow attaches up to 10 PDFs of 50 MB each to the next task. They are sent to the computer in pieces; each shows its progress and can be cancelled or tried again. See [PDFs](Coding-Agent-Projects-and-Tasks#pdfs).
+
+**Get help from another model** (0.19.0, needs RulZ Coding Agent 0.29.0): when the agent is stuck, the card also offers the other models. Choose one and it carries on that task for the rest of that task. A model on a rented computer or at OpenRouter shows its warning and needs your yes. The notification keeps only **Keep going** and **Stop**. See [Get help from another model](Coding-Agent-Projects-and-Tasks#get-help-from-another-model).
+
+**Queue** (0.19.0, needs RulZ Coding Agent 0.29.0): the list button beside the message box adds what you typed to the computer's task queue instead of sending it. The **Queue** bar above the box opens the list. For each request it shows the state, and requests that have not started can be moved up or down and removed. The buttons are **Start queue** (or **Start again** when it is paused), **Pause** (after the running task), **Stop queue** and **Clear finished**, and it says why the queue paused. A model on a rented computer or at OpenRouter shows its warning and needs your yes before the queue starts. Each request runs as an ordinary task that waits for you on approvals and questions. See [The queue](Coding-Agent-Projects-and-Tasks#the-queue).
+
+**Pictures** (0.19.0): a message sent from the computer with pictures shows them here as name chips, without thumbnails. The paperclip takes PDFs only: the phone can't attach pictures.
 
 **Notes while a task runs** (0.15.0, needs RulZ Coding Agent 0.11.0): while the agent works, the box becomes **Note for the agent**. **Add note** gives the agent your note before its next step; **Send now** also cuts its current reply short so the note applies at once (commands already running go on). Notes still waiting show above the box, each with **Send now** and an X to take it back. The red square still stops the task. With an older RulZ Coding Agent the box stays as it was.
 
@@ -160,6 +166,7 @@ Tap the model under the project name to pick another one (not while a task runs)
 The phone can't change phone access, the RulZ LLM Suite address or its API key (the phone never receives the API key, and the computer doesn't send the pairing code back after pairing), and it can't open dialogs, the browser or Explorer on the computer. A few things are also only in the computer's window:
 
 - The **Checks** list of [saved checks](Coding-Agent-Run-and-Share#saved-checks) (run, run all, delete). The phone only shows the notice after a task, such as "3 of 4 saved checks still work.", with **Fix these** and **This changed on purpose**.
+- Attaching **pictures** (the phone only shows the ones sent from the computer, as name chips).
 - **Expert offload (MoE)** in Model settings,
 - **Record tasks for reverse-engineering training**.
 
@@ -188,6 +195,9 @@ Most of the app works with RulZ Coding Agent 0.6.0 or later on the computer. The
 | Delete, Run again and Edit on messages (phone app 0.15.0) | RulZ Coding Agent 0.12.0 |
 | **Check my app** with **Fix these** (phone app 0.17.0) | RulZ Coding Agent 0.28.0 |
 | Saved-checks notice with **Fix these** and **This changed on purpose** (phone app 0.17.0) | RulZ Coding Agent 0.28.0 |
+| **Get help from another model** on the stuck card (phone app 0.19.0) | RulZ Coding Agent 0.29.0 |
+| **Queue** bar and sheet (phone app 0.19.0) | RulZ Coding Agent 0.29.0 |
+| Picture chips (phone app 0.19.0) | RulZ Coding Agent 0.29.0 |
 
 What changed in each version of the phone app is listed under [What's new](Coding-Agent#whats-new), in the rows marked *Android*.
 
