@@ -320,6 +320,21 @@ How a batch runs:
 
 </details>
 
+## Downloads inbox (since 0.10.0)
+
+Turn it on in **Settings > Downloads inbox** by choosing the folder your browser saves models to (**Use my Downloads folder** fills it in). **Put models into** picks the ComfyUI source the models go to when there is more than one. The inbox folder may not be inside, or contain, one of your other sources.
+
+The **Inbox** tab lists the finished downloads in that folder (top level only):
+
+- **Ready means finished.** A file is listed only after it has been unchanged for 60 seconds, is not empty, and has no `.crdownload`, `.part` or similar partial file beside it. **Waiting for downloads to finish** lists the files that are not ready yet and why. **Check now** looks at the folder at once; otherwise it is checked every 30 seconds.
+- **Proof that the whole file is there.** For `.safetensors`, `.gguf` and `.zip` the app checks from the file's own structure that it is complete. Pickle files (`.ckpt`, `.pt`, `.bin`) and `.onnx` cannot be proven that way: they show **Maybe unfinished**, are never ticked, never hashed and cannot be moved by the app (on the Library tab only **Delete** is offered for them). Move them by hand if you know they are complete.
+- **A suggested folder** for each file: from its Civitai type when the lookup finds it, otherwise from what the file contains. The destination (source and sub-folder) can be edited. A file without a suggestion needs a folder before it can be ticked.
+- **Files you already have** show where the other copy is, with **Move to Holding** for the copy in Downloads.
+
+**Move ticked** shows one plan for all ticked files (from, to, size, side files, refusals, warnings, free space per drive) and moves nothing until you confirm. Before each file the app checks again that it is still finished and unchanged and that the destination is still free; the first problem stops the batch, and the dialog lists what was moved and what was not, with the reason. **Cancel** stops after the file in progress. A move to another drive or into WSL copies, verifies and puts the original in Holding, so the space in Downloads comes back when Holding is emptied. The batch is listed in **History** as **Move from Downloads (batch)**. Nothing moves on its own.
+
+The inbox is not a source: its files are not in the Library totals, and **Keep one copy of each** never touches them or keeps one of them.
+
 ## Civitai and Hugging Face names
 
 **Look up on Civitai** in the detail panel asks civitai.com which model and version the file is. Only the file's
@@ -413,6 +428,7 @@ The app shows a message at the top of the page in these cases.
 
 ## Recent versions
 
+- **0.10.0:** **Downloads inbox**: point the app at your Downloads folder and the new **Inbox** tab lists finished model downloads with a suggested ComfyUI folder; **Move ticked** moves them in one checked batch. Only files whose format proves them complete are offered; pickles and `.onnx` stay unticked and offer only Delete.
 - **0.9.0:** **Keep one copy of each** on the Duplicates tab (keep the copy in a folder, oldest, newest or shortest path; the others go to Holding in one batch) and the **Runs** tab (tick the Trainer epochs to keep, **Move the others to Holding**). Every move is checked against the kept copy; a move whose check could not finish stays in Holding as **Not checked** and is never emptied automatically. Hugging Face cache files are left alone.
 - **0.8.1:** **Quit stops the app properly.** Tray **Quit** now asks the app to shut down on its own first and waits for it (up to 10 seconds) before it falls back to ending it by force, so the app can close its connections and clean up. Then it ends anything the app started that is still running.
 - **0.8.0:** **Check Civitai for newer versions** (opt-in): **Update available** in the detail panel with a link to
