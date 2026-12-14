@@ -28,6 +28,23 @@ A caption file that is there but can't be read (another program has it locked, n
 
 </details>
 
+## Video clips (2.0.0)
+
+Video clips (`.mp4 .mov .webm .mkv .avi .m4v`, the types RulZ Trainer reads) are added like images and get a caption file with the same name: `clip.mp4` gets `clip.txt`, which is what RulZ Trainer reads for that clip.
+
+<details>
+<summary>More details</summary>
+
+- **Needs ffmpeg and ffprobe on PATH** (for example `winget install Gyan.FFmpeg`, then restart the app). Without them clips are still listed, with a plain "no preview" card, and captioning a clip fails with a message saying so; images are still captioned.
+- **What the model sees:** captioning models read pictures, so the app cuts evenly spaced still frames from the clip and sends them in time order, **in one request**. **Settings ▸ Video clips** sets the number of frames (1-8, default 4) and their size (long side, default 768 px, never above *Max image side*). A model that reads only one picture per request needs *Frames per clip* = 1; the error message says so.
+- **Video prompt:** clips use the video system prompt and user message from **Settings ▸ Video clips**, instead of the main prompt and any folder prompt. The caption prefix, suffix and trigger word (also a folder's own) still apply, and `{folder}` `{filename}` `{trigger}` work in the video prompt.
+- **Grid:** a clip's thumbnail is its middle frame, with a red **clip** mark. The status bar counts clips: "5 files (4 clips)".
+- **Large preview** (Space): shows the frames the model gets, no playback.
+- **Export dataset** copies clips and their captions. **Compare prompts** and **Caption on vast.ai** leave clips out and say how many.
+- A clip and an image with the same name in one folder (`clip.mp4` and `clip.jpg`) would share `clip.txt`; the app warns, as it does for images.
+
+</details>
+
 ## Each card
 
 - **Thumbnail** with a coloured status dot (see below)
