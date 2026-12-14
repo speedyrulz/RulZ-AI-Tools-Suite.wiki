@@ -36,7 +36,7 @@ Turn on **Let my phone connect** in the computer's Settings, then scan the QR co
 
 1. On the computer, open **Settings → Phone access** and turn on **Let my phone connect**. The first time, Windows may ask whether RulZ Coding Agent may use your networks. Allow it, or the phone can't connect.
 2. Settings shows a QR code with the computer's Tailscale address, the port (7420) and a pairing code (the eye button shows the code).
-3. Scan the QR code with the phone's camera and tap the link. The app opens, saves the computer and connects.
+3. In the app tap **Add computer**, then **Scan QR code** and point the camera at the code (since 0.20.0; the app asks for camera access the first time, and the picture never leaves the phone). Or scan it with the phone's own camera app and tap the link. Either way the app saves the computer and connects.
 
 No camera, or scanning doesn't work? In the app tap **Add computer**, then **No camera? Type it in instead**. Paste the pairing link if you copied it, or type the **Address**, **Port** and **Pairing code** shown on the computer, give it a **Name** if you like, and tap **Connect**. The address must be the computer's Tailscale address (IPv4 or IPv6) or its Tailscale name; anything else is refused with a message (since 0.14.0).
 
@@ -117,6 +117,8 @@ Run or share your app, undo the last task, reverse engineering and more.
 
 </details>
 
+**Share into the agent** (0.20.0): RulZ Agent is in Android's share menu for text, links and PDFs. Shared text goes on a new line in the open project's message box and is not sent until you press the arrow. Shared PDFs are attached like ones from the paperclip (up to 10, 50 MB each) once no task is running. If no computer is added or connected, or no project is open, a strip says what the shared item is waiting for, with an X to drop it.
+
 ## Notifications
 
 The phone can tell you when a task is finished or when the agent is waiting for your answer.
@@ -143,6 +145,8 @@ To get them while the app is closed, turn on **Stay connected in the background*
 - After a press the notification says "Sending your answer…" and goes away once the computer has it. If it can't be answered from there (not connected, already answered, or Android closed the app), it says why; tap it to open the app.
 
 </details>
+
+**Widget and Quick Settings tile** (0.20.0): add the RulZ Agent widget to the home screen, or the RulZ Agent tile to the pull-down panel (edit the tiles with the pencil). Both show what the agent is doing (working, waiting for you, paused, idle, not connected) and the project; tap to open the app. They stay current only while **Stay connected in the background** is on; otherwise they say "Open the app to connect". On Android 7 to 9 the tile shows the state only, without the project.
 
 ## Model and settings
 
