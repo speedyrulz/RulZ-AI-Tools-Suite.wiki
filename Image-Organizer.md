@@ -14,7 +14,8 @@ Everything runs on your own PC. Your photos and face data never leave your compu
 | Understand scanning and my folders | [[Library and Scanning|Image-Organizer-Library-and-Scanning]] |
 | Copy or move photos to a folder on my PC | [[Library and Scanning|Image-Organizer-Library-and-Scanning#copy-or-move-photos-to-a-folder]] |
 | Name people, merge groups, fix mistakes | [[People and Corrections|Image-Organizer-People-and-Corrections]] |
-| Find photos by person, smile, direction or pose | [[Search and Filters|Image-Organizer-Search-and-Filters]] |
+| Find photos by person, smile, direction, pose or date | [[Search and Filters|Image-Organizer-Search-and-Filters]] |
+| Mark favourites, make albums, see photos from this day | [[Favourites and Albums|Image-Organizer-Favourites-and-Albums]] |
 | Tag photos with an AI model, or look for things like "red sweater" | [[AI Tagging and Search|Image-Organizer-AI-Tagging-and-Search]] |
 | Use the full-size viewer, tag a missed face | [[Photo Viewer|Image-Organizer-Photo-Viewer]] |
 | Switch between dark and light | [[Appearance|Image-Organizer-Appearance]] |
@@ -24,7 +25,8 @@ Everything runs on your own PC. Your photos and face data never leave your compu
 ## Highlights
 
 - **Automatic people groups** that you name, merge and correct. Your corrections are never undone by later scans.
-- **Search like you talk:** `Mom smiling, Dad`, `facing left`, `standing`.
+- **Search like you talk:** `Mom smiling, Dad`, `facing left`, `standing`, `June 2019`, `on this day`.
+- **Favourites and albums:** mark photos with a heart, collect photos in your own albums, and see **On this day** on the Photos page. See [[Favourites and Albums|Image-Organizer-Favourites-and-Albums]].
 - **Optional AI tagging and Look for:** a vision model (Ollama, LM Studio, or the Training Captioner's server) lists what is in each photo and answers "is there a red sweater?"; results are kept and searchable.
 - **Handles big libraries:** tens of thousands of photos, with thumbnails cached on disk.
 - **Formats:** JPG, PNG, WebP, BMP, GIF, TIFF and HEIC (iPhone).
@@ -35,6 +37,7 @@ Everything runs on your own PC. Your photos and face data never leave your compu
 
 | Version | What changed |
 | --- | --- |
+| 1.9.0 | **Date search**: `2019`, `2010-2014`, `june`, `June 2019`, `Mom 2010-2014` and `on this day`; see [[Search and Filters|Image-Organizer-Search-and-Filters#dates]]. **Favourites**: the heart button in the viewer (or `H`), **Favourite** in the selection bar, and the search word `favourites`. **Albums**: a new page in the sidebar for your own collections, with **Add to album...** everywhere you pick photos and `album:Name` in the search box. An **On this day** card on the Photos page shows photos taken on today's date in earlier years. A person's page gets **Often with** and a **Timeline** tab. `Ctrl+3` now opens Albums and `Ctrl+4` opens Library. See [[Favourites and Albums|Image-Organizer-Favourites-and-Albums]] and [[People and Corrections|Image-Organizer-People-and-Corrections#a-persons-page]]. |
 | 1.8.0 | **Copy to folder...**: select photos on the Photos page and copy them to a folder on your PC, or untick **Keep the originals where they are** to move them. Nothing is overwritten (a taken name becomes `photo (2).jpg`). A move into a library folder keeps names, faces and AI tags; a move to another drive removes the original only after the copy reads back identical. See [[Library and Scanning|Image-Organizer-Library-and-Scanning#copy-or-move-photos-to-a-folder]]. |
 | 1.7.0 | Fixes from an audit. A photo that can't be opened during a scan (a drive or share that went away) is tried again on the next scan instead of being counted as having no faces, and the scan says how many are waiting. Overlapping people are detected correctly again. The photo grids work from the keyboard (arrow keys, Home/End, Page Up/Down, Enter, Space, Shift+arrows, Menu key). Repeated searches on big libraries show at once; the viewer, Library page and AI panel no longer freeze the window while they work. **Merge with...** asks first and says which name is kept. AI answers like "yes, maybe" count as unclear. |
 | 1.6.0 | New look: the same dark and light colours, fonts, buttons and keyboard focus outline as the launcher. The app has its own icon, a scanned face. |

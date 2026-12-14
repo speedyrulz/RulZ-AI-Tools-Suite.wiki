@@ -47,7 +47,7 @@ With the launcher, click **Update** on the app's card. Without it, unzip the new
 
 | Keys | Action |
 | --- | --- |
-| `Ctrl+1` / `Ctrl+2` / `Ctrl+3` | Photos / People / Library |
+| `Ctrl+1` / `Ctrl+2` / `Ctrl+3` / `Ctrl+4` | Photos / People / Albums / Library |
 | `F5` | Scan now |
 | `Ctrl+Shift+L` | Switch dark / light |
 | `Ctrl` + mouse wheel | Zoom the photo grid |
@@ -58,4 +58,5 @@ With the launcher, click **Update** on the app's card. Without it, unzip the new
 | In a grid: `Menu` key or `Shift+F10` | Open the right-click menu |
 | In the viewer: `←` / `→` (also `Page Up` / `Page Down`; `Space` goes forward) | Previous / next photo |
 | In the viewer: `F`, `I` | Show or hide face boxes, show or hide the info panel |
+| In the viewer: `H` | Mark or unmark the photo as a favourite |
 | In the viewer: `Esc` | Close the viewer (or cancel **Tag a face**) |

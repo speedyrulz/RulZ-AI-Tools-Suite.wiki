@@ -25,11 +25,15 @@ Right-click a person for **Open**, **Rename...** (or **Add a name...**), **Merge
 
 The buttons at the top are **Rename**, **Merge with...**, **Hide / Unhide** and a **More** menu with **Show in timeline** and **Ungroup this person...**. The back arrow (or clicking **People** in the sidebar again) returns to all people.
 
-It has three tabs:
+It has these tabs:
 
 - **Photos**: every photo they're in, by month.
+- **Timeline**: their photos by year. Opening a photo from here marks their face in the viewer.
 - **Faces**: one tile per face. Use this to fix mistakes. Click a face to open its photo with that face highlighted.
 - **Review suggestions**: unassigned faces that look like this person, with a match percentage. The tab shows how many there are once you've opened it.
+
+### Often with
+Once a person has a name, their page shows a row of the people who share the most photos with them, with how many. Click one to search for the photos with both of them.
 
 ### Fixing wrong faces
 Open the **Faces** tab, select the faces that don't belong, and choose (right-clicking a face offers the same choices plus **Open photo**):

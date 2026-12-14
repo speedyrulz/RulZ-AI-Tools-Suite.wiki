@@ -1,6 +1,6 @@
 # Search and Filters
 
-The search box on the **Photos** page understands people, expressions, head direction and body pose. Type, or click the **Filters** chips.
+The search box on the **Photos** page understands people, expressions, head direction, body pose, dates, favourites and albums. Type, or click the **Filters** chips.
 
 ![Search box and filters](images/image-organizer/search-filters.jpg)
 
@@ -36,10 +36,36 @@ Words in one group describe one person (`Peggy smiling`); separate people with a
 | `Dad facing left` | Dad's head turned toward the left side of the photo |
 | `standing` | Anyone standing |
 | `Mom sitting, Dad standing` | Mom seated and Dad standing in the same photo |
+| `2019`, `2010-2014` (also `2010 to 2014`) | Photos taken in that year, or in those years (both ends included) |
+| `june`, `June 2019` | Photos taken in that month of any year, or in that month of that year |
+| `on this day` | Photos taken on today's date in earlier years |
+| `Mom 2010-2014` | Mom, in photos from those years |
+| `favourites` | Photos you marked with the heart |
+| `album:Wedding`, `album:"Grandma's 90th"` | The photos in that album (use quotes when the name has more than one word) |
+| `Mom, album:Wedding, favourites` | Mom, in the Wedding album, and a favourite |
 
 ![Searching a name and an expression](images/image-organizer/search-text.jpg)
 
 </details>
+
+## Dates
+- A year (`2019`) or a range of years (`2010-2014`, or `2010 to 2014`) finds photos taken in those years. Years from 1900 to 2099 count, and both ends of a range are included.
+- A month (`june`) finds that month in any year, and `June 2019` finds that month of that year. Write months in full or with three letters (`jun`).
+- `on this day` finds photos taken on today's date in earlier years. A photo taken on 29 February is found on 28 February in years without one.
+- Dates can be part of a person's group: `Mom 2010-2014` means Mom, in photos from those years.
+- Dates use your local time and need a date taken (or a file date) on the photo. Dates before 1970 are read from the photo's date taken, which is an approximation for time zones back then. Photos analyzed before 1.9.0 keep their old dates until they are analyzed again.
+
+The Photos page can also show an **On this day** card when the search box is empty; see [[Favourites and Albums|Image-Organizer-Favourites-and-Albums#on-this-day]].
+
+## Favourites and albums
+`favourites` is a comma-separated term of its own: `Mom, favourites` means Mom, in photos you marked with the heart. `album:Name` finds the photos in an album, and needs quotes when the name has more than one word (`album:"Grandma's 90th"`). How to mark favourites and make albums is on [[Favourites and Albums|Image-Organizer-Favourites-and-Albums]].
+
+## When a word could mean two things
+RulZ reads a group in this order: text in quotes, then a person's full name, then dates, then `favourites` and `album:`, then AI tags and Look for searches, then part of a name. So:
+
+- Someone named June is found by `june`, because a full name comes before dates.
+- `June 2019` means the year 2019 and keeps June as the name.
+- An AI tag called `2019` is only reached with quotes: `"2019"`.
 
 ## Expression
 `smiling` (also happy, grinning), `neutral` (serious), `not smiling`, `surprised`, `sad`, `angry`, `disgusted`, `scared`, `smirking`.

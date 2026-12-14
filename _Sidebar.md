@@ -159,6 +159,7 @@
 - [[Library and Scanning|Image-Organizer-Library-and-Scanning]]
 - [[People and Corrections|Image-Organizer-People-and-Corrections]]
 - [[Search and Filters|Image-Organizer-Search-and-Filters]]
+- [[Favourites and Albums|Image-Organizer-Favourites-and-Albums]]
 - [[AI Tagging and Search|Image-Organizer-AI-Tagging-and-Search]]
 - [[Photo Viewer|Image-Organizer-Photo-Viewer]]
 - [[Appearance|Image-Organizer-Appearance]]

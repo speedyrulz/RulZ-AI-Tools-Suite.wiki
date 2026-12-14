@@ -7,7 +7,7 @@ Click any photo to open it full size.
 ## Navigating
 - `←` / `→`, `Page Up` / `Page Down`, or the round arrow buttons at the sides move through the photos you opened it from, such as one month, a search result or a person's photos. `Space` also goes to the next photo. The top bar shows where you are (for example **12 of 340**).
 - `Esc` or the back arrow returns to where you were.
-- Toolbar buttons: show/hide face boxes (`F`), tag a missed face, show the photo in its folder, open it in your default app, and show/hide the info panel (`I`).
+- Toolbar buttons: show/hide face boxes (`F`), tag a missed face, show the photo in its folder, open it in your default app, and show/hide the info panel (`I`). The heart button marks the photo as a favourite (`H`), and **Add to album...** puts it in an album. See [[Favourites and Albums|Image-Organizer-Favourites-and-Albums]].
 
 Each face box has a label: the person's name, **Unnamed** for a group that has no name yet, or **Who's this?** for a face that isn't in any group.
 
