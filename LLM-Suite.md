@@ -34,6 +34,7 @@ All pages are listed in the sidebar. [Keyboard Shortcuts](LLM-Suite-Keyboard-Sho
 
 | Version | Highlights |
 | --- | --- |
+| **0.67.0** | **Compare.** A **Compare** tab in Chat sends one prompt to two candidates (two models, or one model with different sampling, system prompt or LoRA strengths) and shows the replies side by side with tok/s. Optional blind voting, an Elo scoreboard, and **Continue with A/B** to carry on with the winner ([Chat](LLM-Suite-Chat#compare-two-models-side-by-side)). |
 | **0.66.1** | **Updater for Ninja builds.** The llama.cpp updater also works when your engine was built with Ninja (and ccache) in a folder outside the checkout: it finds the checkout from the build's own settings, builds next to the build in use with the same compiler, and shows the generator and new folder before it starts. First real update done: build 12990 to 13264. |
 | **0.66.0** | **llama.cpp updater.** **Settings → Engine** updates your llama.cpp checkout to the newest build release, rebuilds `llama-server` into a new folder with the same options, tests it, and switches to it when you say so; **Switch back** is one click ([Building the Engine](LLM-Suite-Building-the-Engine#update-from-the-app-0660)). |
 | **0.65.0** | **Discover.** Search Hugging Face for GGUF models, see each quantization's size and whether it fits your GPUs before you download, and download into your models folder with pause, resume and a checksum check ([Model Library](LLM-Suite-Model-Library#discover-and-download)). |
@@ -130,6 +131,8 @@ Download the latest installer from the [Releases page](https://github.com/speedy
 
 Planned next:
 
+- **Fast resume** — long chats pick up where they left off after the model was unloaded, without reprocessing.
 - **RAG** — chat with your documents using an embedding model.
+- **Voice** — dictation and read-aloud.
 
 Found a bug or want a feature? Open an [issue](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/issues).

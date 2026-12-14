@@ -82,6 +82,19 @@ Hover a message for its actions: **copy**, **edit**, **regenerate** (or resend, 
 
 **Copy** copies the message's text without its reasoning. **Delete** on your own message also deletes the reply that answers it, so no answer is left without its question; on a reply it deletes only that reply. Since 0.6.0 a pop-up offers **Undo**, which puts the deleted messages back where they were. Delete is unavailable while a reply is being written.
 
+## Compare two models side by side
+
+The **Compare** tab at the top of the Chat page (0.67.0) sends one prompt to two candidates and shows both replies next to each other, each with its speed in tokens per second.
+
+1. **New compare** opens the setup. Each side (A and B) is a model plus its own temperature, top-p, max tokens, system prompt and LoRA strengths. Both sides can use the same model with different settings or LoRAs, which compares them without reloading.
+2. Type a prompt and send. You can keep going for several turns; each side keeps its own history.
+3. Vote **A**, **B**, **Tie** or **Skip** (keys 1, 2, 3 and S). Each vote updates the **Scoreboard**, an Elo rating across all your compares, worked out the same way as the [Writing benchmark](LLM-Suite-Writing-Mode).
+4. **Continue with A** (or B) turns that side into a normal chat with the same model, settings and LoRA strengths.
+
+**Blind mode** hides which candidate is which. The sides are shuffled each turn and nothing shows in either column until both have finished. The names, speeds and any errors appear after you vote. A blind compare of two *different* models needs both loaded before you start (with **Unload previous model on load** turned off), so no load during a turn gives the answer away. Blind compares of one model against itself load as usual.
+
+Compare runs on models on this PC. While it answers, nothing else (a chat, a batch, a phone job) uses the models. **Stop** ends both sides; if a model is still loading, Compare waits for the load to finish and unloads it again before anything else can start. Sessions are saved and can be reopened or deleted from the Compare list.
+
 ## Export and training data
 
 Since 0.63.0. **Export** in the chat header, in a chat's menu, or in a folder's menu:
