@@ -42,6 +42,13 @@ Starting your app for a check is asked like any command: at balanced and careful
 
 [Get help from another model](Coding-Agent-Projects-and-Tasks#get-help-from-another-model) and **Start queue** both ask for your yes first when the model is on a rented computer or at OpenRouter, because your code and messages then go there. The app checks that yes itself, whatever the screen sends.
 
+## Save to GitHub and Coding practice
+
+*New in 0.31.0.*
+
+- **[Save to GitHub](Coding-Agent-Run-and-Share#save-to-github)** runs on this computer only, never from the phone, and the AI model is not involved. It saves to a private repository under your account, never makes one public and never forces a push. Before anything is sent it checks every file for passwords and keys and stops if it finds one, and databases and `.env` files are never saved. Nothing is sent until you press **Save to GitHub** in its dialog.
+- **[Coding practice](Coding-Agent-Coding-Practice)** tasks run with no one to ask, so they are limited instead: each may only read and change files in its own fresh folder and look at its own page. They can't run commands or use tool servers, whatever your approval level, and skills are off. Models on a rented computer or at OpenRouter need the same yes as batch runs, because your prompts then go there.
+
 ## Always refuses
 
 Some things the agent never does, whatever you allow: formatting disks, deleting outside the project, editing the registry, turning off security software and more.

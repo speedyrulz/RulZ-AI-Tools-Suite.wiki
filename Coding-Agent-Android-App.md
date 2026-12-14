@@ -112,6 +112,7 @@ Run or share your app, undo the last task, reverse engineering and more.
 - **Check my app** (since phone app 0.17.0): the computer tries your app out and lists what is broken, without changing any file ([Check my app](Coding-Agent-Run-and-Share#check-my-app)). When it finds problems, **Fix these** starts a task that fixes them.
 - **Undo last task**
 - **Reverse engineering** (also on a card on a new project's first screen): the same **Start**, **Practice** and **Done** tabs as [on the computer](Coding-Agent-Extra-Tools-MCP#reverse-engineering-tasks). Type the target's path on the computer, or browse its folders. **Record for training in RulZ LLM Suite** is on by default. Since phone app 0.9.0, **Practice** also has the kit folder, family tiles, **Start next task**, [batch runs](Coding-Agent-Extra-Tools-MCP#practice-tasks-and-batch-runs) with live progress and Stop, and the scoreboard. A batch run keeps going on the computer when the phone disconnects. Since 0.13.0 practice tasks and batch runs have a **Skills** switch, off by default (see [Skills](Coding-Agent-Extra-Tools-MCP#skills)).
+- **Coding practice** (since phone app 0.22.0): the computer's [Coding practice](Coding-Agent-Coding-Practice#on-the-phone) scoreboard and runs, read only. Runs are started and stopped on the computer.
 - **History**: every task, with **Go back to before this**
 - **Notes**: [Things to always remember](Coding-Agent-Notes-and-Instructions) for this project
 - **Settings**
@@ -172,6 +173,8 @@ The phone can't change phone access, the RulZ LLM Suite address or its API key (
 
 - The **Checks** list of [saved checks](Coding-Agent-Run-and-Share#saved-checks) (run, run all, delete). The phone only shows the notice after a task, such as "3 of 4 saved checks still work.", with **Fix these** and **This changed on purpose**.
 - Attaching **pictures** (the phone only shows the ones sent from the computer, as name chips).
+- **[Save to GitHub](Coding-Agent-Run-and-Share#save-to-github)**: the phone can't start a save or see its dialog.
+- Starting or stopping a [Coding practice](Coding-Agent-Coding-Practice) run (the phone only shows the scoreboard and runs).
 - **Expert offload (MoE)** in Model settings,
 - **Record tasks for reverse-engineering training**.
 
@@ -204,6 +207,7 @@ Most of the app works with RulZ Coding Agent 0.6.0 or later on the computer. The
 | **Queue** bar and sheet (phone app 0.19.0) | RulZ Coding Agent 0.29.0 |
 | Picture chips (phone app 0.19.0) | RulZ Coding Agent 0.29.0 |
 | **Browse** tab (phone app 0.21.0) | RulZ Coding Agent 0.30.0 |
+| **Coding practice** sheet, read only (phone app 0.22.0) | RulZ Coding Agent 0.31.0 |
 
 What changed in each version of the phone app is listed under [What's new](Coding-Agent#whats-new), in the rows marked *Android*.
 

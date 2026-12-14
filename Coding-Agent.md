@@ -12,6 +12,7 @@ Everything runs on your computer. [RulZ LLM Suite](https://github.com/speedyrulz
 - [Projects and Tasks](Coding-Agent-Projects-and-Tasks): the conversation, steps, changed files, Undo and History.
 - [Approvals and Safety](Coding-Agent-Approvals-and-Safety): what the agent asks before doing, and what it never does.
 - [Model Settings](Coding-Agent-Model-Settings): switch models, and tune how the model writes, thinks and loads.
+- [Coding Practice](Coding-Agent-Coding-Practice): measure which model and settings build small apps best.
 - [Phone Access](Coding-Agent-Phone-Access): let your phone connect, over Tailscale.
 - [Android App](Coding-Agent-Android-App): install RulZ Coding Agent for Android, pair it, and control your projects from the phone.
 
@@ -19,6 +20,8 @@ Everything runs on your computer. [RulZ LLM Suite](https://github.com/speedyrulz
 
 | Version | Highlights |
 | --- | --- |
+| **0.31.0** | **[Save to GitHub](Coding-Agent-Run-and-Share#save-to-github):** a button in the top bar backs the open project up to a private repository under your own GitHub account, using the GitHub CLI you are signed in to. It checks every file for passwords and keys first, never saves databases, and never makes a repository public. It never ran against real GitHub yet. **[Coding practice](Coding-Agent-Coding-Practice):** a scoreboard of which model and settings build small web pages best, from 8 built-in tasks that the app grades itself. Not yet tried with a real model. |
+| Android 0.22.0 | The [Android app](Coding-Agent-Coding-Practice#on-the-phone) gets a read-only **Coding practice** sheet in the Project menu: the computer's scoreboard and runs. Runs are started and stopped on the computer only. Needs RulZ Coding Agent 0.31.0. Save to GitHub is not on the phone. Not yet tried on a real phone. |
 | **0.30.0** | **[Browse from the phone](Coding-Agent-Phone-Access#browse-from-the-phone):** the Android app's **Browse** tab reads the open project's files, read-only, for projects opened in this window at least once; drives, your user folder and its Desktop, Documents, Downloads and similar folders never, and sensitive files (`.env`, keys, `.ssh`, `.git`, names with secret, credential, token or password) are locked. The phone's view of a task's changes now only shows files that task changed, and never sensitive ones. |
 | Android 0.21.0 | The [Android app](Coding-Agent-Android-App#working-on-a-project) gets a **Browse** tab: the open project's folders and files, read-only, with colours (the first 5000 lines); back closes the file or goes up a folder. Shows when the computer has RulZ Coding Agent 0.30.0. Not yet tried on a real phone. |
 | **0.29.0** | **[Pictures](Coding-Agent-Projects-and-Tasks#pictures):** attach PNG, JPEG or WebP pictures (up to 4) to a message when the model can see images, and the agent's page check can take a [screenshot](Coding-Agent-Run-and-Share#page-screenshots). **[Get help from another model](Coding-Agent-Projects-and-Tasks#get-help-from-another-model):** when the agent is stuck, you can hand the rest of that task to another model. **[Queue](Coding-Agent-Projects-and-Tasks#the-queue):** line up requests with **Add to queue** and let the agent do them one after another. Not yet tried with a real model. |

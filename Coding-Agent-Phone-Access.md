@@ -24,7 +24,7 @@ Settings lists the phones connected now, by the name each phone gives itself. Th
 
 ## On the phone
 
-What the phone app can do (projects, the chat with its thinking box, steps, changed files, approvals, running your app, notifications, model settings and reverse engineering) is described on [Android App](Coding-Agent-Android-App), with the RulZ Coding Agent version each feature needs on the computer.
+What the phone app can do (projects, the chat with its thinking box, steps, changed files, approvals, running your app, notifications, model settings, reverse engineering and, since 0.31.0, a read-only [Coding practice](Coding-Agent-Coding-Practice#on-the-phone) sheet) is described on [Android App](Coding-Agent-Android-App), with the RulZ Coding Agent version each feature needs on the computer.
 
 ## Browse from the phone
 

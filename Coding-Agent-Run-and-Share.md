@@ -96,3 +96,43 @@ When the running app stops with an error, or prints one while it runs, **Fix thi
 | Website | a `.zip` |
 
 Click **Package it** to confirm. A running app is stopped first. The file goes in the project's `dist` folder, and the first time the agent may need to download packaging tools. When it's done, the conversation names the file and shows a **Show in folder** button. Packaging runs commands, so it asks first at your approval level, as usual.
+
+## Save to GitHub
+
+*New in 0.31.0. Never run against real GitHub yet.* **Save to GitHub** in the top bar backs the open project up to a **private** repository under your own GitHub account. The app does every step itself; the AI model is not involved.
+
+**What you need:**
+
+- [Git for Windows](https://git-scm.com), version 2.32 or newer.
+- The [GitHub CLI](https://cli.github.com), signed in once. Open a terminal and run `gh auth login`.
+
+The app finds both on the computer's PATH, never in the project folder. It runs Git without any of your own Git settings.
+
+**How it goes:**
+
+- The first save asks for a repository name (the project folder's name, tidied up) and makes a new private repository. If you already have a repository with that name, pick another: the app only saves into a repository it made itself.
+- Every save first shows what will be sent: the repository (marked Private), how many files and how big, what is left out, and the description of the save. Nothing is sent until you press **Save to GitHub** there. Afterwards the conversation shows a link to the repository.
+- It saves one project folder, following the project's own `.gitignore` files. A `.git` folder you already have in the project is never read or changed.
+
+<details>
+<summary>More details</summary>
+
+**Always left out:** `node_modules`, `.env` files, key and certificate files (`*.pem`, `*.key`, `*.pfx` and similar), password vaults, `.npmrc`, `.netrc`, `.ssh`, `.aws` and `.gnupg` folders, Terraform state, Python environments and cache folders, and `.github/workflows` (workflows would run on GitHub on your Actions minutes). **Databases are never saved** (`*.db`, `*.sqlite`, `*.sqlite3`), because they often hold people's data and sign-ins. If a `.gitignore` lets one of these back in, the save stops instead of sending it. Folders that are Git projects of their own are left out and named.
+
+**The password and key check:** every file that would be sent is read first (files over 50 MB are never sent). The check looks for private keys, common service keys (AWS, GitHub, OpenAI, Anthropic, Slack, Google, Stripe, Hugging Face and others), web addresses with a password in them, and long random values given to names like `password`, `secret`, `token` or `api_key`. If it finds one, the save stops and names the file and line, showing only the first 4 characters. Then either take the secret out, or press **Leave this file out**. That list is kept in the app's own data, not in your project, and holds at most 500 files and folders (leave out a whole folder instead). **Put back** brings a file back.
+
+The save also stops for folder and file links, a file that changes while it is being checked, and binary files the check can't read. Pictures, PDFs, archives, fonts, sound and video are sent after being checked.
+
+**What makes it stop, for your safety:**
+
+- The repository is no longer private, was renamed or moved, or is not yours.
+- GitHub has changes the app didn't make. It never overwrites them.
+- The folder is a whole drive, your user folder, a folder that holds the app's own data, something inside Windows or Program Files, or has more than 20,000 files.
+
+The app never makes a repository public and never forces a push. If the app's data folder is lost (a new PC), the next save carries on from what is on GitHub.
+
+**Known limits:** the check looks for common kinds of keys, so it can't find every secret. Short plain passwords (`hunter2`, `password = summer2024`) and long passwords made only of letters (`password = correcthorsebatterystaple`) look like ordinary words and are not found. A hard link (a second name for a file somewhere else on the disk) can't be told apart from an ordinary file. A secret that was already saved to GitHub stays in the repository's history when you take it out later: change that password or key. Look over what you save.
+
+**Computer only.** The phone can't start a save or see its dialog. While a save is going, nothing else (a task, the queue, a practice run, Undo, a check) runs. See also [Approvals and Safety](Coding-Agent-Approvals-and-Safety#save-to-github-and-coding-practice).
+
+</details>

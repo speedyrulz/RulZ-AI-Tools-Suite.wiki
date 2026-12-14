@@ -130,6 +130,7 @@
 **Using the app**
 - [Getting Started](Coding-Agent-Getting-Started)
 - [Projects and Tasks](Coding-Agent-Projects-and-Tasks)
+- [Coding Practice](Coding-Agent-Coding-Practice)
 - [Approvals and Safety](Coding-Agent-Approvals-and-Safety)
 - [Model Settings](Coding-Agent-Model-Settings)
 - [Run and Share](Coding-Agent-Run-and-Share)
