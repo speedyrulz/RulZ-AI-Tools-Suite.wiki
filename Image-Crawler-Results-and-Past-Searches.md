@@ -55,5 +55,52 @@ The **Past searches** list at the bottom has every earlier search, including one
 Click **View** to see its matches again, and **Refresh** to update the list. While you look at a past search,
 **Back to current search** returns to the search you started last.
 
+Each past search has **Run again, new images only** (see [below](#run-again-new-images-only)).
+
 A search marked **Interrupted** was still running when the app was closed. The matches it saved are kept, and
 running it again with the same checklist is quick because the pictures it already checked are remembered.
+
+## Review and teach
+
+**Near-misses.** Besides the matches, a search keeps the pictures the model turned down but was not sure about
+(at least a 1 in 5 chance of a yes), so you can check them. Website searches keep a copy in a `_review` folder
+inside the search's folder; folder searches only remember where the original is. A search keeps at most 1,000
+near-misses or 2 GB of them, then says so and keeps no more. Near-misses never appear in the results, the match
+count or **Download shown as zip**.
+
+**The Review tab.** Open a finished search (or a past one) and click **Review**: matches and near-misses are shown
+side by side. Mark each picture **Right** (it really matches the description) or **Wrong** (it does not); click
+again to clear the mark. With several descriptions, the marks apply to the description chosen in the chips. Marks
+are saved in `labels.json` in the search's folder.
+
+**Teach it**, under the pictures:
+
+- **Suggest a tighter checklist** sends the model the current checklist and its own reasons for each picture you
+  marked as a mistake (a match marked Wrong, or a near-miss marked Right), and shows a new checklist next to the
+  old one. Edit it as you like. It takes a few seconds and needs at least one mistake marked.
+- **Re-check this run** judges the pictures this search already has (matches and near-misses) again with the new
+  checklist. Nothing is downloaded, and the results go to a new search; this one stays as it is.
+- **Export labels** downloads your marks with their pictures, ready for the accuracy check
+  `image_detection\scripts\eval_labeled.py`.
+
+Searches made before 1.12.0 have no near-misses, but their matches can still be marked and re-checked.
+
+## Run again, new images only
+
+Every search from 1.12.0 on remembers which pictures it looked at. **Run again, new images only** on a past search
+starts a new search with the same site or folder, settings and checklists, and skips every picture that search
+already saw: on a website before downloading it, in a folder by its content. Progress shows **seen before,
+skipped**. Chains work: running again from the re-run also skips what the first search saw.
+
+A search made before 1.12.0 has no such list: its pictures are downloaded again, but ones the model already checked
+with the same checklist are instant. The list shows a note on those searches.
+
+## Search queue
+
+**Add to queue** next to the start button saves the search instead of starting it. The **Search queue** panel lists
+the queued searches; they run one after another, never two at once, and the queue waits while any other search is
+running. Use the arrows to reorder, **Remove** to take one out, **Pause queue** / **Resume queue**, **Skip current**
+to stop the running one and go on, and **Clear finished**.
+
+The queue is kept in `queue.json` in the app's folder. After the app restarts, the queue is paused until you click
+**Resume queue**.
