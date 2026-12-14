@@ -127,6 +127,15 @@ Tap a notification to go to the project. Notifications only come while the app i
 
 To get them while the app is closed, turn on **Stay connected in the background**. Android then shows a small ongoing notification that says what the agent is doing (working, waiting for your OK, a question, paused), and while a task runs the phone stays awake so messages arrive right away. If notifications stop after the phone has been locked a while, use **Battery settings** to let the app run without battery limits. Settings also says when Android has turned notifications off for the app (**Open notification settings**), has **Send a test notification**, and shows the last notification sent.
 
+**Answer from the notification** (0.18.0): while **Stay connected in the background** is on, the waiting notification has buttons, so you can answer without opening the app. Without it, tapping the notification opens the app as before.
+
+- **Permission request**: shows what the agent wants to do and the first line of the command or file (up to 200 characters). **Allow** gives permission for this one action only; allowing the whole task stays in the app. On Android 12 and later, Allow asks you to unlock first when the phone is locked, and a tap within one second of the notification appearing is ignored, so a stray tap can't allow by accident. Allow opens the app on the request instead when the phone runs Android 7 to 11, when the request has a risk warning, or when the command is not one short line of plain characters (English letters, digits, punctuation and single spaces), so Allow only acts on a command you can see in full.
+- **Question**: **Reply** opens a text box in the notification; an empty reply sends nothing.
+- **Pause**: **Keep going** or **Stop**.
+- **Reply** and **Keep going** also ask you to unlock first (Android 12 and later; on Android 7 to 11 they open the app). **Don't allow** and **Stop** are one tap on every version.
+- On the lock screen, the buttons and the command only show when your lock screen shows notification content. When it hides sensitive content, you see only the title and unlock first.
+- After a press the notification says "Sending your answer…" and goes away once the computer has it. If it can't be answered from there (not connected, already answered, or Android closed the app), it says why; tap it to open the app.
+
 </details>
 
 ## Model and settings
