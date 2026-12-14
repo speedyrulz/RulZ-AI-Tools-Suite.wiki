@@ -27,6 +27,7 @@ Every action also has an on-screen button or a menu item; hover over a button to
 | Export the clip list | Ctrl+Shift+A |
 | Open last export | Ctrl+Shift+O |
 | Save current frame as PNG | S |
+| Save every frame of the selection as PNG ([more](Clip-Extractor-Exporting#every-frame-as-png)) | Ctrl+P |
 
 ## Scene cuts
 

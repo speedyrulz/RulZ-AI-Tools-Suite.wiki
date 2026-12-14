@@ -95,6 +95,18 @@ The Export dialog suggests a name that isn't taken yet. If you pick an existing 
 
 Use **Open last export** (Ctrl+Shift+O) to jump straight to the file you just made.
 
+## Every frame as PNG
+
+Since 1.12.0. Select a clip (In/Out marks, a lone mark, or the fixed-length box) and press **Ctrl+P**, click **Frames as PNG**, or use *File > Save every frame as PNG*. In the [Clip List](Clip-Extractor-Clip-List), right-click clips and choose *Export frames as PNG* to do the same for each of them.
+
+- **What is written**: one PNG per source frame from In (included) to Out (not included), nothing dropped and nothing repeated. There is no frame-rate change, so Quick export's 24 fps default does not apply.
+- **Where**: a new folder per clip in the output folder, named `<video>_<In timecode>_f<In frame>_frames` (with `_repair` and `_crop` added when those are on; an existing folder gets `_1`, `_2`, ... instead of being reused). The files are `<video>_f000030.png` and so on, numbered by each frame's place in the video, so a clip from frame 30 starts at `f000030`.
+- **Variable-frame-rate video**: the files are numbered one after another from that first number, so later names can differ from the S key's (which counts by time), and the frame count shown before starting is an estimate.
+- **Picture settings**: the same as a clip export: rotation, flip, crop, *Scale to*, colour match and distortion repair. From the button or Ctrl+P they are the current ones; from the clip list, each clip's own. The colours match the S key's PNG.
+- **Before it starts** the app shows the number of frames, a rough disk size and the folder name, with a warning when the drive does not have the room. PNGs are large: a 4K frame is roughly 20 to 30 MB.
+- **While it runs** the status bar shows progress and **Cancel**. One export runs at a time, so Quick export, Export and Export list wait. Cancelling, a failure or closing the app removes only the PNGs that clip wrote (and its folder if it is then empty); clips already finished are kept. When several clips run and one fails, the rest still run.
+- **Speed**: the video is decoded on the CPU, not the graphics card. With distortion repair it is slower, because every frame goes through the repair first.
+
 ## A note on lossless audio
 
 Audio packets do not line up exactly with video keyframes, so a lossless clip may start with a few milliseconds of audio before the first picture. Sync is preserved.

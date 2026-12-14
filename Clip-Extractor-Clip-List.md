@@ -42,7 +42,7 @@ A strip above the timeline bar shows where the clips are: solid red while a clip
 
 - **Double-click** a clip to go to it: the In/Out marks (or the fixed-length box) and the playhead move there. This does not bring back the crop, rotation or other settings the clip was added with. To change a listed clip, remove it and add it again.
 - **Remove** takes the selected clips out of the list. **Clear** empties it, after asking. Exported files are never deleted.
-- **Right-click** a clip for *Go to clip*, *Export again* (puts a saved or failed clip back in line) and *Remove*.
+- **Right-click** a clip for *Go to clip*, *Export again* (puts a saved or failed clip back in line), *Export frames as PNG* (writes every frame of each selected clip as a PNG, with that clip's own settings; see [Every frame as PNG](Clip-Extractor-Exporting#every-frame-as-png)) and *Remove*. Exporting frames does not change a clip's status.
 
 The list is only shown while it has clips in it. Its title counts them: "Clip list 5 clips, 2 to export", or "all saved" when every clip is written.
 

@@ -16,7 +16,7 @@ A small Windows app for cutting **frame-accurate clips** out of videos. Step fra
 
 - [Playback and Marks](Clip-Extractor-Playback-and-Marks): stepping, keyframes, In/Out, saving a frame
 - [Fixed-Length Clips](Clip-Extractor-Fixed-Length-Clips): pick a clip by length and slide it along the timeline
-- [Exporting](Clip-Extractor-Exporting): lossless vs NVENC, Quick export, frame rate, file names
+- [Exporting](Clip-Extractor-Exporting): lossless vs NVENC, Quick export, frame rate, file names, every frame as PNG
 - [Clip List](Clip-Extractor-Clip-List): mark several clips, then export them all in one go
 - [Scene Cuts](Clip-Extractor-Scene-Cuts): find where the shots change, jump between them, list every scene
 - [Sound Waveform](Clip-Extractor-Sound-Waveform): see speech, claps and silence under the timeline
@@ -34,6 +34,7 @@ A small Windows app for cutting **frame-accurate clips** out of videos. Step fra
 
 | Version | What changed |
 | --- | --- |
+| 1.12.0 | New [every frame as PNG](Clip-Extractor-Exporting#every-frame-as-png): **Ctrl+P** (or the **Frames as PNG** button) writes every frame of the selection as a PNG into a new folder, numbered by the frame's place in the video, with the same rotation, flip, crop, scale, colour match and distortion repair as a clip export. In the [Clip List](Clip-Extractor-Clip-List), right-click clips and choose **Export frames as PNG** to do this for each of them. The app asks first, showing the frame count, a rough size and a warning when the drive is too full. |
 | 1.11.2 | Saved [Distortion Repair](Clip-Extractor-Distortion-Repair) settings (presets, clip list entries, last used) are checked for a well-formed reshape grid: a grid of the wrong shape or with a blank point is refused with a message, and the grid size always follows the saved points, so the Reshape tool no longer drops a loaded warp. |
 | 1.11.1 | The [Distortion Repair](Clip-Extractor-Distortion-Repair) window no longer freezes: **Show original** draws the unadjusted frame in the background, and Save or Cancel closes at once instead of waiting for a render that is still running (up to 10 s before). |
 | 1.11.0 | Fixes and speed-ups from an audit. [Exporting](Clip-Extractor-Exporting) over an existing file now writes `<name>.partial<ext>` first, so Cancel or a failed export leaves the old file as it was (it used to be deleted or broken). An unreadable clip list is kept as `.old` instead of being overwritten, wheel changes on repair sliders can be undone, and bad numbers in a repair preset can no longer hang the app. The window opens sooner when old cache entries point at a network share that is offline. Colour-matched 4K preview plays at about 58 frames a second instead of 39, scene scans of 1080p video are about 1.6x faster, and a second repair export with the same settings starts at once. |
