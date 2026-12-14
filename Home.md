@@ -5,13 +5,18 @@ click, keep it up to date and start it, all from one window.
 
 ![The launcher's home page](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/docs/screenshots/home-dark.png)
 
-**Latest version: 1.34.0**, which adds [RulZ Studio](RulZ-Studio): it renders pictures and video clips with your own
-models and LoRAs on your ComfyUI servers, without building workflows.
+**Latest version: 1.38.0**, which adds the **Studio for Android** button and QR code for
+[RulZ Studio for Android](Studio-Android-App): start renders, watch the queue and browse the gallery of RulZ Studio from
+your phone.
 What changed in every version is in the [release history](Settings-and-Launcher-Updates#release-history).
 
 <details>
 <summary>What changed in recent launcher versions</summary>
 
+- **1.38.0** adds the **Studio for Android** button and QR code for
+  [RulZ Studio for Android](Studio-Android-App), on the home page and on RulZ Studio's page. It also carries the
+  1.37.0 changes, which were not released on their own: RulZ Workflow to Bucket Helper in the **ComfyUI** category, and
+  a **ComfyUI Remote for Android** button and QR code for the RulZ ComfyUI Android Remote phone app.
 - **1.36.0** adds **Other versions** and **Hold** to an installed app's page: install one of its 10 newest releases
   (an older one too), and keep the app at that version until you release the hold.
 - **1.34.0** adds [RulZ Studio](RulZ-Studio) to the **ComfyUI** category: text to image, LoRA tests, image edits,
@@ -109,6 +114,7 @@ page and scan the QR code with your phone.
 | --- | --- |
 | [RulZ Coding Agent for Android](Coding-Agent-Android-App) | Follow and steer RulZ Coding Agent from your phone, over Tailscale |
 | [RulZ Writer for Android](Writer-Android-App) | Write in RulZ LLM Suite's Writing mode, and play Adventure mode stories, from your phone |
+| [RulZ Studio for Android](Studio-Android-App) | Start renders, watch the queue and browse the gallery of RulZ Studio from your phone |
 
 Every app's source is in [apps/](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/tree/main/apps) in this
 repository, and its downloads are on the [Releases page](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/releases)

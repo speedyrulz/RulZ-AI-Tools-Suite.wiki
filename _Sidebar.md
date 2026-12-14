@@ -265,6 +265,7 @@
 <summary>RulZ Studio</summary>
 
 - [[Overview|RulZ-Studio]]
+- [Studio for Android](Studio-Android-App)
 
 [README (full reference)](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/blob/main/apps/rulz-studio/README.md#readme)
 

@@ -6,6 +6,10 @@ your servers, shows live previews and files every result in a gallery that remem
 
 ## Recent versions
 
+- **0.7.0**: phone access. **Settings > Phone access > Let my phone connect** lets
+  [RulZ Studio for Android](Studio-Android-App) start renders, watch and cancel the queue and browse the gallery over
+  Tailscale, after pairing with a QR code. While it is on, closing the window hides Studio in the tray (**Quit** there
+  ends it). A picture that claims a size over 8192 px is refused before it is opened (`RulZ-Studio-Setup-0.7.0.exe`).
 - **0.6.0**: safer job list and fewer double actions. When the job list file is locked or damaged, Studio tries
   again, then says so and does not start, instead of starting with an empty list that would overwrite it; a damaged
   file is kept aside under its own `.bad` name. A picture is filed only after its finish time is saved, so a crash or
