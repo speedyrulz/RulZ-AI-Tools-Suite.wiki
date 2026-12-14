@@ -53,6 +53,16 @@ The app remembers the computers you paired. The start screen lists them under **
 
 If it can't connect at all, see [Troubleshooting](Coding-Agent-Troubleshooting#the-phone-cant-connect).
 
+### Several computers
+
+*Since 0.23.0.* Pair more than one computer and every one stays connected, not only the one on screen. You still work in one computer at a time.
+
+- **Your computers** shows each one's state: working, waiting for you, paused, idle (with its project), connecting, offline, or why it turned the phone away.
+- [Notifications](#notifications) come from every computer, with the computer's name in the title when you have more than one. Their buttons answer on that computer, with the same unlock rules; tapping one opens that computer's project.
+- The ongoing notification, the widget and the tile show the computer that needs you most (waiting, then paused, then working) and open that one.
+- With the app closed, the other computers stay connected only while **Stay connected in the background** is on.
+- A computer that turned the phone away (wrong code, locked) is only tried again when you open it or tap **Try again**, also after the app restarts. Tapping the same notification twice does nothing the second time.
+
 ## Projects
 
 The project open on the computer is shown at the top of the project list. Below it you can make a **New project** (type a name and tap **Create**; **Change** picks another folder for it), open one of **Your projects**, or use **Open folder** to browse the computer's folders. The bin button only removes a project from the list; its folder is kept.
