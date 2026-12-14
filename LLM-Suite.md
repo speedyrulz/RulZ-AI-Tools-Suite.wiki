@@ -34,6 +34,7 @@ All pages are listed in the sidebar. [Keyboard Shortcuts](LLM-Suite-Keyboard-Sho
 
 | Version | Highlights |
 | --- | --- |
+| **0.64.0** | **Make room by unloading idle models.** With several models loaded, **Load** and **Reload** check whether the new model fits in GPU memory and, if unloading idle models would make room, ask "Unload X and Y to load Z?" ([Several models at once](LLM-Suite-Loading-Models#make-room-for-a-model)). The API server answers 409 `model_wont_fit` in that case unless you let it unload idle models itself ([Local API Server](LLM-Suite-Local-API-Server#a-model-that-wont-fit)). |
 | **0.63.0** | **Chat export and training data.** Save chats as Markdown or JSON, rate replies with thumbs up or down, and export what you rated, regenerated or edited as training data for RulZ LLM Trainer ([Export and training data](LLM-Suite-Chat#export-and-training-data)). |
 | **0.62.0** | **Command-line tool `rulz-llm`.** List, load, unload and chat with your models from a terminal, a script or a scheduled task, through the app's API server ([Command-line tool](LLM-Suite-Local-API-Server#command-line-tool)). Needs Node.js 20 or newer. |
 | **0.61.1** | The shared vast.ai machine lists (favorite and ignored machines) are safer when several RulZ apps save at once: an app that finds an old, abandoned lock no longer removes a lock another app has just taken, so a starred or ignored machine is not lost. |

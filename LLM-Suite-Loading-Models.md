@@ -332,6 +332,18 @@ By default, loading a model **unloads the previous one**. Turn that off in **Set
 
 The chat sends messages to the model that is **selected** in the top bar. The [API server](LLM-Suite-Local-API-Server) can use any loaded model, or load one on demand.
 
+### Make room for a model
+
+Since 0.64.0, with **Unload the previous model** off, **Load** and **Reload** check whether the model fits in GPU memory, GPU by GPU, using benchmark measurements where there are some. If it won't fit and unloading idle models on this PC would make room, the app asks **Unload X and Y to load Z?**, offering the models used least recently first:
+
+- **Unload and load** unloads those models, reads free memory again, and loads. If the model still does not fit, it is not loaded, and the message says so.
+- **Load anyway** loads as before (the model may load partly on the CPU, or fail for lack of memory).
+- **Cancel** does nothing.
+
+Models in use by a chat, a batch run, an API request or lease, or a phone job are never offered, and the choice is checked again just before anything is unloaded: if a model came into use meanwhile, the app asks again or stops with a message, and nothing is unloaded. CPU-only loads (0 GPU layers), rentals and OpenRouter models are never asked about, and when nvidia-smi cannot be read the load goes as before. If another model is still starting, the check waits for it (up to 3 minutes), so that the memory reading is right.
+
+Opening a chat or a writing job with a model that is not loaded yet still loads it as before, without asking.
+
 ## Load progress and errors
 
 The top bar shows a progress bar based on llama-server's output. If a load fails, an error appears with the most relevant log lines; open the full log with the file icon on that model's chip. See [Troubleshooting](LLM-Suite-Troubleshooting) for common failures.

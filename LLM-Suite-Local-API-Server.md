@@ -65,6 +65,10 @@ Models that **the server loaded** are unloaded after they have been idle for the
 
 If a request has no `model` field, the server uses the single loaded model if there is exactly one, otherwise the **Default model** from the page, otherwise it returns an error.
 
+### A model that won't fit
+
+Since 0.64.0, when **Unload the previous model** is off and a requested model fits in GPU memory only after unloading idle models, the server answers **409** with error code `model_wont_fit`. The message names those models; unload one with `POST /v1/models/{id}/unload` and try again. This includes a model on automatic GPU layers that used to load partly on the CPU. Turn on **Let the API server unload idle models to make room** (Developer tab, Model loading) to have the server unload them itself. Models in use are never unloaded.
+
 ### A model you don't have
 
 Programs that ask for their own model name (Claude Code, say) get the loaded model (or your default model) instead.
