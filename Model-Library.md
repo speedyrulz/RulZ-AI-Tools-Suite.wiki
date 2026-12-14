@@ -184,6 +184,41 @@ memory errors. It never changes a file. It is off until you turn it on in **Sett
 
 </details>
 
+## Workflows: Used by and Check a workflow (since 0.7.0)
+
+The app reads your ComfyUI workflow files (it never changes them) and tells you which workflows use each model, which
+models no workflow uses, and what a workflow needs that you do not have.
+
+- **Used by:** the detail panel of a model says *Used by 3 workflows* with their names, or *Not used by any workflow
+  in your workflow folders*. Nothing shows while no workflow folder is turned on.
+- **Never used:** a chip on the Library tab that lists files no workflow names. It shows only once every workflow
+  folder has been read completely. **It only knows the workflow folders listed in Settings**: models named only in
+  prompt text, loaded by a custom node under another name, or used by workflows kept elsewhere or not saved are not
+  seen, so check before you delete.
+- **Rename, Move and Delete** name up to 10 of the workflows that would stop finding the file.
+- **Check a workflow:** a button on the Library tab. Give it a workflow file (`.json`) or a picture made by ComfyUI
+  (`.png`, up to 32 MB) and it lists every model the workflow names: **Have** (which of your files, Windows or WSL),
+  **Missing**, or *Not in the same place as ComfyUI*. Missing models get a link to the address stored in the workflow
+  (only `https` on huggingface.co, civitai.com or github.com) or to a Civitai and a Hugging Face search. Links open
+  only when you click them; the file is read in memory and not saved.
+
+<details>
+<summary>More details</summary>
+
+- A workflow is matched to a file by the model name in it (the usual node settings, the model list ComfyUI keeps in a
+  node, and nodes inside subgraphs). A file counts when its path ends with the model folder and that name
+  (`loras/flux/x.safetensors` for `flux/x.safetensors`). `\` in a name is read as `/`; case is ignored for Windows
+  files and respected for WSL files. A file that only has the same bare name somewhere else is marked **possible**.
+- If a workflow folder could not be read fully, Used by still shows what was found, the panel says the list may be
+  incomplete, and **Never used** is hidden.
+- **Export CSV** has a `used_by` column: the number of workflows that use the file (empty when no workflow folder is
+  read).
+- Up to 10,000 `.json` files per folder are read; links are not followed; a file is read again only when its size or
+  modified time changed. A file that cannot be read (damaged, not a workflow, over 32 MB) is listed with no model
+  names.
+
+</details>
+
 ## Rename, move and delete
 
 Rename, move or delete model files, with their side files. Every action first shows what it will do and waits for your OK; nothing is overwritten, and deleted files wait in a holding folder.
@@ -288,6 +323,11 @@ on purpose.
   hashing runs.
 - **Disk health re-check** (since 0.6.0): **Re-check every N days** (0 = never, the default), **Read at most N GB**
   per run (200 by default), **Re-check now** and the last run's result. See *Disk health re-check* above.
+- **Workflow folders** (since 0.7.0): the folders whose ComfyUI workflow files the app reads, kept apart from the
+  model folders. At the first start that has none, and with **Find workflow folders**, the app adds the
+  `user/<name>/workflows` and `user/<name>/subgraphs` folders of the ComfyUI installs it detected. **Add a folder**
+  takes a Windows or WSL path; each folder has an on/off switch, **Rescan** and **Remove** (removing or turning off
+  only forgets what was read). Workflows are read at every full scan and by the folder's own **Rescan**.
 - Since 0.3.0 the data folder also holds `notes.json` and `notes.json.bak` (notes, tags and favourites) and `previews`
   (downloaded Civitai pictures). If `notes.json` cannot be read, the app leaves it untouched, notes become read-only
   and a message offers **Use the backup** when the backup is good.
@@ -316,6 +356,9 @@ The app shows a message at the top of the page in these cases.
 
 ## Recent versions
 
+- **0.7.0:** **Workflow folders** in Settings, **Used by** in the detail panel, the **Never used** chip, workflow
+  names in the Rename, Move and Delete warnings, a `used_by` CSV column, and **Check a workflow** (which models a
+  workflow or ComfyUI picture needs, which you have, and links for the missing ones). Workflow files are only read.
 - **0.6.1:** **Accept the new contents** no longer refuses a file whose modified date on disk differs from the stored one by
   less than 2 ms (the same rule the rest of the app uses); in 0.6.0 such a file could never be accepted.
 - **0.6.0:** **Space tab** (where your disk space goes: by source, kind and base model, the 20 biggest files,
