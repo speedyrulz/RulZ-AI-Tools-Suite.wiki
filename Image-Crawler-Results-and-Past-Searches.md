@@ -85,6 +85,25 @@ are saved in `labels.json` in the search's folder.
 
 Searches made before 1.12.0 have no near-misses, but their matches can still be marked and re-checked.
 
+## Export as training dataset
+
+Since 1.13.0. On a finished search, **Export as training dataset** copies the shown pictures (the chosen description
+and **Show confidence** apply, as for the zip) into an empty or new folder. Each picture gets a same-name `.txt`
+caption written by the crawler's own model: the layout RulzTrainer and the Training Captioner use.
+
+Options:
+
+- **Trigger word** at the start of each caption.
+- Skip pictures smaller than a size.
+- Resize the long edge (never enlarged).
+- **Crop to a square around the subject**: the model finds the subject's box; a centre crop when it gives none.
+- The caption prompt, saved for next time, with **Reset to default**.
+
+A picture that needs no change is copied byte for byte; others stay JPEG (quality 95) or become PNG. Nothing in the
+folder is ever overwritten, and the original pictures are never changed. The export runs in the background with
+progress and **Cancel**. Expect about 3 seconds per picture on the GPU (about 3.5 seconds with crop). Exports can
+only be started on this PC itself.
+
 ## Run again, new images only
 
 Every search from 1.12.0 on remembers which pictures it looked at. **Run again, new images only** on a past search

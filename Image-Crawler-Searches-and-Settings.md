@@ -144,6 +144,45 @@ The patterns only apply to links found on pages: the start address is always vis
 filtered. Progress shows **links filtered out**. If no link on the start page passes, only the start page is read
 and **Problems** says so. Folder searches don't use these boxes.
 
+## Sites that need a sign-in
+
+Since 1.13.0. Some sites only show their pictures to members. To search one of them:
+
+1. Open **Sign-ins**, type the site and press **Open sign-in window**.
+2. A normal browser window opens at the site. Sign in there yourself: the app never sees your password. CAPTCHAs and
+   two-step sign-in are done in that window too.
+3. Press **Save sign-in** (or **Discard**). Closing the window saves nothing until you press Save.
+
+Only the cookies of that site and its subdomains are kept (a Google or other provider sign-in leaves its own cookies
+out), one file per site in the app's `sessions` folder. They are never shown, logged, zipped or exported. **Forget**
+deletes a saved sign-in.
+
+A search of a site with a saved sign-in shows **Use my saved sign-in for this site**, ticked. Its pages and pictures
+are then loaded signed in. After three pages in a row that send it to a sign-in page, the search stops with "The site
+seems to have signed you out; sign in again."
+
+Sign-ins can only be made, and signed-in searches started, on this PC itself, never from a phone or another device.
+The results of a signed-in search can be viewed and downloaded like any other search's.
+
+**What keeps your account safe while signed in:**
+
+- The crawler never opens an address that looks like log out, delete, remove, unsubscribe or deactivate: not as a
+  link, a start address (refused) or a redirect step.
+- Every request of the page and its frames (pictures, scripts, the page's own requests and WebSockets) is checked by
+  the browser, each redirect step included.
+- A window the page opens gets every request blocked and is closed at once; the crawl's page stays where it is.
+- Background workers do not start, and the page cannot send requests meant to outlive it (beacons, pings).
+
+**Limits:**
+
+- The guard is strong against ordinary sites, but not a guarantee against a page written to defeat it.
+- A site's own preloading markup (speculation rules, which prefetch or prerender pages in the background) is not
+  checked: no browser setting stops it. It does the same when you visit that page in Chrome.
+- A script or picture file is not refused for its name alone when the name is more than a risky word
+  (`logout-modal.js` loads, `logout.js` does not), so a site action dressed up as such a file is not caught.
+- Some sites ban accounts that crawl. Google and some other providers may refuse a sign-in from an automated
+  browser. A sign-in at a shared address such as `github.io` is refused.
+
 ## Confidence
 
 Confidence is how sure the model is of its yes-or-no answer, from 0 to 1. Clear-cut pictures score about 1.00 and
