@@ -60,3 +60,19 @@ Child processes get `CUDA_DEVICE_ORDER=PCI_BUS_ID`, so "GPU0" and "GPU1" in RulZ
 ## Keeping the engine up to date
 
 New llama.cpp versions add model architectures and speed-ups, and RulZ passes recent flags such as `--spec-type` for [speculative decoding](LLM-Suite-Loading-Models#speculative-decoding). If a new model fails to load with an "unknown architecture" error, update llama.cpp, rebuild, and press **Test** in **Settings → Engine**.
+
+### Update from the app (0.66.0)
+
+**Settings → Engine** can do the update and rebuild for you, if your engine was built from a llama.cpp git checkout:
+
+1. **Check** shows the build you run, the build your checkout is at, and the newest llama.cpp build release (`b<N>`).
+2. **Update** asks once to add the official repository as a remote named `upstream`, then moves your checkout forward to that release. It only ever fast-forwards: it never merges, rebases, resets or pushes, and it stops without changing anything if your checkout has uncommitted changes or commits of its own. Untracked files are listed as a warning.
+3. It builds `llama-server` into a new folder next to the old one, `build-cuda-b<N>`, with the same CMake options as the build you run. The confirm dialog shows them. The build takes about 10 to 30 minutes, uses the CPU and the CUDA compiler (no GPU work), and needs Visual Studio Build Tools and the CUDA toolkit. A live log shows progress; **Cancel** works while CMake runs, and the half-built folder goes to the Recycle Bin.
+4. The new `llama-server.exe` is tested (`--version` and `--list-devices`). Your engine is not touched until you press **Switch now**.
+5. **Switch now** moves the app to the new build. Loaded models must be unloaded first; the dialog offers to do that. If the new build doesn't start, the app stays on the old one.
+6. **Switch back** returns to the previous build in one click. It does not move the checkout back, so the [PEFT adapter converter](LLM-Suite-Model-Library#converting-a-peft-adapter) keeps the newer conversion script.
+7. **Clean up old builds** lists older updater builds with their sizes and sends the ones you tick to the Recycle Bin. The build in use and the previous one are never offered.
+
+Rentals on [vast.ai](LLM-Suite-vast-ai) install the official release with the same build number as this PC's engine, so after a switch the next rental installs the new build too.
+
+Not yet run for real: the first real update is still to be done.

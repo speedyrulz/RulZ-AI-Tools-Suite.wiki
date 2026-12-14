@@ -34,6 +34,7 @@ All pages are listed in the sidebar. [Keyboard Shortcuts](LLM-Suite-Keyboard-Sho
 
 | Version | Highlights |
 | --- | --- |
+| **0.66.0** | **llama.cpp updater.** **Settings → Engine** updates your llama.cpp checkout to the newest build release, rebuilds `llama-server` into a new folder with the same options, tests it, and switches to it when you say so; **Switch back** is one click ([Building the Engine](LLM-Suite-Building-the-Engine#update-from-the-app-0660)). |
 | **0.65.0** | **Discover.** Search Hugging Face for GGUF models, see each quantization's size and whether it fits your GPUs before you download, and download into your models folder with pause, resume and a checksum check ([Model Library](LLM-Suite-Model-Library#discover-and-download)). |
 | **0.64.1** | **Maintenance.** No change to the app itself: a test that compared folder paths wrongly on GitHub's build machines is fixed, and the release is now only built when every test passes. |
 | **0.64.0** | **Make room by unloading idle models.** With several models loaded, **Load** and **Reload** check whether the new model fits in GPU memory and, if unloading idle models would make room, ask "Unload X and Y to load Z?" ([Several models at once](LLM-Suite-Loading-Models#make-room-for-a-model)). The API server answers 409 `model_wont_fit` in that case unless you let it unload idle models itself ([Local API Server](LLM-Suite-Local-API-Server#a-model-that-wont-fit)). |
@@ -128,7 +129,6 @@ Download the latest installer from the [Releases page](https://github.com/speedy
 
 Planned next:
 
-- **llama.cpp updater** — rebuild your engine from the newest llama.cpp release from Settings, with one-click switch back.
 - **RAG** — chat with your documents using an embedding model.
 
 Found a bug or want a feature? Open an [issue](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/issues).
