@@ -6,6 +6,9 @@ your servers, shows live previews and files every result in a gallery that remem
 
 ## Recent versions
 
+- **0.7.1**: maintenance, no change to the app itself. Tests that failed now and then on GitHub's build machines are
+  fixed, the recipe files keep their line endings on every checkout, and a release is now only built when every test
+  passes (`RulZ-Studio-Setup-0.7.1.exe`).
 - **0.7.0**: phone access. **Settings > Phone access > Let my phone connect** lets
   [RulZ Studio for Android](Studio-Android-App) start renders, watch and cancel the queue and browse the gallery over
   Tailscale, after pairing with a QR code. While it is on, closing the window hides Studio in the tray (**Quit** there
