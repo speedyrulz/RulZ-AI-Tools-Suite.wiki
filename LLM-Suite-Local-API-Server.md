@@ -210,6 +210,27 @@ A model ticked **Allow other apps** on the [OpenRouter page](LLM-Suite-OpenRoute
 
 </details>
 
+## Command-line tool
+
+Since 0.62.0 the app comes with `rulz-llm`, which drives the running app from a terminal, a script or a scheduled
+task. It talks only to the API server, so turn the server on in the Developer tab first. It needs Node.js 20 or newer.
+The installer puts `rulz-llm.cmd` in the app's `resources\cli` folder; add that folder to your PATH.
+
+| Command | What it does |
+| --- | --- |
+| `rulz-llm list` | The models the server offers, and which are loaded. |
+| `rulz-llm status` | Whether the server answers, and which models are loaded. |
+| `rulz-llm load <model> [--mode chat\|coding\|re]` | Loads a model (with a mode's load settings) and waits until it is ready. |
+| `rulz-llm load <model> --ctx N --gpu-layers N` | Saves these load settings for the model, then loads it with them. |
+| `rulz-llm unload <model>` or `--all` | Unloads one model, or every model loaded on this PC (rentals and OpenRouter models are skipped). |
+| `rulz-llm chat <model>` | Piped text gets one streamed reply; without a pipe it is an interactive chat (`/clear`, `/exit`). `--show-thinking` shows the model's thinking. |
+
+The port and API key come from the app's settings; `--port`, `--host` and `--api-key` (or the `RULZ_LLM_API_KEY`
+environment variable, which is safer than the flag) override them. The saved key is only sent to this PC. `--json`
+gives machine-readable output. The exit code says what happened: 0 done, 1 a mistake in the command, 2 the app's
+server could not be reached, 3 the server refused or failed. In Windows PowerShell 5.1, piped text that is not plain
+English needs UTF-8 output encoding (`$OutputEncoding = [Console]::OutputEncoding = [Text.Encoding]::UTF8`).
+
 ## Using Claude Code with your local models
 
 Claude Code can send its requests to LLM Suite instead of Anthropic. How to set it up depends on which Claude Code you use.
