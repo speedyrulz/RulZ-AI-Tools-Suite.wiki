@@ -2,7 +2,7 @@
 
 **RulZ Image Organizer** is a free Windows app that works like the People view in Google Photos. Point it at your photo folders and it finds every face, groups the same person together, and lets you search by who is in a photo, their **expression**, which way they're **facing**, and their **pose**.
 
-Everything runs on your own PC. Your photos and face data never leave your computer, and your files are never changed. They are only copied or moved when you ask. The optional [[AI tagging and search|Image-Organizer-AI-Tagging-and-Search]] sends photos only to an AI server you choose, and only after you turn it on.
+Everything runs on your own PC. Your photos and face data never leave your computer, and your files are never changed. They are only copied, moved or sent to the Recycle Bin when you ask. The optional [[AI tagging and search|Image-Organizer-AI-Tagging-and-Search]] sends photos only to an AI server you choose, and only after you turn it on.
 
 ![People page with named and unnamed groups](images/image-organizer/people-dark.jpg)
 
@@ -16,6 +16,7 @@ Everything runs on your own PC. Your photos and face data never leave your compu
 | Name people, merge groups, fix mistakes | [[People and Corrections|Image-Organizer-People-and-Corrections]] |
 | Find photos by person, smile, direction, pose or date | [[Search and Filters|Image-Organizer-Search-and-Filters]] |
 | Mark favourites, make albums, see photos from this day | [[Favourites and Albums|Image-Organizer-Favourites-and-Albums]] |
+| Find and remove duplicate photos | [[Duplicates|Image-Organizer-Duplicates]] |
 | Undo a change with Ctrl+Z | [[Undo|Image-Organizer-Undo]] |
 | Export a person for LoRA training or a family tree, or share names with other photo programs | [[Exports and Sidecars|Image-Organizer-Exports-and-Sidecars]] |
 | Tag photos with an AI model, or look for things like "red sweater" | [[AI Tagging and Search|Image-Organizer-AI-Tagging-and-Search]] |
@@ -29,6 +30,7 @@ Everything runs on your own PC. Your photos and face data never leave your compu
 - **Automatic people groups** that you name, merge and correct. Your corrections are never undone by later scans.
 - **Search like you talk:** `Mom smiling, Dad`, `facing left`, `standing`, `June 2019`, `on this day`.
 - **Favourites and albums:** mark photos with a heart, collect photos in your own albums, and see **On this day** on the Photos page. See [[Favourites and Albums|Image-Organizer-Favourites-and-Albums]].
+- **Duplicates:** find identical and look-alike photos and send the extra ones to the Recycle Bin. Your albums and favourites move to the photo that stays. See [[Duplicates|Image-Organizer-Duplicates]].
 - **Exports:** one person's photos as a LoRA training set or a family-tree folder, and names as XMP sidecars for other photo programs. See [[Exports and Sidecars|Image-Organizer-Exports-and-Sidecars]].
 - **Optional AI tagging and Look for:** a vision model (Ollama, LM Studio, or the Training Captioner's server) lists what is in each photo and answers "is there a red sweater?"; results are kept and searchable.
 - **Handles big libraries:** tens of thousands of photos, with thumbnails cached on disk.
@@ -40,6 +42,7 @@ Everything runs on your own PC. Your photos and face data never leave your compu
 
 | Version | What changed |
 | --- | --- |
+| 1.13.0 | **Find duplicates...** on the Library page finds identical files and photos that look alike, and sends the ones you tick to the Recycle Bin. Favourites and albums move to the photo that stays, and for identical files names do too. Every photo is checked before and after it goes. **Photo dates from 1800 to 1900** now count, also in the search box. Photos added before 1.13.0 are read once more in the background for this. See [[Duplicates|Image-Organizer-Duplicates]]. |
 | 1.12.0 | **Send to Image Preparer** for the selected photos on the Photos page, and for the folder after **Export training set**. Needs launcher 1.44.0 or newer, which asks first; nothing is moved or copied. Missing files and files on a network path are left out, and the message says how many. See [Send to](Settings-and-Launcher-Updates#send-to). |
 | 1.11.0 | **Export training set...** saves one person's faces as 1024-pixel pictures for LoRA training, with an optional `.txt` each. **Export for family tree...** copies one person's photos with a portrait and a `photos.csv`. **Write XMP sidecars** puts names, face positions and favourites in `.xmp` files next to your photos for other photo programs, only when you ask. **Copy to folder...** gives a photo another name if a sidecar with its name is already there, and doesn't move a photo that changed since the last scan into a library folder. See [[Exports and Sidecars|Image-Organizer-Exports-and-Sidecars]]. |
 | 1.10.0 | **Undo**: `Ctrl+Z` and the **Undo** button at the bottom of the sidebar undo your changes to people, faces, favourites and albums, up to the last 50, even after a restart. The first start updates an older library once and keeps a copy of it as it was (`library-before-1.10.0.db`). A library can be open in one RulZ at a time. See [[Undo|Image-Organizer-Undo]]. |

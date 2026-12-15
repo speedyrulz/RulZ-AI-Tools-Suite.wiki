@@ -11,7 +11,7 @@ The **Library** page controls which folders RulZ watches and how it groups faces
 - Each folder shows how many photos it holds, or **folder not found** if it isn't there right now.
 - Files and folders whose names start with `.` or `$` are skipped.
 
-Your photos are only ever **read**. RulZ never edits or deletes them, and only copies or moves them when you ask with **Copy to folder...** (below) or an [[export|Image-Organizer-Exports-and-Sidecars]]. It adds `.xmp` files next to them only when you ask for [[sidecars|Image-Organizer-Exports-and-Sidecars#xmp-sidecars]].
+RulZ never edits your photos and never deletes them for good. It sends extra copies to the Recycle Bin only when you ask under [[Duplicates|Image-Organizer-Duplicates]], and only copies or moves them when you ask with **Copy to folder...** (below) or an [[export|Image-Organizer-Exports-and-Sidecars]]. It adds `.xmp` files next to them only when you ask for [[sidecars|Image-Organizer-Exports-and-Sidecars#xmp-sidecars]].
 
 ## Copy or move photos to a folder
 

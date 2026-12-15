@@ -49,7 +49,7 @@ Words in one group describe one person (`Peggy smiling`); separate people with a
 </details>
 
 ## Dates
-- A year (`2019`) or a range of years (`2010-2014`, or `2010 to 2014`) finds photos taken in those years. Years from 1900 to 2099 count, and both ends of a range are included.
+- A year (`2019`) or a range of years (`2010-2014`, or `2010 to 2014`) finds photos taken in those years. Years from 1800 to 2099 count, and both ends of a range are included.
 - A month (`june`) finds that month in any year, and `June 2019` finds that month of that year. Write months in full or with three letters (`jun`).
 - `on this day` finds photos taken on today's date in earlier years. A photo taken on 29 February is found on 28 February in years without one.
 - Dates can be part of a person's group: `Mom 2010-2014` means Mom, in photos from those years.

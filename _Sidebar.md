@@ -161,6 +161,7 @@
 - [[People and Corrections|Image-Organizer-People-and-Corrections]]
 - [[Search and Filters|Image-Organizer-Search-and-Filters]]
 - [[Favourites and Albums|Image-Organizer-Favourites-and-Albums]]
+- [[Duplicates|Image-Organizer-Duplicates]]
 - [[Undo|Image-Organizer-Undo]]
 - [[Exports and Sidecars|Image-Organizer-Exports-and-Sidecars]]
 - [[AI Tagging and Search|Image-Organizer-AI-Tagging-and-Search]]
