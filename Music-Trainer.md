@@ -520,6 +520,11 @@ files are the same runs as full fine-tunes.
 
 ## Recent versions
 
+- **0.16.2:** More protection for the Fleet's state file and downloads (the same fixes as RulZ AI Trainer 4.113.1).
+  - A state file that parses but has the wrong shape (for example an empty queue or race list written as `null`) or is nested too deeply counts as damaged: the backup copy is used, or nothing is changed, instead of the app crashing or empty races being written.
+  - The damaged file is set aside once, before anything acts on the restored state, and the downloads folder you chose is still used while the state file is damaged.
+  - While the state file is damaged with no good backup, the Fleet says so (every 30 seconds in the WebUI) instead of looking as if nothing were queued.
+  - A download that cannot be put in place for any reason keeps the complete copy in its hidden `.rulz_partial-...` folder and names it; cleanup removes only folders the download made itself.
 - **0.16.1:** Fixes from a full audit.
   - **Runs survive bad steps.** A step whose loss or gradients are not finite is left out instead of spoiling the weights. status.json counts them as `skipped_steps`, and a run stops after 25 bad steps in a row and saves a checkpoint.
   - **Nothing is lost on a broken file or connection.** A damaged Fleet state file is kept aside instead of being overwritten with an empty queue. A download that drops partway no longer replaces a good checkpoint or export with a cut-off one. A damaged settings or votes file is kept aside instead of being overwritten by the next save.
