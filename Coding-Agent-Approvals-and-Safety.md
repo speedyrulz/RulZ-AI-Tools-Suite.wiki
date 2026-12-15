@@ -76,7 +76,7 @@ Since 0.25.0 "outside the project" also covers paths written with forward slashe
 The **Is this OK?** question says what the agent wants to do, names any risks, and quotes the agent's reason. **Show details** shows the exact command, or the file and its new text. Then choose:
 
 - **Allow**: just this once.
-- **Allow for this task**: the same kind of action (or the same risks) won't be asked about again until the task ends. Since 0.31.2 the window leaves this button out of questions that are asked every time; the Android app still shows it there, and it counts once.
+- **Allow for this task**: the same kind of action (or the same risks) won't be asked about again until the task ends. Questions that are asked every time don't have this button (since 0.31.2, and Android 0.23.2).
 - **Don't allow**: the agent is told no and carries on without it, or asks you what you'd like instead.
 
 The question starts on **Don't allow**, and its buttons wait a moment before they work, so a key you press while typing can never approve anything. **Esc** or closing the question means no.
