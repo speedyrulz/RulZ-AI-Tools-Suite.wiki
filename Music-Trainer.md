@@ -520,6 +520,16 @@ files are the same runs as full fine-tunes.
 
 ## Recent versions
 
+- **0.16.1:** Fixes from a full audit.
+  - **Runs survive bad steps.** A step whose loss or gradients are not finite is left out instead of spoiling the weights. status.json counts them as `skipped_steps`, and a run stops after 25 bad steps in a row and saves a checkpoint.
+  - **Nothing is lost on a broken file or connection.** A damaged Fleet state file is kept aside instead of being overwritten with an empty queue. A download that drops partway no longer replaces a good checkpoint or export with a cut-off one. A damaged settings or votes file is kept aside instead of being overwritten by the next save.
+  - **Edits are kept.** Unsaved caption and lyric edits survive filtering, Show more and redraws. Settings saved from two tabs no longer undo each other.
+  - **A run is not started twice.** When an instance gives an unclear answer to a start, the Fleet asks it before trying another instance, so the run is not trained and billed twice.
+  - **Faster:** finding duplicates is about 3 times faster (300 songs: 16.4 s → 5.5 s), and the Monitor no longer re-reads every run each second.
+  - **Clearer errors:** a broken `song.json`, an unreadable audio file or a bad BPM names the file instead of stopping the whole step.
+  - **Look:** charts, buttons and focus rings now follow the RulZ design guide.
+  - **Change for command-line ACE-Step 1.5 runs:** a config without `timestep_mode` now trains with the model's own reference timesteps, as the WebUI always did. Set `timestep_mode: logit_normal` under `train:` to keep the old behaviour.
+- **0.16.0:** The launcher's **Stop** button (launcher 1.39.0) closes the app through its own tray icon, the same way as the tray's **Quit**.
 - **0.15.0:** **Quit stops the app properly.** Tray **Quit** now asks the app to shut down on its own first and waits for it (up to 10 seconds) before it falls back to ending it by force, so the app can close its connections and clean up. Then it ends anything the app started that is still running. Quit now also asks first while a **Compare export** or a **Fleet download** is running.
 - **0.14.1:** The shared vast.ai machine lists (favorite and ignored machines) are safer when several RulZ apps save
   at once: an app that finds an old, abandoned lock no longer removes a lock another app has just taken, so a
