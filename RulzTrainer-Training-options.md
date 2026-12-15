@@ -957,6 +957,12 @@ only that configuration's sweeps. Race sweeps run on the training GPU, not the s
 section draws one gap line per configuration and has a configuration picker for the part charts; Fleet, the run
 report and Previous Runs show them too. The files are `region_sweep.race<N>.json` / `.jsonl`.
 
+**Comparing the racers on the held-out photos (4.115.0).** A race with held-out photos has a section of its own,
+**Held-out subject scores**, in the Monitor's **Details** view, in a vast.ai run's details and in the new UI's
+**Charts**. It has one line per configuration: how much of the person's starting error (face, hair and skin together)
+is gone on the held-out photos only, at every sweep. Higher is better. Dropped configurations stay on the chart in
+their own colour, with "(dropped)" after the name.
+
 **Limits.** A set needs at least 10 photos, and at most a fifth can be held out. The photos are chosen by file name,
 evenly through the set, so the same set always holds out the same ones. With two or three held-out photos the score
 rests on very few pictures. A held-out photo that nearly matches a training photo is not really unseen. Not with
