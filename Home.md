@@ -5,13 +5,16 @@ click, keep it up to date and start it, all from one window.
 
 ![The launcher's home page](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/docs/screenshots/home-dark.png)
 
-**Latest version: 1.44.0**, which adds **Send to**: an app can hand its pictures, a dataset folder or a LoRA to the next
-app, and the launcher asks you first every time.
+**Latest version: 1.45.0**, which adds **Settings backup**: save the settings of your apps in one file, without any key, and
+put them back on this PC or another one.
 What changed in every version is in the [release history](Settings-and-Launcher-Updates#release-history).
 
 <details>
 <summary>What changed in recent launcher versions</summary>
 
+- **1.45.0** adds **Settings backup** to the Maintenance page. One file holds the settings of your installed apps, never a
+  key. A restore shows what changes, asks for a tick where a setting belongs to one PC or opens something, and can be
+  undone. See [Settings backup](Settings-and-Launcher-Updates#settings-backup).
 - **1.44.0** adds **Send to**: seven apps can hand their work to the next app, from found pictures up to a trained LoRA.
   The launcher asks before it opens anything, and nothing is moved or copied. See
   [Send to](Settings-and-Launcher-Updates#send-to).

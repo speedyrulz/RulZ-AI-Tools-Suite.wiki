@@ -131,6 +131,36 @@ button in the top bar. Click the notification or the line to open the app's page
 Nothing appears? Press **Send a test notification** in Settings. If that shows nothing either, check the notification
 settings of Windows and its do not disturb mode.
 
+## Settings backup
+
+On the **Maintenance** page (stethoscope button in the top bar), **Settings backup** saves the settings of your installed
+apps in one file, and puts them back on this PC or another one.
+
+![The restore list](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/docs/screenshots/settings-restore.png)
+
+1. Press **Back up settings** and choose where to save the file. Not in an app's settings folder: the launcher refuses that.
+2. To put settings back, install the apps, close them, and press **Restore...**. Some apps must have been started once, so
+   that their settings exist; the list says which.
+3. Look through the list. Ordinary settings come back with their app. Tick the others one by one.
+4. Press **Restore**. **Undo** takes the last restore back, also after the launcher was restarted.
+
+| In the file | Never in the file |
+| --- | --- |
+| The look, folders, defaults, prompts, presets, server addresses, ports and switches of each app | Keys, tokens, passwords and phone pairing codes |
+| LLM Suite presets and load settings per model | Conversations, projects and histories |
+| Image Organizer settings | Photo libraries, named people, tags |
+| ComfyUI Launcher profiles | Commands, extra arguments and environment values |
+| | Models, LoRAs, datasets and outputs, the launcher's own settings, the shared vast.ai machine lists |
+
+- **These need a tick:** what belongs to one PC (ports, graphics cards, program folders), addresses outside this PC, and
+  switches that let an app act by itself, open it to other devices, or ask you less. Each shows the value now and the value
+  in the backup.
+- Only the listed settings change. Everything else in an app's settings stays, and nothing is deleted.
+- A folder that is not on this PC is left out, and the list says so. Network folders (`\\server\share`) are left out too.
+- A setting you changed after the restore stays as you have it when you press **Undo**.
+- The Image Tournament's **Delete permanently** and the Model Library's holding time are never restored.
+- Enter your keys again on a new PC: **Settings**, then **Keys**, and in the apps that have their own.
+
 ## Launcher updates
 
 When a new launcher version is out, the launcher asks at startup whether to update. **Update now** installs it and reopens the launcher; **Skip this version** stops asking about that one.
@@ -155,6 +185,7 @@ At startup (if the update check is on) the launcher checks its own latest GitHub
 
 | Version | What changed |
 | --- | --- |
+| 1.45.0 | **Settings backup** on the Maintenance page: the settings of 19 apps in one file, never a key, a command or an extra argument. **Restore...** lists what changes per app; settings that belong to one PC, addresses outside it and switches that open something or act by themselves are restored only when you tick them. **Undo** takes the last restore back. See [Settings backup](#settings-backup). |
 | 1.44.0 | **Send to**: seven apps can hand pictures, a dataset folder or a LoRA to the next app. The launcher starts if needed, asks every time and then opens the second app with what was sent. Nothing is moved or copied. See [Send to](#send-to) for the pairs and the versions they need. Also: the vast.ai machine list no longer reports that it could not be locked when several programs change it at the same moment. |
 | 1.43.0 | **Job notifications**: a Windows notification and a list behind the bell button (last 50 jobs of 7 days) when a job ends in RulZ AI Trainer, Music Trainer, LLM Trainer, Training Captioner, Studio or Model Merger. One switch for all, one per app and **Send a test notification** in Settings. Needs the app versions listed under [Job notifications](#job-notifications). Also: the text on the home page banner is no longer squeezed by the phone app buttons. |
 | 1.42.0 | **Rentals page** (cloud button in the top bar): every instance on your vast.ai account with GPU, price, cost so far, GPU use and the RulZ app whose label it has. Warns when a GPU was under 5% for 30 minutes, also as a Windows notification while the tray is on. **Destroy** handles one instance at a time after asking, and says "Destroyed" only when vast.ai's list no longer has it. **Ignore machine** uses the list the RulZ apps share. Quitting during a Destroy asks first |
