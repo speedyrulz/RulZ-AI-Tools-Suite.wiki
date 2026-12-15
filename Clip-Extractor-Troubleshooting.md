@@ -34,6 +34,12 @@ The keyframes are still being found. The status bar says **finding keyframes…*
 
 Some video (HEVC from the x265 encoder by default, MPEG-2, some H.264) has frames just before a keyframe that can't be shown without it, so a lossless cut that ends there keeps the keyframe. MP4 and MOV hide it. Other types, such as MKV and TS, can't. Save the clip as `.mp4` or `.mov`, or choose NVENC. Before version 1.12.1 those last frames were lost instead; export the clip again to get them back.
 
+## A re-encoded clip is missing frames at the start, or has no picture
+
+Before version 1.12.2 this could happen with `.ts` and `.m2ts` files (HEVC and some H.264) and with clips near the start of FLV and AVI files. Update the app and export the clip again.
+
+If it still happens with a `.ts` or `.mpg` file when the sound is off, or with frame PNGs or distortion repair, update ffmpeg. Version 6.1.1 counts time wrongly when it reads only the picture from these files; version 9.0.2 doesn't.
+
 ## The keyboard shortcuts stopped working
 
 A box you clicked into (such as the clip length) is keeping the keyboard. Press **Enter** or **Esc**, or click the video, and the keys work again.
