@@ -85,7 +85,7 @@ Every setting of a search: how sure the model must be to save a picture, how far
 | Never follow links containing | Website only: see [Link patterns](#link-patterns) | Empty |
 | Keep a picture when | With several descriptions: any or all must match. See [Several descriptions](#several-descriptions) | Any |
 | Near-duplicates | Off, Strict or Loose. See [Near-duplicates](#near-duplicates) | Strict |
-| Respect robots.txt | Website only: skip pages and pictures the site asks robots not to visit. A picture is checked against the robots.txt of the site that serves it; if a full-size original is ruled out, the page's own copy is used | Off |
+| Respect robots.txt | Website only: skip pages and pictures the site asks robots not to visit. A picture is checked against the robots.txt of the site that serves it; if a full-size original is ruled out, the page's own copy is used. An address that redirects is checked again at every step | Off |
 
 Tiny pictures (under 96 pixels on their short side, such as icons and buttons) are always skipped. Pictures in
 the newer AVIF format, which many sites now use, are kept like JPEG, PNG and WebP ones.
