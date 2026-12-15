@@ -50,7 +50,21 @@ The computer listens only on its Tailscale address, and every phone must show th
 - **Read aloud** (0.17.0): the speaker button on the Write tab reads the scene with the phone's text-to-speech voice, at the speed set in Settings. The phone needs a voice installed (Android settings, Text-to-speech).
 - **Quick notes** (0.17.0): share text from any app to RulZ Writer, or long-press the app icon and tap **Quick note**. Pick the project and the Bible entry (an entry called Inbox by default, made when needed); the note is added at the end with the date and time. When the computer can't be reached the note waits on the phone, and the Projects page lists the waiting notes. A note is added exactly once. A note the computer refuses (for example because its entry was deleted) stays in the list with the reason, where you can send it to another entry or copy it. If the entry is open on the phone with unsaved typing, that typing is saved first.
 - **Writing goal** (0.17.0): a daily word goal in Settings (off, 250, 500 or 1,000 words). The Projects page shows today's words and how many days in a row you met it. Words count once the computer has saved them; an accepted AI result or a restored version doesn't count. Counted on the phone only.
+- **Working offline** (0.19.0): read and write your projects while the computer is off. See [Working offline](#working-offline).
 - **Settings**: theme, text size and line spacing (0.16.0), writing goal and reading speed (0.17.0), computers, device name, notifications, and the project's model.
+
+## Working offline
+
+Since 0.19.0 the phone keeps a copy of every project you open while the computer is connected. With the computer off, tap **Work offline** and open a project: you can read every scene and story bible entry and write in them.
+
+- **What waits on the phone.** Text the computer doesn't have yet is marked **On this phone**. The Projects page shows how many texts wait; **See them** lists each one, to open, try again, copy or throw away.
+- **Sending.** When the computer answers, waiting texts are sent by themselves, also for a project you have closed. The text they replace is kept in the scene's history on the computer.
+- **Changed on both sides.** Nothing is sent or overwritten. The text is marked **Needs you**; open it to see both texts and choose.
+- **Removed on the computer.** Your text stays on the phone. Restoring the scene from the trash sends it; for a story bible entry, **Make it again** creates the entry with your text.
+- **Deleting with unsent text.** The text is sent first, so the computer's trash holds it. If it can't be sent it stays in the waiting list.
+- **What needs the computer.** New projects, scenes, chapters and entries, deleting, changing the outline, the AI actions, Guided, State, Check, Interview, Adventures, search and earlier versions.
+- **Settings → Offline** turns the copies on or off, shows their size, and deletes them. Deleting the copies never deletes unsent text. **Forget this computer** and uninstalling the app do, so let waiting texts be sent first.
+- One scene or entry can be up to 4 MB.
 
 ## Good to know
 
@@ -63,6 +77,7 @@ The computer listens only on its Tailscale address, and every phone must show th
 
 | Version | Highlights |
 | --- | --- |
+| **0.19.0** (2026-12-15) | **Read and write while the computer is off.** Opened projects are kept on the phone; what you write is sent by itself when the computer answers, and never over something that changed there. A list of waiting texts, and **Settings → Offline**. Tried in a browser window against LLM Suite's own project and phone code, not yet on a phone. |
 | **0.18.0** (2026-12-15) | **Search and replace** across the project, with a list of every change before anything is written and Undo afterwards. **Check this chapter** runs the scene check over a whole chapter. Not yet tried on a phone. |
 | **0.17.0** (2026-12-14) | **Read aloud** with the phone's voice. **Quick notes** from the Share menu or the app icon into a Bible entry, waiting on the phone while the computer is away and added exactly once. A daily **writing goal** with a streak. Not yet tried on a phone. |
 | **0.16.0** (2026-12-14) | **Undo and redo** in the scene and Bible editors. **Earlier versions** of a scene: read, compare and restore. **Text size** and **line spacing** in Settings, and a **focus mode** for writing. Saving is safer when the connection drops in the middle of a save: text the computer may or may not have received is sent again and, if the computer kept something else, you get the usual choice instead of a silent overwrite; text you undid or that was put back after a failed Accept is kept on the phone until the computer has it. Not yet tried on a phone. |
