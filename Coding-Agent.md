@@ -20,6 +20,7 @@ Everything runs on your computer. [RulZ LLM Suite](https://github.com/speedyrulz
 
 | Version | Highlights |
 | --- | --- |
+| **0.31.4** | An attached **[PDF](Coding-Agent-Projects-and-Tasks#pdfs)** or picture that is removed at the moment its message is being sent no longer leaves the task running without it: the message is not sent, and the app says why. |
 | **0.31.3** | A **[PDF](Coding-Agent-Projects-and-Tasks#pdfs)** uploaded from the phone but never sent is removed from the computer when its project closes while the phone is still connected. Before, one whose upload finished just as the phone switched project stayed behind. Not yet tried with a real phone. |
 | Android 0.23.2 | The **Is this OK?** sheet in the [Android app](Coding-Agent-Android-App) no longer offers **Allow for this task** on questions that are asked every time, like the computer since 0.31.2. |
 | **0.31.2** | The **top bar fits the window** again: at the default size **Settings**, the theme switch and **Coding practice** were off the right edge. Narrower windows show the buttons as icons (point at one to see what it does); the text appears on windows at least 1840 pixels wide. Questions that are asked every time no longer offer **[Allow for this task](Coding-Agent-Approvals-and-Safety)**, which only counted once there. |
