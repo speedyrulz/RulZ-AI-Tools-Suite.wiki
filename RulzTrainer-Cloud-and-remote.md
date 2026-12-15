@@ -453,7 +453,7 @@ copy (tested against fake instances and a fake tar stream only).
 
 </details>
 
-### Safe downloads, and RulZ Music Trainer instances (4.15.1, 4.12.2)
+### Safe downloads, and RulZ Music Trainer instances (4.15.1, 4.12.2, 4.113.1)
 
 Files an instance names are checked before anything is written, and instances of RulZ Music Trainer are left alone.
 
@@ -468,6 +468,16 @@ Files an instance names are checked before anything is written, and instances of
 - **Instances of RulZ Music Trainer (4.12.2).** Finding running instances and picking one for a command skip instances
   that RulZ Music Trainer set up (a `rulz-music-` label or `RULZMUSIC_` settings), so the two apps can share one vast.ai
   account without taking each other's instances.
+- **A broken download never damages a file you have (4.113.1).** Each downloaded file is written into a hidden
+  `.rulz_partial-...` folder inside the downloads folder and moved over the old file only once it is complete, so a
+  connection that drops in the middle of a file leaves the old file as it was (files that finished are kept). If the
+  old file is open in another program and cannot be replaced, the complete copy stays in that hidden folder and the
+  error says where. Leftover hidden folders from a crashed download are removed on the next one. Files the instance
+  no longer has are not counted as downloaded, and a LoRA test with a missing image is pulled again next time.
+- **A damaged Fleet state file (4.113.1).** The Fleet keeps a backup of its state (`state.json.bak`) after every
+  change. If `state.json` is cut short or damaged, the backup is used and the damaged file is kept as
+  `state.json.corrupt-<time>`. If neither can be read, the Fleet refuses every change, look and daemon round and says
+  which file to fix, rather than starting over with an empty queue.
 
 </details>
 
