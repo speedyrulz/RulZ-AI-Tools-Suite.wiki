@@ -77,6 +77,7 @@ Since 0.19.0 the phone keeps a copy of every project you open while the computer
 
 | Version | Highlights |
 | --- | --- |
+| **0.19.1** (2026-12-15) | **Projects are closed on the computer when the phone no longer needs them**, also after you leave a project before it has finished opening, and after a waiting text or quick note was sent to another project. A text waiting in a project you leave before the computer has opened it is sent right away. Works best with LLM Suite 0.67.2 or newer. Not yet tried on a phone. |
 | **0.19.0** (2026-12-15) | **Read and write while the computer is off.** Opened projects are kept on the phone; what you write is sent by itself when the computer answers, and never over something that changed there. A list of waiting texts, and **Settings → Offline**. Tried in a browser window against LLM Suite's own project and phone code, not yet on a phone. |
 | **0.18.0** (2026-12-15) | **Search and replace** across the project, with a list of every change before anything is written and Undo afterwards. **Check this chapter** runs the scene check over a whole chapter. Not yet tried on a phone. |
 | **0.17.0** (2026-12-14) | **Read aloud** with the phone's voice. **Quick notes** from the Share menu or the app icon into a Bible entry, waiting on the phone while the computer is away and added exactly once. A daily **writing goal** with a streak. Not yet tried on a phone. |
