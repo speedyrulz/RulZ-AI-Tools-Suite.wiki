@@ -34,6 +34,7 @@ A small Windows app for cutting **frame-accurate clips** out of videos. Step fra
 
 | Version | What changed |
 | --- | --- |
+| 1.13.0 | Several recordings joined into one `.mpg`, `.vob`, `.ts` or `.m2ts` file: the app offers to save a [fixed copy](Clip-Extractor-Troubleshooting#the-app-says-a-file-is-several-recordings-joined-together) whose time runs on without jumps, so every picture can be reached and clips keep all their frames. The original is never changed. |
 | 1.12.3 | Re-encoded clips with sound from `.mpg` and `.vob` files keep their last frames and start on the right one. Joined recordings, where the time jumps inside the file, are exported as before. |
 | 1.12.2 | Re-encoded clips, [every frame as PNG](Clip-Extractor-Exporting#every-frame-as-png) and [Distortion Repair](Clip-Extractor-Distortion-Repair) exports no longer lose frames at the start, or come out without a picture. It happened with HEVC and some H.264 in `.ts` and `.m2ts` files, mostly at 30 fps or less, and with clips near the start of FLV and AVI files. |
 | 1.12.1 | [Lossless cuts](Clip-Extractor-Exporting#when-is-lossless-available) keep the last frames before Out in video with open GOPs (x265's default, MPEG-2, some H.264); 1 to 4 of them, or more, used to be lost. MP4 and MOV clips end exactly at Out; MKV, TS and other types end with one extra frame, and the dialog says so. A lossless cut of an HEVC `.ts` file no longer starts one keyframe late. |

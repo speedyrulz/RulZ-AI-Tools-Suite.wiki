@@ -44,7 +44,26 @@ If it still happens with a `.ts` or `.mpg` file when the sound is off, or with f
 
 Before version 1.12.3, clips with sound could lose their last frames or start a few frames early. Update the app and export the clip again.
 
-It can still happen when the time jumps inside the file, as in several recordings joined into one. With such a file, wait until the keyframe scan is done before you export: before that, a clip from a later part can come out empty.
+It can still happen when the time jumps inside the file, as in several recordings joined into one. Make a fixed copy of such a file and cut your clips from that, see below.
+
+## The app says a file is several recordings joined together
+
+When recordings are joined into one `.mpg`, `.vob`, `.ts` or `.m2ts` file, the time inside the file jumps at each join. Some pictures can't be reached then, and clips can lose frames.
+
+When the keyframe scan finds such jumps, the app offers a fixed copy:
+
+- **Make fixed copy** saves a copy with continuous time next to the original, for example `holiday (fixed).mkv`, checks it and opens it. Nothing is re-encoded, so no quality is lost. It needs about as much disk space as the original. If the folder can't be written to, the app asks for another place.
+- **Keep original** goes on with the file as it is. Clips from it can still lose frames, and before the scan is done a clip from a later part can come out empty.
+
+The original is never changed. To be asked again, choose **Make a fixed copy…** in the menu. When you open the original later, the app offers the copy you already have.
+
+Good to know:
+
+- The copy keeps the first picture track and the sound tracks, nothing else.
+- One recording with a long pause looks the same as two recordings. The copy leaves the pause out.
+- If a recording was cut off in the middle, a little sound at the join (up to about 0.3 seconds) can be missing or end up in the recording next to it.
+- Some files can't be fixed safely, for example when the sample rate of the sound changes between the recordings. The app makes no offer then, and the menu tells you so.
+- Some `.mpg` files with H.264 video can't be copied. The app shows a message and leaves no file behind.
 
 ## The keyboard shortcuts stopped working
 
