@@ -5,13 +5,16 @@ click, keep it up to date and start it, all from one window.
 
 ![The launcher's home page](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/docs/screenshots/home-dark.png)
 
-**Latest version: 1.40.0**, which adds a **Maintenance** page: check every installed app for problems, see where the
-disk space goes, and move the launcher's own leftovers and the pip cache to the Recycle Bin.
+**Latest version: 1.41.0**, which adds **Keys** to Settings: save your Hugging Face token, vast.ai API key and Civitai
+token once, and the apps that use them find them.
 What changed in every version is in the [release history](Settings-and-Launcher-Updates#release-history).
 
 <details>
 <summary>What changed in recent launcher versions</summary>
 
+- **1.41.0** adds **Keys** to Settings for the Hugging Face token, the vast.ai API key and the Civitai token. They go into
+  the standard files most apps already read, and a saved key is never shown again. Model Merger 0.19.0 uses them too
+  when it has no key of its own.
 - **1.40.0** adds the **Maintenance** page (stethoscope button in the top bar). **Check all apps** looks at each
   installed app's folder, setup, Python, PyTorch against your NVIDIA driver, the onnxruntime clash, WSL and free space,
   with **Repair** where it helps. **Disk use** splits each app into program, Python environment, models and outputs,

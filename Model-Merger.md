@@ -332,7 +332,8 @@ up the machine and downloading.
 > after a rental that ends in an error.
 
 - **Before the first rental:** store the vast.ai API key under **Settings, Cloud keys** (paste it and **Save**, or
-  **Import from a .env file**, which reads `VAST_API_KEY`, `HF_TOKEN` and `CIVITAI_TOKEN`). Then **Create** the app's
+  **Import from a .env file**, which reads `VAST_API_KEY`, `HF_TOKEN` and `CIVITAI_TOKEN`). Since 0.19.0 the app also
+  uses a key saved in the launcher's Settings or set as an environment variable when it has none of its own. Then **Create** the app's
   own SSH key there and **Add to my vast.ai account** (the app asks first). Keys are stored encrypted with Windows' own
   data protection, are never shown again, and are hidden in every log, error, report and History entry. Keys shorter
   than 16 characters are refused. The same card also holds a Hugging Face token and a Civitai token, which are sent to
@@ -494,6 +495,11 @@ Notes on the app's own server: GPU numbers, custom node packs, WSL memory, extra
 
 ## Recent versions
 
+- **0.19.0:** Uses the keys saved on this PC (for example in the launcher's Settings, under **Keys**) or set as
+  environment variables when the app has none of its own; a key saved in the app still wins, and **Cloud keys** shows
+  where each one comes from. The confirm before a token goes to a rented machine says when it is the shared one, and
+  asks again if the source changes. A key typed into a source path is refused, and renting no longer needs Windows
+  encryption when the keys come from the environment or the files.
 - **0.18.0:** Shrink a single LoRA to a smaller rank, with a rank table that shows how much each rank keeps before
   you save. OFT and BOFT files are recognised in the bake check and can be baked; the Trainer's combined OFT + LoRA +
   LoKr files get a clear reason why they cannot. The shrink math is more exact: the old method could lose parts of
