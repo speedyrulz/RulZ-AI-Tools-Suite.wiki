@@ -83,7 +83,7 @@ The chart uses the trainer's normalised scores where the run has them, and falls
 For face, body and combined likeness, the app shows the step with the highest score, the score, and the checkpoint file
 saved nearest to that step (if one lies within about 5% of the step, or 50 steps). Under it are up to eight probe images
 saved at that step. If the run did not keep images at exactly that step, the nearest saved step is used, and the app
-says so. Click an image to enlarge it.
+says so. The grid shows small copies; click an image to see the original at full size.
 
 **Copy to ComfyUI** (0.28.0), next to each best checkpoint file, copies it into ComfyUI's loras folder as
 `<job>_step<step>_<face|body|combined>.safetensors`, in a sub-folder named for the model, so it shows up in ComfyUI's
