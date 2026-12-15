@@ -11,6 +11,7 @@ Open Settings with the gear button in the top bar. Most people never need to cha
 | Check for updates when the launcher starts | Checks for a newer launcher and newer app versions at startup | On |
 | Close the launcher when an app is opened | Closes the launcher after **Launch** starts an app. With the tray on it is called **Hide the launcher when an app is opened** and hides the window instead | Off |
 | Keep the launcher in the tray | Closing the window keeps the launcher running next to the clock. Its menu has **Recently used** and **My apps** (the same apps as the taskbar jump list), **Open launcher**, **Check for updates** and **Quit**; clicking the icon opens the launcher. The tooltip says how many updates there are, and while the launcher sits there it looks for them every 6 hours (when the update check at start is on). **Quit** asks first while an app is installing. Uses about 200 MB of memory | Off |
+| Warn about idle rentals | Works while the tray is on. The launcher checks vast.ai every 5 minutes and shows a Windows notification when a rented GPU was under 5% for 30 minutes. It never destroys anything. See [Rentals](#rentals) | On |
 | Start with Windows | Shown while the tray is on. Starts the launcher in the tray when you sign in, without a window, so the quick-launch shortcut works right away | Off |
 | Quick-launch shortcut | Click the field and press a key combination with Ctrl, Alt or the Windows key (Ctrl+Alt+Space is suggested); **Clear** removes it. The combination opens a search box over any program: type, press Enter to start the highlighted app (the top one unless you move with the arrow keys), Esc closes it. Only installed apps are listed; empty, it shows the ones you used last. An app that needs setup or repair opens its page in the launcher instead. If another program already uses the combination, Settings says so and keeps the old one | None |
 | Get the latest READMEs and screenshots from GitHub | Downloads READMEs, README pictures, screenshots and icons that changed on GitHub and keeps them, so they are current without a launcher update. Off: shows the copies that came with the launcher | On |
@@ -47,6 +48,31 @@ version brings current copies with it.
 
 </details>
 
+## Rentals
+
+The cloud button in the top bar opens **Rentals**: every instance on the vast.ai account of the key under **Settings**,
+**Keys**. An app that has its own vast.ai key may rent on another account, which is not shown here.
+
+- Each instance shows its GPU, status, price per hour, running time, cost so far and GPU use. The cost is an upper
+  bound: time an instance spent stopped bills only its disk, and traffic is extra.
+- A stopped instance is listed too, because its disk keeps billing.
+- **Labelled by** names the RulZ app whose label the instance carries. One you rented yourself on vast.ai has no such
+  label.
+- **Idle warning**: shown after 30 minutes with the GPU under 5%. The instance may be idle, or downloading or uploading.
+  While the page is closed, the launcher only checks with the tray on (**Warn about idle rentals** in Settings).
+- **Ignore machine** adds the machine to the ignored list the RulZ apps share, so it is not offered again.
+
+**Destroy** asks first and handles one instance at a time. It deletes everything on the instance, and results that were
+not downloaded are lost. The request is sent once and never repeated. The result is one of:
+
+| Result | Meaning |
+| --- | --- |
+| Destroyed | vast.ai's complete list no longer has the instance |
+| Not destroyed | Nothing was sent, or vast.ai refused. The instance is still there and still bills |
+| Unclear | It could not be confirmed. Look at your instances on vast.ai |
+
+The launcher never destroys an instance by itself.
+
 ## Launcher updates
 
 When a new launcher version is out, the launcher asks at startup whether to update. **Update now** installs it and reopens the launcher; **Skip this version** stops asking about that one.
@@ -71,6 +97,7 @@ At startup (if the update check is on) the launcher checks its own latest GitHub
 
 | Version | What changed |
 | --- | --- |
+| 1.42.0 | **Rentals page** (cloud button in the top bar): every instance on your vast.ai account with GPU, price, cost so far, GPU use and the RulZ app whose label it has. Warns when a GPU was under 5% for 30 minutes, also as a Windows notification while the tray is on. **Destroy** handles one instance at a time after asking, and says "Destroyed" only when vast.ai's list no longer has it. **Ignore machine** uses the list the RulZ apps share. Quitting during a Destroy asks first |
 | 1.41.0 | **Keys** in Settings: save, replace or remove the Hugging Face token, the vast.ai API key and the Civitai token in one place. They go into the standard files the apps already read; an environment variable still wins. Values are never shown again, logged or checked online. Model Merger 0.19.0 falls back to these keys when it has none of its own. |
 | 1.40.0 | **Maintenance page** (stethoscope button in the top bar). **Check all apps** checks each installed app: install folder and program, setup finished, its Python runs, the installed PyTorch build against your NVIDIA driver's CUDA (read from version numbers only, nothing runs on a GPU), onnxruntime and onnxruntime-gpu installed together, WSL with Ubuntu-24.04 for the ComfyUI apps, and free space on the install drive. **Repair** re-runs setup where that helps; **Copy report** copies the results with your user folder shown as %USERPROFILE%. **Disk use** measures each app (program, Python environment, models, outputs, other) and the Hugging Face, pip and PyTorch caches, in the background with Cancel. **Clean up** offers only the launcher's own unfinished-update folders (names ending in .rulz-new) and the pip cache, after a confirm that lists each folder and its size; they go to the Recycle Bin when the drive has one, otherwise Windows deletes them for good. A kept previous version (.rulz-old) is never removed: it is listed with **Open folder**, since it can be the only copy of an app or hold its old models. Model files are never deleted here: use Model Library. |
 | 1.39.0 | **Running apps.** A green **Running** dot shows on the tiles and cards of apps that run from their install folder. **Stop** on a running app: a browser app (RulZ AI Trainer 4.113.0, Music Trainer 0.16.0, LLM Trainer 0.7.0, AI Trainer Optimizer 0.32.0, Model Library 0.11.0, Huggingface Manager 1.12.0, Image Crawler 1.14.0 or newer) is asked to quit through its own tray icon; the launcher tells you if a job is running, and the app asks on its own Yes/No box before it ends one (**No** keeps it running). The launcher waits up to a minute, then offers **Check again**. Older versions of these apps say to update them or use **Quit** on their tray icon. Apps started from an .exe close cleanly, and **Force stop** (asked again) ends only that program; Python window apps (started from a batch file) close cleanly only. **Open in browser** opens a running browser app's page on this PC. The **Graphics cards** button in the top bar shows each NVIDIA card's memory and load, and which of the suite's GPU apps are running; it reads the cards only while it is open. |

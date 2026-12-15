@@ -5,13 +5,16 @@ click, keep it up to date and start it, all from one window.
 
 ![The launcher's home page](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/docs/screenshots/home-dark.png)
 
-**Latest version: 1.41.0**, which adds **Keys** to Settings: save your Hugging Face token, vast.ai API key and Civitai
-token once, and the apps that use them find them.
+**Latest version: 1.42.0**, which adds the **Rentals** page: what you rent on vast.ai, what it costs, a warning when a
+GPU sits idle, and **Destroy** for one instance at a time.
 What changed in every version is in the [release history](Settings-and-Launcher-Updates#release-history).
 
 <details>
 <summary>What changed in recent launcher versions</summary>
 
+- **1.42.0** adds the **Rentals** page (cloud button in the top bar) for the instances on your vast.ai account, with an
+  idle warning, **Destroy** and **Ignore machine**. See
+  [Rentals](Settings-and-Launcher-Updates#rentals).
 - **1.41.0** adds **Keys** to Settings for the Hugging Face token, the vast.ai API key and the Civitai token. They go into
   the standard files most apps already read, and a saved key is never shown again. Model Merger 0.19.0 uses them too
   when it has no key of its own.
