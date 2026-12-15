@@ -5,14 +5,19 @@ click, keep it up to date and start it, all from one window.
 
 ![The launcher's home page](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/docs/screenshots/home-dark.png)
 
-**Latest version: 1.38.0**, which adds the **Studio for Android** button and QR code for
-[RulZ Studio for Android](Studio-Android-App): start renders, watch the queue and browse the gallery of RulZ Studio from
-your phone.
+**Latest version: 1.39.0**, which shows which apps are running, stops them from the launcher, opens a browser app's
+page with **Open in browser**, and adds a **Graphics cards** panel with the memory in use on each card.
 What changed in every version is in the [release history](Settings-and-Launcher-Updates#release-history).
 
 <details>
 <summary>What changed in recent launcher versions</summary>
 
+- **1.39.0** shows a green **Running** dot on apps that are running and adds **Stop**. A browser app (AI Trainer,
+  Music Trainer, LLM Trainer, Trainer Optimizer, Model Library, Huggingface Manager, Image Crawler) is asked to quit
+  through its own tray icon, which asks you first if a job is running; this needs the app versions released with 1.39.0.
+  Apps started from an .exe close cleanly, with **Force stop** if they don't; Python window apps close cleanly only.
+  **Open in browser** opens a running browser app's page, and the **Graphics cards** panel shows each card's memory and
+  load.
 - **1.38.0** adds the **Studio for Android** button and QR code for
   [RulZ Studio for Android](Studio-Android-App), on the home page and on RulZ Studio's page. It also carries the
   1.37.0 changes, which were not released on their own: RulZ Workflow to Bucket Helper in the **ComfyUI** category, and
