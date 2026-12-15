@@ -6,6 +6,9 @@ your servers, shows live previews and files every result in a gallery that remem
 
 ## Recent versions
 
+- **0.9.0**: takes a LoRA sent by RulZ AI Trainer (4.116.0 or newer, with launcher 1.44.0 or newer). Studio opens the Create
+  page, reads the server's LoRA list again and adds the LoRA; nothing else changes and nothing is rendered. When ComfyUI
+  does not list it yet, Studio says so and offers **Try again**. See [Send to](Settings-and-Launcher-Updates#send-to).
 - **0.8.0**: the launcher (1.43.0 or newer) tells you when the render queue has run empty, with how many pictures were
   made and how many failed. Cancelling the rest of the queue yourself gives no message. See [Job notifications](Settings-and-Launcher-Updates#job-notifications).
 - **0.7.1**: maintenance, no change to the app itself. Tests that failed now and then on GitHub's build machines are

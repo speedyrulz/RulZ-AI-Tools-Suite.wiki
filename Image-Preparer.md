@@ -61,6 +61,7 @@ uploaded.
 
 | Version | Highlights |
 | --- | --- |
+| **0.10.0** | **Send to.** Takes pictures sent by the Image Crawler, the Image Organizer and the Image Tournament, and after **Save all** a **Send to Training Captioner** button hands on the output folder. Needs launcher 1.44.0 or newer, which asks first. See [Send to](Settings-and-Launcher-Updates#send-to). Adding a folder no longer goes round when a junction (folder link) inside it leads back to a parent folder. |
 | **0.9.3** | Best quality's model loads faster: the step before the first cleaned picture took up to about 11 seconds on a busy PC and now takes under half a second. The results are exactly the same. Best quality and Auto crop were also tested with the real models on a graphics card and in the app's window. |
 | **0.9.2** | Fixed: when an output file is a link, a save that was cut short could leave a temporary `.part` file in the folder the link points to; it is now cleared (only that file's own, since the folder may be shared). Replacing a hidden or system file keeps it hidden or system. |
 | **0.9.1** | Fixed: if the full-size result failed after you went back to earlier settings, the quick draft of the other settings stayed on screen under the error message; it's now taken down. A failure for settings you've already left no longer shows an error for your current ones. |

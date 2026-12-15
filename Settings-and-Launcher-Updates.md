@@ -74,6 +74,33 @@ not downloaded are lost. The request is sent once and never repeated. The result
 
 The launcher never destroys an instance by itself.
 
+## Send to
+
+An app can hand its work to the next app, so you don't have to look up folders yourself.
+
+| From (from version) | To (from version) | What is sent |
+| --- | --- | --- |
+| RulZ Image Crawler (1.15.0) | RulZ Image Preparer (0.10.0) | The kept pictures of a search |
+| RulZ Image Organizer (1.12.0) | RulZ Image Preparer (0.10.0) | The selected photos, or an exported training set |
+| RulZ Image Tournament (1.5.0) | RulZ Image Preparer (0.10.0) | The champion |
+| RulZ Image Preparer (0.10.0) | Rulz Training Captioner (2.2.0) | The output folder |
+| Rulz Training Captioner (2.2.0) | RulZ AI Trainer (4.116.0) | The dataset folder |
+| RulZ AI Trainer (4.116.0) | RulZ Studio (0.9.0) | One LoRA, after it was copied to ComfyUI |
+
+1. Press **Send to ...** in the first app.
+2. The launcher starts if it isn't running, and asks: it names both apps and what would be opened. Press **Open** or
+   **Cancel**.
+3. The second app opens, or comes forward when it is running, with what was sent.
+
+- The launcher asks every time. Nothing is moved, copied or changed, and no training, captioning or rendering starts. The
+  one copy made is the AI Trainer's normal Copy to ComfyUI, before it sends a LoRA.
+- What is already open in the second app stays. The AI Trainer shows the folder at the top of its page, and nothing
+  changes until you press **Use as dataset**.
+- Both apps must be installed through the launcher or known to it, in the versions above. The launcher says so when the
+  second app has to be updated.
+- Network paths (such as `\\server\share`) and whole drives can't be sent.
+- The Send to buttons appear after launcher 1.44.0 has been started once on this PC.
+
 ## Job notifications
 
 When a long job ends in an app, the launcher shows a Windows notification and adds a line to the list behind the bell
@@ -128,6 +155,7 @@ At startup (if the update check is on) the launcher checks its own latest GitHub
 
 | Version | What changed |
 | --- | --- |
+| 1.44.0 | **Send to**: seven apps can hand pictures, a dataset folder or a LoRA to the next app. The launcher starts if needed, asks every time and then opens the second app with what was sent. Nothing is moved or copied. See [Send to](#send-to) for the pairs and the versions they need. Also: the vast.ai machine list no longer reports that it could not be locked when several programs change it at the same moment. |
 | 1.43.0 | **Job notifications**: a Windows notification and a list behind the bell button (last 50 jobs of 7 days) when a job ends in RulZ AI Trainer, Music Trainer, LLM Trainer, Training Captioner, Studio or Model Merger. One switch for all, one per app and **Send a test notification** in Settings. Needs the app versions listed under [Job notifications](#job-notifications). Also: the text on the home page banner is no longer squeezed by the phone app buttons. |
 | 1.42.0 | **Rentals page** (cloud button in the top bar): every instance on your vast.ai account with GPU, price, cost so far, GPU use and the RulZ app whose label it has. Warns when a GPU was under 5% for 30 minutes, also as a Windows notification while the tray is on. **Destroy** handles one instance at a time after asking, and says "Destroyed" only when vast.ai's list no longer has it. **Ignore machine** uses the list the RulZ apps share. Quitting during a Destroy asks first |
 | 1.41.0 | **Keys** in Settings: save, replace or remove the Hugging Face token, the vast.ai API key and the Civitai token in one place. They go into the standard files the apps already read; an environment variable still wins. Values are never shown again, logged or checked online. Model Merger 0.19.0 falls back to these keys when it has none of its own. |

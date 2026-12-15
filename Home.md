@@ -5,13 +5,16 @@ click, keep it up to date and start it, all from one window.
 
 ![The launcher's home page](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/docs/screenshots/home-dark.png)
 
-**Latest version: 1.43.0**, which tells you when a long job ends in an app: a Windows notification and a list behind the
-bell button.
+**Latest version: 1.44.0**, which adds **Send to**: an app can hand its pictures, a dataset folder or a LoRA to the next
+app, and the launcher asks you first every time.
 What changed in every version is in the [release history](Settings-and-Launcher-Updates#release-history).
 
 <details>
 <summary>What changed in recent launcher versions</summary>
 
+- **1.44.0** adds **Send to**: seven apps can hand their work to the next app, from found pictures up to a trained LoRA.
+  The launcher asks before it opens anything, and nothing is moved or copied. See
+  [Send to](Settings-and-Launcher-Updates#send-to).
 - **1.43.0** shows a Windows notification when a training run, a captioning job, a render queue or a merge ends in one of
   six apps, and keeps a list behind the bell button. See
   [Job notifications](Settings-and-Launcher-Updates#job-notifications).
