@@ -5,13 +5,18 @@ click, keep it up to date and start it, all from one window.
 
 ![The launcher's home page](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/docs/screenshots/home-dark.png)
 
-**Latest version: 1.39.0**, which shows which apps are running, stops them from the launcher, opens a browser app's
-page with **Open in browser**, and adds a **Graphics cards** panel with the memory in use on each card.
+**Latest version: 1.40.0**, which adds a **Maintenance** page: check every installed app for problems, see where the
+disk space goes, and move the launcher's own leftovers and the pip cache to the Recycle Bin.
 What changed in every version is in the [release history](Settings-and-Launcher-Updates#release-history).
 
 <details>
 <summary>What changed in recent launcher versions</summary>
 
+- **1.40.0** adds the **Maintenance** page (stethoscope button in the top bar). **Check all apps** looks at each
+  installed app's folder, setup, Python, PyTorch against your NVIDIA driver, the onnxruntime clash, WSL and free space,
+  with **Repair** where it helps. **Disk use** splits each app into program, Python environment, models and outputs,
+  plus the shared caches. **Clean up** moves only the launcher's own unfinished-update folders and the pip cache to the
+  Recycle Bin; a kept previous version is only listed, for you to check.
 - **1.39.0** shows a green **Running** dot on apps that are running and adds **Stop**. A browser app (AI Trainer,
   Music Trainer, LLM Trainer, Trainer Optimizer, Model Library, Huggingface Manager, Image Crawler) is asked to quit
   through its own tray icon, which asks you first if a job is running; this needs the app versions released with 1.39.0.
