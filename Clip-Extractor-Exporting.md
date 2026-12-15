@@ -30,7 +30,11 @@ Only when **both** the In and Out points are on keyframes (or at the very start 
 - a **colour match** is applied
 - **distortion repair** is on
 
-Lossless cuts land exactly on In and Out in MP4, MOV, MKV, WebM, MPEG-TS, FLV and AVI. One exception: HEVC recorded with *open GOPs* (the default of the x265 encoder) can lose the last few frames before Out, because those frames depend on the keyframe at Out. Use NVENC if every frame matters.
+Lossless cuts land exactly on In and Out in MP4, MOV, MKV, WebM, MPEG-TS, FLV and AVI, with one exception. In video with *open GOPs* (HEVC from the x265 encoder by default, MPEG-2, some H.264) the last few frames before a keyframe can't be shown without that keyframe, so when Out is on one, it has to stay in the file:
+
+- **MP4, MOV, M4V and 3GP** hide it. The clip plays exactly from In to Out.
+- **MKV, TS and other types** can't hide a frame, so the clip ends with one extra frame, the one at Out. The dialog and the *Saved* message say so. Save as `.mp4` or `.mov` if that frame matters.
+- **H.264, HEVC or Xvid inside an AVI** can still lose those last frames, because AVI doesn't store when each frame is shown. Use NVENC if every frame matters.
 
 **Rotation** alone does not block Lossless: it is stored as a rotation flag in the file, which every mainstream player honours. MPEG-TS (`.ts`, `.m2ts`, `.mts`), AVI and FLV files have no such flag, so a rotated lossless cut of them is saved as **MKV** (the dialog says so, and won't take a `.ts`/`.avi`/`.flv` name for it). An AVI with B-frames (many DivX/Xvid and H.264 AVIs) has no timestamps MKV can take, so rotating one needs NVENC. If you need the pixels themselves rotated, choose NVENC.
 

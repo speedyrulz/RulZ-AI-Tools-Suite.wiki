@@ -30,9 +30,9 @@ The dialog says why. Lossless needs both marks on keyframes, and no crop, scale,
 
 The keyframes are still being found. The status bar says **finding keyframes…** until they are, which takes about a second per 400 MB. If it says **keyframes unknown**, the scan failed; re-encode with NVENC instead.
 
-## A lossless HEVC clip is a few frames short at the end
+## A lossless clip ends with one extra frame
 
-Some HEVC video (the x265 encoder's default) has frames just before a keyframe that depend on that keyframe. A lossless cut that ends there can't keep them. Choose NVENC for that clip.
+Some video (HEVC from the x265 encoder by default, MPEG-2, some H.264) has frames just before a keyframe that can't be shown without it, so a lossless cut that ends there keeps the keyframe. MP4 and MOV hide it. Other types, such as MKV and TS, can't. Save the clip as `.mp4` or `.mov`, or choose NVENC. Before version 1.12.1 those last frames were lost instead; export the clip again to get them back.
 
 ## The keyboard shortcuts stopped working
 
