@@ -34,7 +34,8 @@ Lossless cuts land exactly on In and Out in MP4, MOV, MKV, WebM, MPEG-TS, FLV an
 
 - **MP4, MOV, M4V and 3GP** hide it. The clip plays exactly from In to Out.
 - **MKV, TS and other types** can't hide a frame, so the clip ends with one extra frame, the one at Out. The dialog and the *Saved* message say so. Save as `.mp4` or `.mov` if that frame matters.
-- **H.264, HEVC or Xvid inside an AVI** can still lose those last frames, because AVI doesn't store when each frame is shown. Use NVENC if every frame matters.
+- **A clip from an AVI** keeps that extra frame also when you save it as MP4 or MOV.
+- **H.264 or HEVC inside an AVI** needs a recent ffmpeg for this, because AVI doesn't store when each frame is shown and ffmpeg has to work it out. With an older one (for HEVC, version 6.1.1 is too old) the clip can lose those last frames. It can also lose them when Out is on the very last frame of the video. Update ffmpeg, or use NVENC if every frame matters.
 
 **Rotation** alone does not block Lossless: it is stored as a rotation flag in the file, which every mainstream player honours. MPEG-TS (`.ts`, `.m2ts`, `.mts`), AVI and FLV files have no such flag, so a rotated lossless cut of them is saved as **MKV** (the dialog says so, and won't take a `.ts`/`.avi`/`.flv` name for it). An AVI with B-frames (many DivX/Xvid and H.264 AVIs) has no timestamps MKV can take, so rotating one needs NVENC. If you need the pixels themselves rotated, choose NVENC.
 
