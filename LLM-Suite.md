@@ -34,6 +34,7 @@ All pages are listed in the sidebar. [Keyboard Shortcuts](LLM-Suite-Keyboard-Sho
 
 | Version | Highlights |
 | --- | --- |
+| **0.67.2** | **Saves and projects.** LLM Suite no longer says a save failed when the text was in fact saved. When the [phone app](Writer-Android-App) leaves a project that is still opening, the project is now closed on the computer too. |
 | **0.67.1** | **Safer saves from the phone.** When [RulZ Writer for Android](Writer-Android-App) reconnects, its earlier connection is dropped at once. Before, a save that arrived late over the old connection could replace newer text if you had undone back to an earlier version meanwhile. |
 | **0.67.0** | **Compare.** A **Compare** tab in Chat sends one prompt to two candidates (two models, or one model with different sampling, system prompt or LoRA strengths) and shows the replies side by side with tok/s. Optional blind voting, an Elo scoreboard, and **Continue with A/B** to carry on with the winner ([Chat](LLM-Suite-Chat#compare-two-models-side-by-side)). |
 | **0.66.1** | **Updater for Ninja builds.** The llama.cpp updater also works when your engine was built with Ninja (and ccache) in a folder outside the checkout: it finds the checkout from the build's own settings, builds next to the build in use with the same compiler, and shows the generator and new folder before it starts. First real update done: build 12990 to 13264. |
