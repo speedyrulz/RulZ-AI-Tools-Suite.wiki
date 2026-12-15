@@ -77,7 +77,7 @@ Since **0.23.0** you can attach PDFs to the message that starts a task: the pape
 
 - The agent reads them with its `read_pdf` tool, in parts for long ones, and can search them. It reads PDFs in the project the same way.
 - Text only: scanned pages without text can't be read.
-- Attached PDFs are copied into the app's data folder. Deleting the message removes them, and **Run again** keeps them. PDFs you attached but never sent are cleared after a day.
+- Attached PDFs are copied into the app's data folder. Deleting the message removes them, and **Run again** keeps them. PDFs you attached but never sent are cleared when you open the project again after a day. Ones uploaded from the phone and never sent are removed when the project closes while the phone is still connected (since 0.31.3).
 - Practice tasks don't get the tool.
 - With a model on a [rented computer](Coding-Agent-Model-Settings#models-on-a-rented-computer), what is read goes there.
 
