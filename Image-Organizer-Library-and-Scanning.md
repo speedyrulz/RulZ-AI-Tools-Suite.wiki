@@ -11,7 +11,7 @@ The **Library** page controls which folders RulZ watches and how it groups faces
 - Each folder shows how many photos it holds, or **folder not found** if it isn't there right now.
 - Files and folders whose names start with `.` or `$` are skipped.
 
-Your files are only ever **read**. RulZ never edits or deletes them, and only copies or moves them when you ask with **Copy to folder...** (below).
+Your photos are only ever **read**. RulZ never edits or deletes them, and only copies or moves them when you ask with **Copy to folder...** (below) or an [[export|Image-Organizer-Exports-and-Sidecars]]. It adds `.xmp` files next to them only when you ask for [[sidecars|Image-Organizer-Exports-and-Sidecars#xmp-sidecars]].
 
 ## Copy or move photos to a folder
 
@@ -19,13 +19,14 @@ On the **Photos** page, select photos (tick their circles, or Shift-click a rang
 
 - Pick the folder with **Browse...**; Windows' folder picker can make a new folder.
 - **Keep the originals where they are** is ticked by default, so the photos are copied. Untick it to move them; the button then says **Move 12 photos** instead of **Copy 12 photos**. The folder and the tick box are remembered.
-- **Nothing is ever overwritten.** If a name is taken, the new file becomes `photo (2).jpg`, `photo (3).jpg` and so on.
+- **Nothing is ever overwritten.** If a name is taken, the new file becomes `photo (2).jpg`, `photo (3).jpg` and so on. The same happens if a sidecar with the photo's name (`photo.xmp`) is already there.
+- **Sidecars stay behind.** Only the photo is copied or moved, never its `.xmp` file.
 - **Copies** keep their file dates and never change the original. A copy that lands in a library folder is added as a new photo by the scan that follows (its faces are found again; names are not copied over).
 - **Moves into a library folder** (or any folder inside one) keep the photo's names, faces and AI tags. A move done in Explorer between two library folders loses them, so use **Copy to folder...** for that.
 - **Moves to a folder outside your library** take the photo out of RulZ (the file itself is moved, not deleted).
 - **Moves to another drive** copy first and remove the original only once the copy reads back identical, byte for byte. If the original can't be removed (another program has it open), both files are kept and RulZ tells you.
 - A running scan pauses while photos are copied and carries on afterwards. **Pause** (on this page, while it runs) stops a copy after the photo it is working on; nothing is left half-copied.
-- Photos that were skipped (a missing file, a move into the folder it is already in, an error) are listed with the reason when it finishes.
+- Photos that were skipped (a missing file, a move into the folder it is already in, a move into a library folder of a photo that changed since the last scan, an error) are listed with the reason when it finishes.
 
 ## When scanning happens
 

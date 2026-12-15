@@ -2,7 +2,7 @@
 
 **RulZ Image Organizer** is a free Windows app that works like the People view in Google Photos. Point it at your photo folders and it finds every face, groups the same person together, and lets you search by who is in a photo, their **expression**, which way they're **facing**, and their **pose**.
 
-Everything runs on your own PC. Your photos and face data never leave your computer, and your files are never changed. They are only copied or moved when you ask with **Copy to folder...**. The optional [[AI tagging and search|Image-Organizer-AI-Tagging-and-Search]] sends photos only to an AI server you choose, and only after you turn it on.
+Everything runs on your own PC. Your photos and face data never leave your computer, and your files are never changed. They are only copied or moved when you ask. The optional [[AI tagging and search|Image-Organizer-AI-Tagging-and-Search]] sends photos only to an AI server you choose, and only after you turn it on.
 
 ![People page with named and unnamed groups](images/image-organizer/people-dark.jpg)
 
@@ -17,6 +17,7 @@ Everything runs on your own PC. Your photos and face data never leave your compu
 | Find photos by person, smile, direction, pose or date | [[Search and Filters|Image-Organizer-Search-and-Filters]] |
 | Mark favourites, make albums, see photos from this day | [[Favourites and Albums|Image-Organizer-Favourites-and-Albums]] |
 | Undo a change with Ctrl+Z | [[Undo|Image-Organizer-Undo]] |
+| Export a person for LoRA training or a family tree, or share names with other photo programs | [[Exports and Sidecars|Image-Organizer-Exports-and-Sidecars]] |
 | Tag photos with an AI model, or look for things like "red sweater" | [[AI Tagging and Search|Image-Organizer-AI-Tagging-and-Search]] |
 | Use the full-size viewer, tag a missed face | [[Photo Viewer|Image-Organizer-Photo-Viewer]] |
 | Switch between dark and light | [[Appearance|Image-Organizer-Appearance]] |
@@ -28,6 +29,7 @@ Everything runs on your own PC. Your photos and face data never leave your compu
 - **Automatic people groups** that you name, merge and correct. Your corrections are never undone by later scans.
 - **Search like you talk:** `Mom smiling, Dad`, `facing left`, `standing`, `June 2019`, `on this day`.
 - **Favourites and albums:** mark photos with a heart, collect photos in your own albums, and see **On this day** on the Photos page. See [[Favourites and Albums|Image-Organizer-Favourites-and-Albums]].
+- **Exports:** one person's photos as a LoRA training set or a family-tree folder, and names as XMP sidecars for other photo programs. See [[Exports and Sidecars|Image-Organizer-Exports-and-Sidecars]].
 - **Optional AI tagging and Look for:** a vision model (Ollama, LM Studio, or the Training Captioner's server) lists what is in each photo and answers "is there a red sweater?"; results are kept and searchable.
 - **Handles big libraries:** tens of thousands of photos, with thumbnails cached on disk.
 - **Formats:** JPG, PNG, WebP, BMP, GIF, TIFF and HEIC (iPhone).
@@ -38,6 +40,7 @@ Everything runs on your own PC. Your photos and face data never leave your compu
 
 | Version | What changed |
 | --- | --- |
+| 1.11.0 | **Export training set...** saves one person's faces as 1024-pixel pictures for LoRA training, with an optional `.txt` each. **Export for family tree...** copies one person's photos with a portrait and a `photos.csv`. **Write XMP sidecars** puts names, face positions and favourites in `.xmp` files next to your photos for other photo programs, only when you ask. **Copy to folder...** gives a photo another name if a sidecar with its name is already there, and doesn't move a photo that changed since the last scan into a library folder. See [[Exports and Sidecars|Image-Organizer-Exports-and-Sidecars]]. |
 | 1.10.0 | **Undo**: `Ctrl+Z` and the **Undo** button at the bottom of the sidebar undo your changes to people, faces, favourites and albums, up to the last 50, even after a restart. The first start updates an older library once and keeps a copy of it as it was (`library-before-1.10.0.db`). A library can be open in one RulZ at a time. See [[Undo|Image-Organizer-Undo]]. |
 | 1.9.0 | **Date search**: `2019`, `2010-2014`, `june`, `June 2019`, `Mom 2010-2014` and `on this day`; see [[Search and Filters|Image-Organizer-Search-and-Filters#dates]]. **Favourites**: the heart button in the viewer (or `H`), **Favourite** in the selection bar, and the search word `favourites`. **Albums**: a new page in the sidebar for your own collections, with **Add to album...** everywhere you pick photos and `album:Name` in the search box. An **On this day** card on the Photos page shows photos taken on today's date in earlier years. A person's page gets **Often with** and a **Timeline** tab. `Ctrl+3` now opens Albums and `Ctrl+4` opens Library. See [[Favourites and Albums|Image-Organizer-Favourites-and-Albums]] and [[People and Corrections|Image-Organizer-People-and-Corrections#a-persons-page]]. |
 | 1.8.0 | **Copy to folder...**: select photos on the Photos page and copy them to a folder on your PC, or untick **Keep the originals where they are** to move them. Nothing is overwritten (a taken name becomes `photo (2).jpg`). A move into a library folder keeps names, faces and AI tags; a move to another drive removes the original only after the copy reads back identical. See [[Library and Scanning|Image-Organizer-Library-and-Scanning#copy-or-move-photos-to-a-folder]]. |

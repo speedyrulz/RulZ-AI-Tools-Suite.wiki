@@ -162,6 +162,7 @@
 - [[Search and Filters|Image-Organizer-Search-and-Filters]]
 - [[Favourites and Albums|Image-Organizer-Favourites-and-Albums]]
 - [[Undo|Image-Organizer-Undo]]
+- [[Exports and Sidecars|Image-Organizer-Exports-and-Sidecars]]
 - [[AI Tagging and Search|Image-Organizer-AI-Tagging-and-Search]]
 - [[Photo Viewer|Image-Organizer-Photo-Viewer]]
 - [[Appearance|Image-Organizer-Appearance]]
