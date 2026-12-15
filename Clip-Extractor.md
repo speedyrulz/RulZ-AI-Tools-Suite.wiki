@@ -34,6 +34,7 @@ A small Windows app for cutting **frame-accurate clips** out of videos. Step fra
 
 | Version | What changed |
 | --- | --- |
+| 1.13.4 | Ready for newer versions of Qt, which draws the app's windows: the mirrored preview uses the current call. Nothing changes in how the app works. |
 | 1.13.3 | Ready for newer versions of PyAV, the library that reads the video. Nothing changes in how the app works. |
 | 1.13.2 | [Lossless clips](Clip-Extractor-Exporting) shorter than about 0.13 seconds from MKV, FLV and AVI files no longer fail to export. In FLV and AVI files with keyframes only a few frames apart, a lossless clip no longer starts at the next keyframe. |
 | 1.13.1 | [Lossless cuts](Clip-Extractor-Exporting) from AVI files (H.264, HEVC, Xvid and DivX) and from `.mpg` and `.vob` files no longer lose the last few frames. Such an AVI clip can end with one extra frame, the one at Out. Xvid files no longer list false keyframes. |
