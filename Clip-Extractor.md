@@ -34,6 +34,7 @@ A small Windows app for cutting **frame-accurate clips** out of videos. Step fra
 
 | Version | What changed |
 | --- | --- |
+| 1.13.2 | [Lossless clips](Clip-Extractor-Exporting) shorter than about 0.13 seconds from MKV, FLV and AVI files no longer fail to export. In FLV and AVI files with keyframes only a few frames apart, a lossless clip no longer starts at the next keyframe. |
 | 1.13.1 | [Lossless cuts](Clip-Extractor-Exporting) from AVI files (H.264, HEVC, Xvid and DivX) and from `.mpg` and `.vob` files no longer lose the last few frames. Such an AVI clip can end with one extra frame, the one at Out. Xvid files no longer list false keyframes. |
 | 1.13.0 | Several recordings joined into one `.mpg`, `.vob`, `.ts` or `.m2ts` file: the app offers to save a [fixed copy](Clip-Extractor-Troubleshooting#the-app-says-a-file-is-several-recordings-joined-together) whose time runs on without jumps, so every picture can be reached and clips keep all their frames. The original is never changed. |
 | 1.12.3 | Re-encoded clips with sound from `.mpg` and `.vob` files keep their last frames and start on the right one. Joined recordings, where the time jumps inside the file, are exported as before. |
