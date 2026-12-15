@@ -6,6 +6,8 @@ your servers, shows live previews and files every result in a gallery that remem
 
 ## Recent versions
 
+- **0.8.0**: the launcher (1.43.0 or newer) tells you when the render queue has run empty, with how many pictures were
+  made and how many failed. Cancelling the rest of the queue yourself gives no message. See [Job notifications](Settings-and-Launcher-Updates#job-notifications).
 - **0.7.1**: maintenance, no change to the app itself. Tests that failed now and then on GitHub's build machines are
   fixed, the recipe files keep their line endings on every checkout, and a release is now only built when every test
   passes (`RulZ-Studio-Setup-0.7.1.exe`).

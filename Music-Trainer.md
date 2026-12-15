@@ -520,6 +520,9 @@ files are the same runs as full fine-tunes.
 
 ## Recent versions
 
+- **0.17.0:** The launcher (1.43.0 or newer) tells you when a training run or a race ends, on this PC or on vast.ai: a Windows
+  notification and a line in its list. A race is one message with its done and failed runs. Runs you stopped are not
+  reported. Messages to ntfy, Discord and webhooks are unchanged. See [Job notifications](Settings-and-Launcher-Updates#job-notifications).
 - **0.16.2:** More protection for the Fleet's state file and downloads (the same fixes as RulZ AI Trainer 4.113.1).
   - A state file that parses but has the wrong shape (for example an empty queue or race list written as `null`) or is nested too deeply counts as damaged: the backup copy is used, or nothing is changed, instead of the app crashing or empty races being written.
   - The damaged file is set aside once, before anything acts on the restored state, and the downloads folder you chose is still used while the state file is damaged.

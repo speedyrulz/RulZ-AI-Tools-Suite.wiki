@@ -5,13 +5,16 @@ click, keep it up to date and start it, all from one window.
 
 ![The launcher's home page](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/docs/screenshots/home-dark.png)
 
-**Latest version: 1.42.0**, which adds the **Rentals** page: what you rent on vast.ai, what it costs, a warning when a
-GPU sits idle, and **Destroy** for one instance at a time.
+**Latest version: 1.43.0**, which tells you when a long job ends in an app: a Windows notification and a list behind the
+bell button.
 What changed in every version is in the [release history](Settings-and-Launcher-Updates#release-history).
 
 <details>
 <summary>What changed in recent launcher versions</summary>
 
+- **1.43.0** shows a Windows notification when a training run, a captioning job, a render queue or a merge ends in one of
+  six apps, and keeps a list behind the bell button. See
+  [Job notifications](Settings-and-Launcher-Updates#job-notifications).
 - **1.42.0** adds the **Rentals** page (cloud button in the top bar) for the instances on your vast.ai account, with an
   idle warning, **Destroy** and **Ignore machine**. See
   [Rentals](Settings-and-Launcher-Updates#rentals).

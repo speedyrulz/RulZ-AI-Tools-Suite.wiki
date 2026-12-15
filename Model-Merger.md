@@ -495,6 +495,8 @@ Notes on the app's own server: GPU numbers, custom node packs, WSL memory, extra
 
 ## Recent versions
 
+- **0.20.0:** The launcher (1.43.0 or newer) tells you when a merge, LoRA merge, quantize, measuring run or check has
+  finished or failed. Cancelled jobs are not reported. See [Job notifications](Settings-and-Launcher-Updates#job-notifications).
 - **0.19.0:** Uses the keys saved on this PC (for example in the launcher's Settings, under **Keys**) or set as
   environment variables when the app has none of its own; a key saved in the app still wins, and **Cloud keys** shows
   where each one comes from. The confirm before a token goes to a rented machine says when it is the shared one, and

@@ -12,6 +12,7 @@ Open Settings with the gear button in the top bar. Most people never need to cha
 | Close the launcher when an app is opened | Closes the launcher after **Launch** starts an app. With the tray on it is called **Hide the launcher when an app is opened** and hides the window instead | Off |
 | Keep the launcher in the tray | Closing the window keeps the launcher running next to the clock. Its menu has **Recently used** and **My apps** (the same apps as the taskbar jump list), **Open launcher**, **Check for updates** and **Quit**; clicking the icon opens the launcher. The tooltip says how many updates there are, and while the launcher sits there it looks for them every 6 hours (when the update check at start is on). **Quit** asks first while an app is installing. Uses about 200 MB of memory | Off |
 | Warn about idle rentals | Works while the tray is on. The launcher checks vast.ai every 5 minutes and shows a Windows notification when a rented GPU was under 5% for 30 minutes. It never destroys anything. See [Rentals](#rentals) | On |
+| Notify me when a job ends | A Windows notification and a line in the list behind the bell when a job ends in one of six apps, with a switch for each app. **Send a test notification** shows whether Windows lets them through. See [Job notifications](#job-notifications) | On |
 | Start with Windows | Shown while the tray is on. Starts the launcher in the tray when you sign in, without a window, so the quick-launch shortcut works right away | Off |
 | Quick-launch shortcut | Click the field and press a key combination with Ctrl, Alt or the Windows key (Ctrl+Alt+Space is suggested); **Clear** removes it. The combination opens a search box over any program: type, press Enter to start the highlighted app (the top one unless you move with the arrow keys), Esc closes it. Only installed apps are listed; empty, it shows the ones you used last. An app that needs setup or repair opens its page in the launcher instead. If another program already uses the combination, Settings says so and keeps the old one | None |
 | Get the latest READMEs and screenshots from GitHub | Downloads READMEs, README pictures, screenshots and icons that changed on GitHub and keeps them, so they are current without a launcher update. Off: shows the copies that came with the launcher | On |
@@ -73,6 +74,36 @@ not downloaded are lost. The request is sent once and never repeated. The result
 
 The launcher never destroys an instance by itself.
 
+## Job notifications
+
+When a long job ends in an app, the launcher shows a Windows notification and adds a line to the list behind the bell
+button in the top bar. Click the notification or the line to open the app's page.
+
+| App (from version) | What counts as a job |
+| --- | --- |
+| RulZ AI Trainer (4.114.0) | A training run on this PC, or on vast.ai when the Fleet follows it |
+| RulZ Music Trainer (0.17.0) | A training run or a race, on this PC or on vast.ai. A race is one message |
+| RulZ LLM Trainer (0.8.0) | A training run |
+| Rulz Training Captioner (2.1.0) | A captioning job, on this PC or on vast.ai |
+| RulZ Studio (0.8.0) | The render queue running empty: one message, not one per picture |
+| RulZ Model Merger (0.20.0) | A merge, a LoRA merge, a quantize, a measuring run or a check |
+
+- Jobs under a minute and jobs you stopped yourself are not reported.
+- The launcher has to be running; its window can be closed while it sits in the tray. What ended while it was not running
+  is in the list at the next start, without a notification when it is more than 10 minutes old.
+- The list keeps the last 50 jobs of the last 7 days. **Clear** empties it.
+- A message holds the app, the job's name, how it ended, how long it ran and counts. It never holds prompts, folder paths
+  or error texts: open the app for those.
+- A vast.ai run that was lost is told at once as failed, also when the Fleet carries it on afterwards.
+- In RulZ Studio, a picture still waiting for a server that is off keeps the queue from being empty, so the message waits
+  too.
+- The LLM Trainer's WebUI has to stay open until the run ends. The same goes for the AI Trainer and the Music Trainer,
+  which watch their runs while they are open.
+- The trainers' own messages to ntfy, Discord or a webhook work as before and do not need the launcher.
+
+Nothing appears? Press **Send a test notification** in Settings. If that shows nothing either, check the notification
+settings of Windows and its do not disturb mode.
+
 ## Launcher updates
 
 When a new launcher version is out, the launcher asks at startup whether to update. **Update now** installs it and reopens the launcher; **Skip this version** stops asking about that one.
@@ -97,6 +128,7 @@ At startup (if the update check is on) the launcher checks its own latest GitHub
 
 | Version | What changed |
 | --- | --- |
+| 1.43.0 | **Job notifications**: a Windows notification and a list behind the bell button (last 50 jobs of 7 days) when a job ends in RulZ AI Trainer, Music Trainer, LLM Trainer, Training Captioner, Studio or Model Merger. One switch for all, one per app and **Send a test notification** in Settings. Needs the app versions listed under [Job notifications](#job-notifications). Also: the text on the home page banner is no longer squeezed by the phone app buttons. |
 | 1.42.0 | **Rentals page** (cloud button in the top bar): every instance on your vast.ai account with GPU, price, cost so far, GPU use and the RulZ app whose label it has. Warns when a GPU was under 5% for 30 minutes, also as a Windows notification while the tray is on. **Destroy** handles one instance at a time after asking, and says "Destroyed" only when vast.ai's list no longer has it. **Ignore machine** uses the list the RulZ apps share. Quitting during a Destroy asks first |
 | 1.41.0 | **Keys** in Settings: save, replace or remove the Hugging Face token, the vast.ai API key and the Civitai token in one place. They go into the standard files the apps already read; an environment variable still wins. Values are never shown again, logged or checked online. Model Merger 0.19.0 falls back to these keys when it has none of its own. |
 | 1.40.0 | **Maintenance page** (stethoscope button in the top bar). **Check all apps** checks each installed app: install folder and program, setup finished, its Python runs, the installed PyTorch build against your NVIDIA driver's CUDA (read from version numbers only, nothing runs on a GPU), onnxruntime and onnxruntime-gpu installed together, WSL with Ubuntu-24.04 for the ComfyUI apps, and free space on the install drive. **Repair** re-runs setup where that helps; **Copy report** copies the results with your user folder shown as %USERPROFILE%. **Disk use** measures each app (program, Python environment, models, outputs, other) and the Hugging Face, pip and PyTorch caches, in the background with Cancel. **Clean up** offers only the launcher's own unfinished-update folders (names ending in .rulz-new) and the pip cache, after a confirm that lists each folder and its size; they go to the Recycle Bin when the drive has one, otherwise Windows deletes them for good. A kept previous version (.rulz-old) is never removed: it is listed with **Open folder**, since it can be the only copy of an app or hold its old models. Model files are never deleted here: use Model Library. |
