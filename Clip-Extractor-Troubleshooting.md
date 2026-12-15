@@ -40,6 +40,12 @@ Before version 1.12.2 this could happen with `.ts` and `.m2ts` files (HEVC and s
 
 If it still happens with a `.ts` or `.mpg` file when the sound is off, or with frame PNGs or distortion repair, update ffmpeg. Version 6.1.1 counts time wrongly when it reads only the picture from these files; version 9.0.2 doesn't.
 
+## A re-encoded clip from an .mpg or .vob file ends too early
+
+Before version 1.12.3, clips with sound could lose their last frames or start a few frames early. Update the app and export the clip again.
+
+It can still happen when the time jumps inside the file, as in several recordings joined into one. With such a file, wait until the keyframe scan is done before you export: before that, a clip from a later part can come out empty.
+
 ## The keyboard shortcuts stopped working
 
 A box you clicked into (such as the clip length) is keeping the keyboard. Press **Enter** or **Esc**, or click the video, and the keys work again.
