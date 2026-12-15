@@ -495,6 +495,9 @@ Notes on the app's own server: GPU numbers, custom node packs, WSL memory, extra
 
 ## Recent versions
 
+- **0.20.1:** Flux-type models (for example FLUX.3 Klein): a good merge is no longer reported as "86 keys missing, 86
+  keys extra", and a file the app merged is no longer refused as a "different model type" when you merge it with an
+  original of the same model.
 - **0.20.0:** The launcher (1.43.0 or newer) tells you when a merge, LoRA merge, quantize, measuring run or check has
   finished or failed. Cancelled jobs are not reported. See [Job notifications](Settings-and-Launcher-Updates#job-notifications).
 - **0.19.0:** Uses the keys saved on this PC (for example in the launcher's Settings, under **Keys**) or set as
