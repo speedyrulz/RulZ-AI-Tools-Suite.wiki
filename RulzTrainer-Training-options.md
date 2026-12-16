@@ -1205,6 +1205,37 @@ staying only if a race shows it helps.
 
 </details>
 
+### Pull back on held-out photos, and timestep switching
+
+Since 4.118.0, for every Keel optimizer with **Lookahead** on. Both are off by default, and neither has been tried on a real
+training run yet.
+
+**Use held-out photos** (`keel_lookahead_holdout`) makes the lookahead follow the held-out photos' subject score (face, hair
+and skin together, from the [region sweeps](#region-sweeps-and-held-out-photos)) instead of the likeness probes. It needs
+**Hold out N photos** above 0.
+
+- **Grace probes** then counts held-out sweeps, not probes.
+- The sweeps read a fourth noise level, 0.9, so a sweep takes about a third longer. The held-out best, `holdout_patience`
+  and the held-out steering rule read the mean over four levels, and the scores cannot be compared with runs on three.
+- If the sweeps stop working, the lookahead goes back to the probes and the log says so. Without probes, pulling back and
+  the switches are off for the rest of the run. A resume tries the held-out photos again.
+
+**After 1st pull: timesteps** and **After 2nd pull: timesteps** change the timestep sampling at the first and the second
+pull, whichever score the lookahead follows. After the last switch, pulls work as they always did. Example: start on
+`style`, whose high noise levels shape the body, then `logit_normal`, then `identity` for detail at a lower rate.
+
+- **1st switch lr** and **2nd switch lr** set the rate at that pull (0 = the normal pull setting). Turn on **Pull lowers
+  Max lr** so that the rate cannot climb back.
+- After a switch, scores are judged against that type's own start, so a new type is not cut short for starting below the
+  earlier best. The weights are still pulled toward the best-scoring ones, by **Pull-back**.
+- The early stops (`likeness_patience`, `step_up_stop_patience`, `holdout_patience`) wait for the last type and then count
+  from zero. A score still has to beat the whole run's best to start the count again, so give the patience some room.
+- A resume from a saved training state goes on in the same type. A new run started from a LoRA file begins at the first.
+- The Monitor and the run report show the type in use and the step it started.
+
+Not available: both in a race; the switches with a full fine-tune, `clean_share`, Wan 2.2 A14B and MiniMax-H3-Image; the
+held-out option on LTX and Wan 2.2 A14B.
+
 ## Automagic, Keel and Hull settings by name
 
 Every setting of the self-tuning optimizers and of Hull with its default and limits. Leave them alone unless you are racing them.
@@ -1244,6 +1275,9 @@ The optimizer choices (`optimizer`) are `adamw` (default), `adamw8bit`, `adafact
 | `keel_lookahead_lr` | 0.7 | The rate multiplier at each pull (above 0, at most 1). `keel_lookahead_lr_to` (0 = off) sets an absolute rate instead. |
 | `keel_lookahead_grace` | 2 | Probes without a gain before a pull. |
 | `keel_lookahead_lock` | off | After a pull, Max lr drops to the pulled rate for the rest of the run. |
+| `keel_lookahead_holdout` | off | The lookahead follows the held-out photos' subject score instead of the probes (needs `holdout_images`). |
+| `keel_lookahead_switch1`, `keel_lookahead_switch2` | empty | The timestep sampling to change to at the 1st and the 2nd pull (empty = no switch; the 2nd needs the 1st). |
+| `keel_lookahead_switch1_lr`, `keel_lookahead_switch2_lr` | 0 | The rate set at that pull (0 = the normal pull setting; below Max lr). |
 | `keel_face_gain` | 0 | The face-token gain (0 = off; needs face detection). `keel_face_gain_max` (2.0) bounds it to 1 / max to max; `keel_face_gain_beta` (0.9) smooths it. Refused with DeLoRA, PSOFT and on SDXL, LTX and Wan 2.2 A14B. |
 | `keel_body_weight` | 1.0 | `keel_fb` and `keel3_fb`: the body tokens' weight against the face's in the gain (0 = face only). |
 
