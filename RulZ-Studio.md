@@ -6,6 +6,10 @@ your servers, shows live previews and files every result in a gallery that remem
 
 ## Recent versions
 
+- **0.11.0**: saved looks and prompt wildcards on the Create page. A look keeps the model, settings and LoRAs under a name
+  and works with any prompt. Wildcards give each picture of a batch its own words, from `{beach|city}` or from your own
+  lists. Off by default: without them your prompt is sent exactly as typed. See [Looks](#looks) and
+  [Wildcards](#wildcards) (`RulZ-Studio-Setup-0.11.0.exe`).
 - **0.10.1**: likeness scores count the faces alone when the body scores cannot work, for example when the body photos
   show other clothing than the test pictures. Before, body scores near 0 pulled every overall score down without a word.
   The test now says so, and the grid says "Faces only" (`RulZ-Studio-Setup-0.10.1.exe`).
@@ -131,6 +135,39 @@ your servers, shows live previews and files every result in a gallery that remem
    goes to the gallery tagged `video`, where **Use these settings** brings it back to the Video page. Clips cannot be
    sent to Image Tournament or Image Grid, or used as an edit input.
 
+## Looks
+
+A look is the Create page's setup under a name: the model with its variant and files, every setting you see (size and
+negative prompt too), and the LoRAs with their strengths and trigger words.
+
+- **Save look** asks for a name and, if you want, text to put before and after your prompt, such as a style line.
+- Choose a look in the **Look** card to apply it. Your prompt, seed, number of pictures, card and the Wildcards switch
+  stay. The text before and after is shown under the prompt, with a button to clear each, and is added with a comma when
+  the picture is made.
+- **Undo** puts the page back, except for the prompt. It is offered until you change something the look set.
+- When the page differs from the look, the card says **changed** and **Update look** overwrites the look.
+- **Manage looks** (the icon next to the buttons) renames, copies and removes them.
+
+## Wildcards
+
+Turn on **Wildcards** in the Prompt card. Then:
+
+- `{beach|city|forest}` picks one of the options for each picture.
+- `__hair__` picks one line from your list named `hair`. **Wildcard lists** adds, edits and removes lists, one entry per
+  line.
+- **Random** picks again for every picture. The picks follow the seed, so the same seed and prompt give the same picks.
+- **Every combination** makes one picture for each combination, up to 64. The number of combinations then replaces
+  **Pictures in this batch**.
+
+A line under the switch says how many pictures you get and what the first one says, or what is wrong with the prompt. A
+prompt that cannot be read queues nothing. Braces inside braces are not allowed. If your prompt needs real braces, turn
+Wildcards off.
+
+In the gallery, **Use these settings** brings back a picture's own words, and **Use the pattern** brings back the prompt
+with its wildcards, the seed and the count. A test takes the first picture's picks.
+
+Looks and wildcards work on the Create page only, not on Video, Edit or the phone.
+
 ## Likeness scores
 
 Let Studio measure which strength, checkpoint or setting of a LoRA test looks most like the person.
@@ -180,8 +217,8 @@ grid picture.
 
 ## Where things are kept
 
-- Settings, the job list, tests, prompt sets, people and likeness scores: `%APPDATA%\RulZ Studio\`. A damaged test or prompt-set entry is
-  kept in a `.bad` file next to its file.
+- Settings, the job list, tests, prompt sets, looks, wildcard lists, people and likeness scores: `%APPDATA%\RulZ Studio\`.
+  A damaged test, prompt-set, look or wildcard entry is kept in a `.bad` file next to its file.
 - Pictures: the library folder (default `RulZ Studio` in your Pictures folder), one folder per day, each picture
   with a `.json` file holding everything needed to make it again. ComfyUI also keeps its own copy in its output
   folder, under `RulZ Studio`.
