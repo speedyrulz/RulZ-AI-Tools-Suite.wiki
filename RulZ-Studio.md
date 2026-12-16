@@ -6,6 +6,10 @@ your servers, shows live previews and files every result in a gallery that remem
 
 ## Recent versions
 
+- **0.13.0**: rent a graphics card on vast.ai from Studio. The new **Rental** page rents one machine with your own account,
+  sets ComfyUI and the models up on it and adds it as one more card for pictures, tests, edits and video clips. It shows
+  the cost the whole time, asks what to do when the work is done, and the rental stops itself at your limit even when
+  this PC is off. See [Rental](#rental) (`RulZ-Studio-Setup-0.13.0.exe`).
 - **0.12.0**: your own ComfyUI workflows as forms. The new **Workflows** page lists the workflows saved in ComfyUI and shows
   one as a form with its prompts, pictures, sizes, models, LoRAs and seeds. Pictures and clips land in the gallery with
   their settings. Workflows that hold an API key are refused. Also: a cancelled job whose server is gone no longer blocks
@@ -235,6 +239,41 @@ is optional.
 Studio in the middle is fine, it scores again at the next start. Removing a test removes its scores; the numbers stay on
 the saved grid. Phones cannot see people or photos, but a grid with scores on it shows on a paired phone like any other
 grid picture.
+
+## Rental
+
+Rent one GPU machine on [vast.ai](https://vast.ai) with your own account and use it as one more card. It costs real money
+per hour: Studio asks before it rents and shows the price and the cost so far in its top bar.
+
+1. Open the **Rental** page. Under **Set-up**, Studio uses the vast.ai API key and the SSH key this PC already has, or you
+   add them there. Some models also need a Hugging Face token.
+2. Pick the models to download and your limits: hours and dollars (4 hours and $5 unless you change them).
+3. Pick an offer and confirm the price. The list starts with the lowest cost of the **first hour**, with the download of the
+   models included: some cheap cards charge more for the download than for the hours.
+4. Wait until the rental is **Ready**. In our own test that took 19 minutes, of which 10 were the machine starting up.
+5. Choose the rental as the card on the Create, Edit, Video or Test page. LoRAs a job needs are uploaded from this PC.
+
+Only jobs you send to the rental run on it. **Both** still means your own cards, and a job never moves between the rental and
+your own cards. Imported ComfyUI workflows do not run on a rental.
+
+**How it ends**
+
+| What happens | What the rental does |
+| --- | --- |
+| Its work is done | Studio asks: **Destroy it**, **Stop it** or **Keep 1 more hour**. |
+| Nobody answers for 30 minutes | It is destroyed when every result is on this PC and checked, otherwise stopped. |
+| It never got any work | Studio asks after 15 minutes. |
+| It reaches your limit | It stops itself, also when Studio or this PC is off. A job still running then is lost. |
+| The connection drops or Studio closes | It goes on working. Studio fetches the results when it is back. If Studio stays away for 30 minutes and nothing runs, it stops itself. |
+
+- **Stopped is not free.** vast.ai charges for the disk until you destroy the rental, and your prompts and LoRAs stay on it.
+  **Start** brings it back if its card is still free.
+- **Destroy** deletes everything on the rental. The results already on this PC stay.
+- A new job may need the memory the models of the last job still hold. Studio then empties the rental's memory first and
+  the Queue page says so.
+- The cost Studio shows is its own estimate of rent, disk and download. vast.ai's bill counts.
+- The API key and the Hugging Face token are stored encrypted by Windows and never sent to the rental.
+- A rental can be neither seen nor used from the phone. Its pictures show in the gallery like any other.
 
 ## How jobs are shared out
 
