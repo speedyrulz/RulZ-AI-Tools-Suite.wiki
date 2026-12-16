@@ -8,7 +8,7 @@ The **Dataset** tab lists every dataset as a card with a few thumbnails. *Create
 on the machine running RulZ AI Trainer; *Add a folder* lists one you already have, and *Remove from list* (in the opened
 dataset) takes it off the list again without touching its files. Open a dataset to:
 
-- **Upload** images, video clips and `.txt` / `.json` captions from the computer or phone your browser runs on to
+- **Upload** images, video clips, sound recordings (for MiniMax H3, since 4.121.0) and `.txt` / `.json` captions from the computer or phone your browser runs on to
   the machine running RulZ AI Trainer (a plain copy when it is the same machine, and the way in on a rented GPU): drop
   them on the upload box or click it to pick them. Files go one at a time in 8 MB pieces (since 3.16.0). When the
   connection drops, the piece is sent again after a pause and the files already sent stay, so a phone that loses

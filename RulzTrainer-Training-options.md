@@ -180,6 +180,19 @@ The adapter is the kind of small add-on file the trainer makes: LoRA (the usual 
 
 </details>
 
+## MiniMax H3: voices and sound (4.121.0)
+
+Experimental, and not yet run on the real model. H3 makes sound with its video, so a LoRA can learn a voice. Train only your own voice or a voice you have permission to use.
+
+- **Video clips with sound.** With *Frames per training clip* above 1 and *Clip frames* on *Real time from the start*, a clip trains its own sound beside its picture. Silent clips, *Spread* clips and pictures train no sound.
+- **Recordings.** Put `.wav`, `.mp3`, `.flac`, `.m4a`, `.aac`, `.ogg` or `.opus` files in the dataset, alone or beside pictures and clips. *Frames per training clip* can stay at 1. Use one spoken line per file, with a `.txt` of the same name holding the exact words.
+- **Length.** A recording trains up to 15.083 seconds. A longer one trains its start only, with a warning; one under 0.3 seconds is skipped. The end is padded with silence to the next length H3 takes. A completely silent file stops the run and is named.
+- **Same name.** A recording with the name of a video clip in the same folder is left out, because the clip brings its own sound.
+- **Audio loss weight** (`audio_loss_weight`, default 1.0) sets how much the sound counts. At 0 clips train as before 4.121.0 and recordings are left out.
+- **Layers.** Pictures with recordings train blocks 20 to 49, as pictures alone do. Video clips train every block.
+- **Hearing it.** Set *Frames per sample* to 56 or more: each clip sample is saved as an `.mp4` with sound beside the animated WebP. At 1 the samples are silent pictures.
+- **Resuming.** A training state saved before 4.121.0 resumes without sound. To add sound, start a new run, or set `resume_from` to the LoRA.
+
 ## Module dropout (4.120.0)
 
 **Module dropout** (`module_dropout`, 0 to 0.9, default 0 = off) skips whole LoRA layers at random. On each training batch every
