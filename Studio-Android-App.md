@@ -50,5 +50,6 @@ While phone access is on, closing Studio's window hides it in the tray, so the p
 
 | Version | Highlights |
 | --- | --- |
+| **0.1.2** (2026-12-16) | Kept in step with RulZ Studio 0.12.0. Pictures made with a ComfyUI workflow show without their prompt or settings. |
 | **0.1.1** (2026-12-16) | Kept in step with RulZ Studio 0.11.0. Nothing changes in how the app works. |
 | **0.1.0** (2026-12-13) | First release: Create, Video, Queue and Gallery, several computers, batch-finished notifications. Not yet tried on a real phone. |

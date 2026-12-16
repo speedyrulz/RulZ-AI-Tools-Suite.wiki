@@ -6,6 +6,10 @@ your servers, shows live previews and files every result in a gallery that remem
 
 ## Recent versions
 
+- **0.12.0**: your own ComfyUI workflows as forms. The new **Workflows** page lists the workflows saved in ComfyUI and shows
+  one as a form with its prompts, pictures, sizes, models, LoRAs and seeds. Pictures and clips land in the gallery with
+  their settings. Workflows that hold an API key are refused. Also: a cancelled job whose server is gone no longer blocks
+  the queue for good. See [Workflows](#workflows) (`RulZ-Studio-Setup-0.12.0.exe`).
 - **0.11.0**: saved looks and prompt wildcards on the Create page. A look keeps the model, settings and LoRAs under a name
   and works with any prompt. Wildcards give each picture of a batch its own words, from `{beach|city}` or from your own
   lists. Off by default: without them your prompt is sent exactly as typed. See [Looks](#looks) and
@@ -135,6 +139,34 @@ your servers, shows live previews and files every result in a gallery that remem
    goes to the gallery tagged `video`, where **Use these settings** brings it back to the Video page. Clips cannot be
    sent to Image Tournament or Image Grid, or used as an edit input.
 
+## Workflows
+
+Run a workflow you saved in ComfyUI without opening ComfyUI.
+
+1. Open the **Workflows** page and choose a server. Studio lists the workflows saved there.
+2. Open one. Prompts, pictures, sizes, models, LoRAs and seeds are at the top, the rest is under **More settings**.
+3. Change what you want, set **Runs** (1 to 64) and press **Generate**. Studio runs the job ComfyUI itself would run, with
+   your values in it. Every file the workflow's save nodes write goes to the gallery, tagged `workflow`.
+
+- **Arrange the form** renames, hides and moves fields. Only Studio's form changes, never the workflow in ComfyUI. Nodes
+  with the same title carry the number ComfyUI shows on them, such as `Load LoRA #12`.
+- **Use these settings** in the gallery opens the form with that picture's values, even when the workflow has been changed
+  or deleted in ComfyUI since.
+- When the workflow was changed in ComfyUI, the page says so. **Update the form** brings the new version in and keeps what
+  you set yourself.
+- Each seed is **Random**, **Fixed** or **One higher**, on its own.
+
+| Studio says | What to do |
+| --- | --- |
+| The workflow holds an API key or a password | Take the key out of the node it names, save the workflow in ComfyUI and open it again. Studio never stores keys. The message says where the RulZ vision nodes can read their key from instead. |
+| A node is not installed on the server | Install the node pack in ComfyUI, or choose a server that has it. |
+| The workflow saves no picture or video | Add a save node for a picture or a video in ComfyUI. |
+| The workflow must run alone | Studio cannot tell how much memory it needs, so it waits until no other Studio job is on that computer. |
+
+Videos and sounds a workflow reads must already be in ComfyUI's input folder. The phone can neither open nor start a
+workflow, and sees its pictures without prompt or settings. But a picture you **Share** from the phone is the original file,
+and ComfyUI may have written the whole workflow into it.
+
 ## Looks
 
 A look is the Create page's setup under a name: the model with its variant and files, every setting you see (size and
@@ -218,13 +250,15 @@ grid picture.
 ## Where things are kept
 
 - Settings, the job list, tests, prompt sets, looks, wildcard lists, people and likeness scores: `%APPDATA%\RulZ Studio\`.
-  A damaged test, prompt-set, look or wildcard entry is kept in a `.bad` file next to its file.
+  The arrangement of workflow forms and their last values are there too. A damaged test, prompt-set, look or wildcard entry is kept in a `.bad` file next to its file.
 - Pictures: the library folder (default `RulZ Studio` in your Pictures folder), one folder per day, each picture
   with a `.json` file holding everything needed to make it again. ComfyUI also keeps its own copy in its output
   folder, under `RulZ Studio`.
 - Pictures and masks an edit reads: the library folder's `Inputs` folder. Before an edit runs they are uploaded into
   each server's ComfyUI input folder, under `rulz-studio`; Studio never removes them from there, so clear that folder
   yourself now and then. When you change the library folder, `Inputs` is copied (not moved) to the new one.
+- The workflow each picture was made with: the library folder's `Workflows` folder. It is copied along when you change the
+  library folder.
 - After a restart, Studio collects pictures that finished while it was closed and carries on with the rest of the
   queue.
 
