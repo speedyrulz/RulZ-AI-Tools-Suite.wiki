@@ -11,7 +11,7 @@ It runs everything through ComfyUI in WSL: its own server on a GPU you pick, or 
 It merges checkpoints and diffusion models, bakes LoRAs into them, merges LoRAs with LoRAs, shows where two models differ, quantizes
 diffusion models to int8, nvfp4 or a measured mix of both (measured on your own GPU or a GPU rented on vast.ai) and
 checks the result against the original, renders sweeps of a merge or of several model files with your own ComfyUI
-workflow, compares them on a Results page, and keeps a history.
+workflow, compares them on a Results page, runs jobs one after another from a queue, and keeps a history.
 
 </details>
 
@@ -484,6 +484,36 @@ for other seeds). With a second setting each prompt or seed is a page of its own
 
 </details>
 
+## Queue
+
+Runs merges, extracts, LoRA merges, quantize runs and sweeps one after another, unattended (0.25.0).
+
+<details>
+<summary>More details</summary>
+
+**Add to queue** sits next to the start button of a merge, a bake, an extract, a LoRA merge, a quantize run, a mix build and a
+sweep. The **Queue** page runs the added jobs one after another.
+
+- **You start it.** Adding a job does not start the queue, and neither does opening the app. Press **Start queue**; jobs added
+  while it runs are taken in turn. **Pause after this job** lets the current job finish first.
+- **Order:** move or remove waiting jobs, cancel the one that runs (the queue goes on with the next), and run an ended one
+  again. The list holds up to 100 jobs and is kept when the app closes.
+- **Checks right before each job:** the same ones as on its page, plus free disk space where it can be read. When the workflow
+  file of a sweep or a saved mix changed since you added the job, that job fails and you add it again. Model files are used as
+  they are when the job starts.
+- **A failed job stops the queue,** with the reason. Turn off **Stop the queue when a job fails** to go on with the next one.
+- **The server has to be the same one.** If ComfyUI cannot be reached, or you chose another server or other WSL folders since
+  you added the job, the queue pauses and the job keeps waiting.
+- **Jobs you start by hand go first:** the queue waits until they are done.
+- **Memory:** before each job the app asks its own ComfyUI server to unload its models, when nothing runs on it. It never does
+  that on a server it did not start.
+- **After closing the app** the job that was running is marked **Interrupted**, and the queue waits for you to start it.
+- **Not in the queue:** measuring, verifying and vast.ai rentals, because they can need your OK for that run; scores and
+  comparing two models.
+- **Not tested yet:** queued sweeps, quantize runs, mix builds and bakes have only been tried in automatic tests.
+
+</details>
+
 ## Results
 
 A close look at any finished sweep or verification: full-size pictures, arrow keys to compare, and **Save this mix**.
@@ -571,6 +601,8 @@ Notes on the app's own server: GPU numbers, custom node packs, WSL memory, extra
 
 ## Recent versions
 
+- **0.25.0:** **Add to queue** for merges, bakes, extracts, LoRA merges, quantize runs, mix builds and sweeps, and a Queue
+  page that runs the jobs one after another.
 - **0.24.0:** **Compare models** on the Merge page shows block by block where two models differ, and can turn that into
   per-block ratios or a sweep.
 - **0.23.0:** **Compare with** on the Results page scores every image of a sweep against one column or against model A
