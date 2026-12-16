@@ -62,6 +62,8 @@ Scanning runs in the background and you can **Pause** it (the button shows while
 3. For each face: expression, head direction and, when enough of the body is visible, body pose ([[How It Works|Image-Organizer-How-It-Works]]).
 4. Photos are dated from the camera's EXIF date taken, or the file date if there is none.
 
+Videos get a picture, their date and length, and then the people in them, after all photos are done. See [[Videos|Image-Organizer-Videos]].
+
 ## Face grouping sensitivity
 This slider sets how similar two faces must be to count as the same person. It goes from 0.30 (**Looser**) to 0.55 (**Stricter**); the default is 0.40, and the value is shown under the slider as **Match threshold**.
 

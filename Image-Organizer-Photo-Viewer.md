@@ -1,6 +1,6 @@
 # Photo Viewer
 
-Click any photo to open it full size.
+Click any photo to open it full size. Videos open here too; their player and keys are on [[Videos|Image-Organizer-Videos]].
 
 ![Viewer with a named face](images/image-organizer/viewer-face.jpg)
 

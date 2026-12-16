@@ -46,6 +46,7 @@ Words in one group describe one person (`Peggy smiling`); separate people with a
 | `Paris`, `France`, `Paris, Texas` | Photos taken there |
 | `Mom smiling in Paris 2019` | Mom, smiling, in Paris, in 2019 |
 | `place:Florence` | The place, even if a person or an AI tag has that name |
+| `videos`, `videos of Mom` | Only videos, or only the videos with Mom |
 
 ![Searching a name and an expression](images/image-organizer/search-text.jpg)
 
@@ -65,6 +66,9 @@ The Photos page can also show an **On this day** card when the search box is emp
 
 ## Places
 A town, state or country finds the photos taken there, alone or together with people, expressions and dates. `place:Name` always means the place, and needs quotes when the name has more than one word (`place:"New York"`). See [[Places|Image-Organizer-Places]].
+
+## Videos
+A search finds photos and videos together. Add the word `videos` to find only videos: `Mom videos 2019`. See [[Videos|Image-Organizer-Videos]].
 
 ## When a word could mean two things
 RulZ reads a group in this order: text in quotes, then a person's full name, then dates, then `favourites` and `album:`, then a person with that whole word in their name, then places, then AI tags and Look for searches, then part of a name. (In a group with no place you have photos from, AI tags come before a person's single word.) So:

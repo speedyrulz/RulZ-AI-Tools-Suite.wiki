@@ -14,4 +14,4 @@ Licenses are listed in [models/README.md](https://github.com/speedyrulz/RulZ-AI-
 [GeoNames](https://www.geonames.org/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), reduced to capitals and towns with 15,000 people or more.
 
 ## Built with
-Python, [Qt for Python (PySide6)](https://doc.qt.io/qtforpython-6/), [OpenCV](https://opencv.org/), [NumPy](https://numpy.org/), [Pillow](https://python-pillow.org/), [pillow-heif](https://github.com/bigcat88/pillow_heif), SQLite and [PyInstaller](https://pyinstaller.org/).
+Python, [Qt for Python (PySide6)](https://doc.qt.io/qtforpython-6/), [OpenCV](https://opencv.org/), [NumPy](https://numpy.org/), [Pillow](https://python-pillow.org/), [pillow-heif](https://github.com/bigcat88/pillow_heif), [Qt Multimedia](https://doc.qt.io/qt-6/qtmultimedia-index.html) and [FFmpeg](https://ffmpeg.org) for videos, SQLite and [PyInstaller](https://pyinstaller.org/).

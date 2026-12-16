@@ -2,7 +2,7 @@
 
 ## Requirements
 - 64-bit Windows 10 or 11
-- About 400 MB of free disk space for the app and a few hundred MB more for thumbnails of a large library
+- About 500 MB of free disk space for the app and a few hundred MB more for thumbnails of a large library
 - Nothing else to install. Python is not needed.
 
 ## Install with the launcher (recommended)
@@ -59,4 +59,5 @@ With the launcher, click **Update** on the app's card. Without it, unzip the new
 | In the viewer: `←` / `→` (also `Page Up` / `Page Down`; `Space` goes forward) | Previous / next photo |
 | In the viewer: `F`, `I` | Show or hide face boxes, show or hide the info panel |
 | In the viewer: `H` | Mark or unmark the photo as a favourite |
+| In the viewer, on a video: `Space`, `,` / `.`, `M` | Play or pause, 5 seconds back / forward, mute |
 | In the viewer: `Esc` | Close the viewer (or cancel **Tag a face**) |

@@ -162,6 +162,7 @@
 - [[Search and Filters|Image-Organizer-Search-and-Filters]]
 - [[Favourites and Albums|Image-Organizer-Favourites-and-Albums]]
 - [[Places|Image-Organizer-Places]]
+- [[Videos|Image-Organizer-Videos]]
 - [[Duplicates|Image-Organizer-Duplicates]]
 - [[Undo|Image-Organizer-Undo]]
 - [[Exports and Sidecars|Image-Organizer-Exports-and-Sidecars]]

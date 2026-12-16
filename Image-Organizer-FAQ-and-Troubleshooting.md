@@ -32,6 +32,12 @@ Roughly 5 to 10 photos per second depending on your PC, so 10,000 photos take 20
 **New photos don't show up.**
 Click **Scan now** (`F5`) on the Library page. Also check the folder is listed there, and that the drive is connected.
 
+**Finding people in videos takes very long.**
+It is slow the first time, above all for 4K videos. It runs after your photos, can be paused, and carries on where it stopped. To turn it off, untick **Find people in videos** on the Library page. See [[Videos|Image-Organizer-Videos]].
+
+**A video can't be played.**
+RulZ shows the reason and an **Open with default app** button. The video file itself is not changed.
+
 **A photo shows a gray box instead of a picture.**
 It couldn't be read (corrupt, or an unsupported format). Other photos are not affected.
 

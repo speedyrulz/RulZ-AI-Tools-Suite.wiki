@@ -17,6 +17,7 @@ Everything runs on your own PC. Your photos and face data never leave your compu
 | Find photos by person, smile, direction, pose or date | [[Search and Filters|Image-Organizer-Search-and-Filters]] |
 | Mark favourites, make albums, see photos from this day | [[Favourites and Albums|Image-Organizer-Favourites-and-Albums]] |
 | See and search photos by where they were taken | [[Places|Image-Organizer-Places]] |
+| Play videos and find the people in them | [[Videos|Image-Organizer-Videos]] |
 | Find and remove duplicate photos | [[Duplicates|Image-Organizer-Duplicates]] |
 | Undo a change with Ctrl+Z | [[Undo|Image-Organizer-Undo]] |
 | Export a person for LoRA training or a family tree, or share names with other photo programs | [[Exports and Sidecars|Image-Organizer-Exports-and-Sidecars]] |
@@ -32,11 +33,12 @@ Everything runs on your own PC. Your photos and face data never leave your compu
 - **Search like you talk:** `Mom smiling, Dad`, `facing left`, `standing`, `June 2019`, `on this day`.
 - **Favourites and albums:** mark photos with a heart, collect photos in your own albums, and see **On this day** on the Photos page. See [[Favourites and Albums|Image-Organizer-Favourites-and-Albums]].
 - **Places:** browse your photos by country and town, or search `Mom in Paris 2019`. It works offline from the GPS position in your photos. See [[Places|Image-Organizer-Places]].
+- **Videos:** your home videos show with your photos, and RulZ finds the people in them. Click a face to go to that moment. See [[Videos|Image-Organizer-Videos]].
 - **Duplicates:** find identical and look-alike photos and send the extra ones to the Recycle Bin. Your albums and favourites move to the photo that stays. See [[Duplicates|Image-Organizer-Duplicates]].
 - **Exports:** one person's photos as a LoRA training set or a family-tree folder, and names as XMP sidecars for other photo programs. See [[Exports and Sidecars|Image-Organizer-Exports-and-Sidecars]].
 - **Optional AI tagging and Look for:** a vision model (Ollama, LM Studio, or the Training Captioner's server) lists what is in each photo and answers "is there a red sweater?"; results are kept and searchable.
 - **Handles big libraries:** tens of thousands of photos, with thumbnails cached on disk.
-- **Formats:** JPG, PNG, WebP, BMP, GIF, TIFF and HEIC (iPhone).
+- **Formats:** JPG, PNG, WebP, BMP, GIF, TIFF and HEIC (iPhone), and the usual video types (MP4, MOV, MKV, AVI, WebM, MTS and more).
 - **Dark (black and red) or light**, remembered between runs.
 - **Open source** under the MIT License.
 
@@ -44,6 +46,7 @@ Everything runs on your own PC. Your photos and face data never leave your compu
 
 | Version | What changed |
 | --- | --- |
+| 2.0.0 | **Videos**: the videos in your library folders show with your photos and play in the viewer. RulZ finds the people in them; click a face to go to that moment. The search word `videos` finds only videos. Finding people in videos runs after your photos and takes a while the first time; **Find people in videos** on the Library page turns it off. Going back to 1.14.0 takes the videos, and the names given in them, out of the library. See [[Videos|Image-Organizer-Videos]]. |
 | 1.14.0 | **Places**: a new page in the sidebar shows your photos by country and town, from the GPS position saved in them. Search by town, state or country (`Paris`, `Mom smiling in Paris 2019`), or with `place:Florence` when a person has the same name. The viewer names the place of a photo. It all works offline. `Ctrl+4` now opens Places and `Ctrl+5` opens Library. See [[Places|Image-Organizer-Places]]. |
 | 1.13.1 | Calmer colours: the folder icons on the Library page, the expression and pose line under a face in the viewer, and **Add a name** are no longer red. |
 | 1.13.0 | **Find duplicates...** on the Library page finds identical files and photos that look alike, and sends the ones you tick to the Recycle Bin. Favourites and albums move to the photo that stays, and for identical files names do too. Every photo is checked before and after it goes. **Photo dates from 1800 to 1900** now count, also in the search box. Photos added before 1.13.0 are read once more in the background for this. See [[Duplicates|Image-Organizer-Duplicates]]. |

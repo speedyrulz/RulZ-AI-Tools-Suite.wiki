@@ -14,6 +14,8 @@ For every photo, in the background:
 6. **Body pose:** around each face, MediaPipe BlazePose finds the person and 33 body points. Lying down is decided mainly from how far the torso leans. Sitting and standing are decided from the angles at the hips and knees plus where the knees sit relative to the hips, and only when an ankle is clearly visible. Arms raised means a wrist is well above its shoulder. In a photo with many faces, only the 12 largest get a pose.
 7. Everything is stored in a local SQLite database.
 
+For a video, RulZ does steps 2 to 6 on one picture every 2 seconds and joins the faces of one person into stretches of time.
+
 ## Grouping faces into people
 - A new face is compared with every known person (their average face, and their single closest face). If it is close enough, and clearly closer to one person than to any other, it joins them.
 - Remaining new faces that are close to each other form new groups.
@@ -31,9 +33,11 @@ These are small, fast models running on your own PC rather than large cloud mode
 | Body pose | `rulz/body.py` |
 | Grouping | `rulz/clustering.py` |
 | Scanning, thumbnails | `rulz/scanner.py`, `rulz/imaging.py` |
+| Reading videos | `rulz/video.py` |
 | Optional AI tagging and Look for | `rulz/ai/` |
 | Database | `rulz/db.py` |
 | Interface | `rulz/ui/` |
+| Video player | `rulz/ui/player.py` |
 
 ## Models
 
