@@ -6,6 +6,9 @@ your servers, shows live previews and files every result in a gallery that remem
 
 ## Recent versions
 
+- **0.10.1**: likeness scores count the faces alone when the body scores cannot work, for example when the body photos
+  show other clothing than the test pictures. Before, body scores near 0 pulled every overall score down without a word.
+  The test now says so, and the grid says "Faces only" (`RulZ-Studio-Setup-0.10.1.exe`).
 - **0.10.0**: likeness scores in LoRA tests (needs RulZ AI Trainer 4.117.0 or newer, installed from the launcher).
   Every picture of a test can get a face and body score against someone's photos, and the test says which column looks
   most like them, or that it is too close to call. The scores are on the grid picture too. Scoring runs on the processor,
@@ -135,7 +138,7 @@ Let Studio measure which strength, checkpoint or setting of a LoRA test looks mo
 1. Install or update **RulZ AI Trainer** (4.117.0 or newer) from the launcher. Studio uses its scoring.
 2. On the Test page, press **Manage people**, give the person a name and add photos or a folder. 8 to 20 clear photos
    work best; from a folder with more than 24, 24 evenly spread ones are used. For body scores the photos must show the
-   person from the head to at least mid-thigh. The photos stay where they are.
+   person from the head to at least mid-thigh, in clothing like the test pictures'. The photos stay where they are.
 3. Turn on **Score likeness**, choose the person and run the test. When the pictures are done they are scored, then the
    grid is drawn with the scores on it.
 
@@ -150,6 +153,7 @@ alike as the person's own photos are to each other.
 | **Best** | That column leads every other by at least 4 points on average and wins more than half of the direct comparisons (same prompt and seed). |
 | **Too close to call** | No column does both. |
 | **Weak result** | Fewer than 4 direct comparisons. Add seeds or prompts. |
+| **Only the faces count here** | The body scores are near 0 in every column with the LoRA: the pictures probably differ from the body photos in clothing or framing. The body is left out of the overall score. Body photos that look more like the pictures make it count again. |
 | **no face** | No face was found, so the picture has no overall score. Its body score is still shown. |
 | A warning about the second face scorer | It prefers another column. Look at the pictures yourself. |
 
