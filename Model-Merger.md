@@ -190,6 +190,37 @@ Each LoRA gets a weight (the slider covers −2 to 2, the number box takes −10
 
 </details>
 
+## Extracting a LoRA
+
+Saves what one model changed from another as a LoRA (0.21.0). It runs on the CPU and needs no server.
+
+<details>
+<summary>More details</summary>
+
+Open the **Merge** page and switch to **Extract a LoRA**. A is the base model, B a fine-tune or a saved merge of it. A plus
+the LoRA then comes close to B, in a much smaller file.
+
+1. Choose A and B: two diffusion models or two full checkpoints. On a finished merge or bake, **Extract a LoRA from this
+   merge** fills both in, once the file is in the models folder.
+2. Choose the rank (32 to start with). A higher rank keeps more of the change and makes a bigger file.
+3. Read the check, then press **Extract and save**. The LoRA goes to `models/loras/extracted/`; an existing file is never
+   overwritten.
+
+- **Kept share:** the result says how much of the change the LoRA kept, overall and in the lowest layer. Rounding in
+  quantized files (int8, fp8, nvfp4) counts as change too and does not fit into a LoRA, so a low share can still be a good
+  LoRA. Use the bf16 originals when you have them.
+- **Example** (CPU, rank 32): two FLUX.3 Klein int8 models took 4 min 47 s and gave a 145 MiB LoRA with 64.8% of the change.
+- **Baking the LoRA into an int8 model** rounds the weights again: in the same test the baked file held 44.9% of the change.
+  Load the LoRA in ComfyUI, or bake it into the bf16 original, to keep all of it.
+- **OFT files** can be baked into a model and then extracted, but a rotation does not fit well into a LoRA: one OFT on Krea 2
+  (int8) kept 14.1% at rank 32.
+- **Left out:** a checkpoint's text encoder and VAE, and weights that only one of the two models has.
+- The **LoRA merge** page cannot merge or shrink a result that also holds changed biases or 1-D weights. Extract again at
+  another rank instead.
+- **Not tested yet:** fp8 files, and images made with an extracted LoRA.
+
+</details>
+
 ## Quantizing
 
 Makes a smaller copy of a model (int8, nvfp4 or a mix of both) that ComfyUI loads as it is. Your original is never changed.
@@ -448,7 +479,7 @@ Every merge, bake, quantize, measurement and sweep, newest first. Reopen or re-r
 <details>
 <summary>More details</summary>
 
-The **History** page lists every merge, bake, LoRA merge, quantize run, measurement, verification and sweep, newest first, and keeps them after the app closes.
+The **History** page lists every merge, bake, LoRA merge, extract, quantize run, measurement, verification and sweep, newest first, and keeps them after the app closes.
 Filter by kind or search by name.
 
 - **Reopen** fills the entry's page with its recipe; for a sweep it also sets the Merge page to the sweep's merge and
@@ -495,6 +526,8 @@ Notes on the app's own server: GPU numbers, custom node packs, WSL memory, extra
 
 ## Recent versions
 
+- **0.21.0:** **Extract a LoRA** on the Merge page saves what one model changed from another as a LoRA. The check before a
+  bake no longer says a LoRA with Flux norm weights fits only part of the model.
 - **0.20.1:** Flux-type models (for example FLUX.3 Klein): a good merge is no longer reported as "86 keys missing, 86
   keys extra", and a file the app merged is no longer refused as a "different model type" when you merge it with an
   original of the same model.
