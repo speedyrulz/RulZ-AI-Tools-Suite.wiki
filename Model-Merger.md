@@ -8,7 +8,7 @@ It runs everything through ComfyUI in WSL: its own server on a GPU you pick, or 
 <details>
 <summary>Everything it does</summary>
 
-It merges checkpoints and diffusion models, bakes LoRAs into them, merges LoRAs with LoRAs, quantizes
+It merges checkpoints and diffusion models, bakes LoRAs into them, merges LoRAs with LoRAs, shows where two models differ, quantizes
 diffusion models to int8, nvfp4 or a measured mix of both (measured on your own GPU or a GPU rented on vast.ai) and
 checks the result against the original, renders sweeps of a merge or of several model files with your own ComfyUI
 workflow, compares them on a Results page, and keeps a history.
@@ -218,6 +218,31 @@ the LoRA then comes close to B, in a much smaller file.
 - The **LoRA merge** page cannot merge or shrink a result that also holds changed biases or 1-D weights. Extract again at
   another rank instead.
 - **Not tested yet:** fp8 files, and images made with an extracted LoRA.
+
+</details>
+
+## Comparing two models
+
+Shows block by block how much one model differs from another (0.24.0). It only reads the files, runs on the CPU and needs
+no server.
+
+<details>
+<summary>More details</summary>
+
+Open the **Merge** page, switch to **Compare models**, choose A and B and press **Compare**. Each block gets a bar, the change
+in percent and the cosine similarity. Click a block to see its layers.
+
+- **Rounding:** saving a model as int8 changes every weight a little; two separate int8 roundings alone look like a change of
+  about 1.25%. Where the rounding can be worked out it is taken off, and a block with nothing more reads **Within rounding**.
+  **Practically identical** means a change below 0.01%. Between two int8 models, small changes look larger than they are.
+- **Use as per-block ratios** fills in a **Per block** merge: the most changed block gets the share of B you set, the others in
+  proportion, and blocks that do not differ stay A. It is a starting point, not a measure of what looks best.
+- **Sweep these blocks** sets up the Sweep page with the ticked blocks. Nothing renders until you start it.
+- Both buttons need a connected server, because the block names come from its merge node.
+- The newest 20 results are kept and shown again while both files are unchanged.
+- **Example** (CPU): two Qwen-Image 2.1 int8 models took about 4 minutes; 16 of their 32 transformer blocks differ.
+- **Left out:** a checkpoint's text encoder and VAE, and weights that only one of the models has.
+- **Not tested yet:** full checkpoints, fp8 and nvfp4 files, and images made with the suggested ratios.
 
 </details>
 
@@ -546,6 +571,8 @@ Notes on the app's own server: GPU numbers, custom node packs, WSL memory, extra
 
 ## Recent versions
 
+- **0.24.0:** **Compare models** on the Merge page shows block by block where two models differ, and can turn that into
+  per-block ratios or a sweep.
 - **0.23.0:** **Compare with** on the Results page scores every image of a sweep against one column or against model A
   alone (SSIM and LPIPS), with small charts that show where a change starts.
 - **0.22.0:** Sweeps of chosen blocks (**Block ratio**) and of two settings at once, one across and one down, with a page
