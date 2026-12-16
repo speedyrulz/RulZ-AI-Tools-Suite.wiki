@@ -6,6 +6,10 @@ your servers, shows live previews and files every result in a gallery that remem
 
 ## Recent versions
 
+- **0.10.0**: likeness scores in LoRA tests (needs RulZ AI Trainer 4.117.0 or newer, installed from the launcher).
+  Every picture of a test can get a face and body score against someone's photos, and the test says which column looks
+  most like them, or that it is too close to call. The scores are on the grid picture too. Scoring runs on the processor,
+  so the graphics cards stay free. See [Likeness scores](#likeness-scores) (`RulZ-Studio-Setup-0.10.0.exe`).
 - **0.9.0**: takes a LoRA sent by RulZ AI Trainer (4.116.0 or newer, with launcher 1.44.0 or newer). Studio opens the Create
   page, reads the server's LoRA list again and adds the LoRA; nothing else changes and nothing is rendered. When ComfyUI
   does not list it yet, Studio says so and offers **Try again**. See [Send to](Settings-and-Launcher-Updates#send-to).
@@ -105,7 +109,8 @@ your servers, shows live previews and files every result in a gallery that remem
    Studio shows the picture count first, asks above 64 and refuses above 400. A test runs on one card (the RTX 50
    card by default). When it ends, Studio draws one grid picture labelled with the columns, rows, test name, recipe,
    LoRAs and seeds, and files it in the gallery next to every cell picture. If a picture cannot be loaded, no grid is
-   saved and the test shows **Draw grid again**; trash a grid to get a new one.
+   saved and the test shows **Draw grid again**; trash a grid to get a new one. **Score likeness** adds face and body
+   scores: see [Likeness scores](#likeness-scores).
 5. **Edit:** change a picture from the gallery (**Edit** in its detail view) or from a file.
    - **Image to image:** redraw the whole picture from a prompt; **Denoise** sets how much changes.
    - **Inpaint:** paint where the picture should change (brush, eraser, Undo, Invert, Clear). Studio crops around
@@ -123,6 +128,41 @@ your servers, shows live previews and files every result in a gallery that remem
    goes to the gallery tagged `video`, where **Use these settings** brings it back to the Video page. Clips cannot be
    sent to Image Tournament or Image Grid, or used as an edit input.
 
+## Likeness scores
+
+Let Studio measure which strength, checkpoint or setting of a LoRA test looks most like the person.
+
+1. Install or update **RulZ AI Trainer** (4.117.0 or newer) from the launcher. Studio uses its scoring.
+2. On the Test page, press **Manage people**, give the person a name and add photos or a folder. 8 to 20 clear photos
+   work best; from a folder with more than 24, 24 evenly spread ones are used. For body scores the photos must show the
+   person from the head to at least mid-thigh. The photos stay where they are.
+3. Turn on **Score likeness**, choose the person and run the test. When the pictures are done they are scored, then the
+   grid is drawn with the scores on it.
+
+Tests you made earlier have **Score this test**. **Draw the grid with the scores** then replaces the old grid, which goes
+to the Recycle Bin.
+
+**Reading the scores.** 0 is a stranger (or this test's own pictures without the LoRA, when it has them) and 100 is as
+alike as the person's own photos are to each other.
+
+| You see | It means |
+| --- | --- |
+| **Best** | That column leads every other by at least 4 points on average and wins more than half of the direct comparisons (same prompt and seed). |
+| **Too close to call** | No column does both. |
+| **Weak result** | Fewer than 4 direct comparisons. Add seeds or prompts. |
+| **no face** | No face was found, so the picture has no overall score. Its body score is still shown. |
+| A warning about the second face scorer | It prefers another column. Look at the pictures yourself. |
+
+A high score can also come from an overcooked LoRA: your own eye decides.
+
+**Models.** Nothing is downloaded until you press **Download** on the Likeness card. The second face scorer (about 460 MB)
+is optional.
+
+**Good to know.** A scoring that fails or is stopped never costs you the test: the grid is drawn without scores. Closing
+Studio in the middle is fine, it scores again at the next start. Removing a test removes its scores; the numbers stay on
+the saved grid. Phones cannot see people or photos, but a grid with scores on it shows on a paired phone like any other
+grid picture.
+
 ## How jobs are shared out
 
 - Studio keeps at most one of its own jobs waiting per server, so your own ComfyUI jobs are never stuck behind a long
@@ -136,7 +176,7 @@ your servers, shows live previews and files every result in a gallery that remem
 
 ## Where things are kept
 
-- Settings, the job list, tests and prompt sets: `%APPDATA%\RulZ Studio\`. A damaged test or prompt-set entry is
+- Settings, the job list, tests, prompt sets, people and likeness scores: `%APPDATA%\RulZ Studio\`. A damaged test or prompt-set entry is
   kept in a `.bad` file next to its file.
 - Pictures: the library folder (default `RulZ Studio` in your Pictures folder), one folder per day, each picture
   with a `.json` file holding everything needed to make it again. ComfyUI also keeps its own copy in its output
