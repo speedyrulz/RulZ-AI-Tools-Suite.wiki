@@ -46,6 +46,7 @@ Everything runs on your own PC. Your photos and face data never leave your compu
 
 | Version | What changed |
 | --- | --- |
+| 2.0.1 | The export windows and **Copy to folder** open at once when the folder used last is on a network drive that doesn't answer, and pressing Export no longer freezes the app. While a folder is checked you can wait, choose another one or cancel. |
 | 2.0.0 | **Videos**: the videos in your library folders show with your photos and play in the viewer. RulZ finds the people in them; click a face to go to that moment. The search word `videos` finds only videos. Finding people in videos runs after your photos and takes a while the first time; **Find people in videos** on the Library page turns it off. Going back to 1.14.0 takes the videos, and the names given in them, out of the library. See [[Videos|Image-Organizer-Videos]]. |
 | 1.14.0 | **Places**: a new page in the sidebar shows your photos by country and town, from the GPS position saved in them. Search by town, state or country (`Paris`, `Mom smiling in Paris 2019`), or with `place:Florence` when a person has the same name. The viewer names the place of a photo. It all works offline. `Ctrl+4` now opens Places and `Ctrl+5` opens Library. See [[Places|Image-Organizer-Places]]. |
 | 1.13.1 | Calmer colours: the folder icons on the Library page, the expression and pose line under a face in the viewer, and **Add a name** are no longer red. |

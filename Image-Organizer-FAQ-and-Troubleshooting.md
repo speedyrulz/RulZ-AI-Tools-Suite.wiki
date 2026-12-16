@@ -38,6 +38,9 @@ It is slow the first time, above all for 4K videos. It runs after your photos, c
 **A video can't be played.**
 RulZ shows the reason and an **Open with default app** button. The video file itself is not changed.
 
+**An export window says it is checking the folder.**
+The folder is on a network drive that is slow or switched off. You can wait, choose another folder with **Browse...**, or cancel.
+
 **A photo shows a gray box instead of a picture.**
 It couldn't be read (corrupt, or an unsupported format). Other photos are not affected.
 
