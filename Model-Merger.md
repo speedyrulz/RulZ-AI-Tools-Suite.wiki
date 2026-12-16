@@ -415,15 +415,23 @@ Renders a merge at 2 to 8 settings side by side as a grid of sample pictures, wi
 The **Sweep** page renders the merge set up on the Merge page at 2 to 8 values of one setting (the columns) as a grid of
 sample images. No model file is saved: each image builds the merge inside its own ComfyUI job. The rows are either
 **prompts** (1 to 4, the same seed everywhere) or **seeds** (one prompt, 1 to 4 seeds, to see whether a difference holds
-for other seeds).
+for other seeds). With a second setting each prompt or seed is a page of its own.
 
 | Setting to vary | Mode on the Merge page |
 | --- | --- |
 | Ratio (share of A) | Weighted, or Per block for the blocks that have no value of their own |
+| Block ratio (0.22.0) | Per block: the blocks you choose take the value, the others keep theirs |
 | Multiplier | Add difference |
 | Strength of one LoRA | Any mode with LoRAs, including Bake LoRAs |
 | Model file | None: 2 to 8 diffusion-model files, one per column, for example a model and its quantized copies |
 
+- **Block ratio** shows what a group of blocks does. Choose blocks one by one, as a range or a whole group. It needs a
+  model that fits one of ComfyUI's block merge nodes (Qwen-Image 2.1 does, FLUX.3 Klein does not); the page says when
+  there is none.
+- **Second setting (down)** (0.22.0) varies two settings at once: one across, one down. Both can be Block ratio, with
+  different blocks. It does not work with Model file.
+- **Big sweeps ask first:** above 64 images you see the number of images and, when an earlier sweep gives one, a time
+  estimate. The most is 8 x 8 values on 4 pages (256 images).
 - **Your own workflow renders the images.** Pick a ComfyUI workflow saved in API format (Workflow > Export (API)). The
   app replaces its model loader with the merge, writes your prompt into its positive prompt node and your seed into its
   seed inputs, and keeps the sampler, steps, size, text encoder, VAE and model patches. A diffusion-model merge needs a
@@ -440,7 +448,8 @@ for other seeds).
   LoRA loaders are applied on top of the merge.
 - Each sweep is kept (images, the workflow it used and its recipe) so you can open it again on the Results page.
   **Use this value** sets the Merge page to that column's value, keeping your output name; it is not offered for Model
-  file sweeps.
+  file sweeps. With two settings it is **Use this mix**, under each image, and sets both.
+- An app older than 0.22.0 cannot show a sweep of two settings correctly, and stars you set there can be lost.
 - The images run one at a time, column by column. **Cancel** removes only this sweep's job (on a server you share, a job
   that is already running finishes and its image is dropped).
 - Speed on an RTX 4060 Ti, Krea 2 int8 at 1 megapixel and 8 steps: about 60 s for the first image with model loading,
@@ -465,8 +474,9 @@ image; it uses no merge, so **Save this mix** is not offered for it.
 - **Compare two cells:** pick them with their **A/B** button (or Ctrl+click). **Flip** shows one at a time and swaps on
   Space or a click; **Side by side** shows both, and the mouse wheel zooms and dragging pans both pictures together.
 - **Stars** mark the cells you like and are saved with the sweep; **Starred only** shows just those.
-- **Save this mix** sends the picked cell's value to the Merge page. **Save grid image** saves one labelled PNG of the
-  grid; **Save image** in the full-size view saves one cell.
+- **Pages:** a sweep of two settings shows one prompt or seed at a time, with a page switch above the grid.
+- **Save this mix** sends the picked cell's value (or both values) to the Merge page. **Save grid image** saves one
+  labelled PNG of the grid, or of the page shown; **Save image** in the full-size view saves one cell.
 
 ![Results with two cells side by side (made-up files, drawn sample images)](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/apps/rulz-model-merger/docs/screenshots/10-results-dark.png)
 
@@ -526,6 +536,9 @@ Notes on the app's own server: GPU numbers, custom node packs, WSL memory, extra
 
 ## Recent versions
 
+- **0.22.0:** Sweeps of chosen blocks (**Block ratio**) and of two settings at once, one across and one down, with a page
+  per prompt or seed. Sweeps above 64 images ask first. The Merge page checks the files again when the server connects
+  or changes.
 - **0.21.0:** **Extract a LoRA** on the Merge page saves what one model changed from another as a LoRA. The check before a
   bake no longer says a LoRA with Flux norm weights fits only part of the model.
 - **0.20.1:** Flux-type models (for example FLUX.3 Klein): a good merge is no longer reported as "86 keys missing, 86
