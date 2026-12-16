@@ -34,6 +34,7 @@ All pages are listed in the sidebar. [Keyboard Shortcuts](LLM-Suite-Keyboard-Sho
 
 | Version | Highlights |
 | --- | --- |
+| **0.67.4** | **Auto-stop after a restart.** A [vast.ai rental](LLM-Suite-vast-ai) that is stopped and started again always gets its watchdog, the small program that stops it at its limits while the app or the PC is off. Before, the watchdog could end right after such a restart, and the rental then had no automatic stop of its own. |
 | **0.67.3** | **Up-to-date word counts on the phone.** After you edit a scene or a Bible entry on the computer, the [phone app](Writer-Android-App) now shows the new word counts and entry names right away. |
 | **0.67.2** | **Saves and projects.** LLM Suite no longer says a save failed when the text was in fact saved. When the [phone app](Writer-Android-App) leaves a project that is still opening, the project is now closed on the computer too. |
 | **0.67.1** | **Safer saves from the phone.** When [RulZ Writer for Android](Writer-Android-App) reconnects, its earlier connection is dropped at once. Before, a save that arrived late over the old connection could replace newer text if you had undone back to an earlier version meanwhile. |
