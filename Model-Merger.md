@@ -475,6 +475,16 @@ image; it uses no merge, so **Save this mix** is not offered for it.
   Space or a click; **Side by side** shows both, and the mouse wheel zooms and dragging pans both pictures together.
 - **Stars** mark the cells you like and are saved with the sweep; **Starred only** shows just those.
 - **Pages:** a sweep of two settings shows one prompt or seed at a time, with a page switch above the grid.
+- **Compare with** (0.23.0) scores every image of a sweep against one reference, so you can see where a change starts.
+  Pick one of the columns, or **Model A alone**. Under each image you then see **SSIM** (1.0 means identical, lower means
+  more different) and **LPIPS** (0 means identical, higher means more different), and **Score by value** below the grid
+  draws one small chart per row.
+  - Scoring runs on the CPU and takes 45 to 60 seconds for 9 images of 768 x 768. The scores are saved with the sweep.
+  - **Model A alone** is model A without the merge and its LoRAs; LoRAs inside your workflow stay on. It is rendered on
+    the connected ComfyUI server, one image per prompt or seed, only when you click. Model file sweeps do not have it.
+  - With int8 files even a mix of 100% model A scores a little under 1.0, because ComfyUI rounds the weights of a merged
+    model again.
+  - Without the `lpips` package or its weights you get SSIM only, and the page says what is missing.
 - **Save this mix** sends the picked cell's value (or both values) to the Merge page. **Save grid image** saves one
   labelled PNG of the grid, or of the page shown; **Save image** in the full-size view saves one cell.
 
@@ -536,6 +546,8 @@ Notes on the app's own server: GPU numbers, custom node packs, WSL memory, extra
 
 ## Recent versions
 
+- **0.23.0:** **Compare with** on the Results page scores every image of a sweep against one column or against model A
+  alone (SSIM and LPIPS), with small charts that show where a change starts.
 - **0.22.0:** Sweeps of chosen blocks (**Block ratio**) and of two settings at once, one across and one down, with a page
   per prompt or seed. Sweeps above 64 images ask first. The Merge page checks the files again when the server connects
   or changes.
