@@ -180,6 +180,26 @@ The adapter is the kind of small add-on file the trainer makes: LoRA (the usual 
 
 </details>
 
+## Module dropout (4.120.0)
+
+**Module dropout** (`module_dropout`, 0 to 0.9, default 0 = off) skips whole LoRA layers at random. On each training batch every
+layer is left out with that probability, and the output of the layers kept is multiplied by 1 / (1 - p), so on average the LoRA
+keeps its strength. The method is Drop-LoRA-Path (Samar Khanna, November 2026). Its author measured it on language models only,
+and it has not been tried on a real training run in RulZ AI Trainer yet, so race it before relying on it.
+
+<details>
+<summary>More details</summary>
+
+- It may help a small set that is seen many times, where a LoRA can overfit. 0.1 to 0.3 is the range to try.
+- At least one layer always stays on. Likeness probes, samples and saved LoRAs always use the whole LoRA.
+- It is not `lora_dropout`, which drops values at the input of each layer.
+- A run that uses it trains without `torch.compile`, also when only one row of a race uses it, so it can be slower.
+- A full fine-tune has no LoRA layers, so the setting does nothing there.
+- In a configuration race it can be set per row, for example `module_dropout=0`, `module_dropout=0.1` and `module_dropout=0.3`.
+  Rows with the same seed skip the same layers at the same step, as far as their rates allow.
+
+</details>
+
 ## Merge LoRAs into the model (4.68.0)
 
 Train a new LoRA on top of a model that already has other LoRAs in it (a style LoRA, a body LoRA, a distillation LoRA of your own) without first making a merged checkpoint. Not yet run on real weights.
@@ -316,6 +336,7 @@ The everyday settings with their config names and defaults, for anyone who edits
 | `warmup_steps` | 50 | Steps of warm-up (`warmup_fraction` replaces it when above 0). |
 | `lora_rank`, `lora_alpha` | 16, 16 | LoRA size and scale (see [Adapter](#adapter)). |
 | `lora_dropout` | 0.0 | Dropout inside the LoRA. HRA refuses a value above 0. |
+| `module_dropout` | 0.0 | Skips whole LoRA layers at random on each batch, 0 to 0.9 (see [Module dropout](#module-dropout-41200)). |
 | `lora_targets`, `lora_blocks` | empty | Which layer groups and which blocks train (for example `0-41`, `21-41`, `10-31,40` or `even`). Empty means the model's own default groups and all blocks. |
 | `train_text_embedder` | off | Also trains the small text projection inside the model. Refused on SDXL, Anima, LTX-2.3, LTX-2.5 and Wan 2.2 A14B. |
 | `lora_plus_ratio` | 0 | LoRA+: the learning rate of `lora_up` is the rate times this (0 or 1 = off, 16 = the LoRA+ paper). AdamW-style optimizers only; DeLoRA and PSOFT refuse a value above 1. |
