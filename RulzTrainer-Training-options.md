@@ -1233,6 +1233,18 @@ pull, whichever score the lookahead follows. After the last switch, pulls work a
 - A resume from a saved training state goes on in the same type. A new run started from a LoRA file begins at the first.
 - The Monitor and the run report show the type in use and the step it started.
 
+**Step limits per type** (since 4.119.0): **1st type: min steps** / **max steps** and **2nd type: min steps** / **max steps**,
+all 0 (no limit) by default, counted from the step the type began. The last type has none.
+
+- Before the minimum nothing is pulled. A pull that came due is made at the first check after it that still shows no gain.
+- At the maximum the weights are pulled back and the timesteps change, even while the score improves. This also works with no
+  probes or held-out photos to follow.
+- A maximum holds the early stops until its switch has happened.
+
+**A LoRA at each switch** (since 4.119.0) is saved on its own: `<job>_switch1_<type that finished>_<step>.safetensors`, then
+`_switch2_`. It holds the weights after the pull, or the weight average when that is on. Keep checkpoints and trimming never
+delete these files, and no likeness score is shown for them, because the probe of that step scored the weights before the pull.
+
 Not available: both in a race; the switches with a full fine-tune, `clean_share`, Wan 2.2 A14B and MiniMax-H3-Image; the
 held-out option on LTX and Wan 2.2 A14B.
 
@@ -1278,6 +1290,8 @@ The optimizer choices (`optimizer`) are `adamw` (default), `adamw8bit`, `adafact
 | `keel_lookahead_holdout` | off | The lookahead follows the held-out photos' subject score instead of the probes (needs `holdout_images`). |
 | `keel_lookahead_switch1`, `keel_lookahead_switch2` | empty | The timestep sampling to change to at the 1st and the 2nd pull (empty = no switch; the 2nd needs the 1st). |
 | `keel_lookahead_switch1_lr`, `keel_lookahead_switch2_lr` | 0 | The rate set at that pull (0 = the normal pull setting; below Max lr). |
+| `keel_lookahead_stage1_min`, `keel_lookahead_stage2_min` | 0 | Steps the 1st and the 2nd timestep type run before a pull can happen (0 = no limit) |
+| `keel_lookahead_stage1_max`, `keel_lookahead_stage2_max` | 0 | Steps after which that type is switched even while the score improves (0 = no limit; not below the minimum) |
 | `keel_face_gain` | 0 | The face-token gain (0 = off; needs face detection). `keel_face_gain_max` (2.0) bounds it to 1 / max to max; `keel_face_gain_beta` (0.9) smooths it. Refused with DeLoRA, PSOFT and on SDXL, LTX and Wan 2.2 A14B. |
 | `keel_body_weight` | 1.0 | `keel_fb` and `keel3_fb`: the body tokens' weight against the face's in the gain (0 = face only). |
 
