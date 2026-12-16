@@ -10,5 +10,8 @@ The screenshots on this wiki show photographs published by **NASA** (U.S. govern
 
 Licenses are listed in [models/README.md](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/blob/main/apps/RulZ-Image-Organizer/models/README.md).
 
+## Place names
+[GeoNames](https://www.geonames.org/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), reduced to capitals and towns with 15,000 people or more.
+
 ## Built with
 Python, [Qt for Python (PySide6)](https://doc.qt.io/qtforpython-6/), [OpenCV](https://opencv.org/), [NumPy](https://numpy.org/), [Pillow](https://python-pillow.org/), [pillow-heif](https://github.com/bigcat88/pillow_heif), SQLite and [PyInstaller](https://pyinstaller.org/).

@@ -12,7 +12,7 @@ Mark a photo as a favourite in any of these ways:
 Favourite photos wear a small heart in the grids. Search them with `favourites` (see [[Search and Filters|Image-Organizer-Search-and-Filters#favourites-and-albums]]), alone or with a person: `Mom, favourites`.
 
 ## Albums
-**Albums** is in the sidebar, between **People** and **Library** (`Ctrl+3`).
+**Albums** is in the sidebar, between **People** and **Places** (`Ctrl+3`).
 
 - **New album** makes an empty album. Its name is unique, ignoring capitals and extra spaces.
 - Add photos with **Add to album...**: it is in the selection bar, in a photo's right-click menu and in the viewer. The dialog lets you pick an album, or type a name to make a new one. A photo already in the album stays as it is.

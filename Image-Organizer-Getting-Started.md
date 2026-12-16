@@ -47,7 +47,7 @@ With the launcher, click **Update** on the app's card. Without it, unzip the new
 
 | Keys | Action |
 | --- | --- |
-| `Ctrl+1` / `Ctrl+2` / `Ctrl+3` / `Ctrl+4` | Photos / People / Albums / Library |
+| `Ctrl+1` / `Ctrl+2` / `Ctrl+3` / `Ctrl+4` / `Ctrl+5` | Photos / People / Albums / Places / Library |
 | `F5` | Scan now |
 | `Ctrl+Shift+L` | Switch dark / light |
 | `Ctrl` + mouse wheel | Zoom the photo grid |

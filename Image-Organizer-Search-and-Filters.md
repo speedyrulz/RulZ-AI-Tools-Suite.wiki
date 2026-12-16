@@ -1,6 +1,6 @@
 # Search and Filters
 
-The search box on the **Photos** page understands people, expressions, head direction, body pose, dates, favourites and albums. Type, or click the **Filters** chips.
+The search box on the **Photos** page understands people, expressions, head direction, body pose, dates, places, favourites and albums. Type, or click the **Filters** chips.
 
 ![Search box and filters](images/image-organizer/search-filters.jpg)
 
@@ -43,6 +43,9 @@ Words in one group describe one person (`Peggy smiling`); separate people with a
 | `favourites` | Photos you marked with the heart |
 | `album:Wedding`, `album:"Grandma's 90th"` | The photos in that album (use quotes when the name has more than one word) |
 | `Mom, album:Wedding, favourites` | Mom, in the Wedding album, and a favourite |
+| `Paris`, `France`, `Paris, Texas` | Photos taken there |
+| `Mom smiling in Paris 2019` | Mom, smiling, in Paris, in 2019 |
+| `place:Florence` | The place, even if a person or an AI tag has that name |
 
 ![Searching a name and an expression](images/image-organizer/search-text.jpg)
 
@@ -60,11 +63,15 @@ The Photos page can also show an **On this day** card when the search box is emp
 ## Favourites and albums
 `favourites` is a comma-separated term of its own: `Mom, favourites` means Mom, in photos you marked with the heart. `album:Name` finds the photos in an album, and needs quotes when the name has more than one word (`album:"Grandma's 90th"`). How to mark favourites and make albums is on [[Favourites and Albums|Image-Organizer-Favourites-and-Albums]].
 
+## Places
+A town, state or country finds the photos taken there, alone or together with people, expressions and dates. `place:Name` always means the place, and needs quotes when the name has more than one word (`place:"New York"`). See [[Places|Image-Organizer-Places]].
+
 ## When a word could mean two things
-RulZ reads a group in this order: text in quotes, then a person's full name, then dates, then `favourites` and `album:`, then AI tags and Look for searches, then part of a name. So:
+RulZ reads a group in this order: text in quotes, then a person's full name, then dates, then `favourites` and `album:`, then a person with that whole word in their name, then places, then AI tags and Look for searches, then part of a name. (In a group with no place you have photos from, AI tags come before a person's single word.) So:
 
 - Someone named June is found by `june`, because a full name comes before dates.
 - `June 2019` means the year 2019 and keeps June as the name.
+- Someone named Florence is found by `florence`, and a line under the search box says so. `place:Florence` finds the city.
 - An AI tag called `2019` is only reached with quotes: `"2019"`.
 
 ## Expression
