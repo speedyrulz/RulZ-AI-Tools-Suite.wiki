@@ -178,11 +178,28 @@ The settings that matter most: crop length, rank and learning rate, model varian
   adds your own sample prompts (a name of up to 64 letters, digits, dots, dashes or underscores that starts with a letter or digit, a caption and
   lyrics); with **Probes and scores** on
   they are probed and scored too, otherwise they render as plain samples. **Config (read-only)** shows the YAML the run will use.
+- **Weight average (EMA decay, 0.19.0):** 0 (off) trains as before. A value such as 0.999 keeps a running average of
+  the adapter weights; the samples, probes, checkpoints and the final export use the average, which is often smoother
+  than the last step's weights. LoRA and LoKr only, not a full fine-tune. Not yet measured on real songs.
 - **Run on:** the **This PC** / **vast.ai** switch at the bottom of the Wizard and Train page. With **vast.ai** chosen, the
   Wizard's **Create run** becomes **Send to vast.ai**; on the Train page **Start training** becomes **Send to
   vast.ai** and **Add to the fleet queue** appears.
 
 </details>
+
+### Section crops (0.19.0)
+
+With 30 s crops, each crop is normally paired with the lyrics of the whole song, so the model hears a chorus while
+reading lyrics that start with the first verse. **Section crops** (ACE-Step 1.5, off by default) pairs each crop with
+the lines sung in it:
+
+1. Tick **Time lyric lines** on the Prepare card. Whisper transcribes each song with timestamps and the song's own
+   lyrics are matched to it line by line (the lyrics are not changed). A song whose transcript matches fewer than half
+   of its lines gets no timings.
+2. Turn on **Section crops** on the Train page. Each crop then starts at a section (`[Verse]`, `[Chorus]` and so on)
+   with that section's lyrics. Songs without timings, and songs no longer than one crop, train as before.
+
+Turning it on or off encodes the songs again. Whether it trains better LoRAs has not been measured yet.
 
 ## Probes and scores
 
@@ -231,6 +248,25 @@ checkpoints first; for Stable Audio 3 the base model must also be in this PC's H
 one** buttons sit in the **Votes** panel, outside blind mode.
 
 </details>
+
+## Try it (0.19.0)
+
+The **Try it** page renders a run's LoRA from your own prompts without a training run: pick a run and a checkpoint,
+write up to four prompts (caption and lyrics) and press **Render**. Each prompt is rendered without the LoRA first and
+then at each strength, all with the same seed, so the only difference is the LoRA. **Strength sweep** fills in 0.5,
+0.75, 1 and 1.25: a LoRA that sounds best below 1 was trained too hard, one that needs more than 1 too little.
+**ComfyUI workflow at X** writes a workflow with that strength next to the LoRA. It is a GPU job like training and is
+not available for a full fine-tune. Not yet run with real models.
+
+### Publish to Hugging Face (0.19.0)
+
+The **Publish to Hugging Face** card at the bottom of the Try it page uploads one of a run's LoRAs to a model
+repository on your Hugging Face account (signed in with `HF_TOKEN` or `hf auth login`): the LoRA, its ComfyUI
+workflow, Stable Audio 3's licence files when it has them, and a model card with the base model, the settings, the
+custom tag and the rights you recorded. **Preview** shows the card and the files first; nothing is uploaded before you
+confirm. A new repository is private unless you turn **Private** off. Your songs, captions, lyrics and local paths are
+never uploaded; sample renders only when you tick them. A run whose rights are unknown is refused. Checked with tests
+only: nothing has been uploaded to Hugging Face yet.
 
 ## Races
 
@@ -532,6 +568,9 @@ files are the same runs as full fine-tunes.
 
 ## Recent versions
 
+- **0.19.0:** A **Try it** page with a **Strength sweep** (see [Try it](#try-it-0190)), **Publish to Hugging Face**,
+  a **Weight average (EMA)** setting, and **Section crops** that pair each crop with the lyrics sung in it (see
+  [Section crops](#section-crops-0190)).
 - **0.18.0:** A **Health check** card on the Dataset page (see [Health check](#health-check-0180)), and a ComfyUI
   workflow (`<name>.workflow.json`) next to every exported LoRA, also downloaded from vast.ai.
 - **0.17.0:** The launcher (1.43.0 or newer) tells you when a training run or a race ends, on this PC or on vast.ai: a Windows
