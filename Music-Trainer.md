@@ -311,6 +311,21 @@ from a caption; lyrics are not used, so there are no lyric probes or scores.
 
 </details>
 
+## YuE2 (0.20.0)
+
+Choose **YuE2** at the top of the Train page (the wizard offers ACE-Step 1.5 and Stable Audio 3 only). YuE2-3B makes
+songs with vocals from a caption and lyrics in two stages: one expert writes the song as codec tokens, a second turns
+them into 48 kHz audio. One LoRA trains both (rank 16, 60 s crops by default).
+
+- **Licence:** the weights are under CC BY-NC 4.0: a LoRA trained on them, and the songs made with it, may not be used
+  commercially. Choosing YuE2 shows this and asks you to confirm; nothing is downloaded before that. The first run
+  downloads about 8 GB.
+- **Training:** batch size 1, no caption dropout. Songs need captions and lyrics.
+- **Exports:** `<name>.safetensors` with ComfyUI's YuE2 key names. Keep this one and Try it work as for the other
+  families; **Render on this PC** does not support YuE2 yet.
+- **Not checked yet:** YuE2 has only been run on a tiny model in the tests, not on the real weights, and its LoRA has
+  not been loaded in ComfyUI.
+
 ## The LoRA
 
 What each run saves: a `.safetensors` file for ComfyUI, plus a format for the model's own tools.
@@ -568,6 +583,7 @@ files are the same runs as full fine-tunes.
 
 ## Recent versions
 
+- **0.20.0:** **YuE2** as a third model family (see [YuE2](#yue2-0200)), checked with tests on a tiny model only.
 - **0.19.0:** A **Try it** page with a **Strength sweep** (see [Try it](#try-it-0190)), **Publish to Hugging Face**,
   a **Weight average (EMA)** setting, and **Section crops** that pair each crop with the lyrics sung in it (see
   [Section crops](#section-crops-0190)).
