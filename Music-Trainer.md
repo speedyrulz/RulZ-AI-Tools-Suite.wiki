@@ -142,6 +142,13 @@ Three more Prepare options, all off by default:
 
 </details>
 
+### Health check (0.18.0)
+
+The **Health check** card on the Dataset page looks for songs that would train badly, on the CPU, without changing
+anything: files that do not decode, very short or silent songs, clipping, long silences, very quiet files, low sample
+rates, fake stereo, missing captions or lyrics, broken sidecars, and captions or lyrics shared by several songs. A
+second check only reads songs that changed, and the wizard says what the last check found.
+
 ## Settings worth knowing
 
 The settings that matter most: crop length, rank and learning rate, model variant, adapter type and base precision. The Wizard picks starting values for you.
@@ -280,6 +287,11 @@ Each ACE-Step run writes `<name>.safetensors`, which loads with ComfyUI's LoRA l
 ComfyUI, `<name>_sa3.safetensors` for Stability's own code, `<name>.NOTICE.txt` and `<name>.LICENSE.md`. In ComfyUI,
 Stable Audio 3 DoRA files load exactly on the base model they were trained on and closely on the tuned models. All
 record the base model, the training settings and the dataset's rights.
+
+Since 0.18.0 every exported LoRA (the run's own, each kept checkpoint and each **Keep this one**) also gets
+`<name>.workflow.json`: a ComfyUI workflow with the base model, the LoRA at strength 1 and a first prompt from your
+samples or your first song. Drag it into ComfyUI; a note in it lists the model files it expects. These workflows have
+not yet been run in ComfyUI itself.
 
 </details>
 
@@ -520,6 +532,8 @@ files are the same runs as full fine-tunes.
 
 ## Recent versions
 
+- **0.18.0:** A **Health check** card on the Dataset page (see [Health check](#health-check-0180)), and a ComfyUI
+  workflow (`<name>.workflow.json`) next to every exported LoRA, also downloaded from vast.ai.
 - **0.17.0:** The launcher (1.43.0 or newer) tells you when a training run or a race ends, on this PC or on vast.ai: a Windows
   notification and a line in its list. A race is one message with its done and failed runs. Runs you stopped are not
   reported. Messages to ntfy, Discord and webhooks are unchanged. See [Job notifications](Settings-and-Launcher-Updates#job-notifications).
