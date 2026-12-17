@@ -2,7 +2,7 @@
 
 ## The Settings page
 
-Every setting, section by section: the engine, models, default load settings, new chats, appearance and more. Open it with **Ctrl+5**.
+Every setting, section by section: the engine, models, default load settings, new chats, appearance and more. Open it with **Ctrl+5**. Changes are saved as you make them. Since **0.70.0** the **On this page** links at the top jump to a section.
 
 <details>
 <summary>More details</summary>
@@ -15,12 +15,12 @@ Open it with **Ctrl+5**.
 | --- | --- |
 | **Engine** | **llama.cpp folder**: the folder with `llama-server.exe` (empty = look in the usual places), with **Browse** and **Test** buttons, and the detected version and GPUs. See [Building the Engine](LLM-Suite-Building-the-Engine). |
 | **Models** | The models folder, and whether loading a model **unloads the previous one** (on by default). See [Model Library](LLM-Suite-Model-Library). |
-| **Fast resume** | **Save long chats to disk** (on by default), the **Size limit** (50 GB by default), the space used now and **Clear saved chats**. See [Fast resume](LLM-Suite-Loading-Models#fast-resume-0680) (0.68.0+). |
+| **Default load settings** | Load settings used for models that have none of their own. They are saved half a second after a change (before 0.70.0 they needed **Save load defaults**). See [Loading Models](LLM-Suite-Loading-Models). |
+| **New chats** | The default system prompt, sampling values (temperature, top P, top K, min P, repeat penalty), the [Repetition and variety](LLM-Suite-Chat#repetition-and-variety) samplers and [thinking settings](LLM-Suite-Chat#thinking-mode) for new chats, whether reasoning blocks start expanded, and whether they stay open after the answer starts (**Keep reasoning open after the answer**, since 0.4.0). Existing chats keep their own settings. |
 | **Writing** | **Projects folder**: where your novel projects live, one folder per project (default `Documents\RulZ Novels`), with **Change…** and **Open folder**. See [Writing Mode](LLM-Suite-Writing-Mode). |
+| **Fast resume** | **Save long chats to disk** (on by default), the **Size limit** (50 GB by default), the space used now and **Clear saved chats**. See [Fast resume](LLM-Suite-Loading-Models#fast-resume-0680) (0.68.0+). |
 | **Phone access** | **Let my phone connect** and its **Port** (7421 by default), the QR code and pairing code, **New pairing code**, and the phones connected right now. See [Writer for Android](Writer-Android-App). |
 | **vast.ai machines** | The favorite and the ignored vast.ai machines, with **Remove favorite** and **Un-ignore**. The lists are shared with the other RulZ apps that rent on vast.ai. See [vast.ai](LLM-Suite-vast-ai#favorite-and-ignored-machines-0460). |
-| **Default load settings** | Load settings used for models that have none of their own. Press **Save load defaults** to apply. See [Loading Models](LLM-Suite-Loading-Models). |
-| **New chats** | The default system prompt, sampling values (temperature, top P, top K, min P, repeat penalty), the [Repetition and variety](LLM-Suite-Chat#repetition-and-variety) samplers and [thinking settings](LLM-Suite-Chat#thinking-mode) for new chats, whether reasoning blocks start expanded, and whether they stay open after the answer starts (**Keep reasoning open after the answer**, since 0.4.0). Existing chats keep their own settings. |
 | **Appearance** | **Dark**, **Light** or **System**. The sun/moon button in the top bar switches between dark and light quickly. Also **Minimize to system tray** and **Close to system tray** (both off by default); see [Running in the system tray](#running-in-the-system-tray). |
 | **Keyboard shortcuts** | See [Keyboard Shortcuts](LLM-Suite-Keyboard-Shortcuts). |
 | **About** | The app version and a button that opens the data folder. |

@@ -156,7 +156,7 @@ Write the scene yourself, or have the model draft, continue or rewrite. Its sugg
 <details>
 <summary>More details</summary>
 
-Scene text is Markdown with soft wrap. `Ctrl+F` opens a search box in the editor. The toolbar has:
+Scene text is Markdown with soft wrap. `Ctrl+F` opens a search box in the editor. Since **0.70.0** the toolbar is grouped as **Write** (Draft scene, Continue, Dialogue), **Change the selected text** (Rewrite, Expand, Condense) and **Review** (Check, Update state); a greyed-out button says why when you point at it, and **Esc** stops a running action. The status bar under the editor counts the words in the scene, the chapter and the book. The toolbar has:
 
 | Action | What it does |
 | --- | --- |

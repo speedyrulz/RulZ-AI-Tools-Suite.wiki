@@ -307,7 +307,9 @@ Save the settings you chose as the model's defaults, or reset them.
 <details>
 <summary>More details</summary>
 
-**Remember settings for this model** (bottom of the load panel) saves what you chose as that model's defaults. **Reset** next to it forgets them.
+**Save as this model's default settings** (bottom of the load panel; called **Remember settings for this model** before 0.70.0) saves what you chose as that model's defaults. **Reset** next to it forgets them. With a mode chosen under **Settings for**, the switch reads **Save as this model's … settings** for that mode.
+
+Since **0.70.0** the fit verdict (**Fits in VRAM**, **Partly on CPU** and the others) also shows next to **Load model**, so you can see it without scrolling to the estimate.
 
 If the model is already loaded, the panel opens with the settings it is running with, adds an **Eject** button, and **Load model** becomes **Reload with these settings**.
 
@@ -338,9 +340,9 @@ When they apply:
 - **Writing**: new projects start with the sampling; open projects keep theirs (the reset button in the **Project** panel takes over the model's Writing sampling). The prompt is used for every request.
 - **Load settings**: when the model is loaded for that mode. A mode's own load settings are a full copy, so later changes to the model's default load settings do not reach it.
 
-The load panel has **Load for**: it opens on the mode of the page you are on when the model has load settings for it, else on **All modes**. **Remember** and **Reset** there are about the load settings of the choice shown.
+The load panel has **Settings for** (called **Load for** before 0.70.0): it opens on the mode of the page you are on when the model has load settings for it, else on **All modes**. The hint next to it says which settings the model loads with. The save switch and **Reset** there are about the load settings of the choice shown.
 
-Since **0.34.1** the load panel also has the mode's **Own sampling**. Changes to it are saved for the model when you load it, whether **Remember** is on or not. Before 0.34.1 a mode's load settings had their own **Sampling defaults**, which chats and practice never used. If you entered values there, a notice offers **Use these for** that mode: it fills them in as the mode's own sampling, and they are saved when you save or load.
+Since **0.34.1** the load panel also has the mode's **Own sampling**. Changes to it are saved for the model when you load it, whether the save switch is on or not. Before 0.34.1 a mode's load settings had their own **Sampling defaults**, which chats and practice never used. If you entered values there, a notice offers **Use these for** that mode: it fills them in as the mode's own sampling, and they are saved when you save or load.
 
 If the model is already loaded with other settings than the mode wants, a bar on the page offers **Reload with … settings**. Nothing reloads by itself; **Keep as is** hides the bar until the model is loaded again. A model you loaded with settings of your own is left alone in a mode that has no load settings.
 

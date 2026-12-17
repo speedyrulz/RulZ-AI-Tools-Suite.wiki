@@ -4,6 +4,8 @@ The **Developer** page (Ctrl+4) runs an HTTP server that exposes your models to 
 
 ![The Developer page: server settings, model loading and example requests](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/catalog/llm-suite/screenshots/06-developer-api.png)
 
+RulZ Coding Agent uses this server. Since **0.70.0** a note on the page points to where its model settings are: open a model on **My Models** and choose **Settings for: Coding** (see [Settings per mode](LLM-Suite-Loading-Models#settings-per-mode)).
+
 ## Quick start
 
 Open the **Developer** page, pick a port (1234 by default), click **Start server** and point your program at `http://127.0.0.1:1234/v1`.

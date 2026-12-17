@@ -51,7 +51,7 @@ run.bat         # starts the app
 Good to know:
 
 - If you pick a model and send a message without loading it first, RulZ loads it for you with its saved settings. A message sent while the model is still loading waits for it.
-- Turn on **Remember settings for this model** to keep the settings you chose for next time. See [Loading Models](LLM-Suite-Loading-Models) for every option.
+- Turn on **Save as this model's default settings** (called Remember settings for this model before 0.70.0) to keep the settings you chose for next time. See [Loading Models](LLM-Suite-Loading-Models) for every option.
 - By default, loading a second model unloads the first. You can change that in **Settings → Models**.
 
 ## Where to go next
