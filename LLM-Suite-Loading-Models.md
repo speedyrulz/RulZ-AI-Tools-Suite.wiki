@@ -344,6 +344,38 @@ Models in use by a chat, a batch run, an API request or lease, or a phone job ar
 
 Opening a chat or a writing job with a model that is not loaded yet still loads it as before, without asking.
 
+## Fast resume (0.68.0)
+
+Long chats are saved to disk when a model is unloaded, so they continue quickly after the next load.
+
+<details>
+<summary>More details</summary>
+
+Before it can answer, a model has to process the whole chat. In a long chat that takes a while after every load. With Fast resume, `llama-server` writes the long prompts it has processed (8,000 tokens or more) to disk when a model on this PC is unloaded or the app closes. After the next load with the same model and settings, the chat or Writing project continues from there.
+
+Time to the first word of the next message in a 30,000-token chat after a reload, measured on an RTX 5060 Ti with 16 GB:
+
+| Model | Without Fast resume | With Fast resume | Saved file |
+| --- | --- | --- | --- |
+| Gemma 4 12B Q4_K_M | 17.1 s | 1.6 to 1.8 s | 760 MB |
+| Qwen 3.5 9B Q8_0 | 9.1 to 9.2 s | 1.2 s | 650 MB |
+
+It is on by default. **Settings → Fast resume** has the switch, the size limit (50 GB), the space used now and **Clear saved chats**. The files used longest ago are deleted first, and 10 GB of the drive always stay free.
+
+Good to know:
+
+- **Engine:** it needs llama.cpp **b13375 or newer**. With an older build models load as before, and the settings say so. You can [update the engine from the app](LLM-Suite-Building-the-Engine#update-from-the-app-0660).
+- **Privacy:** the files hold the text of your chats, unencrypted. Prompts that other programs send through the [API server](LLM-Suite-Local-API-Server) are saved too.
+- **Deleting a chat** also deletes every saved file that may hold its text. Other chats that used the model in the same session can lose their files with it; those chats stay and are only processed again.
+- **Chats that start the same:** when you switch to a chat that shares its beginning (for example a long system prompt) with the one now loaded, its file is read only if it saves more than 8,000 tokens. Otherwise that chat is processed once.
+- **Space:** each loaded model can add at most 16 GB. A chat that you continue after a reload is saved as a new file next to its old one.
+- **Closing takes a little longer:** the model shows **Saving long chats**, for at most about a minute.
+- **Nothing is saved** at a Windows logoff, after a crash of the app, or when a model has to be ended by force.
+- **LoRA adapters:** a chat is saved only when every adapter runs at strength 1.
+- It is off for embedding and reranking models, benchmarks, rentals and OpenRouter models, and when your own extra arguments set a prompt cache.
+
+</details>
+
 ## Load progress and errors
 
 The top bar shows a progress bar based on llama-server's output. If a load fails, an error appears with the most relevant log lines; open the full log with the file icon on that model's chip. See [Troubleshooting](LLM-Suite-Troubleshooting) for common failures.

@@ -15,6 +15,7 @@ Open it with **Ctrl+5**.
 | --- | --- |
 | **Engine** | **llama.cpp folder**: the folder with `llama-server.exe` (empty = look in the usual places), with **Browse** and **Test** buttons, and the detected version and GPUs. See [Building the Engine](LLM-Suite-Building-the-Engine). |
 | **Models** | The models folder, and whether loading a model **unloads the previous one** (on by default). See [Model Library](LLM-Suite-Model-Library). |
+| **Fast resume** | **Save long chats to disk** (on by default), the **Size limit** (50 GB by default), the space used now and **Clear saved chats**. See [Fast resume](LLM-Suite-Loading-Models#fast-resume-0680) (0.68.0+). |
 | **Writing** | **Projects folder**: where your novel projects live, one folder per project (default `Documents\RulZ Novels`), with **Change…** and **Open folder**. See [Writing Mode](LLM-Suite-Writing-Mode). |
 | **Phone access** | **Let my phone connect** and its **Port** (7421 by default), the QR code and pairing code, **New pairing code**, and the phones connected right now. See [Writer for Android](Writer-Android-App). |
 | **vast.ai machines** | The favorite and the ignored vast.ai machines, with **Remove favorite** and **Un-ignore**. The lists are shared with the other RulZ apps that rent on vast.ai. See [vast.ai](LLM-Suite-vast-ai#favorite-and-ignored-machines-0460). |
@@ -77,6 +78,7 @@ Everything the app saves is in `%APPDATA%\RulZ LLM Suite` (usually `C:\Users\<yo
 | `benchmarks.json` | The runs of the [load-settings benchmark](LLM-Suite-Model-Library#benchmarking-load-settings), newest 100 |
 | `adventures\` | Your [Adventure](LLM-Suite-Adventure-Mode) stories, one file each |
 | `writing-bench\` | Runs and prompts of the [Writing benchmark](LLM-Suite-Writing-Mode#writing-benchmark) |
+| `prompt-cache\` | The long chats saved by [Fast resume](LLM-Suite-Loading-Models#fast-resume-0680), readable text included; clear it in **Settings → Fast resume** (0.68.0+) |
 | `presets.json` | Chat presets |
 | `conversations\` | One JSON file per chat |
 | `conversations-index.json` | A summary of each chat, so the chat list opens quickly; safe to delete, it is rebuilt |

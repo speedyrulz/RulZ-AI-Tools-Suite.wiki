@@ -13,6 +13,7 @@ RulZ LLM Suite is a Windows desktop app for running large language models on you
 - **Manage models** — point the app at a folder; it finds every `.gguf`, reads its metadata, and pairs vision projectors and draft heads with the right model. You can give models labels and filter by column, and benchmark load settings to find the fastest for your hardware. → [Model Library](LLM-Suite-Model-Library)
 - **Load models your way** — context length, GPU offload and split, flash attention, KV-cache quantization, speculative decoding, LoRA adapters and more, with a memory estimate before you load. → [Loading Models](LLM-Suite-Loading-Models)
 - **Chat** — streaming replies, reasoning blocks, Markdown and code, image and file attachments, editing and branching, presets, and a context meter. → [Chat](LLM-Suite-Chat)
+- **Pick long chats up quickly** — with [Fast resume](LLM-Suite-Loading-Models#fast-resume-0680), long chats are saved to disk when a model is unloaded and continue after the next load without being processed again. → [Loading Models](LLM-Suite-Loading-Models#fast-resume-0680)
 - **Hand off long chats** — when a chat nears the context limit, the model writes a summary and a new chat carries on from it. → [Chat](LLM-Suite-Chat#handoff-to-a-new-chat)
 - **Use tools through MCP** — connect MCP servers, approve each call, and let the model load only the tools it needs from large servers. → [MCP Tools](LLM-Suite-MCP-Tools)
 - **Write a novel** — an outline of chapters and scenes, a story bible pulled in by keyword, and a scene editor where the model drafts, continues and rewrites as changes you accept or reject. → [Writing Mode](LLM-Suite-Writing-Mode)
@@ -34,6 +35,7 @@ All pages are listed in the sidebar. [Keyboard Shortcuts](LLM-Suite-Keyboard-Sho
 
 | Version | Highlights |
 | --- | --- |
+| **0.68.0** | **Fast resume.** When a model is unloaded or the app closes, long chats (8,000 tokens or more) are saved to disk. After the next load with the same settings they continue without being processed again: in a test, the next reply in a 30,000-token chat started after 1.2 to 1.8 seconds instead of 9 to 17. On by default, up to 50 GB, with **Clear saved chats** in **Settings → Fast resume**. Needs llama.cpp b13375 or newer; with an older build models load as before ([Loading Models](LLM-Suite-Loading-Models#fast-resume-0680)). |
 | **0.67.4** | **Auto-stop after a restart.** A [vast.ai rental](LLM-Suite-vast-ai) that is stopped and started again always gets its watchdog, the small program that stops it at its limits while the app or the PC is off. Before, the watchdog could end right after such a restart, and the rental then had no automatic stop of its own. |
 | **0.67.3** | **Up-to-date word counts on the phone.** After you edit a scene or a Bible entry on the computer, the [phone app](Writer-Android-App) now shows the new word counts and entry names right away. |
 | **0.67.2** | **Saves and projects.** LLM Suite no longer says a save failed when the text was in fact saved. When the [phone app](Writer-Android-App) leaves a project that is still opening, the project is now closed on the computer too. |
