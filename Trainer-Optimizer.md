@@ -82,6 +82,7 @@ It runs on your own computer and listens only to your own computer by default.
 
 | Version | Highlights |
 | --- | --- |
+| **0.34.0** | **Ostris MGIT.** The knowledge base has a recipe for the Trainer's new experimental model (Trainer 4.122.0), with the memory and speed measured in our own runs. The app also knows the Trainer's newer settings, such as module dropout and the Keel timestep switches. |
 | **0.33.2** | **Faster pages.** After the first load, a page opens in well under a tenth of a second instead of about a third. The Knowledge tab is built when you first open it, and the app remembers for 30 seconds which AI tools are installed. The image grids on the Runs tab load small copies; click an image for the full-size original. |
 | **0.33.1** | Only the app's own tests changed: they no longer read the vast.ai instances saved on the PC that runs them. Nothing changes in the app. |
 | **0.33.0** | **MiniMax-H3: video clips in a character set.** A set with clips now starts at **73 frames** (about 3 seconds) at 512 px instead of 39 frames; with 24 GB of VRAM or less, 39 frames at 384 px instead of 22. New notes say what users report on clip size and length, which frame counts H3 takes, how RulZ AI Trainer cuts a long clip and stretches a short one, and what to lower first when memory runs out. From community reports; 73 frames is not yet tested in RulZ AI Trainer. |

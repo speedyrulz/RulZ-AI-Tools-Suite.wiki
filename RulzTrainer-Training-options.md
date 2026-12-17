@@ -180,6 +180,26 @@ The adapter is the kind of small add-on file the trainer makes: LoRA (the usual 
 
 </details>
 
+## Ostris MGIT (4.122.0)
+
+Experimental. [Ostris MGIT](https://huggingface.co/ostris/ostris_mgit_preview) is a preview by the maker of ai-toolkit, and it is not a diffusion model. A picture is a grid of codes; training hides some of them and the model guesses them. There is no noise, so some settings have nothing to act on.
+
+- **Start.** Pick *Ostris-MGIT-Preview* in the Wizard. It sets ai-toolkit's defaults: rank 16, AdamW 8-bit at 1e-4, `reference` timesteps, previews at 30 steps and CFG 3.5. The download is one 17 GB file.
+- **The weights will change.** A LoRA belongs to the version it was trained on. After an update, train again.
+- **Its own settings.** *First-step chance* (`mgit_first_step_chance`, 0.1) hides every code in that share of the steps. *Picture-feature loss weight* (`mgit_feature_weight`, 1.0) compares the guessed picture with the real one; it costs about 1.5 GB of GPU memory and makes the steps that use it 70 to 80% longer, and 0 turns it off. *Picture-feature cutoff* (`mgit_feature_cutoff`, 0.2) limits that to pictures with enough visible codes. *Preview temperature* (`mgit_temperature` 1.0 to `mgit_temperature_end` 0.2) sets how freely previews pick codes.
+- **Greyed out.** LoRA Isolation's trigger-free pass, the identity and body losses, reward steps, training maps, the region prior, region watch and steering, Band loss, parallel races, edit pairs and a full fine-tune. The form says why at each one.
+- **Still on.** Region weights, caption dropout, flips, the weight average, weight noise, likeness probes, samples, resume, block swap and races one after another.
+
+| Precision (rank 16, 1 MP, batch 1, RTX 5090) | Peak GPU memory | Seconds a step |
+| --- | --- | --- |
+| bf16 | 19.2 GB | 0.70 |
+| int8 | 12.2 GB | 0.55 |
+| nvfp4 | 9.2 GB | 0.63 |
+| int8, 18 blocks swapped | 8.6 GB | 0.57 |
+| nvfp4, 14 blocks swapped | 7.5 GB | 0.61 |
+
+In short tests on one person, face likeness rose quickly for a few hundred steps and then slowly: 18% untrained, about 40% after 200 to 600 steps, 45% at step 2000. Four times the learning rate scored the same. Not tried yet: cards under 32 GB, two GPUs, styles, self-training and LoRA types other than plain LoRA.
+
 ## MiniMax H3: voices and sound (4.121.0)
 
 Experimental, and not yet run on the real model. H3 makes sound with its video, so a LoRA can learn a voice. Train only your own voice or a voice you have permission to use.

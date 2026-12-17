@@ -8,11 +8,11 @@ much each save looks like your subject and keeps the best one. The finished file
 <summary>Which models it trains</summary>
 
 - **Image models:** Krea 2, MOSS-Image, Bria FIBO 2.0, Qwen-Image 2.1, FLUX 3 Klein, FLUX.2 Klein 9B, FLUX.2 Klein
-  4B, Z-Image, Anima (and its community 2.9B version), Ideogram 4, Ideogram 4.6, P-H3-Image, MiniMax-H3-Image and SDXL (with its
+  4B, Z-Image, Anima (and its community 2.9B version), Ideogram 4, Ideogram 4.6, P-H3-Image, MiniMax-H3-Image, Ostris MGIT and SDXL (with its
   fine-tunes such as Illustrious, Pony and NoobAI).
 - **Video models:** MiniMax H3, PAN 2, Wan 2.2 TI2V-5B, Wan 2.2 T2V-A14B, Wan 2.2 I2V-A14B, LTX-2.3 and LTX-2.5. They
   train on pictures and on video clips; LTX-2.3, LTX-2.5 and (experimental) MiniMax H3 learn sound as well.
-- **Experimental:** the H3 models (MiniMax H3, P-H3-Image, MiniMax-H3-Image), PAN 2, the Wan 2.2 models, LTX-2.3,
+- **Experimental:** the H3 models (MiniMax H3, P-H3-Image, MiniMax-H3-Image), Ostris MGIT, PAN 2, the Wan 2.2 models, LTX-2.3,
   LTX-2.5 and SDXL. Several of these have not been through a full real training run yet; the
   [README](https://github.com/speedyrulz/RulZ-AI-Tools-Suite/blob/main/apps/RulzTrainer/README.md#readme) says which.
 - **Where the files load:** ComfyUI, with two exceptions: FIBO 2.0 LoRAs load in diffusers, and PAN 2 needs a
@@ -80,6 +80,7 @@ The full reference, with every option and the measurements behind the defaults, 
 
 | Version | What changed |
 | --- | --- |
+| 4.122.0 | **Ostris MGIT (experimental).** LoRA training for Ostris' new preview model, which is not a diffusion model: it writes a picture as a grid of codes and learns by guessing hidden ones. bf16 from 22 GB cards, int8 from 14 GB, nvfp4 below, block swap for smaller ones. Run on the real model on a rented RTX 5090, and the LoRAs load in ComfyUI with Ostris' nodes. Settings that need noise are greyed out with the reason. See [Training options](RulzTrainer-Training-options#ostris-mgit-41220). |
 | 4.121.0 | **MiniMax H3 learns voices (experimental).** Video clips with a sound track now train their sound together with the picture, and plain recordings (`.wav`, `.mp3`, `.flac`, `.m4a`, `.aac`, `.ogg`, `.opus`) train a voice with no video. Clip samples are saved as an `.mp4` with sound. New H3 runs on clips with sound train it by default; set *Audio loss weight* to 0 for the old behaviour. A training state from an older version resumes without sound. Downloading samples from a rental now includes sample clips. Not yet run on the real model. See [Training options](RulzTrainer-Training-options#minimax-h3-voices-and-sound-41210). |
 | 4.120.0 | **Module dropout.** A new setting, off by default, skips whole LoRA layers at random on each training batch and scales up the ones kept, which may help a small set that overfits. It can differ per row of a race. Not yet tried on a real training run. See [Training options](RulzTrainer-Training-options#module-dropout-41200). |
 | 4.119.0 | **Step limits per timestep type, and a LoRA at each switch.** With Keel's timestep switching, the first two types can have a minimum and a maximum number of steps, and the LoRA is saved at each switch as `<job>_switch1_<type>_<step>.safetensors`, which Keep checkpoints never deletes. Not yet tried on a real training run. See [Training options](RulzTrainer-Training-options#pull-back-on-held-out-photos-and-timestep-switching). |
