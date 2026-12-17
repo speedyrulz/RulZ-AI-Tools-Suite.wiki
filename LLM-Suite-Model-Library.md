@@ -106,6 +106,23 @@ Not yet tried on a real GPU.
 
 </details>
 
+## Update notices (0.71.0)
+
+**Check for updates** at the top of My Models compares each model with the Hugging Face repository it came from. A model with a newer version there gets an **Update** badge (for example a re-uploaded quant or a fixed chat template); one whose files were taken down gets **Removed upstream** (your copy keeps working). The count shows next to the folder line.
+
+The model's details show the repository, what changed (old and new size) and **Download update**. The new files download beside the old ones, are checked against the Hub's sha256, and only then do the old files go to the Recycle Bin. Unload the model first: Windows does not let a file in use be replaced. If the Recycle Bin still refuses, the checked download waits on the Discover page until you resume it.
+
+<details>
+<summary>More details</summary>
+
+- Files that [Discover](#discover-and-download) downloaded are compared by the sha256 recorded when the download finished, so even a change that keeps the size is found.
+- A model from elsewhere counts when it sits in `<models folder>\<owner>\<repo>\` (the layout Discover uses), and is compared by size only.
+- Vision projectors and draft files are checked when Discover downloaded them (their names on disk can differ from the repository's).
+- **Settings → Models → Check for model updates once a day** runs the check in the background. It is off at first, because it tells Hugging Face which repositories you have.
+- The last result is kept in `model-updates.json` and the download records in `model-sources.json`, both in the app's data folder.
+
+</details>
+
 ## Other actions
 
 - **Load** opens the load panel with that model selected.

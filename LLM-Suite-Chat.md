@@ -82,6 +82,14 @@ Hover a message for its actions: **copy**, **edit**, **regenerate** (or resend, 
 
 **Copy** copies the message's text without its reasoning. **Delete** on your own message also deletes the reply that answers it, so no answer is left without its question; on a reply it deletes only that reply. Since 0.6.0 a pop-up offers **Undo**, which puts the deleted messages back where they were. Delete is unavailable while a reply is being written.
 
+## Prompt library (0.72.0)
+
+Save prompts you use often and call them up by typing **/** in an empty chat box: `/sum` lists the prompts whose title starts with or contains "sum", the ones you use most first. **↑ ↓** choose, **Enter** or **Tab** uses one, **Esc** closes the list. The text goes into the box, where you can still change it before you send.
+
+A prompt can have fields, written `{{name}}` or `{{name|default}}`. Picking such a prompt asks for them in a small form (**Ctrl+Enter** inserts). `{{date}}`, `{{time}}` and `{{clipboard}}` fill themselves.
+
+The **book** button next to the paperclip opens the library: **New prompt**, edit the title (the `/` command) and text, **Delete**, and **Import** or **Export** the whole list as JSON. **Save as prompt** on any message you wrote opens it with that text. The library is kept in `prompts.json` in the app's data folder.
+
 ## Compare two models side by side
 
 The **Compare** tab at the top of the Chat page (0.67.0) sends one prompt to two candidates and shows both replies next to each other, each with its speed in tokens per second.
