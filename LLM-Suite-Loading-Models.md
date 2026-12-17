@@ -165,7 +165,7 @@ For a mixture-of-experts model that is too big for your VRAM: the experts stay i
 
 Choose **Automatic GPU cache** under **MoE expert offload**. llama.cpp works out the sizes when the model loads. If the whole model fits in VRAM, it uses no cache.
 
-**Free VRAM.** While a model uses the cache, its chip in the top bar has a **Free VRAM** button. It gives the cache's memory to other programs, such as a game or an image workflow, while the model stays loaded; replies are slower meanwhile. **Take VRAM back** fills it again.
+**Free VRAM.** While a model uses the cache, its chip in the top bar has a **Free VRAM** button. It gives the cache's memory to other programs, such as a game or an image workflow, while the model stays loaded; replies are slower meanwhile. **Take VRAM back** takes the memory again.
 
 <details>
 <summary>More details</summary>
@@ -174,7 +174,7 @@ Choose **Automatic GPU cache** under **MoE expert offload**. llama.cpp works out
 - Set a **context length** instead of **Auto (fit)**, and leave **GPU offload** on **Auto** and the batch sizes empty. Otherwise the cache gets less room.
 - The cache takes almost all free VRAM. [Unloading idle models](#several-models-at-once) counts it as memory that unloading the model frees.
 - In a test with Gemma 4 26B-A4B on an RTX 4060 Ti 16 GB, the cache was 9.1 GB. New text was written at 41 to 59 tokens per second; with the VRAM freed, replies were clearly slower.
-- After **Take VRAM back** the cache starts empty and fills again as the model reads and writes new text. Until then replies are slower; in the test, repeating one and the same request stayed at about half speed until a new message came in. If another program still uses the VRAM, the model keeps working without the cache and you can try again later.
+- After **Take VRAM back** fork builds from b13413 on load the same experts into the cache again, so the speed is back with the next reply. In the test this took 3 to 4 seconds for 9.1 GB. With an older build the cache starts empty and fills as the model writes, and replies are slower until then. If another program still uses the VRAM, the model keeps working without the cache and you can try again later.
 - An extra argument that places the experts itself (such as `--cpu-moe` or `--moe-cache-mib`) wins over this setting.
 - It is not used on rentals.
 
