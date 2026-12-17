@@ -19,12 +19,13 @@ The main load settings: context length (how much text the model sees at once), G
 | --- | --- |
 | **Context length** | How many tokens the model can see at once. The slider goes up to the model's trained maximum. **Auto (fit)** lets llama.cpp choose what fits in memory. Default: 8K. Longer contexts need more memory for the KV cache. |
 | **GPU offload** | **Auto (fit to VRAM)** fits as many layers as possible into free VRAM; **All layers on GPU** forces everything onto the GPU; **Custom layer count** sets an exact number. Layers that don't fit run on the CPU, which is slower. |
-| **MoE expert offload** | Shown for mixture-of-experts models (the model library lists them as "*n* of *m* experts active"). **Off** (the default) leaves the experts to **GPU offload**; **All experts on CPU** keeps the expert weights in system RAM while attention and the shared weights stay on the GPU; **Experts of first N layers** does that for the first N layers only. A big MoE model runs much faster this way than with fewer GPU layers, because each token only uses a few experts. Set **GPU offload** to **All layers on GPU** so the freed VRAM is used. See [MoE expert offload](#moe-expert-offload). (0.14.0+) |
+| **MoE expert offload** | Shown for mixture-of-experts models (the model library lists them as "*n* of *m* experts active"). **Off** (the default) leaves the experts to **GPU offload**; **All experts on CPU** keeps the expert weights in system RAM while attention and the shared weights stay on the GPU; **Experts of first N layers** does that for the first N layers only; **Automatic GPU cache** (0.69.0+) keeps the experts in RAM and the most used ones in the free VRAM. A big MoE model runs much faster this way than with fewer GPU layers, because each token only uses a few experts. Set **GPU offload** to **All layers on GPU** so the freed VRAM is used. See [MoE expert offload](#moe-expert-offload). (0.14.0+) |
 | **GPUs** | **Split across all GPUs (by free memory)**, **Only GPU *n*** (to keep a model on one card), or **Custom split**, which gives each GPU a slider. See [Splitting a model across GPUs](#splitting-a-model-across-gpus). |
 | **Flash attention** | Auto, On or Off. Auto is right for almost everyone. |
 | **K cache / V cache** | The numeric type of the KV cache. `Q8_0` is the default for new models and roughly halves its memory with little quality loss (`F16` is full precision); the **Save VRAM (Q8_0, about half the size)** and **Full precision (F16)** buttons set both at once, and the draft head's cache too; lower types save more at a cost. A quantized V cache needs flash attention: with **Flash attention** set to **Off**, the V cache uses `F16`. |
 | **Vision projector** | Shown when the model has an `mmproj` file. On by default; turn it off to save its memory when you don't need images. **Keep vision projector on CPU** keeps it loaded but in system memory, saving 0.5–1.5 GB of VRAM at the cost of slower image reading. |
 | **Speculative decoding** | Shown when the model has built-in MTP layers or a draft head, or when any draft file is in your models folder, with its own settings. See [Speculative decoding](#speculative-decoding). |
+| **Faster repeated text** | Copies longer passages that already appeared in the chat. Off by default. See [Faster repeated text](#faster-repeated-text-0690). (0.69.0+) |
 
 </details>
 
@@ -155,6 +156,27 @@ Mixture-of-experts models (Qwen3 / Qwen3.5 MoE, Gemma 4 26B-A4B, gpt-oss and oth
 - Start with **All experts on CPU** and **GPU offload: All layers on GPU**. If VRAM is left over, switch to **Experts of first N layers** and lower N until the estimate says the model no longer fits, then go back up one or two.
 - The [memory estimate](#memory-estimate) reads each layer's expert size from the model file, takes it off the GPU total and shows "*x* GB experts in RAM" under **Weights**. If the experts don't fit in free RAM, it says **Likely out of memory**.
 - Older model-library entries are read again once after updating to 0.14.0, so the sizes are known.
+
+</details>
+
+### Automatic GPU cache (0.69.0)
+
+For a mixture-of-experts model that is too big for your VRAM: the experts stay in system RAM, and the free VRAM holds the ones used most.
+
+Choose **Automatic GPU cache** under **MoE expert offload**. llama.cpp works out the sizes when the model loads. If the whole model fits in VRAM, it uses no cache.
+
+**Free VRAM.** While a model uses the cache, its chip in the top bar has a **Free VRAM** button. It gives the cache's memory to other programs, such as a game or an image workflow, while the model stays loaded; replies are slower meanwhile. **Take VRAM back** fills it again.
+
+<details>
+<summary>More details</summary>
+
+- It needs a llama.cpp build that has the option, such as the speedyrulz/llama.cpp fork at b13411 or newer. With another build the choice is greyed out, and a model that already has it set loads without it.
+- Set a **context length** instead of **Auto (fit)**, and leave **GPU offload** on **Auto** and the batch sizes empty. Otherwise the cache gets less room.
+- The cache takes almost all free VRAM. [Unloading idle models](#several-models-at-once) counts it as memory that unloading the model frees.
+- In a test with Gemma 4 26B-A4B on an RTX 4060 Ti 16 GB, the cache was 9.1 GB. New text was written at 41 to 59 tokens per second; with the VRAM freed, replies were clearly slower.
+- After **Take VRAM back** the cache starts empty and fills again as the model reads and writes new text. Until then replies are slower; in the test, repeating one and the same request stayed at about half speed until a new message came in. If another program still uses the VRAM, the model keeps working without the cache and you can try again later.
+- An extra argument that places the experts itself (such as `--cpu-moe` or `--moe-cache-mib`) wins over this setting.
+- It is not used on rentals.
 
 </details>
 
@@ -343,6 +365,21 @@ Since 0.64.0, with **Unload the previous model** off, **Load** and **Reload** ch
 Models in use by a chat, a batch run, an API request or lease, or a phone job are never offered, and the choice is checked again just before anything is unloaded: if a model came into use meanwhile, the app asks again or stops with a message, and nothing is unloaded. CPU-only loads (0 GPU layers), rentals and OpenRouter models are never asked about, and when nvidia-smi cannot be read the load goes as before. If another model is still starting, the check waits for it (up to 3 minutes), so that the memory reading is right.
 
 Opening a chat or a writing job with a model that is not loaded yet still loads it as before, without asking.
+
+## Faster repeated text (0.69.0)
+
+Copies longer passages that already appeared in the chat instead of writing them token by token. Turn it on with **Faster repeated text** in the load settings; it is off by default.
+
+<details>
+<summary>More details</summary>
+
+- It helps when the model repeats long text or code. In a test with Gemma 4 26B-A4B on an RTX 4060 Ti, repeating a short piece of code ran at 86 to 90 tokens per second instead of 61.
+- New writing gains nothing, and short edits can be a little slower: in the same test they ran between the same speed and 41 tokens per second instead of 55.
+- The output quality is unchanged: the model checks every copied token.
+- It works with or without a draft head for [speculative decoding](#speculative-decoding).
+- It needs the same llama.cpp build as the [automatic GPU cache](#automatic-gpu-cache-0690), and is not used on rentals. A `--spec-type` in the extra arguments wins over it.
+
+</details>
 
 ## Fast resume (0.68.0)
 

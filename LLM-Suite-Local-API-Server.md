@@ -99,6 +99,7 @@ The OpenAI- and Anthropic-compatible endpoints the server answers, and what each
 | `POST /v1/messages`, `POST /v1/messages/count_tokens` | Anthropic Messages API. |
 | `POST /tokenize`, `/detokenize`, `/apply-template`, `/infill`, `/reranking` | llama.cpp's own helper endpoints. `/completion`, `/completions`, `/embedding`, `/embeddings`, `/rerank`, `/v1/chat/completions/input_tokens` and `/v1/responses/input_tokens` are passed on to llama-server too. |
 | `POST /v1/models/{id}/unload` | Unloads every running copy of that model, including one you loaded from the app, and replies with the model's entry plus `unloaded` (how many it stopped). (0.8.0+) |
+| `GET` / `POST /v1/moe-cache` | Read, free or take back the GPU cache of loaded models. See [Free VRAM](#free-vram-0690). (0.69.0+) |
 | `GET /v1/models/{id}/load-config`, `POST` the same | Read or change a model's saved load settings. See [below](#load-settings-from-other-apps). (0.3.5+) |
 | `GET /props`, `/slots`, `/metrics`, `/lora-adapters` | llama.cpp status endpoints; pass `?model=` to say which model. |
 | `GET` / `POST /v1/re/sessions/{id}` (0.13.0+), `GET /v1/re/overview`, `POST /v1/re/practice/{task}/prepare` and `/grade` (0.15.0+), `POST /v1/re/kit` (0.27.0+), `GET /v1/re/skills` and `GET /v1/re/skills/{name}` (0.44.0+) | Reverse Engineering sessions and practice tasks for other apps; `/v1/re/kit` with `{"kitDir": "<folder>"}` (as `application/json`, a folder on this computer) changes the practice kit folder. Since 0.27.0 every reverse-engineering `POST` from a web page (a request with an `Origin` header) is refused. The skill routes return the RE skills' texts and are refused for any web page (an `Origin` header, or a host name that is not this computer's). See [Sessions from other apps](LLM-Suite-Reverse-Engineering#sessions-from-other-apps). |
@@ -148,6 +149,8 @@ curl http://127.0.0.1:1234/v1/models/YOUR-MODEL-NAME/load-config -H "Content-Typ
 | `cacheTypeK`, `cacheTypeV` | `f16`, `bf16`, `f32`, `q8_0`, `q5_1`, `q5_0`, `q4_1`, `q4_0`, `iq4_nl` |
 | `parallel` | 1 to 64 |
 | `cpuMoe` (0.14.0+) | `"off"`, `"all"` (every expert on the CPU), or a number N (the experts of the first N layers) |
+| `moeCache` (0.69.0+) | `true` / `false`: the [automatic GPU cache](LLM-Suite-Loading-Models#automatic-gpu-cache-0690). Sending `cpuMoe` without it turns it off. |
+| `ngramSuffix` (0.69.0+) | `true` / `false`: [Faster repeated text](LLM-Suite-Loading-Models#faster-repeated-text-0690) |
 | `mmprojOnCpu` (0.10.0+) | `true` / `false`: **Keep vision projector on CPU** |
 | `useDraft` | `true` / `false` |
 | `splitMode` (0.3.7+) | `"auto"`, `"single"`, `"custom"` |
@@ -168,6 +171,26 @@ A chat-completions request may also carry llama.cpp's own `lora` field, `[{ "id"
 - `"dry_run": true` (0.3.7+) saves nothing and restarts nothing: the reply shows the changed settings with their memory estimate, so a form can show whether they fit while you edit.
 - Bad values and any other fields are refused with `400`. File paths (chat template), tensor overrides and extra llama-server arguments can only be changed in the app, because the server may be reachable from your network.
 - The API key setting applies here like everywhere else.
+
+</details>
+
+## Free VRAM (0.69.0)
+
+Lets a script free the [GPU cache](LLM-Suite-Loading-Models#automatic-gpu-cache-0690) of loaded models before another job and take it back afterwards.
+
+```
+curl http://127.0.0.1:1234/v1/moe-cache -H "Content-Type: application/json" -d '{"action":"release"}'
+curl http://127.0.0.1:1234/v1/moe-cache -H "Content-Type: application/json" -d '{"action":"restore"}'
+```
+
+<details>
+<summary>More details</summary>
+
+- Without `"model": "<id>"` it applies to every loaded model on this PC that has a cache. With none, the reply is `"ok": true` and an empty `models` list, so a script can always call it.
+- **Check `ok`, not only the status.** The reply is `200` also when the memory could not be taken back because another program uses it; each model then has its own `ok` and `error`.
+- `GET /v1/moe-cache` only reads: `state` (`active` or `released`), `configured_mib` and `reclaimed_mib` per model.
+- A named model without a cache, on a rental or at OpenRouter gets `409`, an unknown one `404`. While a job such as a benchmark holds the models, the reply is `503`.
+- The change happens between two steps of a running reply, so it can take a moment; the reply goes on.
 
 </details>
 
