@@ -304,6 +304,8 @@
 **Using the app**
 - [Getting Started](ComfyUI-Launcher-Getting-Started)
 - [Configurations](ComfyUI-Launcher-Configurations)
+- [Keep Running](ComfyUI-Launcher-Keep-Running)
+- [Remote Control](ComfyUI-Launcher-Remote-Control)
 
 **Help**
 - [Settings and Troubleshooting](ComfyUI-Launcher-Settings-and-Troubleshooting)

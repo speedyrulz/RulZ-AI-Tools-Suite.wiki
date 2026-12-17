@@ -5,13 +5,15 @@ click, keep it up to date and start it, all from one window.
 
 ![The launcher's home page](https://raw.githubusercontent.com/speedyrulz/RulZ-AI-Tools-Suite/main/docs/screenshots/home-dark.png)
 
-**Latest version: 1.45.0**, which adds **Settings backup**: save the settings of your apps in one file, without any key, and
+**Latest version: 1.45.1**. 1.45.0 added **Settings backup**: save the settings of your apps in one file, without any key, and
 put them back on this PC or another one.
 What changed in every version is in the [release history](Settings-and-Launcher-Updates#release-history).
 
 <details>
 <summary>What changed in recent launcher versions</summary>
 
+- **1.45.1** brings four app guides in the launcher up to date (LLM Suite, LLM Trainer, Coding Agent, ComfyUI
+  Launcher) and corrects the Music Trainer and Model Library pages.
 - **1.45.0** adds **Settings backup** to the Maintenance page. One file holds the settings of your installed apps, never a
   key. A restore shows what changes, asks for a tick where a setting belongs to one PC or opens something, and can be
   undone. See [Settings backup](Settings-and-Launcher-Updates#settings-backup).
@@ -111,7 +113,7 @@ Click an app's name for its guide. The sidebar on the right lists every page of 
 | App (guide) | Category | What it does |
 | --- | --- | --- |
 | [RulZ AI Trainer](RulzTrainer) | Training | Trains LoRAs for image and video models (Krea 2, Qwen-Image, FLUX, Z-Image, Wan 2.2, LTX and more) with a guided WebUI, on your GPU or on rented vast.ai GPUs |
-| [RulZ Music Trainer](Music-Trainer) | Training | Trains music LoRAs (ACE-Step 1.5 and Stable Audio 3), with a player for every sample and ComfyUI-ready exports |
+| [RulZ Music Trainer](Music-Trainer) | Training | Trains music LoRAs (ACE-Step 1.5, Stable Audio 3, and experimental YuE2 and HeartMuLa), with a player for every sample and ComfyUI-ready exports |
 | [RulZ LLM Trainer](LLM-Trainer) | Training | Trains LoRA adapters for local language models on one or two 16 GB cards, including long sessions from RulZ LLM Suite, and exports them as GGUF |
 | [RulZ AI Trainer Optimizer](Trainer-Optimizer) | Training | Suggests starting settings for a character LoRA in RulZ AI Trainer, reads finished runs and suggests fixes |
 | [Rulz Training Captioner](Training-Captioner) | Datasets | Writes captions for training images with a vision model on your GPUs or a rented one |
@@ -133,8 +135,8 @@ Click an app's name for its guide. The sidebar on the right lists every page of 
 
 ### Phone apps
 
-These are not installed by the launcher: press **Coding Agent for Android** or **Writer for Android** on its home
-page and scan the QR code with your phone.
+These are not installed by the launcher: press **Coding Agent for Android**, **Writer for Android**, **Studio for
+Android** or **ComfyUI Remote for Android** on its home page and scan the QR code with your phone.
 
 | App (guide) | What it does |
 | --- | --- |

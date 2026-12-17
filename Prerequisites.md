@@ -10,7 +10,7 @@ app never installs it along the way, but you can still press its **Install** but
 
 | Prerequisite | What the launcher looks for | Installed by the launcher |
 | --- | --- | --- |
-| **Python** | `python` on PATH, version 3.10 or newer (an app can ask for more: RulZ Image Crawler needs 3.11 or newer). The Microsoft Store's `python` stand-in does not count. When no usable `python` is on PATH, a per-user python.org install that is not on PATH is found too | Yes, Python 3.12 |
+| **Python** | `python` on PATH, version 3.10 or newer (an app can ask for more: RulZ Image Crawler and RulZ Model Library need 3.11 or newer, RulZ LLM Trainer and RulZ Pose and Body Match need 3.12). The Microsoft Store's `python` stand-in does not count. When no usable `python` is on PATH, a per-user python.org install that is not on PATH is found too | Yes, Python 3.12 |
 | **FFmpeg** | Both `ffmpeg` and `ffprobe` on PATH | Yes |
 | **Git** | `git` on PATH | Yes |
 | **NVIDIA GPU** | `nvidia-smi` answers, with driver 580 or newer and a card of compute capability 7.5 or higher, that is a GTX 16-series, RTX 20-series or newer (CUDA 13). A card whose compute capability the driver does not report passes on the driver check alone | No: a driver has to be installed by hand |

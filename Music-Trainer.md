@@ -16,7 +16,8 @@ trains, lets you compare checkpoints by ear (blind if you like) and races settin
 this PC's GPU or on GPUs rented from vast.ai, with a Fleet tab that queues runs and races over several of them, and
 a run on vast.ai can render its sample and probe songs on this PC's GPUs while the rented GPU keeps training. It can
 send you a text message when work ends, watch numbers on rented GPUs, keep track of what vast.ai costs, and put this
-PC to sleep or shut it down once all work is done. MiniMax-Music3, HeartMuLa and YuE2 are planned.
+PC to sleep or shut it down once all work is done. It also trains [YuE2](#yue2-0200) and [HeartMuLa](#heartmula-0210),
+so far checked on tiny test models only. MiniMax-Music3 is planned.
 
 </details>
 
