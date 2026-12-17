@@ -35,6 +35,7 @@ All pages are listed in the sidebar. [Keyboard Shortcuts](LLM-Suite-Keyboard-Sho
 
 | Version | Highlights |
 | --- | --- |
+| **0.68.1** | **Restarted rentals keep running.** A [vast.ai rental](LLM-Suite-vast-ai#auto-stop) that you start again on the website, while the app is closed or within ten minutes of its stop, gets a fresh time limit in the app too. Before, the app could stop it again on the old limit. |
 | **0.68.0** | **Fast resume.** When a model is unloaded or the app closes, long chats (8,000 tokens or more) are saved to disk. After the next load with the same settings they continue without being processed again: in a test, the next reply in a 30,000-token chat started after 1.2 to 1.8 seconds instead of 9 to 17. On by default, up to 50 GB, with **Clear saved chats** in **Settings → Fast resume**. Needs llama.cpp b13375 or newer; with an older build models load as before ([Loading Models](LLM-Suite-Loading-Models#fast-resume-0680)). |
 | **0.67.4** | **Auto-stop after a restart.** A [vast.ai rental](LLM-Suite-vast-ai) that is stopped and started again always gets its watchdog, the small program that stops it at its limits while the app or the PC is off. Before, the watchdog could end right after such a restart, and the rental then had no automatic stop of its own. |
 | **0.67.3** | **Up-to-date word counts on the phone.** After you edit a scene or a Bible entry on the computer, the [phone app](Writer-Android-App) now shows the new word counts and entry names right away. |
