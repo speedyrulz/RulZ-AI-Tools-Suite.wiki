@@ -187,8 +187,9 @@ Experimental. [Ostris MGIT](https://huggingface.co/ostris/ostris_mgit_preview) i
 - **Start.** Pick *Ostris-MGIT-Preview* in the Wizard. It sets ai-toolkit's defaults: rank 16, AdamW 8-bit at 1e-4, `reference` timesteps, previews at 30 steps and CFG 3.5. The download is one 17 GB file.
 - **The weights will change.** A LoRA belongs to the version it was trained on. After an update, train again.
 - **Its own settings.** *First-step chance* (`mgit_first_step_chance`, 0.1) hides every code in that share of the steps. *Picture-feature loss weight* (`mgit_feature_weight`, 1.0) compares the guessed picture with the real one; it costs about 1.5 GB of GPU memory and makes the steps that use it 70 to 80% longer, and 0 turns it off. *Picture-feature cutoff* (`mgit_feature_cutoff`, 0.2) limits that to pictures with enough visible codes. *Preview temperature* (`mgit_temperature` 1.0 to `mgit_temperature_end` 0.2) sets how freely previews pick codes.
-- **Greyed out.** LoRA Isolation's trigger-free pass, the identity and body losses, reward steps, training maps, the region prior, region watch and steering, Band loss, parallel races, edit pairs and a full fine-tune. The form says why at each one.
+- **Greyed out.** LoRA Isolation's trigger-free pass, the identity and body losses, reward steps, the region prior, region watch and steering, Band loss, parallel races, edit pairs, a full fine-tune, and saving or stopping on the held-out score. The form says why at each one.
 - **Still on.** Region weights, caption dropout, flips, the weight average, weight noise, likeness probes, samples, resume, block swap and races one after another.
+- **Training maps, region sweeps and held-out photos (since 4.123.0).** They work as for other models and only read; training does not change. A reading hides 25%, 50% or 75% of a picture's codes and counts how well the model guesses them, so the viewers say *Hidden* where they say *Noise* for other models. Compare the numbers between MGIT runs only.
 
 | Precision (rank 16, 1 MP, batch 1, RTX 5090) | Peak GPU memory | Seconds a step |
 | --- | --- | --- |
