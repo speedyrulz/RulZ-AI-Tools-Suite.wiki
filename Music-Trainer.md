@@ -326,6 +326,21 @@ them into 48 kHz audio. One LoRA trains both (rank 16, 60 s crops by default).
 - **Not checked yet:** YuE2 has only been run on a tiny model in the tests, not on the real weights, and its LoRA has
   not been loaded in ComfyUI.
 
+## HeartMuLa (0.21.0)
+
+Choose **HeartMuLa** at the top of the Train page. HeartMuLa-oss-3B makes songs with vocals from style tags and
+lyrics, frame by frame (HeartCodec's 8 codebooks at 12.5 frames a second). One LoRA trains its backbone and its
+codebook decoder (rank 16, 120 s from the start of each song by default).
+
+- **Licence:** Apache-2.0. The first run downloads about 24.5 GB.
+- **Training:** HeartMuLa published no training code, so the app trains on what its generation code reads: the
+  caption as tags, the lyrics, then the song's codec tokens. Every crop starts at the song start; 10% of steps train
+  without the prompt so guidance keeps working.
+- **Exports:** `<name>.safetensors` and a `<name>_peft/` folder (HeartMuLa has no LoRA format of its own and ComfyUI
+  has no built-in HeartMuLa nodes). Keep this one and Try it work; **Render on this PC** does not support HeartMuLa
+  yet.
+- **Not checked yet:** only run on a tiny model in the tests, not on the real weights.
+
 ## The LoRA
 
 What each run saves: a `.safetensors` file for ComfyUI, plus a format for the model's own tools.
@@ -583,6 +598,7 @@ files are the same runs as full fine-tunes.
 
 ## Recent versions
 
+- **0.21.0:** **HeartMuLa** as a fourth model family (see [HeartMuLa](#heartmula-0210)), checked with tests on a tiny model only.
 - **0.20.0:** **YuE2** as a third model family (see [YuE2](#yue2-0200)), checked with tests on a tiny model only.
 - **0.19.0:** A **Try it** page with a **Strength sweep** (see [Try it](#try-it-0190)), **Publish to Hugging Face**,
   a **Weight average (EMA)** setting, and **Section crops** that pair each crop with the lyrics sung in it (see
