@@ -58,6 +58,10 @@ The estimate probably said **Partly on CPU**. Layers that don't fit in VRAM run 
 
 Sidecar files must be in the **same folder** as the model, and their names must follow the usual pattern (`mmproj…`, `mtp-…`). In a folder with several models, put the model's name in the sidecar's name (for example `mmproj-Qwen3.5-9B-F16.gguf`) so it goes to the right one. See [Model Library](LLM-Suite-Model-Library#sidecar-files).
 
+### "tensor 'per_layer_token_embd.weight' not found"
+
+The model keeps its per-layer embedding table in a separate GGUF (often named `…-PLE-….gguf`), and the engine was not given that file. Since 0.90.0 the app passes it on its own when it is in the **same folder** as the model. In a folder with several models, put the model's name in the file name so it goes to the right one. See [Model Library](LLM-Suite-Model-Library#sidecar-files).
+
 ### "Conflicting thinking settings" or another template error about thinking
 
 The model was loaded with a reasoning effort its chat template does not accept for the request. Before 0.57.0 this hit every Writing, Adventure and guided-story request on a model loaded with `--reasoning-effort` (Qwen4 with `xhigh`, for example), because those requests turn thinking off; update to 0.57.0 or later. If it still happens, check that the **Reasoning effort** in the model's [Thinking](LLM-Suite-Loading-Models#thinking) settings is a level the template takes (Qwen4: low, high or xhigh), and remove any `--reasoning-effort` from **Extra llama-server arguments** that you now set in the Thinking group instead.

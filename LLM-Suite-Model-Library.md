@@ -38,6 +38,7 @@ Some models come with extra files. RulZ pairs them with the model automatically 
 | --- | --- | --- |
 | **Vision projector** | The file's architecture is `clip`, or its name contains `mmproj` | Image input. See [Chat](LLM-Suite-Chat#attachments). |
 | **Draft head** | The file name starts with `mtp`, `eagle3`, `dflash` or `dspark` (or its architecture ends in `-assistant`) | [Speculative decoding](LLM-Suite-Loading-Models#speculative-decoding) |
+| **Per-layer embeddings (PLE)** (0.90.0) | The file's only tensor is `per_layer_token_embd.weight`, and the model has the same architecture but no such table of its own | Needed to load models such as Qwen4 that ship the table on its own. It is always loaded with the model (`--ple`), stays in system RAM, and shows in the load settings as **Per-layer embeddings** |
 | **Extra shards** | `name-00002-of-00005.gguf` and so on | Joined into one model; only the first shard is listed |
 
 Keeping each model, with its own projector and draft head, **in its own folder** is simplest. In a folder with several models, each sidecar goes to the model whose name it matches (quantization tags and words like `mmproj` aside), so `mmproj-Qwen3.5-9B-F16.gguf` goes to `Qwen3.5-9B-Q4_K_M.gguf`. A sidecar with a generic name such as `mmproj-F16.gguf` is only used when the model name stored inside it matches, or when the folder holds one model or several quantizations of one model.
