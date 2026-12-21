@@ -38,7 +38,6 @@ Some models come with extra files. RulZ pairs them with the model automatically 
 | --- | --- | --- |
 | **Vision projector** | The file's architecture is `clip`, or its name contains `mmproj` | Image input. See [Chat](LLM-Suite-Chat#attachments). |
 | **Draft head** | The file name starts with `mtp`, `eagle3`, `dflash` or `dspark` (or its architecture ends in `-assistant`) | [Speculative decoding](LLM-Suite-Loading-Models#speculative-decoding) |
-| **Per-layer embeddings (PLE)** (0.90.0) | The file's only tensor is `per_layer_token_embd.weight`, and the model has the same architecture but no such table of its own | Needed to load models such as Qwen4 that ship the table on its own. It is always loaded with the model (`--ple`), stays in system RAM, and shows in the load settings as **Per-layer embeddings** |
 | **Extra shards** | `name-00002-of-00005.gguf` and so on | Joined into one model; only the first shard is listed |
 
 Keeping each model, with its own projector and draft head, **in its own folder** is simplest. In a folder with several models, each sidecar goes to the model whose name it matches (quantization tags and words like `mmproj` aside), so `mmproj-Qwen3.5-9B-F16.gguf` goes to `Qwen3.5-9B-Q4_K_M.gguf`. A sidecar with a generic name such as `mmproj-F16.gguf` is only used when the model name stored inside it matches, or when the folder holds one model or several quantizations of one model.
@@ -165,6 +164,19 @@ The app shows the numbers and gives no verdict. They are saved in `quality-measu
 - **Choosing a text**: ordinary prose of a few tens of thousands of words that was not used for the importance matrix. Measuring on the calibration text flatters the result, and the dialog warns when both are the same file. The wikitext-2 test file (`wiki.test.raw`, which llama.cpp's `scripts/get-wikitext-2.sh` downloads) is the usual choice.
 - **The source is what the files are compared with**: the library model you chose, or the GGUF converted from the Hugging Face folder. When the source is itself a small quant (below Q8_0), the numbers compare with that file and not with the original model, and the dialog says so.
 - **A measurement that fails or is stopped** changes nothing about the files: they were complete before it began. The dialog reports it as a failed or stopped measurement, not as a failed job, and when one file cannot be measured the others still are.
+
+## NInfer models (0.91.0)
+
+A model that runs on [NInfer](LLM-Suite-vast-ai#ninfer-models-0910) on a rented RTX 5090 is listed here like other vast.ai models, with the **vast.ai** badge. You add it on the [vast.ai](LLM-Suite-vast-ai) page (**Remote models**, **Add**, **A NInfer model**); for now the only one is **Qwen4-35B-A3B (NInfer)**.
+
+<details><summary>More details</summary>
+
+- Its row shows its size (34 GB, one `.ninfer` file), but no architecture, parameter count, quantization or context length, and no eye icon: those come from a GGUF file's header, and a `.ninfer` file has none.
+- The context size and whether it takes images are read from NInfer after it loads. Qwen4-35B-A3B (NInfer) takes images.
+- **Load** opens the load settings, as for other vast.ai models. NInfer uses only some of them (context length, parallel requests, KV cache, vision, its own draft, thinking and seed); llama.cpp's GPU settings are ignored and LoRA adapters are refused. The full list, and how sampling and token counts work on NInfer, are on the [vast.ai page](LLM-Suite-vast-ai#ninfer-models-0910).
+- It is not a file on this PC, so it has no **Benchmark**, **Quantize** or **Move to Recycle Bin**, and is not counted in the folder size.
+
+</details>
 
 ## Other actions
 
