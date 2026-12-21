@@ -129,6 +129,12 @@ The chips on the [Reverse Engineering](LLM-Suite-Reverse-Engineering#before-you-
 
 **Generate** in **New set…** needs Python 3.8 or later and the Visual Studio Build Tools (the C compiler) on this PC, because it compiles every task program. Without Python the app says *"Python 3.8 or newer was not found"*. See [Task sets](LLM-Suite-Reverse-Engineering#task-sets).
 
+### "Practice task … cannot start: the kit's copy of its binary is missing"
+
+The kit still lists the task, but its compiled program is gone from `bin/<task id>/` in the set's folder, usually because the kit folder was copied or moved without its `.exe` files. Before 0.90.1 the app started the session anyway: the model found an empty folder and the attempt was graded **Failed**, so leave sessions from that time out of your scores and training data.
+
+To get the programs back, run the kit's generator again for that set with the same seed, tasks per family, families and id prefix (a generated set's `set.json` has them; the Original set is `--seed 1` with the families in its `tasks.jsonl`). The generator is deterministic, so the same settings build the same programs. It rewrites `tasks.jsonl` and the sources in the folder it writes to, so give it a new `--out` folder, check that its `tasks.jsonl` matches the old one, and copy its `bin` folder over.
+
 ## Phone access
 
 ### The switch says Tailscale isn't connected
