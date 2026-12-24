@@ -66,6 +66,29 @@ memory).
 
 The app doesn't keep retrying the same settings after an error; move a slider or reopen the picture to try again.
 
+## Remove brush problems
+
+A picture that can't be filled is never saved with the mark still in it.
+
+<details>
+<summary>Show the problems and fixes</summary>
+
+| Problem | What to do |
+| --- | --- |
+| *Installing onnxruntime failed* or *Download failed: …* in **Set up the Remove brush** | Check your internet connection and free space, then click **Try again**. An interrupted download carries on where it stopped (209 MB in all). |
+| *The Remove brush isn't set up on this PC yet…* | Choose **Remove** in the editor, or click **Set up…** there, and finish the setup. |
+| *The Remove brush's model file is damaged…* | Set the brush up again; it downloads a new file. |
+| *The Remove brush's model file can't be read right now…* | A virus scanner or another program may be holding it. Try again in a moment. |
+| *onnxruntime, which the Remove brush needs, can't be started…* | Install the [Microsoft Visual C++ Redistributable](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist), then start the app again. |
+| *There isn't enough free memory to fill the painted areas…* | It takes about 1.3 GB. Close other programs and try again. |
+| *More than 60% of the picture is painted with the Remove brush…* | **Undo** or **Erase**: the rest of the picture is needed to work out what goes there. |
+| *There is nothing visible left around the area…* | The picture around the paint is see-through or painted too. Paint less. |
+| *The file has changed since you opened it here…* | Go back to the main screen and open the picture again. |
+| The mark still shows faintly, or its outline | Paint wider than the mark. |
+| The filled area is smeared or looks wrong | What was hidden is made up, and patterns or large areas are hard. **Undo**, and try smaller strokes. |
+
+</details>
+
 ## A card says "Can't read this file", or *Couldn't open: …*
 
 The file is damaged or empty (the message then says *the file is empty*, often from a download or copy that
@@ -135,6 +158,7 @@ Everything you dropped is already in the list, or it held no supported pictures.
 
 ## A caption is missing or has old text
 
+Crops made with [Each match separately](Image-Preparer-Auto-Crop#one-crop-per-match) get no caption.
 The caption must be a `.txt` with the picture's name, in the picture's own folder (`photo.txt` for `photo.jpg`).
 If you chose **Keep the captions there**, the text already in the output folder was left alone. See
 [Captions](Image-Preparer-Comparing-and-Saving#captions).
@@ -159,9 +183,9 @@ in the message, then copy that file by hand or save again.
 
 ## The thumbnails don't change when I move the JPEG or Detail slider
 
-That's on purpose: thumbnails only show color noise removal (and painted shadow areas). Open a picture to see the
+That's on purpose: thumbnails only show color noise removal (and painted areas). Open a picture to see the
 other two. See
-[Thumbnails only show color noise and shadows](Image-Preparer-Comparing-and-Saving#thumbnails-only-show-color-noise-and-shadows).
+[Thumbnails only show color noise and painted areas](Image-Preparer-Comparing-and-Saving#thumbnails-only-show-color-noise-and-painted-areas).
 
 ## Running from source: "Python 3.10 or newer is required"
 
@@ -180,7 +204,7 @@ Problems setting up or using Auto crop, and what to do.
 | *Installing the AI packages failed* in **Set up Auto crop** | Read the last lines of the messages in the window. The causes are the same as for [the Best quality setup](#the-ai-setup-fails); click **Try again**. |
 | *Download failed: …* or *…didn't match the expected file* | The SAM 3.1 download (1.7 GB from huggingface.co) was interrupted or damaged. Check your internet connection and click **Try again**; an interrupted download carries on where it stopped, a damaged file is fetched again. |
 | **"Nothing found for …"** | Try simpler or different words (`face` instead of `the woman's face`), or lower **Confidence**. Or [draw the box yourself](Image-Preparer-Auto-Crop#set-the-box-yourself). Pictures where nothing is found and no box is set are skipped when cropping. |
-| **It finds the wrong thing too** | Raise **Confidence**, use more specific words, or pick **Best match only**. |
+| **It finds the wrong thing too** | Raise **Confidence**, use more specific words, or pick **Best match only**. With **Each match separately**, leave the wrong ones out. |
 | **The crop is too tight or too loose** | Change **Padding** or **Measured against**; lower **Mask threshold** to make the found area bigger. Or drag the box. |
 | **The settings don't change a picture's box** | You set it by hand (full line). Click **Back to found box** (or **Remove box**). Only **Divisible by** changes such a box. |
 | **A crop box is gone**, or *…now has another size than when its crop box was set* | The file's size changed. Set the box again. |
